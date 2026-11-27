@@ -1,0 +1,5 @@
+Fresh tests (sub-agents given only the task name and SKILL.md)
+fresh F GAPFILL_AB_S5_SUP4F (v1.0.0): load 4493858 (first status PAUSED), 1 Row successfully loaded, supplier 12336, READBACK PASS
+re-test R GAPFILL_AB_S5_SUP6R (v1.0.1): load 4493876, 1 Row successfully loaded (child log), supplier 12337, READBACK PASS; wrong sentence (child ids REQ+1/REQ+2) fixed in v1.0.2
+re-test R2 GAPFILL_AB_S5_SUP8R (v1.0.2): load 4493897, 1 Row successfully loaded, UPLOAD CHECK PASS, supplier 12339, READBACK PASS, no wrong sentence
+own read back of all three: READBACK PASS

@@ -1,0 +1,5 @@
+What was found (2026-11-28)
+route: REST approvalRules POST through rest_call.py (helper procurement/scripts/approval_rule.py); task export refused (CSVExportImportSupportedFlag N)
+approval task: Negotiation Approvals (TaskKey NegotiationApproval), IsRulesUpgradedFlag True, HasPendingRuleChangesFlag False before
+14 participants (preapproval, header, postapproval, postapproval FYI stages); NUMBER attribute approvalAmount / NegotiationApprovalHeader
+depends_on: none

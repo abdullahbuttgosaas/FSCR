@@ -1,0 +1,6 @@
+What was found (2026-11-28)
+task export refused (CSVExportImportSupportedFlag N)
+route: FBDI zip (PozSuppliersInt.csv, column order from Oracle control file PozSuppliersInt.ctl, 156 columns, BATCH_ID col 149) by REST erpintegrations importBulkData, account prc$/supplier$/import$, InterfaceDetails=24, Import Suppliers NEW,N,<own batch>
+uploadFileToUcm alone: HTTP 400, empty answer (3 tries on the supplier account + 2 probes on two accounts, nothing created)
+safety probe: Import Suppliers for empty own batch GAPFILL_AB_S5_NOBATCH (request 4493830): Total record count 0
+depends_on: none

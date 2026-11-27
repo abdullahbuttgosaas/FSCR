@@ -1,0 +1,6 @@
+Own live test (2026-11-28)
+importBulkData GAPFILL_AB_S5_UP1.zip, batch GAPFILL_AB_S5_BT1: load request 4493833 SUCCEEDED
+File Successfully Transferred from UCM; 1 Row successfully loaded; 0 rejected
+returned PozSuppliersInt.csv identical to the sent one (227 bytes)
+Import Suppliers request 4493836: Batch Id GAPFILL_AB_S5_BT1, Total record count 1, Processed 1, Rejected 0
+read back: GAPFILL_AB_S5_SUP1, supplier number 12333, PROSPECTIVE, CORPORATION, SUPPLIER, ACTIVE, CreationSourceCode IMPORT: READBACK PASS

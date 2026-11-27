@@ -1,0 +1,5 @@
+Fresh tests (sub-agents given only the task name and SKILL.md)
+fresh F GAPFILL_AB_S5_SUP3F (v1.0.0): load request 4493859 SUCCEEDED, UPLOAD CHECK PASS, supplier 12335, READBACK PASS
+re-test R GAPFILL_AB_S5_SUP5R (v1.0.1): load 4493877 (PAUSED then SUCCEEDED), UPLOAD CHECK PASS, supplier 12338, READBACK PASS
+re-test R2 GAPFILL_AB_S5_SUP7R (v1.0.2): load 4493898, UPLOAD CHECK PASS, supplier 12340, READBACK PASS, no wrong sentence
+own read back of all three: READBACK PASS

@@ -1,0 +1,13 @@
+Skill: sourcing/manage-supplier-qualification-messages/SKILL.md (version 0.2.0, 90 lines)
+Sections:
+## What it is and when to use
+## Why the status is failed (proven cause, 2026-11-28)
+## Placeholders
+## Sign-in
+## Step 1. Read the application id and check the name is free (read only, VERIFIED resource)
+## Step 2. Build the file (format VERIFIED from Oracle's docs)
+## Step 3. Upload the file to the content repository (REFUSED by REST for the test user, VERIFIED 2026-11-28)
+## Step 4. Run the process ONCE (GUESS)
+## Step 5. Read back (VERIFIED resource)
+## Rules and limits
+## Worked example (2026-11-28)

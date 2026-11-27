@@ -5,12 +5,39 @@ Owner AB. Prefix `GAPFILL_AB_`. Cards (`*/STATUS.md`) are the truth; `MODULE_TRA
 ## Cumulative counts (all sittings)
 | Status | Count |
 |---|---:|
-| tested | 17 |
+| tested | 21 |
 | written (unsafe to test) | 0 |
-| failed | 0 |
+| failed | 2 |
 | screen-only | 3 |
-| open (left) | 6 |
+| open (left) | 0 |
 | **total missing tasks** | **26** |
+
+---
+
+## Sitting 3 (2026-11-28, batches 05 and 06)
+
+**Counts this sitting:** 4 tested, 0 written-unsafe, 2 failed, 0 screen-only. **0 left: the module is finished.**
+
+| Batch | Task | Status | Working min | Waiting min |
+|---|---|---|---:|---:|
+| 05 | Manage Supplier Negotiation Approvals | tested | 6 | 2 |
+| 05 | Manage Supplier Negotiation Award Approvals | tested | 6 | 2 |
+| 05 | Upload Supplier Import File | tested | 10 | 4 |
+| 05 | Load Supplier Interface through Scheduled Process | tested | 10 | 4 |
+| 06 | Manage Sourcing Messages | failed | 3 | 1 |
+| 06 | Manage Supplier Qualification Messages | failed | 3 | 1 |
+| | **Total** | | **38** | **14** |
+
+Wall clock about 25 minutes (02:32 to 02:57); fresh tests ran in parallel with other work.
+
+**Failed tasks (cause and next step):**
+- Manage Sourcing Messages, Manage Supplier Qualification Messages: no FSM CSV (flag N); REST `messages` read only (describe get only); the file route's scheduled process (*Upload Comma-Separated Values File for Import Process*) has no published job name; `uploadFileToUcm` refused for the test user. Next step: AB reads the job package and definition once on Scheduled Processes and uploads the skill's Step 2 file once on File Import and Export; then skill Steps 4 and 5. Same blocker as the 3 Common Features messages tasks.
+
+**Test records created (all new, none edited):**
+- Disabled pending approval rules (never deployed): `GAPFILL_AB_S5_NA1`, `NA2F` (Negotiation Approvals); `GAPFILL_AB_S5_AA1`, `AA2F` (Negotiation Award Approvals).
+- Prospective suppliers by supplier import (cannot be deleted): `GAPFILL_AB_S5_SUP1` 12333, `SUP2` 12334, `SUP3F` 12335, `SUP4F` 12336, `SUP6R` 12337, `SUP5R` 12338, `SUP8R` 12339, `SUP7R` 12340; each with its own batch id `GAPFILL_AB_S5_BT..` and zip file in the supplier import account.
+
+**New helper:** `scripts\supplier_fbdi.py` (build the supplier FBDI zip, importBulkData with own batch id, status --wait, details with upload check, readback). Reports: `BATCH_05_RESULT.md`, `BATCH_06_RESULT.md`.
 
 ---
 

@@ -1,0 +1,4 @@
+Fresh tests (sub-agents given only the task name and SKILL.md)
+fresh F GAPFILL_AB_S5_AA2F on 'Award header approval serial2': PASS (rules 0 -> 1, added only own rule)
+own read back: READBACK: GAPFILL_AB_S5_AA2F found 1 time(s), EnabledFlag=False
+no wrong sentence; 7 suggestions not applied (see CHANGELOG.md)

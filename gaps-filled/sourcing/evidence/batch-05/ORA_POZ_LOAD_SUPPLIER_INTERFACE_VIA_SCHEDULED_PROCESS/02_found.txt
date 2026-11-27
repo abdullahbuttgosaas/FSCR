@@ -1,0 +1,5 @@
+What was found (2026-11-28)
+task export refused (CSVExportImportSupportedFlag N)
+route: Load Interface File for Import (InterfaceLoaderController, import process 24 = suppliers) + Import Suppliers for own batch, both through REST erpintegrations importBulkData (helper sourcing/scripts/supplier_fbdi.py)
+Import Suppliers job: /oracle/apps/ess/prc/poz/supplierImport, ImportSuppliers, parameters NEW,N,<batch> (accepted live)
+depends_on: ORA_POZ_UPLOAD_SUPPLIER_IMPORT_FILE (same call uploads the file)

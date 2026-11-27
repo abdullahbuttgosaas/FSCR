@@ -1,0 +1,4 @@
+Fresh tests (sub-agents given only the task name and SKILL.md)
+fresh F GAPFILL_AB_S5_NA2F on 'Preapproval serial': PASS (rules 0 -> 1, added only own rule, 0 removed, 0 changed)
+own read back: READBACK: GAPFILL_AB_S5_NA2F found 1 time(s), EnabledFlag=False
+no wrong sentence; 6 suggestions not applied (see CHANGELOG.md)

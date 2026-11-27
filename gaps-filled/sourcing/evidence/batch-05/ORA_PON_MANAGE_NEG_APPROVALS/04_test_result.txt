@@ -1,0 +1,5 @@
+Own live test (2026-11-28)
+own rule GAPFILL_AB_S5_NA1 on 'Header approval serial': POST OK, disabled, condition Approval amount Greater than 999999999999, action AUTOMATIC / REJECTED
+rules before 0, after 1; added ['GAPFILL_AB_S5_NA1']; removed []; changed []
+task HasPendingRuleChangesFlag now True (pending, NOT deployed): RESULT PASS
+read back later: READBACK: GAPFILL_AB_S5_NA1 found 1 time(s), EnabledFlag=False
