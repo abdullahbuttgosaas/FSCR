@@ -1,0 +1,3 @@
+Fresh F (v1.0.0): USER GAPFILL_AB_B11_U2F = N, ProcessId 100004744459416, REST USER N, SITE ['Y'], compare 0/0/0 PASS. Wrong sentence: the builder STOP on an existing USER value can never fire (export has no USER rows).
+Re-test R (v1.0.1): USER GAPFILL_AB_B11_U3R = N, ProcessId 100004744459461, REST USER N, SITE ['Y'], hasMore False, compare 0/0/0 PASS. Wrong sentences: recovery line said check the export for NAME (export has no USER rows); Step 4 asked for hasMore but the filter did not print it. Fixed in v1.0.2. 
+Re-test R2 (v1.0.2): CE_DISABLE_BANK_VAL, USER GAPFILL_AB_B11_U1 = N, ProcessId 100004743500990, hasMore False, REST USER N, SITE ['N'] unchanged, compare 0/0/0 PASS. No wrong sentence.

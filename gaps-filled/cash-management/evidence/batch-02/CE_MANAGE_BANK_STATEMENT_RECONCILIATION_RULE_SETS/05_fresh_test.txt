@@ -1,0 +1,2 @@
+Fresh F (v1.0.0): GAPFILL_AB_C2_RS2F (MR2F/TL2F), ProcessId 100004744460473, sets 10 -> 11, items 10 -> 11, RESULT: PASS. Wrong sentence: NextRuleOrder sent 2 is read back as 3 (own RS1 also 3); checked myself in the export.
+Re-test R (v1.0.1): GAPFILL_AB_C2_RS3R (MR1/TL1), ProcessId 100004744460555, sets 11 -> 12, items 11 -> 12, RESULT: PASS, NextRuleOrder read back 3 as the skill now says. No wrong sentence.

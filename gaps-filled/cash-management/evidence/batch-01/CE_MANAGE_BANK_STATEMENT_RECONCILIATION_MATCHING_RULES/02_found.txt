@@ -1,0 +1,4 @@
+Read-only export (FSCR export_setup_task_csv.py --data), 2026-11-30: ZIP written.
+Files: ASM_SETUP_CSV_METADATA.xml, CE_RECONCILIATION_RULE.csv (23 columns, 25 rows before the test; seeded rules start with ORA_).
+REST: no resource: cashReconciliationMatchingRules, cashMatchingRules, cashBankStatementReconciliationRules all HTTP 404 (2026-11-30).
+No user names, tokens, server addresses or environment names in this file.

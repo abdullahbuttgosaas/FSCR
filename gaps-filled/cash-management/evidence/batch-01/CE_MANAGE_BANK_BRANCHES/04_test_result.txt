@@ -1,0 +1,4 @@
+Own test 2026-11-30 on own bank GAPFILL_AB_C1_BK1.
+Try 1 ProcessId 100004744458240: Bank Branch Completed with errors; FND_CMN_REQ_ATTRIB_API_SERV You must provide a value for the Branch Number attribute; nothing created.
+Try 2 GAPFILL_AB_C1_BR1, number 123456780: ProcessId 100004744459011; Bank Branch and Bank Branch General Information Completed successfully; IMPORT: PASS.
+Compare: BANK_BRANCH 16 -> 17, CE_BRANCH_INFORMATION 16 -> 17, added GAPFILL_AB_C1_BK1+GAPFILL_AB_C1_BR1, removed 0, changed 0; RESULT: PASS. REST count 1.

@@ -1,0 +1,4 @@
+Own test 2026-11-30: GAPFILL_AB_C1_BK1 (US). ProcessId 100004744458104.
+Import: Bank General Information Completed successfully; 1 rows processed, 0 failed; IMPORT: PASS.
+Compare: CE_BANK_INFO.csv before 17, after 18; added 1 (GAPFILL_AB_C1_BK1+US), removed 0, changed 0; RESULT: PASS.
+REST cashBanks: count 1, CountryName United States.

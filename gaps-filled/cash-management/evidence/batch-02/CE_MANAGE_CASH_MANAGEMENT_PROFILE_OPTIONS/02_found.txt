@@ -1,0 +1,4 @@
+Read-only export (FSCR export_setup_task_csv.py --data), 2026-11-30: ZIP written.
+Files: ASM_SETUP_CSV_METADATA.xml, FND_APP_PROFILE_OPTION.csv (13 columns, 2 rows), FND_APP_PROFILE_VALUE.csv (10 columns, 2 rows, SITE only), ORA_FND_APP_PROFILE_OPTION_LEVEL.csv (10 columns, 6 rows).
+REST: profileOptions/<OPTION>/child/userProfileOptionValues and siteProfileOptionValues GET HTTP 200; SCIM Users GET HTTP 200 (id read to a file, never printed).
+No user names, tokens, server addresses or environment names in this file.

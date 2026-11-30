@@ -1,0 +1,5 @@
+Own test 2026-12-01: GAPFILL_AB_C2_PR1.
+Try 1 100004744459332, try 2 100004743500950: CE_PR_INVALID_RULE; nothing created.
+Try 3 100004744460246: SourceField not valid; nothing created.
+Try 4 100004744460259 (ADDENDA_TXT): IMPORT PASS; set added, rule NOT added (no TrxCode, dropped silently).
+Try 5 100004744459359 with TrxCode GAPFILL_AB_C1_TC1: rule added (GAPFILL_AB_C2_PR1+1), set changed 0; RESULT: PASS.

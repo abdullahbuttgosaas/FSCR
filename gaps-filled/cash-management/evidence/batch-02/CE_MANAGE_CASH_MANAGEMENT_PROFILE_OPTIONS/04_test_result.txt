@@ -1,0 +1,4 @@
+Own test 2026-12-01: CE_USE_EXISTING_BANK_BRANCH, USER GAPFILL_AB_B11_U1 = N.
+Try 1 ProcessId 100004743505566: refused, FND-4686 user invalid (user name as LevelValue); nothing created.
+Try 2 ProcessId 100004744460075 with the SCIM id: Application Profile Value Completed successfully; 2 rows processed, 0 failed; IMPORT: PASS.
+REST: USER value N for the test user; SITE ['Y'] unchanged. Export compare: added 0, removed 0, changed 0 (export lists SITE only).

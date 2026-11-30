@@ -1,0 +1,4 @@
+Read-only export (FSCR export_setup_task_csv.py --data), 2026-11-30: ZIP written.
+Files: ASM_SETUP_CSV_METADATA.xml, BANK_BRANCH.csv and CE_BRANCH_INFORMATION.csv (24 columns each, 16 rows before the test).
+REST: cashBankBranches GET HTTP 200; describe shows create (POST); q=BankBranchName='<name>' read-back works.
+No user names, tokens, server addresses or environment names in this file.

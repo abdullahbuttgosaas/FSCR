@@ -1,0 +1,4 @@
+Read-only export (FSCR export_setup_task_csv.py --data), 2026-11-30: ZIP written.
+Files: ASM_SETUP_CSV_METADATA.xml and 13 flexfield CSVs (FND_APP_DESCRIPTIVE_FLEXFIELD.csv 10 columns ... ORA_FND_APP_DESCRIPTIVE_FLEXFIELD_SEGMENT.csv 40 columns); 0 rows each before the test.
+REST: descriptiveFlexfields GET HTTP 200; 4 CE flexfields, all DEPLOYED; CE_EXTERNAL_TRANSACTIONS used.
+No user names, tokens, server addresses or environment names in this file.
