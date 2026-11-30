@@ -1,0 +1,3 @@
+fresh F (v1.0.0): GAPFILL_AB_E7_TP2F, ProcessId 100004743498985: IMPORT PASS; compare FAIL: added 1, changed 1 = own row GAPFILL_AB_E7_TP1 SSOLink (placeholder -> empty); live GET_THERE row unchanged (column check by AB). Wrong sentence: Step 4 expected changed 0.
+Fix v1.0.1: stop when a live row uses the partner code; no placeholder SSOLink; Step 4 check for changes on own rows.
+re-test R (v1.0.1): GAPFILL_AB_E7_TP3R, ProcessId 100004743500558: PASS (IMPORT PASS, compare PASS 3 -> 4, added 1, changed 0); Step 1 printed own rows 2, live rows 0, OK. No wrong sentence.

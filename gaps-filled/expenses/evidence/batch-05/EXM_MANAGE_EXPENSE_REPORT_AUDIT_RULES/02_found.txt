@@ -1,0 +1,2 @@
+Route found 2026-11-30: FSM CSV (EXM_AUDIT_RULE + ORA_EXM_AUDIT_RULE_ASSIGN, shared 5-file audit package) + REST hcmRestApi organizations BU check
+Prerequisites: own GAPFILL test business units (GAPFILL_AB_B15_*); same package as ORA_EXM_MANAGE_EXPENSE_REPORT_AUDIT_RULES (new own rule made in the same import)

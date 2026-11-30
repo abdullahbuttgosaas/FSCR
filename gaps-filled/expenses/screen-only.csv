@@ -1,0 +1,4 @@
+task_code,task_name,reason
+EXM_MANAGE_CORPORATE_CARD_ISSUERS,Manage Corporate Card Issuers,"CSV route exists but cannot create an issuer: it only references an existing issuer party (3 imports, 0 rows processed, nothing created) and REST hubOrganizations refuses usage CREDIT_CARD_PROVIDER (ZCH-105165), checked 2026-11-30; proof on manage-corporate-card-issuers/STATUS.md"
+EXM_MANAGE_EXPENSE_AUDIT_LIST_MEMBERS,Manage Expense Audit List Membership,"no FSM CSV (export flag N, no ZIP) and no REST resource (6 names HTTP 404; not in Oracle's 26D Expenses REST list), checked 2026-11-30; proof on manage-expense-audit-list-membership/STATUS.md"
+EXM_MANAGE_EXPENSE_REPORT_APPROVAL_RULES,Manage Expense Approval Rules,"no FSM CSV (export flag N, no ZIP) and no REST route (approvalTasks lists no Expenses task; 4 names HTTP 404; not in Oracle's 26D Expenses REST list), checked 2026-11-30; proof on manage-expense-approval-rules/STATUS.md"

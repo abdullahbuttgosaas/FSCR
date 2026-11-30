@@ -1,0 +1,1 @@
+Read-only export (2026-11-30): 7 files: metadata XML + EXM_CARD_DOWNLOAD_PARAM (1), EXM_CARD_PROGRAM (3), EXM_CARD_UPLOAD_RULE (3), EXM_CC_COMPANY_ACCOUNT (3), EXM_CORPORATE_CARD_ISSUER (1), ORA_EXM_SETUP_PARTY_REFERENCE (1). The issuer objects sit on /SetupPartyReferenceVO with IncludeExternalDataFlag Y: a reference to an existing party.

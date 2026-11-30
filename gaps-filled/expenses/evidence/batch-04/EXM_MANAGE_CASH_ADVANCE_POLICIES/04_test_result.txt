@@ -1,0 +1,2 @@
+Own test 2026-11-30: GAPFILL_AB_B15_BU1 (ENABLE_REQUEST_ADVANCES + NUMBER_OPEN_CASH_ADVANCES), ProcessId 100004743494963 (own test)
+Own try 1 (ProcessId 100004743492734, option row in EXM_CASH_ADV_SETUP_AND_POLICY.csv): setting created, option row skipped (0 rows). Try 2 (option row in EXM_SETUP_OPTION.csv) PASS: 2 objects Completed successfully, 1 row processed, 0 failed; export compare PASS (each file +1, only the own BU). Expenses accepts settings on an own test BU: proven.

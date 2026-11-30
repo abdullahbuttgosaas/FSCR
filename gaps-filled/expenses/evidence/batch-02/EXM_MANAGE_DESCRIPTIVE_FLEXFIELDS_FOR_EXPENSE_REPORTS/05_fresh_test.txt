@@ -1,0 +1,4 @@
+Fresh sub-agents given only the task name, the SKILL.md path, FSCR root, PREFIX, a new name, a RUN folder and the approval:
+- fresh F (v1.0.0), disabled: GAPFILL_AB_E2_CTX2F + SEG2F (ATTRIBUTE_CHAR3), ProcessId 100004743491602: PASS
+Read back by AB (new export / REST, 2026-11-30): all test records present.
+Round F (v1.0.0): PASS, no wrong sentence.

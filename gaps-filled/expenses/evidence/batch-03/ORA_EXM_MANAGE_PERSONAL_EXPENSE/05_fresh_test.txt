@@ -1,0 +1,5 @@
+Fresh sub-agents given only the task name, the SKILL.md path, FSCR root, PREFIX, a new name, a RUN folder and the approval:
+- fresh F (v1.0.0): EXM_CARD_EXPENSE_TYPE+GAPFILL_AB_E1_CET2F, ProcessId 100004743491767: PASS
+- re-test R (v1.0.1): EXM_CARD_EXPENSE_TYPE+GAPFILL_AB_E1_CET3R, ProcessId 100004743492687: PASS
+Read back by AB (new export / REST, 2026-11-30): all test records present.
+Round F (v1.0.0) PASS but reported wrong/unclear sentences: Step 1 second block lacked the export line; builder key LookupCode vs real key LookupType+LookupCode not explained; '93 rows' wording. Fixed in v1.0.1; round R (v1.0.1): PASS, no wrong sentence.

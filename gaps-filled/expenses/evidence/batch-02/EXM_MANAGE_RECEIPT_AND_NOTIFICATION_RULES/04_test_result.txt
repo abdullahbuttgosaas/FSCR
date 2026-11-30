@@ -1,0 +1,3 @@
+Own test 2026-11-30: GAPFILL_AB_E2_RCR1, ProcessId 100004743493076
+Own test PASS: 1 row processed, 0 failed; export compare PASS (EXM_RCPT_MANAGEMENT_RULE 4 -> 5, assignments 2 -> 2).
+Never assigned (AB read-back: no GAPFILL row in ORA_EXM_RCPT_MANAGEMENT_RULE_ASSIGN).

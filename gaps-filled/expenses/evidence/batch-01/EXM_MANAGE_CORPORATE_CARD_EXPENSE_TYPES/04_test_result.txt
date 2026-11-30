@@ -1,0 +1,5 @@
+Own test 2026-11-30: code GAPFILL_AB_E1_CET1, ProcessId 100004743492110
+Import: Financials Generic Lookup, Completed successfully, 1 row processed, 0 failed (IMPORT: PASS)
+REST: codes 108 -> 109 (REST, full read); added only the new code; removed 0; changed 0; type unchanged (READBACK: PASS)
+Export compare: RESULT: PASS (code row + US translation added)
+Try 1 was refused (JBO-27014 ChangeSinceLastRefresh required on code and translation rows; REST and export proved nothing was created); builder fixed to send N. A first read with expand=lookupCodes showed only 25 of the codes and a false 'removed 1': the skill reads the child collection with limit=500 (full read proved all earlier codes present).

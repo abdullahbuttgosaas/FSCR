@@ -1,0 +1,2 @@
+Route found 2026-11-30: FSM CSV (shared audit package: ORA_EXM_EXPENSE_TYPE_RULE_SET + EXM_EXPENSE_TYPE_RULE + ORA_EXM_EXPENSE_TYPE_AUDIT_RULE_SET_ASSIGN, one import) + REST organizations BU check
+Prerequisites: own GAPFILL test business units (GAPFILL_AB_B15_*); EXM_MANAGE_CORPORATE_CARD_EXPENSE_TYPES_MAPPING (an own expense template and type on the same unit)

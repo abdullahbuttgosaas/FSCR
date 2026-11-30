@@ -1,0 +1,4 @@
+Fresh sub-agents given only the task name, the SKILL.md path, FSCR root, PREFIX, a new name, a RUN folder and the approval:
+- fresh F (v1.0.0): GAPFILL_AB_E4_MP2F (Draft, no lines), ProcessId 100004743492845: PASS
+Read back by AB (new export / REST, 2026-11-30): all test records present.
+Round F (v1.0.0): PASS, no wrong sentence (tester only remarked that '1 row on our first run' grows with each test, which the skill marks as the first run).

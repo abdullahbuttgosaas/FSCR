@@ -1,0 +1,3 @@
+Own test 2026-11-30: GAPFILL_AB_E2_CTX1 + SEG1 (ATTRIBUTE_CHAR2), ProcessId 100004743491469
+Own test PASS: 3 rows processed (parent + context + segment), 0 failed; export compare PASS (contexts 1 -> 2, segments 2 -> 3, flexfields and global segment changed 0); DeploymentStatus DEPLOYED before and after, no deploy.
+Expenses flexfield columns are ATTRIBUTE_CHARn style; the header flexfield's global segment uses ATTRIBUTE_CHAR1. Helper dff_context_package.py copied from Common Features (unchanged). Both test contexts disabled (AB read-back).

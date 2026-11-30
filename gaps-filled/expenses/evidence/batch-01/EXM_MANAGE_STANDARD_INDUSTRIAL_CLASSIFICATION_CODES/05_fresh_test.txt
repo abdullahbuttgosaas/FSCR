@@ -1,0 +1,5 @@
+Fresh sub-agents given only the task name, the SKILL.md path, FSCR root, PREFIX, a new code, a RUN folder and the approval:
+- fresh F (v1.0.0): GAPFILL_AB_E1_SIC2F, ProcessId 100004743490761: PASS (READBACK PASS, compare PASS)
+- re-test R (v1.0.1): GAPFILL_AB_E1_SIC3R, ProcessId 100004743490966: PASS (READBACK PASS, compare PASS)
+Read back by AB (REST full code list, 2026-11-30): all three codes present.
+Round F (v1.0.0, 5 testers, all PASS) reported wrong or unclear sentences: Step 3 said the result lines were 'the last lines' (three Total Objects lines follow); Step 1 said '5 files' but its command listed only the 4 CSVs; Step 1 'files may be empty' did not say earlier test codes show up; the card expense type worked example said 109 codes before (it was 108); '<L>' not explained. Fixed in v1.0.1 (all 5 skills share one template). Round R (v1.0.1, 5 testers): 5 of 5 PASS, no wrong sentence.

@@ -1,0 +1,2 @@
+Own test 2026-11-30: GAPFILL_AB_B15_BU3 CURRENT, ProcessId 100004743497403
+Own test: an own legal entity name was also sent; the row was created with LeName empty, so the skill sends the business unit only (proved by rounds F, R, R2). The row also appears in ORA_EXM_MILEAGE_POLICY_DETERMINANT.csv (same data). read_import_log.py prints IMPORT: FAIL on success (last row total is a 0 rows line): the export compare is the proof.

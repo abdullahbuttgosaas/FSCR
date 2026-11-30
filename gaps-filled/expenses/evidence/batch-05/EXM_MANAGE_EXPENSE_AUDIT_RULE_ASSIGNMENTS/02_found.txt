@@ -1,0 +1,2 @@
+Route found 2026-11-30: FSM CSV (EXM_RCPT_MANAGEMENT_RULE + ORA_EXM_RCPT_MANAGEMENT_RULE_ASSIGN) + REST hcmRestApi organizations BU check
+Prerequisites: own GAPFILL test business units (GAPFILL_AB_B15_*); same rule file as EXM_MANAGE_RECEIPT_AND_NOTIFICATION_RULES (new own rule made in the same import)

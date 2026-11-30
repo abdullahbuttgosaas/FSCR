@@ -1,0 +1,2 @@
+Own test 2026-11-30: GAPFILL_AB_B15_BU3, ENABLE_TA_URL=Y + TERMS_AGREEMENTS_URL=https://example.invalid/gapfill-ab-e7-policy1, ProcessId 100004743500477, IMPORT PASS.
+Read back: second export compare RESULT PASS (EXM_SETUP_OPTION 61 -> 62, EXM_CASH_ADV_SETUP_AND_POLICY 61 -> 62, EXM_ORG_SETTING 82 -> 83; removed 0, changed 0); URL stored as sent: Y. REST: organizations (unit check); no REST for the setting.

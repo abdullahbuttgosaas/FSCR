@@ -1,0 +1,2 @@
+Own test 2026-11-30: try 1 GAPFILL_AB_E7_TP1, ProcessId 100004743497521: refused (JBO-27014 ContactPerson is required), nothing created. Try 2 GAPFILL_AB_E7_TP1 (THIRD_PARTY, SITE, rule set GAPFILL_AB_E3_TVR1, contact text), ProcessId 100004743500452: IMPORT PASS.
+Read back: second export compare RESULT PASS (partner rows 1 -> 2, added THIRD_PARTY+GAPFILL_AB_E7_TP1, removed 0, changed 0; every other file 0/0/0). REST: partner and booking-link lists read (standardLookups); no REST resource for partners (404).

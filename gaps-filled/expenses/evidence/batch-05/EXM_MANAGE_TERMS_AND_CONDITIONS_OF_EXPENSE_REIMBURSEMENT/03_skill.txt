@@ -1,0 +1,22 @@
+Skill: gaps-filled/expenses/manage-terms-and-conditions/SKILL.md, version 1.0.1
+Sections:
+# Manage Terms and Conditions of Expense Reimbursement (GoSaaS gap fill)
+## What it is and when to use
+## Placeholders
+## Shell, logs and counts (read first)
+## Sign-in
+## Prerequisites
+## Check: the task itself has no CSV (read only, optional)
+## Part A. Own terms text: new lookup code in ORA_EXM_TERMS_AGRMT (in RUN1)
+### Step A1. Read-only export of the Expenses lookups
+### Step A2. Read the type by REST (read only) and build the package
+### Step A3. Import (lookup code)
+### Step A4. Read back the code (REST)
+## Part B. Turn the terms on for BU (in RUN2)
+### Step B1. Read-only export (business-unit settings) and BU check
+### Step B2. Build the package (offline)
+### Step B3. Import (business-unit rows)
+### Step B4. Read back (second export and compare)
+## Where to see it in Fusion
+## Rules and limits
+## Worked example (VERIFIED, 2026-11-30). Do not reuse these names.

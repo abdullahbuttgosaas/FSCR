@@ -1,0 +1,4 @@
+Own test 2026-11-30: code GAPFILL_AB_E1_MIS1, ProcessId 100004744444919
+Import: Financials Generic Lookup, Completed successfully, 1 row processed, 0 failed (IMPORT: PASS)
+REST: codes 12 -> 13; added only the new code; removed 0; changed 0; type unchanged (READBACK: PASS)
+Export compare: RESULT: PASS (code row + US translation added)

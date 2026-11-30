@@ -1,0 +1,3 @@
+Read-only export (2026-11-30): 7 files: metadata XML + ORA_EXM_TRAVEL_PARTNER_INTEGRATION (1), ORA_EXM_TRAVEL_PARTNER_BOOKING_SITE (0), ORA_EXM_TRAVEL_SITE_COUNTRY (0), ORA_EXM_TRAVEL_SITE_EMPLOYMENT (0), ORA_EXM_TRAVEL_VAL_RULE_SET (7), ORA_EXM_TRAVEL_DATA_VAL_RULE (44).
+Key: TravelPartnerCode + TravelPartnerName (child files point to both). Partner code list ORA_EXM_TRVL_INTEGRAT_PARTNER (system level): GET_THERE, THIRD_PARTY. Booking link list ORA_EXM_BOOKING_LINK_LEVEL: SITE, INTEGRATION. REST for partners: none (404).
+Unsafe judgement: NOT unsafe. A new row with an own PREFIX name is a new record (the existing partner row is never sent); no real partner addresses or account are needed; no booking sites, so no employee sees it.

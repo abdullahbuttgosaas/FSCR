@@ -1,0 +1,2 @@
+Route found 2026-11-30: own task CSV flag N (export refused); rows loaded through other Expenses packages: FSM CSV lookups (EXM_MANAGE_AUDIT_LOOKUP_TYPES, FUN_APP_GENERIC_LOOKUP, type ORA_EXM_TERMS_AGRMT) then FSM CSV business-unit settings (EXM_MANAGE_CASH_ADVANCE_POLICIES: EXM_SETUP_OPTION ENABLE_TERMS_AGREEMENTS + EXM_ORG_SETTING TERMS_AGREEMENTS_MSG); REST standardLookups and organizations
+Prerequisites: own GAPFILL test business units (GAPFILL_AB_B15_*); own lookup code in ORA_EXM_TERMS_AGRMT (made in part A of the skill)

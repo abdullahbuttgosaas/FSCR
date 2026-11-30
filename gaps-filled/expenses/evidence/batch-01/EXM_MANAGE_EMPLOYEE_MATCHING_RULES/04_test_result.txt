@@ -1,0 +1,5 @@
+Own test 2026-11-30: code GAPFILL_AB_E1_EMR1, ProcessId 100004744444945
+Import: Financials Generic Lookup, Completed successfully, 1 row processed, 0 failed (IMPORT: PASS)
+REST: codes 3 -> 4; added only the new code; removed 0; changed 0; type unchanged (READBACK: PASS)
+Export compare: RESULT: PASS (code row + US translation added)
+EXM_EMP_MATCH_RULE is level S (system) by REST, yet the CSV import ACCEPTED a new code (probe, own test). A new code has no matching logic behind it (GUESS), so the skill loads test codes disabled (--enabled N --probe-system-type); our own EMR1 was loaded enabled before that rule and is used by no card program.

@@ -1,0 +1,2 @@
+Checks 2026-11-30 (read only): own export refused (CSVExportImportSupportedFlag: N, no ZIP). REST expenseCreditCardTransactions GET 200, 0 rows; describe: collection and item GET only. REST 404: expenseCorporateCards, corporateCards, expenseCreditCards, expenseCards, expenseCardholders, expenseCorporateCardholders.
+GUESS route: issuer transaction file upload + Upload Corporate Card Transactions process (needs a card program and a file upload).
