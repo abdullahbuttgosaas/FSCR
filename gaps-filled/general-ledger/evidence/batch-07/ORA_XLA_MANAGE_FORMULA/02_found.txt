@@ -1,0 +1,9 @@
+Read-only FSM task export (file name withheld: it names the environment)
+ORA_SUBLEDGER_FORMULA_DETAIL.csv: 5 rows
+  cols: ORA_XLA_FORMULA.ApplicationShortName,ORA_XLA_FORMULA.FormulaOriginCode,ORA_XLA_FORMULA.FormulaCode,UserSequence,ExprType,PostfixExpr,CreationDate,CreatedBy,LastUpdateDate,LastUpdatedBy,LastUpdateLogin,InfixExpr,TypeName
+ORA_SUBLEDGER_FORMULA_SOURCE.csv: 1 rows
+  cols: ORA_XLA_FORMULA.ApplicationShortName,ORA_XLA_FORMULA.FormulaOriginCode,ORA_XLA_FORMULA.FormulaCode,SourceApplicationShortName,SourceTypeCode,SourceOriginCode,SourceCode,CreatedBy,CreationDate,LastUpdateDate,LastUpdateLogin,LastUpdatedBy,FlexfieldSegmentCode
+ORA_XLA_FORMULA.csv: 3 rows
+  cols: ApplicationShortName,FormulaOriginCode,FormulaCode,Name,Description,EnabledFlag,DatatypeCode,FormulaLevelCode,CreationDate,CreatedBy,LastUpdateDate,LastUpdatedBy,LastUpdateLogin,FormulaString,EntityCode,EventClassCode,AssignedToJers,FrmUsed,HideRulesCode,OrderFormula
+ORA_XLA_FORMULA_TRANSLATION.csv: 3 rows
+  cols: ORA_XLA_FORMULA.ApplicationShortName,ORA_XLA_FORMULA.FormulaOriginCode,ORA_XLA_FORMULA.FormulaCode,Language,Name,Description,SourceLang,CreationDate,CreatedBy,LastUpdateDate,LastUpdatedBy,LastUpdateLogin

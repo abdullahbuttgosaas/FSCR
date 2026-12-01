@@ -1,0 +1,7 @@
+Read-only FSM task export (file name withheld: it names the environment)
+XLA_SR_DEFINITION_DETAIL.csv: 11 rows
+  cols: XLA_SR_DEFINITION_HEADER.SupportingReferenceCode,EntityCode,EventClassCode,SupportingReferenceCode,ApplicationShortName,AmbContextCode,CreatedBy,CreationDate,LastUpdateDate,LastUpdateLogin,LastUpdatedBy,SourceCode,SourceTypeCode,SourceOriginCode,SupportingReferenceTypeCode,SourceApplicationShortName
+XLA_SR_DEFINITION_HEADER.csv: 9 rows
+  cols: SupportingReferenceCode,AmbContextCode,BalancingFlag,CreatedBy,CreationDate,Description,DisplayOrder,EnabledFlag,LastUpdateDate,LastUpdateLogin,LastUpdatedBy,Name,SupportingReferenceTypeCode,UpdatedFlag,YearEndCarryForwardCode,ApplicationShortName,DimensionFlag
+XLA_SR_DEFINITION_HEADER_TRANSLATION.csv: 9 rows
+  cols: XLA_SR_DEFINITION_HEADER.SupportingReferenceCode,AmbContextCode,CreatedBy,CreationDate,Description,Language,LastUpdateDate,LastUpdateLogin,LastUpdatedBy,Name,SourceLang,SupportingReferenceCode,SupportingReferenceTypeCode

@@ -1,0 +1,5 @@
+Read-only FSM task export (file name withheld: it names the environment)
+ORA_GL_ENCUMBRANCE_TYPE.csv: 3 rows
+  cols: EncumbranceType,Attribute1,Attribute2,Attribute3,Attribute4,Attribute5,AttributeCategory,CreatedBy,CreationDate,Description,EnabledFlag,EncumbranceTypeCode,LastUpdateDate,LastUpdateLogin,LastUpdatedBy
+ORA_GL_ENCUMBRANCE_TYPE_TRANSLATION.csv: 3 rows
+  cols: ORA_GL_ENCUMBRANCE_TYPE.EncumbranceType,CreatedBy,CreationDate,Description,EncumbranceType,Language,LastUpdateDate,LastUpdateLogin,LastUpdatedBy,SourceLang

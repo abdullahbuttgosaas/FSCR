@@ -1,0 +1,6 @@
+{"zip": "FSCRT_SS_GF_GL_MANAGE_JOURNAL_CATEGORIES.zip", "task_name": "Manage Journal Categories", "status": "\u2705 Succeeded", "total": "1", "loaded": "1", "failed": "0", "fsm_process_id": "4489746"}
+
+Before/after export compare:
+GL_JOURNAL_CATEGORY_DEF.csv: before 154 after 155 | added PREFIX 1 | added other 0 | removed or changed 0
+GL_JOURNAL_CATEGORY_DEF_TRANSLATION.csv: before 154 after 155 | added PREFIX 1 | added other 0 | removed or changed 0
+SUMMARY added_prefix_rows=2 removed_or_changed_existing_rows=0 -> PASS

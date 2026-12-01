@@ -1,0 +1,13 @@
+Read-only FSM task export (file name withheld: it names the environment)
+GL_ACCOUNTING_SEQ_OPT.csv: 0 rows
+  cols: Name,TableName,ContextType,EventCode,DateType,RequireAssignFlag,ObsoleteFlag,SortOption,InactiveDate,LastUpdateDate,LastUpdatedBy,CreationDate,CreatedBy,LastUpdateLogin,ApplicationShortName,LedgerName,LegalEntityIdentifier
+ORA_GL_ACCOUNTING_SEQ_HDR.csv: 0 rows
+  cols: HeaderName,GaplessFlag,Description,ObsoleteFlag,LastUpdateDate,LastUpdatedBy,CreationDate,CreatedBy,LastUpdateLogin
+ORA_GL_ACCOUNTING_SEQ_PARENT.csv: 0 rows
+  cols: Name,TableName,ContextType,EventCode,DateType,RequireAssignFlag,ObsoleteFlag,SortOption,InactiveDate,LastUpdateDate,LastUpdatedBy,CreationDate,CreatedBy,LastUpdateLogin,ApplicationShortName,LedgerName,LegalEntityIdentifier
+ORA_GL_ACC_SEQ_ASSIGN_PARENT.csv: 0 rows
+  cols: ORA_GL_ACCOUNTING_SEQ_PARENT.Name,Priority,HeaderName,JeSourceKey,JeCategoryKey,AccountingEntryType,StartDate,EndDate,ControlAttributeStructure,BalanceType,AccountingEventType,DocumentCategory,UseStatusCode,LastUpdateDate,LastUpdatedBy,CreationDate,CreatedBy,LastUpdateLogin,Type,LedgerName,LegalEntityIdentifier,TableName,EventCode
+ORA_GL_SEQUENCE_VERSION.csv: 0 rows
+  cols: ORA_GL_ACCOUNTING_SEQ_HDR.HeaderName,VersionName,HeaderName,InitialValue,StartDate,EndDate,DbSequenceName,LastUpdateDate,LastUpdatedBy,CreationDate,CreatedBy,LastUpdateLogin,SourceType
+ORA_GL_SEQ_ASSIGNMENT.csv: 0 rows
+  cols: GL_ACCOUNTING_SEQ_OPT.Name,Priority,ControlAttributeStructure,BalanceType,AccountingEventType,AccountingEntryType,DocumentCategory,StartDate,EndDate,UseStatusCode,LastUpdateDate,LastUpdatedBy,CreationDate,CreatedBy,LastUpdateLogin,Type,HeaderName,LinkHeaderName,LinkContextType,JeSourceKey,JeCategoryKey,LinkStartDate,LinkEndDate,EventCode,TableName,LedgerName,LinkJeCategoryKey,LinkJeSourceKey

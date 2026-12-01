@@ -1,0 +1,6 @@
+{"zip": "FSCRT_SS_GF_GL_MANAGE_JOURNAL_REVERSAL_CRITERIA_SETS.zip", "task_name": "Manage Journal Reversal Criteria Sets", "status": "\u2705 Succeeded", "total": "2", "loaded": "2", "failed": "0", "fsm_process_id": "4489747"}
+
+Before/after export compare:
+GL_AUTO_REVERSE_DEF.csv: before 154 after 310 | added PREFIX 156 | added other 0 | removed or changed 0
+ORA_GL_AUTO_REVERSE_CRITERIA_DEF.csv: before 1 after 2 | added PREFIX 1 | added other 0 | removed or changed 0
+SUMMARY added_prefix_rows=157 removed_or_changed_existing_rows=0 -> PASS

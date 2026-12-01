@@ -1,0 +1,6 @@
+{"zip": "FSCRT_SS_GF_ET1.zip", "task_name": "Manage Encumbrance Types", "status": "\u2705 Succeeded", "total": "1", "loaded": "1", "failed": "0", "fsm_process_id": "4489827"}
+
+Before/after export compare:
+ORA_GL_ENCUMBRANCE_TYPE.csv: before 3 after 4 | added PREFIX 1 | added other 0 | removed or changed 0
+ORA_GL_ENCUMBRANCE_TYPE_TRANSLATION.csv: before 3 after 4 | added PREFIX 1 | added other 0 | removed or changed 0
+SUMMARY added_prefix_rows=2 removed_or_changed_existing_rows=0 -> PASS

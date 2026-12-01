@@ -128,11 +128,11 @@ def main():
 
     # cross-check the per-module trackers and result files against the index
     # Only AB's own module folders. Colleague folders (receivables since the 2026-12-01 sync,
-    # payables, inventory-management, ...) are not cross-checked: their trackers do not count
-    # AB's earlier cards in the same folder (receivables: alternate name mapping rules), and
+    # general-ledger since the 2026-12-02 sync, payables, inventory-management, ...) are not
+    # cross-checked: their trackers do not count AB's earlier cards in the same folder
+    # (receivables: alternate name mapping rules; general ledger: journal categories), and
     # the cards are the truth.
-    folder_of = {"common-features": "Common Features", "procurement": "Procurement",
-                 "general-ledger": "General Ledger"}
+    folder_of = {"common-features": "Common Features", "procurement": "Procurement"}
     for d, c in trackers.items():
         n = folder_of.get(d)
         if n and n in per:

@@ -1,0 +1,6 @@
+{"zip": "FSCRT_SS_GF_IT1.zip", "task_name": "Manage Intercompany Transaction Types", "status": "\u2705 Succeeded", "total": "1", "loaded": "1", "failed": "0", "fsm_process_id": "4489804"}
+
+Before/after export compare:
+FUN_INTERCO_TRANSACTION_TYPE.csv: before 4 after 5 | added PREFIX 1 | added other 0 | removed or changed 0
+FUN_INTERCO_TRANSACTION_TYPE_TRANSLATION.csv: before 4 after 5 | added PREFIX 1 | added other 0 | removed or changed 0
+SUMMARY added_prefix_rows=2 removed_or_changed_existing_rows=0 -> PASS

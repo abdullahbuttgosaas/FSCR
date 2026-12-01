@@ -1,0 +1,7 @@
+Fresh tests by sub-agents with no context (task name + SKILL.md path only). RV1F PASS, RV1R PASS, RV2R PASS after wording fixes.
+{"zip": "FSCRT_SS_GF_RV1F.zip", "status": "\u2705 Succeeded", "loaded": "2", "failed": "0", "fsm_process_id": "4489799"}
+SUMMARY added_prefix_rows=159 removed_or_changed_existing_rows=0 -> PASS
+{"zip": "FSCRT_SS_GF_RV1R.zip", "status": "\u2705 Succeeded", "loaded": "2", "failed": "0", "fsm_process_id": "4489833"}
+SUMMARY added_prefix_rows=161 removed_or_changed_existing_rows=0 -> PASS
+{"zip": "FSCRT_SS_GF_RV2R.zip", "status": "\u2705 Succeeded", "loaded": "2", "failed": "0", "fsm_process_id": "4489862"}
+SUMMARY added_prefix_rows=158 removed_or_changed_existing_rows=0 -> PASS

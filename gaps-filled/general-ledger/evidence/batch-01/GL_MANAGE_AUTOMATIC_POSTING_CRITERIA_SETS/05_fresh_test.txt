@@ -1,0 +1,7 @@
+Fresh tests by sub-agents with no context. AP1F, AP1R, AP2R all PASS.
+{"zip": "FSCRT_SS_GF_AP1F.zip", "status": "\u2705 Succeeded", "loaded": "2", "failed": "0", "fsm_process_id": "4489795"}
+SUMMARY added_prefix_rows=2 removed_or_changed_existing_rows=0 -> PASS
+{"zip": "FSCRT_SS_GF_AP1R.zip", "status": "\u2705 Succeeded", "loaded": "2", "failed": "0", "fsm_process_id": "4489830"}
+SUMMARY added_prefix_rows=2 removed_or_changed_existing_rows=0 -> PASS
+{"zip": "FSCRT_SS_GF_AP2R.zip", "status": "\u2705 Succeeded", "loaded": "2", "failed": "0", "fsm_process_id": "4489863"}
+SUMMARY added_prefix_rows=2 removed_or_changed_existing_rows=0 -> PASS

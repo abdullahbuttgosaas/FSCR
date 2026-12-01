@@ -1,0 +1,7 @@
+Read-only FSM task export (file name withheld: it names the environment)
+ORA_JV_ADJ_FACTOR_VALUE.csv: 0 rows
+  cols: ORA_JV_PERIODIC_ADJ_FACTOR.Factor,ValueStartDate,ValuePercentage,ValueApplied,AttributeCategory,AttributeChar1,AttributeChar2,AttributeChar3,AttributeChar4,AttributeChar5,AttributeChar6,AttributeChar7,AttributeChar8,AttributeChar9,AttributeChar10,AttributeDate1,AttributeDate2,AttributeDate3,AttributeDate4,AttributeDate5,AttributeNumber1,AttributeNumber2,AttributeNumber3,AttributeNumber4,AttributeNumber5
+ORA_JV_PERIODIC_ADJ_FACTOR.csv: 0 rows
+  cols: Factor,FactorDescription,FactorStatusCode,FactorStatus,AttributeCategory,AttributeChar1,AttributeChar2,AttributeChar3,AttributeChar4,AttributeChar5,AttributeChar6,AttributeChar7,AttributeChar8,AttributeChar9,AttributeChar10,AttributeDate1,AttributeDate2,AttributeDate3,AttributeDate4,AttributeDate5,AttributeNumber1,AttributeNumber2,AttributeNumber3,AttributeNumber4,AttributeNumber5
+ORA_JV_PERIODIC_ADJ_FACTOR_TRANSLATION.csv: 0 rows
+  cols: ORA_JV_PERIODIC_ADJ_FACTOR.Factor,Factor,FactorDescription,Language,SourceLang

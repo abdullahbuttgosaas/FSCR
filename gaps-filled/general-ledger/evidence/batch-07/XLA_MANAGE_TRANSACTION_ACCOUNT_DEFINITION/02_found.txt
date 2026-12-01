@@ -1,0 +1,7 @@
+Read-only FSM task export (file name withheld: it names the environment)
+XLA_TAB_ACCT_DEF.csv: 2 rows
+  cols: ApplicationShortName,AmbContextCode,AccountDefinitionCode,AccountDefinitionTypeCode,CreatedBy,CreationDate,Description,LastUpdateDate,LastUpdateLogin,LastUpdatedBy,Name,Status,StatusUpdated,ChartOfAccountStrInstCode
+XLA_TAB_ACCT_DEF_DETAIL.csv: 12 rows
+  cols: XLA_TAB_ACCT_DEF.ApplicationShortName,XLA_TAB_ACCT_DEF.AmbContextCode,XLA_TAB_ACCT_DEF.AccountDefinitionCode,XLA_TAB_ACCT_DEF.AccountDefinitionTypeCode,AccountDefinitionCode,AccountDefinitionTypeCode,AccountTypeCode,AmbContextCode,FlexfieldSegmentCode,CreatedBy,CreationDate,LastUpdateDate,LastUpdateLogin,LastUpdatedBy,SegmentRuleCode,SegmentRuleTypeCode,SegmentRuleApplicationShortName
+XLA_TAB_ACCT_DEF_TRANSLATION.csv: 2 rows
+  cols: XLA_TAB_ACCT_DEF.ApplicationShortName,XLA_TAB_ACCT_DEF.AmbContextCode,XLA_TAB_ACCT_DEF.AccountDefinitionCode,XLA_TAB_ACCT_DEF.AccountDefinitionTypeCode,AccountDefinitionCode,AccountDefinitionTypeCode,AmbContextCode,CreatedBy,CreationDate,Description,Language,LastUpdateDate,LastUpdateLogin,LastUpdatedBy,Name,SourceLang

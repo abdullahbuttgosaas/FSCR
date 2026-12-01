@@ -1,0 +1,5 @@
+Read-only FSM task export (file name withheld: it names the environment)
+GL_AUTO_POST_SET_DEF.csv: 2 rows
+  cols: AutopostSetName,SubmitAllPrioritiesFlag,EnabledFlag,LastUpdateDate,LastUpdatedBy,CreationDate,CreatedBy,LastUpdateLogin,Description,NumOfPriorityOptions,EffectiveDaysBefore,EffectiveDaysAfter,Attribute1,Attribute2,Attribute3,Attribute4,Attribute5,Attribute6,Attribute7,Attribute8,Attribute9,Attribute10,Attribute11,Attribute12,Attribute13,Attribute14,Attribute15,SecurityFlag,AttributeCategory,SubmitApprovalAsCreator
+ORA_GL_AUTO_POST_SET_OPTION_DEF.csv: 2 rows
+  cols: GL_AUTO_POST_SET_DEF.AutopostSetName,ActualFlag,JeCategoryKeyTrans,JeSourceKeyTrans,PeriodName,LedgerNameTrans,PostingPriority,CreationDate,CreatedBy,LastUpdateDate,LastUpdatedBy,LastUpdateLogin,Attribute1,Attribute2,Attribute3,Attribute4,Attribute5,Attribute6,Attribute7,Attribute8,Attribute9,Attribute10,Attribute11,Attribute12,Attribute13,Attribute14,Attribute15,AttributeCategory,Name,JeSourceKey,JeCategoryKey,AllLiteralTrans

@@ -1,0 +1,6 @@
+{"zip": "FSCRT_SS_GF_GL_MANAGE_JOURNAL_SOURCES.zip", "task_name": "Manage Journal Sources", "status": "\u2705 Succeeded", "total": "1", "loaded": "1", "failed": "0", "fsm_process_id": "4489745"}
+
+Before/after export compare:
+GL_JOURNAL_SOURCE_DEF.csv: before 39 after 40 | added PREFIX 1 | added other 0 | removed or changed 0
+GL_JOURNAL_SOURCE_DEF_TRANSLATION.csv: before 39 after 40 | added PREFIX 1 | added other 0 | removed or changed 0
+SUMMARY added_prefix_rows=2 removed_or_changed_existing_rows=0 -> PASS

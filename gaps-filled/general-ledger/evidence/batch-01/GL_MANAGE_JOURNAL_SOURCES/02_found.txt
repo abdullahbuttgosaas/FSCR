@@ -1,0 +1,5 @@
+Read-only FSM task export (file name withheld: it names the environment)
+GL_JOURNAL_SOURCE_DEF.csv: 39 rows
+  cols: JeSourceName,LastUpdateDate,LastUpdatedBy,OverrideEditsFlag,UserJeSourceName,JeSourceKey,JournalReferenceFlag,JournalApprovalFlag,ImportUsingKeyFlag,EffectiveDateRuleCode,CreationDate,CreatedBy,LastUpdateLogin,Description,Attribute1,Attribute2,Attribute3,Attribute4,Attribute5,AttributeCategory,SingleCurrencyJournalFlag,AttributeDate1,AttributeDate2,AttributeDate3,AttributeDate4,AttributeDate5,AttributeNumber1,AttributeNumber2,AttributeNumber3,AttributeNumber4,AttributeNumber5,XlaApprovalFlag
+GL_JOURNAL_SOURCE_DEF_TRANSLATION.csv: 39 rows
+  cols: GL_JOURNAL_SOURCE_DEF.JeSourceName,JeSourceName,LastUpdateDate,LastUpdatedBy,CreationDate,CreatedBy,LastUpdateLogin,Description,UserJeSourceName,Language,SourceLang

@@ -1,0 +1,6 @@
+{"zip": "FSCRT_SS_GF_GL_MANAGE_AUTOMATIC_POSTING_CRITERIA_SETS.zip", "task_name": "Manage AutoPost Criteria Sets", "status": "\u2705 Succeeded", "total": "2", "loaded": "2", "failed": "0", "fsm_process_id": "4489748"}
+
+Before/after export compare:
+GL_AUTO_POST_SET_DEF.csv: before 2 after 3 | added PREFIX 1 | added other 0 | removed or changed 0
+ORA_GL_AUTO_POST_SET_OPTION_DEF.csv: before 2 after 3 | added PREFIX 1 | added other 0 | removed or changed 0
+SUMMARY added_prefix_rows=2 removed_or_changed_existing_rows=0 -> PASS

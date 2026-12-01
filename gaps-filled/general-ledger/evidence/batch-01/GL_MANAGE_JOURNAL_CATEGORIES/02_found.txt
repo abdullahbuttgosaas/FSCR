@@ -1,0 +1,5 @@
+Read-only FSM task export (file name withheld: it names the environment)
+GL_JOURNAL_CATEGORY_DEF.csv: 154 rows
+  cols: JeCategoryName,UserJeCategoryName,JeCategoryKey,LastUpdateDate,LastUpdatedBy,CreationDate,CreatedBy,LastUpdateLogin,Attribute1,Attribute2,Attribute3,Attribute4,Attribute5,ConsolidationFlag,Description,AttributeCategory,AttributeDate1,AttributeDate2,AttributeDate3,AttributeDate4,AttributeDate5,AttributeNumber1,AttributeNumber2,AttributeNumber3,AttributeNumber4,AttributeNumber5,DisallowMjeFlag
+GL_JOURNAL_CATEGORY_DEF_TRANSLATION.csv: 154 rows
+  cols: GL_JOURNAL_CATEGORY_DEF.JeCategoryName,JeCategoryName,LastUpdateDate,LastUpdatedBy,CreationDate,CreatedBy,LastUpdateLogin,UserJeCategoryName,Language,SourceLang,Description

@@ -1,0 +1,156 @@
+task_code,task_name,level,ease,depends_on,decision,reason
+ORA_GL_MANAGE_ENCUMBRANCE_TYPES,Manage Encumbrance Types,route only,easy,none,tested,see STATUS.md card
+GL_MANAGE_AUTOMATIC_POSTING_CRITERIA_SETS,Manage AutoPost Criteria Sets,route only,easy,none,tested,see STATUS.md card
+GL_MANAGE_GENERAL_LEDGER_LOOKUPS,Manage General Ledger Lookup Values,route only,easy,none,tested,see STATUS.md card
+GL_MANAGE_JOURNAL_CATEGORIES,Manage Journal Categories,route only,easy,none,tested,see STATUS.md card
+GL_MANAGE_JOURNAL_REVERSAL_CRITERIA_SETS,Manage Journal Reversal Criteria Sets,route only,easy,none,tested,see STATUS.md card
+GL_MANAGE_JOURNAL_SOURCES,Manage Journal Sources,route only,easy,none,tested,see STATUS.md card
+GL_MANAGE_PROCESSING_SCHEDULES,Manage Processing Schedules,route only,easy,none,tested,see STATUS.md card
+GL_MANAGE_STATISTICAL_UNITS_OF_MEASURE,Manage Statistical Units of Measure,route only,medium,chart of accounts; own account value,written (unsafe to test),see STATUS.md card (reason and what would make it safe)
+FUN_MANAGE_APPLICATION_LOOKUP,Manage Intercompany Lookups,route only,easy,none,tested,see STATUS.md card
+FUN_MANAGE_INTERCOMPANY_TRANSACTION_TYPES,Manage Intercompany Transaction Types,route only,easy,none,tested,see STATUS.md card
+ORA_CREATE_INVOICING_PARTNERS_IN_SPREADSHEET,Create Invoicing Partners in Spreadsheet,route only,medium,to be read from Oracle docs,open,"not started; next sitting, easiest first"
+ORA_CREATE_JOINT_VENTURE_SYSTEM_OPTIONS_IN_SPREADSHEET,Create Joint Venture System Options in Spreadsheet,route only,medium,to be read from Oracle docs,open,"not started; next sitting, easiest first"
+ORA_XCC_MANAGE_BUDGETS_CALENDARS,Manage Budget Calendars,route only,medium,to be read from Oracle docs,open,"not started; next sitting, easiest first"
+ORA_XCC_ENABLE_BUDGETARY_CONTROL,Manage Budgetary Control,route only,medium,to be read from Oracle docs,open,"not started; next sitting, easiest first"
+ORA_XCC_MANAGE_CONTROL_BUDGETS,Manage Control Budgets,route only,medium,to be read from Oracle docs,open,"not started; next sitting, easiest first"
+ORA_XCC_ENABLE_ENCUMBRANCE_ACCOUNTING,Manage Encumbrance Accounting,route only,medium,to be read from Oracle docs,open,"not started; next sitting, easiest first"
+ORA_GL_ENCUMBRANCE_CARRY_FORWARD_RULES,Manage General Ledger Encumbrance Carry Forward Rules,route only,medium,to be read from Oracle docs,tested,see STATUS.md card
+GL_DEFINE_BUDGET,Define Budget Scenarios,route only,medium,to be read from Oracle docs,tested,see STATUS.md card
+ORA_GL_CREATE_CROSS_VALIDATION_RULES_IN_SPREADSHEET,Create Cross Validation Rules in Spreadsheet,route only,medium,to be read from Oracle docs,open,"not started; next sitting, easiest first"
+ORA_GL_MANAGE_ACCOUNTING_AUTOMATION,Manage Accounting Automation,route only,medium,to be read from Oracle docs,written (unsafe to test),see STATUS.md card (reason and what would make it safe)
+GL_MANAGE_ACCOUNTING_AND_REPORTING_SEQUENCES,Manage Accounting and Reporting Sequences,route only,medium,to be read from Oracle docs,tested,see STATUS.md card
+ORA_MANAGE_ACCOUNTS_FOR_FX_TRANSFER_AND_FX_REVALUATION_IN_SPREADSHEET,Manage Accounts for FX Transfer and FX Revaluation in Spreadsheet,route only,medium,to be read from Oracle docs,open,"not started; next sitting, easiest first"
+ORA_GL_MANAGE_CLEARING_ACCOUNTS_RECONCILIATION,Manage Clearing Accounts Reconciliation,route only,medium,to be read from Oracle docs,open,"not started; next sitting, easiest first"
+GL_MANAGE_CLOSE_MONITOR_SETUP,Manage Close Monitor Setup,route only,medium,to be read from Oracle docs,open,"not started; next sitting, easiest first"
+GL_MANAGE_GENERAL_LEDGER_DESCRIPTIVE_FLEXFIELDS,Manage General Ledger Descriptive Flexfields,route only,medium,to be read from Oracle docs,open,"not started; next sitting, easiest first"
+GL_MANAGE_HISTORICAL_RATES,Manage Historical Rates,route only,medium,to be read from Oracle docs,open,"not started; next sitting, easiest first"
+GL_CREATE_REVALUATION_DEFINITION,Manage Revaluations,route only,medium,to be read from Oracle docs,open - 2 of 3 tries,"required codes FromCurrencyOptionCode/ConversionRateOptionCode/RangeModeFlag unknown; get them, then try 3"
+FUN_MANAGE_LEDGER_BALANCING_OPTIONS,Manage Additional Intercompany Balancing and Clearing Options,route only,medium,to be read from Oracle docs,open,"not started; next sitting, easiest first"
+FUN_MANAGE_INTERCOMPANY_BALANCING_RULES,Manage Intercompany Balancing Rules,route only,medium,to be read from Oracle docs,tested,see STATUS.md card
+FUN_MANAGE_APPLICATION_DESCRIPTIVE_FLEXFIELD,Manage Intercompany Descriptive Flexfield,route only,medium,to be read from Oracle docs,open,"not started; next sitting, easiest first"
+ORA_FUN_MANAGE_INTERCOMPANY_FLEXFIELD_VALUE_SET,Manage Intercompany Flexfield Value Set,route only,medium,to be read from Oracle docs,open,"not started; next sitting, easiest first"
+FUN_MANAGE_INTERCOMPANY_ORGANIZATIONS,Manage Intercompany Organizations,route only,medium,to be read from Oracle docs,tested,see STATUS.md card
+FUN_MANAGE_INTERCOMPANY_RECEIVABLES_ASSIGNMENT,Manage Intercompany Receivables Assignment,route only,medium,to be read from Oracle docs,tested,see STATUS.md card
+FUN_MANAGE_INTERCOMPANY_CUSTOMER_SUPPLIER_ASSOCIATION,Manage Intercompany Customer Supplier Association,route only,medium,to be read from Oracle docs,written (unsafe to test),see STATUS.md card (reason and what would make it safe)
+ORA_MANAGE_JOINT_VENTURE_SYSTEM_OPTIONS,Manage Joint Venture System Options,route only,medium,to be read from Oracle docs,open,"not started; next sitting, easiest first"
+GL_MANAGE_GENERAL_LEDGER_PROFILE_OPTIONS,Manage General Ledger Profile Options,route only,judge-unsafe,existing setting,open,"not started; next sitting, easiest first"
+GL_MANAGE_STORAGE_PARAMETERS,Manage Storage Parameters,route only,judge-unsafe,existing setting,tested,see STATUS.md card
+GL_MANAGE_SUSPENSE_ACCOUNTS,Manage Suspense Accounts,route only,judge-unsafe,existing setting,open,"not started; next sitting, easiest first"
+GL_MANAGE_ACCOUNTING_PERIODS,Open First Period,route only,judge-unsafe,existing setting,open,"not started; next sitting, easiest first"
+FUN_MANAGE_INTERCOMPANY_PERIOD_STATUS,Manage Intercompany Period Status,route only,judge-unsafe,existing setting,failed,see STATUS.md card (proven cause and next step)
+FUN_MANAGE_INTERCOMPANY_SYSTEM_OPTIONS,Manage Intercompany System Options,route only,judge-unsafe,existing setting,open,"not started; next sitting, easiest first"
+ORA_FIN_JV_CREATE_OVERHEAD_METHODS,Create Joint Venture Overhead Methods in Spreadsheet,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FUN_MANAGE_FISCAL_ATTRIBUTE_TEMPLATES,Manage Fiscal Attribute Templates for Brazil,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FUN_MANAGE_FISCAL_DOCUMENT_GENERATION_CONTROLS,Manage Fiscal Document Generation Controls for Brazil,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FUN_MANAGE_FISCAL_DOCUMENT_SEQUENCES,Manage Localization Document Numbering,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FUN_MANAGE_LOCALIZATION_SYSTEM_OPTIONS,Manage Localization System Options,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_ATTRIBUTE_DEFAULTING_RULES,Attribute Defaulting Rules,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+XLA_MANAGE_ACCOUNT_RULE,Manage Account Rules,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+XLA_MANAGE_MAPPING_SET,Manage Mapping Sets,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_XLA_MANAGE_FORMULA,Manage User-Defined Formulas,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+XLA_MANAGE_ACCOUNTING_METHOD,Manage Accounting Methods,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+XLA_MANAGE_DESCRIPTION_RULE,Manage Description Rules,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+XLA_MANAGE_JOURNAL_LINE_RULE,Manage Journal Line Rules,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+XLA_MANAGE_SUBLEDGER_JOURNAL_ENTRY_RULE_SET,Manage Subledger Journal Entry Rule Sets,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+XLA_MANAGE_SUPPORTING_REFERENCE,Manage Supporting References,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+XLA_MANAGE_SUBLEDGER_ACCOUNTING_OPTIONS,Manage Subledger Accounting Options,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+XLA_MANAGE_SOURCES,Manage Sources,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+XLA_MANAGE_SUBLEDGER_APPLICATION,Manage Subledger Application,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+XLA_MANAGE_SUBLEDGER_ACCOUNTING_PROFILE_OPTIONS,Manage Subledger Accounting Profile Options,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+XLA_MANAGE_SUBLEDGER_APPLICATION_TRANSACTION_OBJECTS,Manage Subledger Application Transaction Objects,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+XLA_MANAGE_ACCOUNTING_ATTRIBUTES,Manage Accounting Attributes,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+XLA_MANAGE_ACCOUNTING_CLASS_USAGES,Manage Accounting Class Usages,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+XLA_MANAGE_SUBLEDGER_ACCOUNTING_DESCRIPTIVE_FLEXFIELD,Manage Subledger Accounting Descriptive Flexfields,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+XLA_MANAGE_SUBLEDGER_ACCOUNTING_LOOKUPS,Manage Subledger Accounting Lookups,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+XLA_MANAGE_TRANSACTION_ACCOUNT_DEFINITION,Manage Transaction Account Definitions,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+XLA_MANAGE_TRANSACTION_ACCOUNT_TYPES,Manage Transaction Account Types,route only,hard,chain to be mapped,screen-only,"CSV route proven unable to create the object: the task's FSM package is the mapping-sets package (CSVs identical to Manage Mapping Sets); XLA_TAB_ACCT_TYPE.csv holds journal header columns (AeHeaderId, LedgerId, ...), no type code/name/application; no REST resource found. Types are created on the screen."
+ORA_FIN_JV_MANAGE_AGREEMENTS,Manage Carried Interest Agreements,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FIN_JV_AGREEMENTS,Manage Carried Interest Agreements in Spreadsheet,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FIN_JV_CI_DISTRIBUTIONS,Manage Carried Interest Distributions in Spreadsheet,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FIN_JV_CI_PAYOUT_BALANCES,Manage Carried Interest Payout Balances in Spreadsheet,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FIN_JV_CI_MANAGE_PENALTIES,Manage Carried Interest Penalty Definitions,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FIN_JV_CI_PENALTIES,Manage Carried Interest Penalty Definitions in Spreadsheet,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_JV_INVOICING_PARTNERS,Manage Invoicing Partners,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FIN_JV_INVOICING_PARTNERS,Manage Invoicing Partners in Spreadsheet,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FIN_JV_MANAGE_ACCOUNT_SETS,Manage Joint Venture Account Sets,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FIN_JV_ACCOUNT_SETS,Manage Joint Venture Account Sets in Spreadsheet,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FIN_JV_ASSIGNMENT_RULES,Manage Joint Venture Assignment Rules in Spreadsheet,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_JV_JOINT_VENTURE_DEFINITION,Manage Joint Venture Definitions,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FIN_JV_DEFINITION,Manage Joint Venture Definitions in Spreadsheet,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FIN_JV_DISTRIBUTIONS_BY_SRC,Manage Joint Venture Distributions by Source in Spreadsheet,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FIN_JV_JOINT_VENTURE_DISTRIBUTIONS,Manage Joint Venture Distributions in Spreadsheet,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FIN_JV_JOINT_VENTURE_OPERATIONAL_MEASURES,Manage Joint Venture Operational Measures in Spreadsheet,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FIN_JV_JOINT_VENTURE_OPERATIONAL_STATES,Manage Joint Venture Operational States in Spreadsheet,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FIN_JV_MANAGE_OVERHEAD_METHODS,Manage Joint Venture Overhead Methods,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FIN_JV_OVERHEAD_METHODS,Manage Joint Venture Overhead Methods in Spreadsheet,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FIN_JV_MANAGE_ASSIGNMENT_RULES,Manage Joint Venture Ownership Definition Assignment Rules,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FIN_JV_MANAGE_PERIODIC_ADJUSTMENT_FACTORS,Manage Joint Venture Periodic Adjustment Factors,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FIN_JV_PERIODIC_ADJUSTMENT_FACTORS,Manage Joint Venture Periodic Adjustment Factors in Spreadsheet,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_JV_MANAGE_JOINT_VENTURE_PROFILE_OPTIONS,Manage Joint Venture Profile Options,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FIN_JV_MANAGE_PROJECT_SETS,Manage Joint Venture Project Sets,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FIN_JV_PROJECT_SETS,Manage Joint Venture Project Sets in Spreadsheet,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FIN_JV_SOURCE_TRANSACTIONS,Manage Joint Venture Source Transactions in Spreadsheet,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FIN_JV_SYSTEM_OPTIONS,Manage Joint Venture System Options in Spreadsheet,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FIN_JV_JOINT_VENTURE_TRANSACTIONS,Manage Joint Venture Transactions in Spreadsheet,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FIN_JV_MANAGE_MEASURE_TYPES,Manage Operational Measure Types,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FIN_JV_OPERATIONAL_MEASURE_TYPES,Manage Operational Measure Types in Spreadsheet,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FIN_JV_JOINT_VENTURE_PARTNER_CONTRIBUTION_REQUESTS,Manage Partner Contribution Requests in Spreadsheet,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FIN_JV_PARTNER_CONTRIBUTIONS,Manage Partner Contributions in Spreadsheet,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FIN_JV_MANAGE_PROJ_DETAILS,Manage Transaction Project Details in Spreadsheet,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FV_MANAGE_AGENCY_LOCATION_CODES,Manage Agency Location Codes,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FV_MANAGE_BUDGET_EXECUTION_TYPES,Manage Budget Transaction Types,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FV_MANAGE_BUSINESS_EVENT_TYPE_CODES,Manage Business Event Type Codes,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FV_MANAGE_CTA_FBWT_ACCOUNT_DEFNS,Manage CTA FBWT Account Definitions,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FV_MANAGE_FED_ACCOUNT_ATTRIBUTES,Manage Federal Account Attributes,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FV_MANAGE_FEDERAL_ACCOUNT_SYMBOLS,Manage Federal Account Symbols,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FV_MANAGE_FED_ATTRIBUTE_SUPPLE_RULES,Manage Federal Attribute Supplemental Rules,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FV_MANAGE_FED_ATTRIBUTES,Manage Federal Attributes,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FV_MANAGE_FED_DATA_ACT_BALANCES,Manage Federal DATA Act Balances,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FV_MANAGE_FEDERAL_GROUPS,Manage Federal Groups,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FV_MANAGE_FEDERAL_LEDGER_OPTIONS,Manage Federal Ledger Options,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FV_MANAGE_FEDERAL_LOOKUPS,Manage Federal Lookups,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FV_MANAGE_FEDERAL_PROFILE_OPTIONS,Manage Federal Profile Options,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FV_MANAGE_FEDERAL_OPTIONS,Manage Federal Setup Options,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FV_MANAGE_FUND_ATTRIBUTES,Manage Fund Attributes,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FV_MANAGE_PAYMENT_TYPE_MAPPING,Manage Payment Type Mapping,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FV_MANAGE_TREASURY_ACCOUNT_SYMBOLS,Manage Treasury Account Symbols,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+ORA_FV_MANAGE_USSGL_ACCOUNTS,Manage USSGL Accounts,route only,hard,chain to be mapped,open,"not started; next sitting, easiest first"
+GL_MANAGE_CALENDAR_MAPPINGS_EBS,Manage Calendar Mappings for E-Business Suite,neither,unknown,-,screen-only,"coexistence mapping with an E-Business Suite instance; no FSM CSV (catalog csv flag N); read-only REST probes returned 404 (ledgerMappings, calendarMappings, coexistenceInstances)"
+GL_MANAGE_LEDGER_MAPPINGS_EBS,Manage Ledger Mappings for E-Business Suite,neither,unknown,-,screen-only,coexistence mapping with an E-Business Suite instance; no FSM CSV (catalog csv flag N); read-only REST probes returned 404 (ledgerMappings)
+GL_MANAGE_LEDGER_MAPPINGS_PSFT,Manage Ledger Mappings for PeopleSoft,neither,unknown,-,screen-only,coexistence mapping with a PeopleSoft instance; no FSM CSV (catalog csv flag N); read-only REST probes returned 404 (ledgerMappings)
+FUN_MANAGE_TASK_CONFIGURATIONS,Manage Task Configurations for Financials,neither,unknown,-,screen-only,"workflow task configuration in BPM; no FSM CSV (catalog csv flag N); read-only REST probes returned 404 (taskConfigurations, financialsTaskConfigurations)"
+GL_REGISTER_APPS_UNLIMITED_INSTANCES,Register Applications Coexistence Instances for E-Business Suite,neither,unknown,-,screen-only,registers an external E-Business Suite instance (screen); no FSM CSV (catalog csv flag N); read-only REST probes returned 404 (coexistenceInstances)
+GL_REGISTER_APPS_UNLIMITED_INSTANCES_PSFT,Register Applications Coexistence Instances for PeopleSoft,neither,unknown,-,screen-only,registers an external PeopleSoft instance (screen); no FSM CSV (catalog csv flag N); read-only REST probes returned 404 (coexistenceInstances)
+ORA_XLA_CONFIGURE_ACCOUNTING_RULES,Configure Accounting Rules,neither,unknown,-,screen-only,"guided screen flow over the subledger accounting rule tasks (the rules themselves have their own CSV tasks); no FSM CSV (catalog csv flag N); read-only REST probes returned 404 (subledgerApplications, accountingMethods)"
+ORA_XLA_CREATE_SUBLEDGER_APPLICATION_SETUPS_IN_SPREADSHEET,Create Subledger Application Setups in Spreadsheet,neither,unknown,-,screen-only,"ADFdi spreadsheet upload, not an FSM CSV or REST object; no FSM CSV (catalog csv flag N); read-only REST probes returned 404 (subledgerApplications)"
+XLA_ACTIVATE_SUBLEDGER_JOURNAL_ENTRY_RULE_SET_ASSIGNMENTS,Activate Subledger Journal Entry Rule Set Assignments,neither,unknown,-,screen-only,"a scheduled process (activation), not a setup record; no FSM CSV (catalog csv flag N); read-only REST probes returned 404 (journalEntryRuleSets)"
+XLA_UPDATE_SUBLEDGER_APPLICATION_OPTIONS,Update Subledger Application Options,neither,unknown,-,screen-only,screen over existing per-ledger subledger options (the options themselves are exported by Manage Subledger Accounting Options); no FSM CSV (catalog csv flag N); read-only REST probes returned 404
+XLA_IMPORT_SUPPORTING_REFERENCE_INITIAL_BALANCES,Import Supporting Reference Initial Balances,neither,unknown,-,screen-only,"a balance import process (data, not setup); no FSM CSV (catalog csv flag N); read-only REST probes returned 404 (supportingReferenceBalances)"
+XLA_CREATE_AND_ASSIGN_SOURCES,Create and Assign Sources,neither,unknown,-,screen-only,a process that generates sources for an Accounting Hub application; no FSM CSV (catalog csv flag N); read-only REST probes returned 404
+ORA_FUN_MANAGE_BANKING_CONFIGURATIONS_FOR_JP_MORGAN,Manage Embedded Banking Configurations,neither,unknown,-,screen-only,"embedded banking connection to an external bank (screen, credentials); no FSM CSV (catalog csv flag N); read-only REST probes returned 404 (bankingConfigurations, embeddedBankingConfigurations)"
+ORA_FUN_MANAGE_STANDARD_BANKING_CONFIGURATIONS,Manage Standard Banking Configurations,neither,unknown,-,screen-only,bank connectivity configuration (screen); no FSM CSV (catalog csv flag N); read-only REST probes returned 404 (bankingConfigurations)
+ORA_FUN_MANAGE_CONTROL_BUDGET_DATA_ACCESS_FOR_USERS,Manage Control Budget Data Access for Users,neither,unknown,-,open - REST dataSecurities exists,needs a new test user (account creation needs the tester's approval); granting access to an existing user would change a person's access
+ORA_XLA_ACCOUNTING_METHOD_SETUP_REPORT,Submit Subledger Accounting Method Setups Report,neither,unknown,-,screen-only,"submits a report (process), not a setup record"
+GL_CONFIGURE_DATA_LOAD_METADATA,Configure Data Load Accounting and Metadata,neither,unknown,-,screen-only,EPM data integration setup (separate EPM application); no FSM CSV (catalog csv flag N); read-only REST probes returned 404 (dataLoadRules)
+GL_CONFIGURE_DATA_LOAD_METADATA_HFM,Configure Data Load Accounting and Metadata for Hyperion Financial Management Integration,neither,unknown,-,screen-only,EPM/HFM data integration setup (separate application); no FSM CSV (catalog csv flag N); read-only REST probes returned 404 (dataLoadRules)
+GL_CONFIGURE_MEMBER_MAPPINGS,Configure Data Load Member and Period Mappings,neither,unknown,-,screen-only,EPM data integration member mappings (separate application); no FSM CSV (catalog csv flag N); read-only REST probes returned 404 (dataLoadRules)
+GL_CONFIGURE_MEMBER_MAPPINGS_HFM,Configure Data Load Member and Period Mappings for Hyperion Financial Management Integration,neither,unknown,-,screen-only,EPM/HFM member mappings (separate application); no FSM CSV (catalog csv flag N); read-only REST probes returned 404
+GL_CONFIGURE_FR_STUDIO_CLIENT,Configure Financial Reporting Studio Client for Users,neither,unknown,-,screen-only,desktop client installation for a user (not a record)
+GL_CONFIGURE_SMARTVIEW_CLIENT,Configure Smart View Client for Users,neither,unknown,-,screen-only,desktop client (Smart View) installation for a user (not a record)
+GL_CONFIGURE_WRITEBACK,Configure Write-Back Mappings,neither,unknown,-,screen-only,EPM write-back mappings (separate application); no FSM CSV (catalog csv flag N); read-only REST probes returned 404 (writeBackMappings)
+GL_CREATE_FINANCIAL_STATEMENTS,Create Financial Statements,neither,unknown,-,screen-only,Financial Reporting report design in Workspace/Studio (not a setup record); no FSM CSV (catalog csv flag N); read-only REST probes returned 404 (financialStatements)
+GL_DEFINE_BUDGET_IN_HYP_PLANNING,Define Budget Configuration in Hyperion Planning,neither,unknown,-,screen-only,configuration in Hyperion Planning (separate application)
+GL_DEFINE_ESSBASE_DB_CONNECTION_IN_WORKSPACE,Define Essbase Database Connections in Workspace,neither,unknown,-,screen-only,Workspace connection definition (screen); no FSM CSV (catalog csv flag N); read-only REST probes returned 404 (essbaseConnections)
+GL_DEFINE_HFM,Define Hyperion Financial Management Configuration,neither,unknown,-,screen-only,configuration in Hyperion Financial Management (separate application)
+GL_REGISTER_SOURCE_APPLICATIONS,Register Source Applications,neither,unknown,-,screen-only,EPM data integration source registration (separate application); no FSM CSV (catalog csv flag N); read-only REST probes returned 404
+GL_REGISTER_SOURCE_APPLICATIONS_HFM,Register Source Applications for Hyperion Financial Management Integration,neither,unknown,-,screen-only,EPM/HFM source registration (separate application); no FSM CSV (catalog csv flag N); read-only REST probes returned 404
+GL_REGISTER_TARGET_APPLICATIONS,Register Target Applications,neither,unknown,-,screen-only,EPM data integration target registration (separate application); no FSM CSV (catalog csv flag N); read-only REST probes returned 404
+GL_REGISTER_TARGET_APPLICATIONS_HFM,Register Target Applications for Hyperion Financial Management Integration,neither,unknown,-,screen-only,EPM/HFM target registration (separate application); no FSM CSV (catalog csv flag N); read-only REST probes returned 404
+ORA_FUN_MANAGE_ASSET_BOOK_DATA_ACCESS_FOR_USERS,Manage Asset Book Data Access for Users,neither,unknown,-,open - REST dataSecurities exists,needs a new test user (account creation needs the tester's approval); granting access to an existing user would change a person's access
+GL_MANAGE_ALLOCATION_AND_PERIODIC_ENTRIES,Manage Allocations and Periodic Entries,neither,unknown,-,screen-only,"allocation rules live in Calculation Manager (screen); no FSM CSV (catalog csv flag N); read-only REST probes returned 404 (allocationRules, allocations, generalLedgerAllocations)"
+ORA_FUN_MANAGE_DATA_ACCESS_SET_DATA_ACCESS_FOR_USERS,Manage Data Access Set Data Access for Users,neither,unknown,-,open - REST dataSecurities exists,needs a new test user (account creation needs the tester's approval); granting access to an existing user would change a person's access
+GL_MANAGE_JOURNAL_APPROVAL_RULES,Manage Journal Approval Rules,neither,unknown,-,screen-only,approval rules live in BPM workflow (screen); no FSM CSV (catalog csv flag N); read-only REST probes returned 404 (journalApprovalRules)
+ORA_FUN_MANAGE_LEDGER_DATA_ACCESS_FOR_USERS,Manage Ledger Data Access for Users,neither,unknown,-,open - REST dataSecurities exists,needs a new test user (account creation needs the tester's approval); granting access to an existing user would change a person's access
+GL_LAUNCH_PROCESSING_TO_OPTIMIZE_SYSTEM,Run Optimization,neither,unknown,-,screen-only,"runs a process (optimization), not a setup record"
+ORA_FUN_MANAGE_INTERCOMPANY_ORGANIZATION_DATA_ACCESS_FOR_USERS,Manage Intercompany Organization Data Access for Users,neither,unknown,-,open - REST dataSecurities exists,needs a new test user (account creation needs the tester's approval); granting access to an existing user would change a person's access

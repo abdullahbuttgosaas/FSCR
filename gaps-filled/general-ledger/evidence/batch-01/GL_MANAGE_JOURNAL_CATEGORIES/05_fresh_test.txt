@@ -1,0 +1,5 @@
+Fresh tests by a sub-agent with no context, given only the task name and SKILL.md path. JC1F PASS (wording then fixed), JC1R PASS.
+{"zip": "FSCRT_SS_GF_JC1F.zip", "status": "\u2705 Succeeded", "loaded": "1", "failed": "0", "fsm_process_id": "4489802"}
+SUMMARY added_prefix_rows=2 removed_or_changed_existing_rows=0 -> PASS
+{"zip": "FSCRT_SS_GF_JC1R.zip", "status": "\u2705 Succeeded", "loaded": "1", "failed": "0", "fsm_process_id": "4489831"}
+SUMMARY added_prefix_rows=2 removed_or_changed_existing_rows=0 -> PASS

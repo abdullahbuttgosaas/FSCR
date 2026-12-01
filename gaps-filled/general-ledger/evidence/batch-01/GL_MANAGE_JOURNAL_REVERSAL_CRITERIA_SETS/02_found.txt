@@ -1,0 +1,5 @@
+Read-only FSM task export (file name withheld: it names the environment)
+GL_AUTO_REVERSE_DEF.csv: 154 rows
+  cols: ORA_GL_AUTO_REVERSE_CRITERIA_DEF.CriteriaSetName,JeCategoryKey,MethodCode,ReversalPeriodCode,AutoreverseFlag,AutopostReversalFlag,LastUpdateDate,LastUpdatedBy,CreationDate,CreatedBy,LastUpdateLogin,ReversalDateCode,Attribute1,Attribute2,Attribute3,Attribute4,Attribute5,Attribute6,Attribute7,Attribute8,Attribute9,Attribute10,Attribute11,Attribute12,Attribute13,Attribute14,Attribute15,AttributeCategory,AutorevUIFlag
+ORA_GL_AUTO_REVERSE_CRITERIA_DEF.csv: 1 rows
+  cols: CriteriaSetName,LastUpdateDate,LastUpdatedBy,CreationDate,CreatedBy,LastUpdateLogin,CriteriaSetDesc,Attribute1,Attribute2,Attribute3,Attribute4,Attribute5,Attribute6,Attribute7,Attribute8,Attribute9,Attribute10,Attribute11,Attribute12,Attribute13,Attribute14,Attribute15,SecurityFlag,AttributeCategory,HeaderFlag

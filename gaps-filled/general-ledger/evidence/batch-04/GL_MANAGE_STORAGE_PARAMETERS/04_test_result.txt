@@ -1,0 +1,5 @@
+{"zip": "FSCRT_SS_GF_SP1_t1.zip", "task_name": "Manage Storage Parameters", "status": "\u2705 Succeeded", "total": "1", "loaded": "1", "failed": "0", "fsm_process_id": "4502980"}
+
+Before/after export compare:
+GL_STORAGE_PARAMETER_DEF.csv: before 24 after 25 | added PREFIX 1 | added other 0 | removed or changed 0
+SUMMARY added_prefix_rows=1 removed_or_changed_existing_rows=0 -> PASS

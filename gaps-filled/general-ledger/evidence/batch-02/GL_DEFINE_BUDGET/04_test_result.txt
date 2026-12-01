@@ -1,0 +1,6 @@
+
+Before/after export compare:
+Route: REST POST valueSets/Accounting%20Scenario/child/values (one POST). Answer: Value FSCRT_SS_GF_BS1, new ValueId 455601, EnabledFlag Y.
+GET q=Value='FSCRT_SS_GF_BS1' -> count 1.
+ORA_FND_APP_FLEX_VALUE_SET_VALUE.csv: before 1 after 2 | added PREFIX 1 | added other 0 | removed or changed 0
+SUMMARY added_prefix_rows=1 removed_or_changed_existing_rows=0 -> PASS

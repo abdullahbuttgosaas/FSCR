@@ -1,0 +1,5 @@
+Read-only FSM task export (file name withheld: it names the environment)
+ORA_JV_OPERATIONAL_MEASURE_TYPE.csv: 0 rows
+  cols: MeasureTypeShortName,MeasureTypeDescription,UnitOfMeasureCode,MeasureValueTypeCode,MeasureTypeName,IncludePrimarySegmentFlag,IncludeReferenceFlag,MeasureValueTypeLookupType,AttributeCategory,AttributeChar1,AttributeChar10,AttributeChar2,AttributeChar3,AttributeChar4,AttributeChar5,AttributeChar6,AttributeChar7,AttributeChar8,AttributeChar9,AttributeDate1,AttributeDate2,AttributeDate3,AttributeDate4,AttributeDate5,AttributeNumber1,AttributeNumber2,AttributeNumber3,AttributeNumber4,AttributeNumber5
+ORA_JV_OPERATIONAL_MEASURE_TYPE_TRANSLATION.csv: 0 rows
+  cols: ORA_JV_OPERATIONAL_MEASURE_TYPE.MeasureTypeShortName,Language,MeasureTypeName,MeasureTypeDescription,SourceLang

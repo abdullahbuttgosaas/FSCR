@@ -1,0 +1,6 @@
+{"zip": "FSCRT_SS_GF_CF1_t1.zip", "task_name": "Manage General Ledger Encumbrance Carry Forward Rules", "status": "\u274c Failed", "total": "2", "loaded": "0", "failed": "2", "fsm_process_id": "4489896"}
+{"zip": "FSCRT_SS_GF_CF1_t2.zip", "task_name": "Manage General Ledger Encumbrance Carry Forward Rules", "status": "\u2705 Succeeded", "total": "2", "loaded": "2", "failed": "0", "fsm_process_id": "4489905"}
+
+Before/after export compare:
+ORA_GL_ENCUMBRANCE_CARRY_FORWARD_RULES.csv: before 0 after 1 | added PREFIX 1 | added other 0 | removed or changed 0
+SUMMARY added_prefix_rows=1 removed_or_changed_existing_rows=0 -> PASS

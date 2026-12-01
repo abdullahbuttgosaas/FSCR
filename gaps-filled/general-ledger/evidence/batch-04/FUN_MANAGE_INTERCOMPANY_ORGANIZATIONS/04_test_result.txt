@@ -1,0 +1,5 @@
+{"zip": "FSCRT_SS_GF_IO1_t1.zip", "task_name": "Manage Intercompany Organizations", "status": "\u2705 Succeeded", "total": "1", "loaded": "1", "failed": "0", "fsm_process_id": "4503007"}
+
+Before/after export compare:
+FUN_INTERCOMPANY_ORGANIZATION.csv: before 0 after 1 | added PREFIX 1 | added other 0 | removed or changed 0
+SUMMARY added_prefix_rows=1 removed_or_changed_existing_rows=0 -> PASS

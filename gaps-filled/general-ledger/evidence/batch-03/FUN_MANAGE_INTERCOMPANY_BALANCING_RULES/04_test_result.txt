@@ -1,0 +1,5 @@
+{"zip": "FSCRT_SS_GF_IB1.zip", "task_name": "Manage Intercompany Balancing Rules", "status": "\u2705 Succeeded", "total": "1", "loaded": "1", "failed": "0", "fsm_process_id": "4502947"}
+
+Before/after export compare:
+FUN_BALANCING_INTERCOMPANY_RULE.csv: before 6 after 7 | added PREFIX 1 | added other 0 | removed or changed 0
+SUMMARY added_prefix_rows=1 removed_or_changed_existing_rows=0 -> PASS

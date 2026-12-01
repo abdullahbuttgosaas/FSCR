@@ -1,0 +1,7 @@
+
+Before/after export compare:
+FUN_APP_GENERIC_LOOKUP.csv: before 0 after 1 | added PREFIX 1 | added other 0 | removed or changed 0
+FUN_APP_GENERIC_LOOKUP_TRANSLATION.csv: before 0 after 1 | added PREFIX 1 | added other 0 | removed or changed 0
+ORA_FINANCIALS_GENERIC_LOOKUP_TYPE.csv: before 0 after 1 | added PREFIX 1 | added other 0 | removed or changed 0
+ORA_FINANCIALS_GENERIC_LOOKUP_TYPE_TRANSLATION.csv: before 0 after 1 | added PREFIX 1 | added other 0 | removed or changed 0
+SUMMARY added_prefix_rows=4 removed_or_changed_existing_rows=0 -> PASS
