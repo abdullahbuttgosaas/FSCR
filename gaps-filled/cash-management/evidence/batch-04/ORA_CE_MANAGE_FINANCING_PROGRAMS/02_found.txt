@@ -1,0 +1,3 @@
+Read-only export, 2026-12-01: 'CSVExportImportSupportedFlag is N', NO ZIP.
+REST: financingPrograms GET HTTP 403 (also 2026-11-30); financingPrograms/describe HTTP 200 (actions get, create, upsert; child financingProgramLegalEntityAssociation); financingProgramsLOV HTTP 404.
+No user names, tokens, server addresses or environment names in this file.

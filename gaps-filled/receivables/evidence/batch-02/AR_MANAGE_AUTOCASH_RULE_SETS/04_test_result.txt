@@ -1,0 +1,17 @@
+Own live test, import ProcessId 100004743491133
+Import log (safe lines):
+Business object: Receivables AutoCash Rule Detail. Status: Completed successfully. Status details:
+\tDetail Object: AutoCashHierarchy. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 11/30/26 11:58 AM. Ended: 11/30/26 11:58 AM.
+Business object: Receivables AutoCash Rule Set. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Receivables AutoCash Rule Detail business object.
+Total Objects Processed: 2
+Total Objects Succeeded: 2
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+
+After-export compared with before:
+AR_AUTOCASH_HIERARCHIES.csv: before 2, after 3, added 1, removed or changed 0
+   +  {'ApplyPartialPayments': 'N', 'Description': 'FSCRT_AM_GF test AutoCash rule set', 'HierarchyName': 'FSCRT_AM_GF_AC1', 'IncludeDiscounts': 'EARNED', 'IncludeDisputeItems': 'N', 'IncludeFinanceCharges': 'N', 'RemainingAmount': 'UNAPP', 'SetCode': 'COMMON', 'Status': 'A'}
+AR_AUTOCASH_RULE_SET.csv: before 2, after 3, added 1, removed or changed 0
+   +  {'AR_AUTOCASH_HIERARCHIES.HierarchyName': 'FSCRT_AM_GF_AC1', 'AutocashRule': 'OLDFRST', 'RuleSequence': '1', 'SetCode': 'COMMON'}
+RESULT: only prefix rows added, nothing removed or changed

@@ -1,0 +1,2 @@
+task_code,task_name,reason
+ORA_CE_CREATE_CASH_POSITIONING_REPORT,Create Cash Positioning Report,"no FSM CSV (export flag N, no ZIP, 2026-11-30 and 2026-12-01) and no REST resource (15 names HTTP 404 over both dates; Oracle's 26D REST list has no cash positioning resource); the report is built in the Cash Positioning work area; proof on create-cash-positioning-report/STATUS.md"

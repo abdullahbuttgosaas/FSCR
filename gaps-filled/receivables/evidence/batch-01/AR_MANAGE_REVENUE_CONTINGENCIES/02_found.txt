@@ -1,0 +1,5 @@
+Read-only task export (before):
+== AR_REVENUE_CONTINGENCY.csv: 15 rows, 15 columns
+   columns: ContingencyName, SetCode, Description, Notes, RevrecEventCode, ExpirationEventCode, ExpirationDays, PolicyAttached, StartDate, EndDate, CreatedBy, CreationDate, LastUpdatedBy, LastUpdateDate, LastUpdateLogin
+   row: {'ContingencyName': 'Pre-Billing Acceptance', 'SetCode': 'COMMON', 'Description': 'Pre-Billing Acceptance', 'RevrecEventCode': 'INVOICING', 'PolicyAttached': 'None', 'StartDate': '2005/05/02'}
+   row: {'ContingencyName': 'Explicit Acceptance', 'SetCode': 'COMMON', 'Description': 'Post-Billing Acceptance', 'RevrecEventCode': 'CUSTOMER_ACCEPTANCE', 'PolicyAttached': 'None', 'StartDate': '2005/05/02'}

@@ -1,0 +1,28 @@
+Own live test, import ProcessId 100004743474965
+Import log (safe lines):
+Business object: Collections Aging Bucket. Status: Completed successfully. Status details:
+\tDetail Object: AgingBuckets. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 11/30/26 11:51 AM. Ended: 11/30/26 11:51 AM.
+Business object: Collections Aging Bucket Detail. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Collections Aging Bucket business object.
+Total Objects Processed: 2
+Total Objects Succeeded: 2
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+
+After-export compared with before:
+IEX_AGING_BUCKET.csv: before 13, after 15, added 2, removed or changed 0
+   +  {'AgingType': '4BUCKET', 'BucketName': 'FSCRT_AM_GF_AM1', 'Description': 'FSCRT_AM_GF test aging method', 'SetCode': 'COMMON', 'Status': 'A'}
+   +  {'AgingType': 'INTTIER', 'BucketName': 'FSCRT_AM_GF_IT1', 'Description': 'FSCRT_AM_GF test interest tier', 'SetCode': 'COMMON', 'Status': 'A'}
+IEX_AGING_BUCKET_LINE.csv: before 50, after 55, added 5, removed or changed 0
+   +  {'BucketSequenceNum': '0', 'DaysStart': '-9999', 'DaysTo': '0', 'IEX_AGING_BUCKET.BucketName': 'FSCRT_AM_GF_AM1', 'IEX_AGING_BUCKET.SetCode': 'COMMON', 'ReportHeading1': 'Current', 'Type': 'CURRENT'}
+   +  {'BucketSequenceNum': '1', 'DaysStart': '1', 'DaysTo': '30', 'IEX_AGING_BUCKET.BucketName': 'FSCRT_AM_GF_AM1', 'IEX_AGING_BUCKET.SetCode': 'COMMON', 'ReportHeading1': '1-30', 'ReportHeading2': 'Past Due', 'Type': 'PAST'}
+   +  {'BucketSequenceNum': '2', 'DaysStart': '31', 'DaysTo': '9999', 'IEX_AGING_BUCKET.BucketName': 'FSCRT_AM_GF_AM1', 'IEX_AGING_BUCKET.SetCode': 'COMMON', 'ReportHeading1': '31+', 'ReportHeading2': 'Past Due', 'Type': 'PAST'}
+   +  {'BucketSequenceNum': '1', 'DaysStart': '-9999', 'DaysTo': '30', 'IEX_AGING_BUCKET.BucketName': 'FSCRT_AM_GF_IT1', 'IEX_AGING_BUCKET.SetCode': 'COMMON', 'ReportHeading1': '0-30', 'Type': 'CURRENT'}
+   +  {'BucketSequenceNum': '2', 'DaysStart': '31', 'DaysTo': '9999', 'IEX_AGING_BUCKET.BucketName': 'FSCRT_AM_GF_IT1', 'IEX_AGING_BUCKET.SetCode': 'COMMON', 'ReportHeading1': '31+', 'Type': 'PAST'}
+IEX_AGING_BUCKET_LINE_TRANSLATION.csv: before 50, after 55, added 5, removed or changed 0
+   +  {'IEX_AGING_BUCKET.BucketName': 'FSCRT_AM_GF_AM1', 'IEX_AGING_BUCKET.SetCode': 'COMMON', 'IEX_AGING_BUCKET_LINE.BucketSequenceNum': '0', 'Language': 'US', 'ReportHeading1': 'Current', 'SourceLang': 'US'}
+   +  {'IEX_AGING_BUCKET.BucketName': 'FSCRT_AM_GF_AM1', 'IEX_AGING_BUCKET.SetCode': 'COMMON', 'IEX_AGING_BUCKET_LINE.BucketSequenceNum': '1', 'Language': 'US', 'ReportHeading1': '1-30', 'ReportHeading2': 'Past Due', 'SourceLang': 'US'}
+   +  {'IEX_AGING_BUCKET.BucketName': 'FSCRT_AM_GF_AM1', 'IEX_AGING_BUCKET.SetCode': 'COMMON', 'IEX_AGING_BUCKET_LINE.BucketSequenceNum': '2', 'Language': 'US', 'ReportHeading1': '31+', 'ReportHeading2': 'Past Due', 'SourceLang': 'US'}
+   +  {'IEX_AGING_BUCKET.BucketName': 'FSCRT_AM_GF_IT1', 'IEX_AGING_BUCKET.SetCode': 'COMMON', 'IEX_AGING_BUCKET_LINE.BucketSequenceNum': '1', 'Language': 'US', 'ReportHeading1': '0-30', 'SourceLang': 'US'}
+   +  {'IEX_AGING_BUCKET.BucketName': 'FSCRT_AM_GF_IT1', 'IEX_AGING_BUCKET.SetCode': 'COMMON', 'IEX_AGING_BUCKET_LINE.BucketSequenceNum': '2', 'Language': 'US', 'ReportHeading1': '31+', 'SourceLang': 'US'}
+RESULT: only prefix rows added, nothing removed or changed

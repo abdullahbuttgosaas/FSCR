@@ -1,0 +1,16 @@
+Own live test, import ProcessId 100004743492072
+Import log (safe lines):
+Business object: Receivables AutoMatch Rule Set. Status: Completed successfully. Status details:
+\tDetail Object: AutomatchRule. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 11/30/26 11:58 AM. Ended: 11/30/26 11:58 AM.
+Business object: Receivables AutoMatch Rule String Handling. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Receivables AutoMatch Rule Set business object.
+Total Objects Processed: 2
+Total Objects Succeeded: 2
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+
+After-export compared with before:
+AR_AUTOMATCH_RULES.csv: before 2, after 3, added 1, removed or changed 0
+   +  {'ActiveFlag': 'N', 'AmountWeight': '0', 'CustomerThreshold': '90', 'CustomerWeight': '50', 'Description': 'FSCRT_AM_GF test AutoMatch rule set', 'MinMatchThreshold': '90', 'Name': 'FSCRT_AM_GF_MR1', 'NumberOfDaysClosed': '10', 'RemittanceRegexp': '^(.*)$', 'SetCode': 'COMMON', 'StartDate': '2026/11/30', 'TransactionRegexp': '^(.*)$', 'TransactionThreshold': '90', 'TransactionWeight': '50'}
+AR_AUTOMATCH_RULE_DTLS.csv: before 0, after 0, added 0, removed or changed 0
+RESULT: only prefix rows added, nothing removed or changed

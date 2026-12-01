@@ -1,0 +1,3 @@
+Own test 2026-12-01: GAPFILL_AB_C3_TR1, AccountingFlag N, TrxCode GAPFILL_AB_C1_TC1 (MSC), legal entity GAPFILL_AB_B14_LE1. ProcessId 100004744470145.
+Import: Bank Statement Transaction Creation Rule Completed successfully; 1 rows processed, 0 failed; IMPORT: PASS.
+Compare: 8 -> 9; added GAPFILL_AB_C3_TR1; removed 0, changed 0; RESULT: PASS.

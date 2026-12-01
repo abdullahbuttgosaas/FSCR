@@ -1,0 +1,3 @@
+Read-only export, 2026-12-01: ZIP written. 8 CSV files (CE_BANK_ACCOUNT_INFORMATION 139 columns, USE, GL_ACCOUNT, CHECKBOOK, ORA_CE_BANK_ACCOUNT_CHKBOOK, TRX_CREAT_RULE, ORA_CE_BANK_ACCOUNT_GRANT, ORA_CE_BANK_ACCOUNT_PAY_DOC_CAT): 0 rows each.
+REST: cashBankAccounts GET HTTP 200 count 0; cashBankAccountsLOV 20 rows; describe mandatory BankAccountName, BankAccountNumber, CurrencyCode, LegalEntityName. dataSecurities on GAPFILL_AB_B14_LE1: 0 grants.
+No user names, tokens, server addresses or environment names in this file.

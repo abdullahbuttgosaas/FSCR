@@ -1,0 +1,17 @@
+Own live test, import ProcessId 100004743468996
+Import log (safe lines):
+Business object: AutoInvoice Line Ordering Rule. Status: Completed successfully. Status details:
+\tDetail Object: TransactionRequestLineOrderingRule. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 11/30/26 11:50 AM. Ended: 11/30/26 11:50 AM.
+Business object: AutoInvoice Line Order By. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the AutoInvoice Line Ordering Rule business object.
+Total Objects Processed: 2
+Total Objects Succeeded: 2
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+
+After-export compared with before:
+AR_AI_LINE_ORDERING_RULE.csv: before 4, after 5, added 1, removed or changed 0
+   +  {'Description': 'FSCRT_AM_GF test line ordering rule', 'Name': 'FSCRT_AM_GF_LO1', 'StartDate': '2026/11/30'}
+ORA_AR_AI_LINE_ORDER_BY.csv: before 11, after 12, added 1, removed or changed 0
+   +  {'AR_AI_LINE_ORDERING_RULE.Name': 'FSCRT_AM_GF_LO1', 'ColumnName': 'INTERFACE_LINE_ATTRIBUTE1', 'OrderBySequence': '1', 'OrderByType': 'A'}
+RESULT: only prefix rows added, nothing removed or changed

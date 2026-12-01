@@ -1,0 +1,26 @@
+Own live test, import ProcessId 100004743490229
+Import log (safe lines):
+Business object: Receivables Application Rule. Status: Completed successfully. Status details:
+\tDetail Object: ApplicationRuleSet. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 11/30/26 11:58 AM. Ended: 11/30/26 11:58 AM.
+Business object: Receivables Application Rule Set Detail. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Receivables Application Rule business object.
+Business object: Receivables Application Rule Set. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Receivables Application Rule business object.
+Total Objects Processed: 3
+Total Objects Succeeded: 3
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+
+After-export compared with before:
+AR_APPLICATION_RULE.csv: before 10, after 14, added 4, removed or changed 0
+   +  {'AR_APPLICATION_RULE_SET.RuleSetName': 'FSCRT_AM_GF_AR1', 'OverappFlag': 'N', 'RuleName': 'Line', 'RuleSequence': '1'}
+   +  {'AR_APPLICATION_RULE_SET.RuleSetName': 'FSCRT_AM_GF_AR1', 'OverappFlag': 'N', 'RuleName': 'Freight', 'RuleSequence': '2'}
+   +  {'AR_APPLICATION_RULE_SET.RuleSetName': 'FSCRT_AM_GF_AR1', 'OverappFlag': 'N', 'RuleName': 'Charges', 'RuleSequence': '3'}
+   +  {'AR_APPLICATION_RULE_SET.RuleSetName': 'FSCRT_AM_GF_AR1', 'OverappFlag': 'Y', 'RuleName': 'Overapplication Rule', 'RuleSequence': '4'}
+AR_APPLICATION_RULE_DETAIL.csv: before 12, after 16, added 4, removed or changed 0
+   +  {'AR_APPLICATION_RULE.RuleName': 'Line', 'AR_APPLICATION_RULE_SET.RuleSetName': 'FSCRT_AM_GF_AR1', 'LineType': 'LINE', 'RoundingCorrectionFlag': 'Y', 'TaxTreatment': 'PRORATE'}
+   +  {'AR_APPLICATION_RULE.RuleName': 'Freight', 'AR_APPLICATION_RULE_SET.RuleSetName': 'FSCRT_AM_GF_AR1', 'LineType': 'FREIGHT', 'RoundingCorrectionFlag': 'Y', 'TaxTreatment': 'NONE'}
+   +  {'AR_APPLICATION_RULE.RuleName': 'Charges', 'AR_APPLICATION_RULE_SET.RuleSetName': 'FSCRT_AM_GF_AR1', 'LineType': 'CHARGES', 'RoundingCorrectionFlag': 'Y', 'TaxTreatment': 'NONE'}
+   +  {'AR_APPLICATION_RULE.RuleName': 'Overapplication Rule', 'AR_APPLICATION_RULE_SET.RuleSetName': 'FSCRT_AM_GF_AR1', 'LineType': 'LINE', 'RoundingCorrectionFlag': 'Y', 'TaxTreatment': 'PRORATE'}
+AR_APPLICATION_RULE_SET.csv: before 3, after 4, added 1, removed or changed 0
+   +  {'Description': 'FSCRT_AM_GF test application rule set', 'FreezeFlag': 'N', 'RuleSetName': 'FSCRT_AM_GF_AR1'}
+RESULT: only prefix rows added, nothing removed or changed

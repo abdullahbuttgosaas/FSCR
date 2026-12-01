@@ -1,0 +1,9 @@
+Read-only task export (before):
+== AR_AUTOCASH_HIERARCHIES.csv: 2 rows, 31 columns
+   columns: HierarchyName, CreatedBy, CreationDate, LastUpdatedBy, LastUpdateDate, Status, IncludeDiscounts, IncludeFinanceCharges, IncludeDisputeItems, ApplyPartialPayments, RemainingAmount, Description, LastUpdateLogin, AttributeCategory, Attribute1, Attribute2, Attribute3, Attribute4, Attribute5, Attribute6, Attribute7, Attribute8, Attribute9, Attribute10, Attribute11, Attribute12, Attribute13, Attribute14, Attribute15, SetCode, IncludeToleranceFlag
+   row: {'HierarchyName': 'Oldest transaction first', 'Status': 'A', 'IncludeDiscounts': 'EARNED', 'IncludeFinanceCharges': 'N', 'IncludeDisputeItems': 'N', 'ApplyPartialPayments': 'N', 'RemainingAmount': 'UNAPP', 'Description': 'Apply to oldest invoices and credits first', 'SetCode': 'COMMON'}
+   row: {'HierarchyName': 'ORA_Invoice Match', 'Status': 'A', 'IncludeDiscounts': 'EARNED', 'IncludeFinanceCharges': 'N', 'IncludeDisputeItems': 'N', 'ApplyPartialPayments': 'Y', 'RemainingAmount': 'UNAPP', 'Description': 'Created Automatically for Lockbox Receipts- Directly match receipt to invoice', 'SetCode': 'COMMON'}
+== AR_AUTOCASH_RULE_SET.csv: 2 rows, 25 columns
+   columns: AR_AUTOCASH_HIERARCHIES.HierarchyName, RuleSequence, CreatedBy, CreationDate, LastUpdatedBy, LastUpdateDate, AutocashRule, LastUpdateLogin, AttributeCategory, Attribute1, Attribute2, Attribute3, Attribute4, Attribute5, Attribute6, Attribute7, Attribute8, Attribute9, Attribute10, Attribute11, Attribute12, Attribute13, Attribute14, Attribute15, SetCode
+   row: {'AR_AUTOCASH_HIERARCHIES.HierarchyName': 'Oldest transaction first', 'RuleSequence': '1', 'AutocashRule': 'OLDFRST', 'SetCode': 'COMMON'}
+   row: {'AR_AUTOCASH_HIERARCHIES.HierarchyName': 'ORA_Invoice Match', 'RuleSequence': '1', 'AutocashRule': 'MTCHPAY', 'SetCode': 'COMMON'}

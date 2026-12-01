@@ -1,0 +1,13 @@
+Read-only task export (before):
+== IEX_AGING_BUCKET.csv: 13 rows, 26 columns
+   columns: BucketName, SetCode, LastUpdatedBy, LastUpdateDate, LastUpdateLogin, CreatedBy, CreationDate, Status, AgingType, Description, AttributeCategory, Attribute1, Attribute2, Attribute3, Attribute4, Attribute5, Attribute6, Attribute7, Attribute8, Attribute9, Attribute10, Attribute11, Attribute12, Attribute13, Attribute14, Attribute15
+   row: {'BucketName': 'Standard', 'SetCode': 'COMMON', 'Status': 'A', 'AgingType': '4BUCKET', 'Description': 'Four-bucket aging report'}
+   row: {'BucketName': 'Collections', 'SetCode': 'COMMON', 'Status': 'A', 'AgingType': '7BUCKET', 'Description': 'Seven-bucket aging report'}
+== IEX_AGING_BUCKET_LINE.csv: 50 rows, 29 columns
+   columns: IEX_AGING_BUCKET.BucketName, IEX_AGING_BUCKET.SetCode, BucketSequenceNum, LastUpdatedBy, LastUpdateDate, LastUpdateLogin, CreatedBy, CreationDate, DaysStart, DaysTo, Type, AttributeCategory, Attribute1, Attribute2, Attribute3, Attribute4, Attribute5, Attribute6, Attribute7, Attribute8, Attribute9, Attribute10, Attribute11, Attribute12, Attribute13, Attribute14, Attribute15, ReportHeading1, ReportHeading2
+   row: {'IEX_AGING_BUCKET.BucketName': 'Standard', 'IEX_AGING_BUCKET.SetCode': 'COMMON', 'BucketSequenceNum': '0', 'DaysStart': '-9999', 'DaysTo': '0', 'Type': 'CURRENT', 'ReportHeading1': 'Current'}
+   row: {'IEX_AGING_BUCKET.BucketName': 'Standard', 'IEX_AGING_BUCKET.SetCode': 'COMMON', 'BucketSequenceNum': '1', 'DaysStart': '1', 'DaysTo': '30', 'Type': 'PAST', 'ReportHeading1': '1-30', 'ReportHeading2': 'Past Due'}
+== IEX_AGING_BUCKET_LINE_TRANSLATION.csv: 50 rows, 12 columns
+   columns: IEX_AGING_BUCKET.BucketName, IEX_AGING_BUCKET.SetCode, IEX_AGING_BUCKET_LINE.BucketSequenceNum, ReportHeading1, ReportHeading2, Language, SourceLang, LastUpdateDate, CreationDate, CreatedBy, LastUpdatedBy, LastUpdateLogin
+   row: {'IEX_AGING_BUCKET.BucketName': 'Standard', 'IEX_AGING_BUCKET.SetCode': 'COMMON', 'IEX_AGING_BUCKET_LINE.BucketSequenceNum': '0', 'ReportHeading1': 'Current', 'Language': 'US', 'SourceLang': 'US'}
+   row: {'IEX_AGING_BUCKET.BucketName': 'Standard', 'IEX_AGING_BUCKET.SetCode': 'COMMON', 'IEX_AGING_BUCKET_LINE.BucketSequenceNum': '1', 'ReportHeading1': '1-30', 'ReportHeading2': 'Past Due', 'Language': 'US', 'SourceLang': 'US'}

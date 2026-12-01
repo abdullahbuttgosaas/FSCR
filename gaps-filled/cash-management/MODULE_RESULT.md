@@ -5,14 +5,67 @@ Filled by AB with Claude. Prefix `GAPFILL_AB_C<batch>_`. Gap list: 19 Cash Manag
 ## Cumulative counts (all sittings)
 | Status | Tasks |
 |---|---:|
-| tested | 10 |
-| written (unsafe to test) | 0 |
-| failed | 0 |
-| screen-only | 0 |
-| open (left) | 9 |
+| tested | 13 |
+| written (unsafe to test) | 3 |
+| failed | 2 |
+| screen-only | 1 |
+| open (left) | 0 |
 | **Total** | **19** |
 
-Working minutes all sittings: **77** (10 tasks, about 8 per task); waiting minutes: **33**.
+Working minutes all sittings: **150** (19 tasks); waiting minutes: **72**. **Module finished: every task has a final status.**
+
+## Sitting 2 (2026-12-01, batches 03 and 04)
+
+### Counts this sitting
+9 tasks worked (the last 9 open): **3 tested**, **3 written (unsafe to test)**, **2 failed**, **1 screen-only**. 0 left.
+
+### Tasks
+| Batch | Task | Status | Working min | Waiting min |
+|---|---|---|---:|---:|
+| 03 | Manage Bank Statement Transaction Creation Rules | tested | 9 | 4 |
+| 03 | Manage Cash Transaction Type Mapping | tested | 12 | 6 |
+| 03 | Manage Payment Instruments | tested | 11 | 4 |
+| 03 | Manage Bank Accounts | failed | 16 | 14 |
+| 03 | Manage Cash Positioning and Forecasting Transaction Grouping | written (unsafe) | 6 | 2 |
+| 04 | Specify Cash Positioning and Forecasting Options | written (unsafe) | 5 | 2 |
+| 04 | Review Predictive Cash Forecasting Data Extraction Options | written (unsafe) | 4 | 2 |
+| 04 | Manage Financing Programs | failed | 6 | 2 |
+| 04 | Create Cash Positioning Report | screen-only | 4 | 3 |
+| | **Total** | | **73** | **39** |
+
+Wall clock 16:30 to about 17:25. Details: `BATCH_03_RESULT.md`, `BATCH_04_RESULT.md`.
+
+### Failed tasks: cause and next step
+| Task | Proven cause | Next step |
+|---|---|---|
+| Manage Bank Accounts | Our own legal entity is refused as account owner: REST `HTTP 400 AccountOwnerOrgId isn't valid`; CSV `JBO-27014 AccountOwnerOrgId / AccountOwnerPartyId required` (2 CSV tries, ProcessIds 100004743506456, 100004743506599). The legal entity exists and is accepted for payment instruments. It has 0 data grants, while others have Cash Manager grants. The test user sees 0 bank accounts (the LOV shows 20), so no read-back either. | AB decides whether the test user may get a Cash Manager data grant on `GAPFILL_AB_B14_LE1`. Then re-run skill Step 3 once and read back by REST. |
+| Manage Financing Programs | REST `financingPrograms` GET gives HTTP 403 (2026-11-30 and 2026-12-01); the CSV export flag is N. No POST was sent, as AB asked. | AB asks the environment owner for the financing programs privilege for the test user. Then run the skill from Prerequisite 1. |
+
+### Written (unsafe to test): why
+All three are environment-wide cash positioning setup with no CSV delete and no old value to restore (all exports are empty: cash positioning is not set up).
+- **Options:** one global row.
+- **Forecasting extraction:** one global row, tied to the options row.
+- **Transaction grouping:** a dimension of the one cube.
+
+They need an environment where cash positioning is ours, or the owner's written OK.
+
+### Test records created (all new, nobody uses them)
+- Transaction creation rules `GAPFILL_AB_C3_TR1/TR2F`: no accounting, on own legal entities `GAPFILL_AB_B14_LE1/LE2F` and own codes `GAPFILL_AB_C1_TC1/TC2F`, on no bank account.
+- Payment methods `GAPFILL_AB_C3_PM1/PM3F/PM4R`: Cash Management use only, Payables and Receivables use N, no usage rules. Each has a DISBURSEMENT mapping to MSC. (`PM2F` was never created: network drop.)
+- Payment instruments `GAPFILL_AB_C3_PI1/PI2F`: VISA / CARD, USD, own legal entity and own bank, Payables use N, no business unit use.
+- Nothing was created for bank accounts, financing programs, options, grouping or the report.
+
+### Findings
+1. Bank account owner needs data access: the owner check fails for a legal entity with no Cash Manager data grant, and bank account reads (REST and export) are filtered the same way. `cashBankAccountsLOV` still lists accounts and is the fallback existence check.
+2. Payment methods by CSV need `EndDate`. Without it the row is refused with `FND_CMN_TO_ERLY_EQ_FRM_DATE`.
+3. Network drops happened twice (a REST connect timeout, and an import with no ProcessId). Each time we checked for about 10 minutes that nothing was created, then retried with a new name (or after proof).
+4. The payment instrument lookups (`ORA_CE_PAYMENT_NETWORK_TYPE`, `ORA_CE_PAYMENT_INSTRUMENT_TYPE`) cannot be read by REST. VISA / CARD were accepted, but the skill marks them GUESS.
+5. Fresh testers found 1 wrong sentence, in the mapping skill (fixed in v1.0.2 and re-tested). Creation rules and payment instruments passed with no wrong sentence.
+
+### What is left
+No open task. Later, each needing AB first:
+- the 2 failed tasks (data grant; financing privilege);
+- the 3 written-unsafe tasks (an environment we own).
 
 ## Sitting 1 (2026-11-30 to 2026-12-01, batches 01 and 02)
 

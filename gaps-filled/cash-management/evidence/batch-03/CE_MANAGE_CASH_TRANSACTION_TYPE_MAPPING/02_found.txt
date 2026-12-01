@@ -1,0 +1,3 @@
+Read-only export, 2026-12-01: ZIP written. Files: ASM_SETUP_CSV_METADATA.xml (not read: holds a user name), CE_CASH_TRANSACTION_TYPE.csv (12 columns, 25 rows; 24 seeded). Prerequisite task IBY_MANAGE_PAYMENT_METHODS export: ORA_IBY_FD_PARENT_PAY_MET.csv 44 rows (+ translation 44, usage rules 529, validation files).
+REST: no resource (assessment 2026-11-30: cashTransactionTypeMappings HTTP 404).
+No user names, tokens, server addresses or environment names in this file.

@@ -1,0 +1,15 @@
+Read-only task export (before):
+== AR_STATEMENT_CYCLE_INTERVAL.csv: 3 rows, 8 columns
+   columns: IntervalName, LowDay, HighDay, CreationDate, CreatedBy, LastUpdateDate, LastUpdatedBy, LastUpdateLogin
+   row: {'IntervalName': 'MONTHLY', 'LowDay': '1', 'HighDay': '30'}
+   row: {'IntervalName': 'QUARTERLY', 'LowDay': '1', 'HighDay': '90'}
+== AR_STATEMENT_CYCLE.csv: 7 rows, 26 columns
+   columns: Name, CreationDate, CreatedBy, LastUpdateDate, LastUpdatedBy, LastUpdateLogin, Description, Interval, Day, Status, AttributeCategory, Attribute1, Attribute2, Attribute3, Attribute4, Attribute5, Attribute6, Attribute7, Attribute8, Attribute9, Attribute10, Attribute11, Attribute12, Attribute13, Attribute14, Attribute15
+   row: {'Name': 'Monthly', 'Description': 'Statements generated on same day of each month', 'Interval': 'MONTHLY', 'Day': '1', 'Status': 'A'}
+   row: {'Name': 'ORA_Weekly', 'Description': 'Statements generated on same day of each week', 'Interval': 'WEEKLY', 'Day': '1', 'Status': 'A'}
+== AR_STATEMENT_CYCLE_DATE.csv: 52 rows, 12 columns
+   columns: AR_STATEMENT_CYCLE.Name, BuName, Name, StatementDate, Printed, PrintDate, CreationDate, CreatedBy, LastUpdateDate, LastUpdatedBy, LastUpdateLogin, ProgramUpdateDate
+   row: {'AR_STATEMENT_CYCLE.Name': 'Monthly', 'BuName': 'USA Business Unit1', 'Name': 'Monthly', 'StatementDate': '2024/12/31', 'Printed': 'N'}
+   row: {'AR_STATEMENT_CYCLE.Name': 'Monthly', 'BuName': 'USA Business Unit2', 'Name': 'Monthly', 'StatementDate': '2024/12/31', 'Printed': 'N'}
+
+No REST resource for statement cycles in Oracle's Financials REST endpoint list.

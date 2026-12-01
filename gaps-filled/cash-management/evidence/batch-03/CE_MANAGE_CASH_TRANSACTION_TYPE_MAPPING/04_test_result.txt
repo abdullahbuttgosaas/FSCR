@@ -1,0 +1,2 @@
+Own test 2026-12-01: payment method GAPFILL_AB_C3_PM1 (AP and AR use N, Cash Management use Y, no usage rules): try 1 ProcessId 100004743512496 refused FND_CMN_TO_ERLY_EQ_FRM_DATE (no EndDate), nothing created; try 2 ProcessId 100004744460983 IMPORT: PASS; compare methods 44 -> 45 and translation 44 -> 45, other files 0/0/0, RESULT: PASS.
+Mapping GAPFILL_AB_C3_PM1 DISBURSEMENT -> MSC, ProcessId 100004743512507, IMPORT: PASS; compare 25 -> 26, added GAPFILL_AB_C3_PM1+DISBURSEMENT, removed 0, changed 0, RESULT: PASS.

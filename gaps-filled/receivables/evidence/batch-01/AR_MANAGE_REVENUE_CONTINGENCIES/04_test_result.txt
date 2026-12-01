@@ -1,0 +1,14 @@
+Own live test, import ProcessId 100004744444391
+Import log (safe lines):
+Business object: Receivables Revenue Contingency. Status: Completed successfully. Status details:
+\tDetail Object: DeferralReason. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 11/30/26 11:44 AM. Ended: 11/30/26 11:44 AM.
+Total Objects Processed: 1
+Total Objects Succeeded: 1
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+
+After-export compared with before:
+AR_REVENUE_CONTINGENCY.csv: before 15, after 16, added 1, removed or changed 0
+   +  {'ContingencyName': 'FSCRT_AM_GF_RC1', 'Description': 'FSCRT_AM_GF test contingency', 'ExpirationDays': '30', 'PolicyAttached': 'NONE', 'RevrecEventCode': 'CONTINGENCY_EXPIRATION', 'SetCode': 'COMMON', 'StartDate': '2026/11/30'}
+RESULT: only prefix rows added, nothing removed or changed

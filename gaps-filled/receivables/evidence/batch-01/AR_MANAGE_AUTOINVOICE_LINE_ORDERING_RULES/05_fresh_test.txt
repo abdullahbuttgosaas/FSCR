@@ -1,0 +1,6 @@
+Fresh test: FSCRT_AM_GF_LOF, ProcessId 100004744444619, PASS; two wrong sentences reported and fixed.
+Retest: FSCRT_AM_GF_LOR, ProcessId 100004743490212, PASS.
+AR_AI_LINE_ORDERING_RULE.csv: before 6, after 7, added 1, removed or changed 0
+ORA_AR_AI_LINE_ORDER_BY.csv: before 13, after 14, added 1, removed or changed 0
+RESULT: only prefix rows added, nothing removed or changed
+No wrong sentence in the retest.

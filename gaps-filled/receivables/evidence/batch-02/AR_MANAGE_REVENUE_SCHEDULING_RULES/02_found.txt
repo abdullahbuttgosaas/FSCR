@@ -1,0 +1,9 @@
+Read-only task export (before):
+== AR_ACCOUNTING_RULE.csv: 11 rows, 31 columns
+   columns: Name, SetCode, Attribute1, Attribute10, Attribute11, Attribute12, Attribute13, Attribute14, Attribute15, Attribute2, Attribute3, Attribute4, Attribute5, Attribute6, Attribute7, Attribute8, Attribute9, AttributeCategory, CalendarId, CreatedBy, CreationDate, DeferredRevenueFlag, Description, Frequency, LastUpdateDate, LastUpdateLogin, LastUpdatedBy, ModuleId, Occurrences, Status, Type
+   row: {'Name': 'Daily Rate Partial Periods', 'SetCode': 'COMMON', 'DeferredRevenueFlag': 'N', 'Description': 'Daily rate calculated for partial periods.', 'ModuleId': '61ECAF4AAC5EE990E040449821C61C97', 'Status': 'A', 'Type': 'PP_DR_PP'}
+   row: {'Name': 'Daily Rate All Periods', 'SetCode': 'COMMON', 'DeferredRevenueFlag': 'N', 'Description': 'Daily rate calculated for all periods.', 'ModuleId': '61ECAF4AAC5EE990E040449821C61C97', 'Status': 'A', 'Type': 'PP_DR_ALL'}
+== AR_ACCOUNTING_RULE_SCHEDULE.csv: 45 rows, 27 columns
+   columns: AR_ACCOUNTING_RULE.Name, AR_ACCOUNTING_RULE.SetCode, PeriodNumber, Attribute1, Attribute10, Attribute11, Attribute12, Attribute13, Attribute14, Attribute15, Attribute2, Attribute3, Attribute4, Attribute5, Attribute6, Attribute7, Attribute8, Attribute9, AttributeCategory, CreatedBy, CreationDate, LastUpdateDate, LastUpdateLogin, LastUpdatedBy, Percent, RuleDate, SetCode
+   row: {'AR_ACCOUNTING_RULE.Name': '12 Months Deferred', 'AR_ACCOUNTING_RULE.SetCode': 'COMMON', 'PeriodNumber': '1', 'Percent': '8.333', 'SetCode': 'COMMON'}
+   row: {'AR_ACCOUNTING_RULE.Name': '12 Months Deferred', 'AR_ACCOUNTING_RULE.SetCode': 'COMMON', 'PeriodNumber': '2', 'Percent': '8.333', 'SetCode': 'COMMON'}

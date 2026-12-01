@@ -1,0 +1,4 @@
+Fresh test 1: FSCRT_AM_GF_SC1F, ProcessId 100004743474614, FAIL (Name longer than 15 characters; 0 rows created).
+Retest R: FSCRT_AM_GF_SCR, ProcessId 100004744444277, PASS; compare: AR_STATEMENT_CYCLE.csv added 1, removed or changed 0.
+Retest R2: FSCRT_AM_GF_S2R, ProcessId 100004743489758, PASS; one wrong sentence reported and fixed.
+Retest R3: FSCRT_AM_GF_S3R, ProcessId 100004743468872, PASS; compare: AR_STATEMENT_CYCLE.csv: before 10, after 11, added 1, removed or changed 0; no wrong sentence.

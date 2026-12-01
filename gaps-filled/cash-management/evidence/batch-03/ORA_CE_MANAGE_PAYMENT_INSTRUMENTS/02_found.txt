@@ -1,0 +1,3 @@
+Read-only export, 2026-12-01: ZIP written. Files: ASM_SETUP_CSV_METADATA.xml (not read: holds a user name), ORA_CE_PAYMENT_INSTRUMENT_INFORMATION.csv (52 columns, 0 rows), ORA_CE_PAYMENT_INSTRUMENT_USE.csv (34 columns, 0 rows).
+REST: no resource (assessment 2026-11-30: cashPaymentInstruments, paymentInstruments, paymentCards HTTP 404). Lookups ORA_CE_PAYMENT_NETWORK_TYPE / ORA_CE_PAYMENT_INSTRUMENT_TYPE: 0 rows in standardLookups, commonLookups, fndStaticLookups (2026-12-01).
+No user names, tokens, server addresses or environment names in this file.

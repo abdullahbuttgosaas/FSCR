@@ -1,0 +1,13 @@
+Read-only task export (before):
+== AR_APPLICATION_RULE_SET.csv: 3 rows, 24 columns
+   columns: RuleSetName, FreezeFlag, Description, LastUpdatedBy, LastUpdateDate, LastUpdateLogin, CreatedBy, CreationDate, AttributeCategory, Attribute1, Attribute2, Attribute3, Attribute4, Attribute5, Attribute6, Attribute7, Attribute8, Attribute9, Attribute10, Attribute11, Attribute12, Attribute13, Attribute14, Attribute15
+   row: {'RuleSetName': 'Line And Tax Prorate', 'FreezeFlag': 'Y', 'Description': 'Lines of type Line, prorate associated tax'}
+   row: {'RuleSetName': 'Line First--Tax After', 'FreezeFlag': 'Y', 'Description': 'Lines of type Line, include assoc. tax after lines'}
+== AR_APPLICATION_RULE.csv: 10 rows, 25 columns
+   columns: AR_APPLICATION_RULE_SET.RuleSetName, RuleName, OverappFlag, RuleSequence, LastUpdatedBy, LastUpdateDate, LastUpdateLogin, CreatedBy, CreationDate, AttributeCategory, Attribute1, Attribute2, Attribute3, Attribute4, Attribute5, Attribute6, Attribute7, Attribute8, Attribute9, Attribute10, Attribute11, Attribute12, Attribute13, Attribute14, Attribute15
+   row: {'AR_APPLICATION_RULE_SET.RuleSetName': 'Line And Tax Prorate', 'RuleName': 'Line', 'OverappFlag': 'N', 'RuleSequence': '1'}
+   row: {'AR_APPLICATION_RULE_SET.RuleSetName': 'Line And Tax Prorate', 'RuleName': 'Freight', 'OverappFlag': 'N', 'RuleSequence': '2'}
+== AR_APPLICATION_RULE_DETAIL.csv: 12 rows, 26 columns
+   columns: AR_APPLICATION_RULE_SET.RuleSetName, AR_APPLICATION_RULE.RuleName, TaxTreatment, LineType, RoundingCorrectionFlag, LastUpdatedBy, LastUpdateDate, LastUpdateLogin, CreatedBy, CreationDate, AttributeCategory, Attribute1, Attribute2, Attribute3, Attribute4, Attribute5, Attribute6, Attribute7, Attribute8, Attribute9, Attribute10, Attribute11, Attribute12, Attribute13, Attribute14, Attribute15
+   row: {'AR_APPLICATION_RULE_SET.RuleSetName': 'Line And Tax Prorate', 'AR_APPLICATION_RULE.RuleName': 'Line', 'TaxTreatment': 'PRORATE', 'LineType': 'LINE', 'RoundingCorrectionFlag': 'Y'}
+   row: {'AR_APPLICATION_RULE_SET.RuleSetName': 'Line And Tax Prorate', 'AR_APPLICATION_RULE.RuleName': 'Freight', 'TaxTreatment': 'NONE', 'LineType': 'FREIGHT', 'RoundingCorrectionFlag': 'Y'}

@@ -1,0 +1,3 @@
+Own test 2026-12-01: GAPFILL_AB_C3_PI1, VISA / CARD, USD, legal entity GAPFILL_AB_B14_LE1, bank GAPFILL_AB_C1_BK1 (US). ProcessId 100004743512663.
+Import: Payment Instrument and Payment Instrument Use Completed successfully; 1 rows processed, 0 failed; 2 objects succeeded; IMPORT: PASS.
+Compare: instruments 0 -> 1, added GAPFILL_AB_C3_PI1; use file 0/0/0; RESULT: PASS.

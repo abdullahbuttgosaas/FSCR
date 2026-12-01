@@ -1,0 +1,6 @@
+# Changelog: Manage Cash Transaction Type Mapping (GoSaaS gap fill)
+
+- 1.0.0 (2026-12-01, AB): written after own test: method `GAPFILL_AB_C3_PM1` (try 1 ProcessId 100004743512496 refused, no EndDate; try 2 ProcessId 100004744460983 PASS) and mapping ProcessId 100004743512507 PASS. Fresh F `GAPFILL_AB_C3_PM2F`: stopped at the prerequisite, network drop before a ProcessId, nothing created (export 45 -> 45, checked again after 10 minutes); no wrong sentence.
+- 1.0.1 (2026-12-01, AB): tester suggestions applied: safe tail print for an import with no ProcessId, wait-and-new-name rule, unzip folders of the prerequisite exports named. Fresh F2 `GAPFILL_AB_C3_PM3F` (method 100004743514077, mapping 100004743514087): PASS, 1 wrong sentence (no --key warnings are printed). The file header still said 1.0.0 (generator version list), the text was 1.0.1.
+- 1.0.2 (2026-12-01, AB): --key warnings sentence removed; pm_before.out named; note that ProcessIds are not in time order. Re-test R `GAPFILL_AB_C3_PM4R` (method 100004743514097, mapping 100004744470756): PASS, no wrong sentence.
+- Tester suggestions not applied: ready-made METHOD NOT THERE command; export command inside the prerequisite; pm_after.out name; mention the 3 header-only files; column-count command.
