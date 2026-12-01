@@ -1,0 +1,1 @@
+Own test 2026-12-01: GAPFILL_AB_PF2_OT1, ProcessId 100004744482193: the connection dropped after the ProcessId line; not imported again; the log was fetched with FSCR's get_setup_task_csv_import_result.py: 2 rows processed, 0 failed. REST codes 11 -> 12, type unchanged: READBACK PASS; export compare PASS.

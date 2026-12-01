@@ -1,0 +1,4 @@
+Read-only export (FSCR export_setup_task_csv.py --data), 2026-12-01: ZIP written.
+Files: ASM_SETUP_CSV_METADATA.xml, ORA_GMS_GRANTS_REFERENCE.csv (4 columns), ORA_GMS_GRANTS_REFERENCE_TRANSLATION.csv (5 columns), 0 rows each before the test.
+Try 1 without a start date was refused; nothing created. No REST resource found (grantsReferences, grantsReferenceTypes 404).
+No user names, tokens, server addresses or environment names in this file.

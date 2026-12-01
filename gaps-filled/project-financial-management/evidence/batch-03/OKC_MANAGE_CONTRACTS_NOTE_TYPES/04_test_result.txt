@@ -1,0 +1,4 @@
+Own test 2026-12-01: GAPFILL_AB_PF3_NT1, ProcessId 100004744483639.
+Import: Completed successfully; 2 rows processed, 0 failed; IMPORT: PASS.
+REST read-back: codes 65 -> 66, added 1, removed 0, changed 0; type row unchanged: READBACK PASS.
+Export compare: the new code added (plus the type and seeded codes that a first import makes visible); removed 0, changed 0: RESULT PASS.

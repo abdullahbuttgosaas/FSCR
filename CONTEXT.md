@@ -106,7 +106,7 @@ Open: owners for HCM, Logistics and PLM; how to split the big modules (PFM, GL, 
 
 ## 8. Index rule
 
-`gaps-filled\gap_index.csv` is **built, never hand-edited**. Run `python rebuild_index.py` in `gaps-filled\`: it reads every `STATUS.md`, updates `gap_index.csv` and writes `gap_progress.tsv` (standard library only; keeps CRLF). Expected now (2026-11-28): **935 rows, 177 tested, 19 written, 58 screen-only** (failed cards count as open in the index; Procurement 19 / 3 / 3, 1 open; Sourcing 21 / 0 / 3, 2 failed shown as open). Screen-only tasks are listed in each module's `screen-only.csv` and on their own cards.
+`gaps-filled\gap_index.csv` is **built, never hand-edited**. Run `python rebuild_index.py` in `gaps-filled\`: it reads every `STATUS.md`, updates `gap_index.csv` and writes `gap_progress.tsv` (standard library only; keeps CRLF). Expected now (2026-12-01): **935 rows, 248 tested, 22 written, 62 screen-only, 14 failed** (PFM 20 tested) (failed cards count as open in the index; Procurement 19 / 3 / 3, 1 open; Sourcing 21 / 0 / 3, 2 failed shown as open). Screen-only tasks are listed in each module's `screen-only.csv` and on their own cards.
 
 ## 9. What is done
 
@@ -216,6 +216,8 @@ Open: owners for HCM, Logistics and PLM; how to split the big modules (PFM, GL, 
 **Batch 4 (2026-11-24):** 12 Common Features gaps, all **tested** after the fix. Records: `GAPFILL_AB_P1_..`, `P2_..`, `P3_..` (see each Part result), plus `GAPFILL_AB_B4FIX_CUST1/CUST2F` (test customers with THIRD_PARTY tax profiles, no account site or transactions), exemptions `GAPFILL_AB_B4FIX_EXM1/EXM2F` (on test tax `GAPFILL_AB_P1_TX1`, not live), legal authority `GAPFILL_AB_B4FIX_LA5R`. New helper `manage-transaction-fiscal-classifications\scripts\fiscal_code_rows.py` (writes the 4 code/denorm rows). Work folders `E:\GoSaaS\gw\b4p1..b4p3`, `b4fix` (outside repo). `PEOPLE_PROMPT.md` rewritten: one paste runs all batches of a module without stopping (Opus, sign-in renewal, prerequisites, re-test rule).
 
 **Security re-check (2026-11-24, read only):** `boss_scope` set in the pack's git-ignored `fusionEnv.properties`; BOSS sign-in works. 6 of 6 Security tasks read OK; no load done; Execution stays blank. Blocked by: no `rmc_scope` (tasks 3, 4), no Risk Administrator role (tasks 2, 5, 6), and safety approval (tasks 1, 2, 5, 6). Report: `fscr-main\fscr-module-test-pack\evidence\Security\SECURITY_RERUN_RESULT.md`.
+
+**Project Financial Management (2026-12-01, AB, handover first part for owner Ahsan Ahmed):** folder `gaps-filled\project-financial-management` (199 gaps: 171 route only, 28 neither). Sitting 1 (batches 01-02, prefix `GAPFILL_AB_PF1_`/`PF2_`): 10 tested (3 OKC set-enabled contract reasons, project priority values, rate change reasons, award purpose codes, institution contact official types, grants certifications, keywords, reference types). Sitting 2 (batches 03-04, prefix `GAPFILL_AB_PF3_`/`PF4_`): 10 tested (contract contact roles, note types, party roles, relationship types, contract risks; award types, burden cost base types, revenue categories, service types, expenditure categories), all own tests first try, all fresh F PASS, no R re-test. Total **20 tested, 0 written, 0 failed, 0 screen-only, 179 open**. Next 10 suggested in `MODULE_RESULT.md`. Work folders `E:\GoSaaS\gw\pfm1`, `pfm2` (outside git).
 
 ### Runs (dates = file dates in each run folder)
 
@@ -376,6 +378,9 @@ Open: owners for HCM, Logistics and PLM; how to split the big modules (PFM, GL, 
 - **Never use `--output /dev/null` in Git Bash helpers on Windows:** it wrote `E:\dev\null`. Use a scratch file instead.
 - **Colleague sync (2026-12-01):** colleague folders are copied in as they are; their files are never edited. `dashboard\update.py` cross-checks only AB's own folders (common-features, procurement, general-ledger); for colleague modules the cards are the truth.
 
+- **Project Financial Management lookups (2026-12-01):** check the export file names first: OKC contract reasons are set-enabled (`FND_APP_SET_ENABLED_LOOKUP`, SetCode COMMON), but contract contact roles, note types (`ZMM_NOTE_TYPE`, shared by many apps), party roles and relationship types are standard. The export of a lookup task is empty until a first code is imported, then it lists the type and all codes. Lookup skills can be generated from one tested template (8 passed unchanged in sitting 2).
+- **PFM small tables** (grants certifications/keywords/references, contract risks, expenditure categories): send a start date (`YYYY/MM/DD`), else JBO-27014; most have no REST resource, so the export compare is the proof.
+
 ## 12. Pending
 
 - Drive upload of `gaps-filled\_drive_ready\gaps-filled`.
@@ -401,6 +406,7 @@ Open: owners for HCM, Logistics and PLM; how to split the big modules (PFM, GL, 
 - **Receivables (AM):** tracker and MODULE_RESULT say 10 tested; cards say 11 (AB's alternate name mapping card shows open in AM's tracker). Tell AM. `BATCH_01_RESULT.md` line 26 may hold a user name: ask AM to remove it. Prefix `FSCRT_AM_GF_` has an extra underscore before GF.
 - Delete `E:\dev\` by hand (stray `null` file, about 300 KB of REST describe JSON).
 - Ask the admin why `uploadFileToUcm` is refused for the test user (optional; `importBulkData` works).
+- **Project Financial Management (AB first part, owner Ahsan Ahmed):** 20 tested, 179 open. AB to upload `gaps-filled\project-financial-management` to Drive (FSCR > gaps-filled, Replace); next sitting = paste the gap-fill prompt again (next 10 in `MODULE_RESULT.md`), or hand over to Ahsan. Testers' common wording suggestions (variable block per step, mkdir RUN, code-count inside Step 2) are not applied: one wording pass + re-test later.
 - Commit is done; **AB to run `git push`**.
 
 ## 13. Session commands (Claude: follow exactly when Abdullah types these words)

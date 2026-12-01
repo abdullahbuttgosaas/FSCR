@@ -1,0 +1,4 @@
+Read-only export (FSCR export_setup_task_csv.py --data), 2026-12-01: ZIP written.
+Files: ASM_SETUP_CSV_METADATA.xml, ORA_GMS_GRANTS_KEYWORD.csv (4 columns), ORA_GMS_GRANTS_KEYWORD_TRANSLATION.csv (5 columns), 0 rows each before the test.
+REST grantsKeywords works for read-back; q=KeywordName='<NAME>' proven both ways (found 1 for a known name, 0 for an unknown one).
+No user names, tokens, server addresses or environment names in this file.

@@ -1,0 +1,5 @@
+Own test 2026-12-01: GAPFILL_AB_PF1_CR2 (100004744482178, own test, try 2).
+Own try 1 GAPFILL_AB_PF1_CR1: the network dropped (WinError 10060) before Oracle gave a ProcessId. Nothing was created: REST codes and a new export checked at 18:35, 18:39 and 18:43 (10 minutes) still showed only the seeded code. Try 2 with the new code CR2 imported fine.
+Import: Completed successfully; 2 rows processed, 0 failed; IMPORT: PASS.
+REST read-back: codes 1 -> 2, added 1, removed 0, changed 0; type row unchanged: READBACK PASS.
+Export compare: only the new code (plus the type and seeded codes that a first import makes visible) added; removed 0, changed 0: RESULT PASS.

@@ -1,0 +1,4 @@
+Read-only export (FSCR export_setup_task_csv.py --data), 2026-12-01: ZIP written.
+Files: ASM_SETUP_CSV_METADATA.xml, ORA_GMS_GRANTS_CERTIFICATION.csv (4 columns), ORA_GMS_GRANTS_CERTIFICATION_TRANSLATION.csv (5 columns), 0 rows each before the test.
+Try 1 without a start date was refused (JBO-27014 StartDateActive required); nothing created. No REST resource found (grantsCertifications 404; awards children are per award).
+No user names, tokens, server addresses or environment names in this file.

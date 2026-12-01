@@ -1,0 +1,1 @@
+Own test 2026-12-01: Try 1 GAPFILL_AB_PF2_CE1, ProcessId 100004743526925: refused, JBO-27014 Attribute StartDateActive in CertificationEO is required; a new export showed 0 rows (nothing created). Try 2 GAPFILL_AB_PF2_CE2 with StartDateActive 2026/01/01, ProcessId 100004744484294: 1 row processed, 0 failed; compare 0 -> 1 record + 1 US translation: RESULT PASS.

@@ -1,0 +1,2 @@
+Fresh F (v1.0.0): GAPFILL_AB_PF1_PR2F, ProcessId 100004743526891, READBACK PASS (4 -> 5), compare PASS: PASS. Wrong sentence reported: Step 1 'both CSV files hold the header only' is out of date once a code was imported (fixed in v1.0.1: both cases described).
+Re-test R (v1.0.1): GAPFILL_AB_PF1_PR3R, ProcessId 100004744484193, READBACK PASS (5 -> 6), compare PASS after one export re-run: PASS, no wrong sentence.

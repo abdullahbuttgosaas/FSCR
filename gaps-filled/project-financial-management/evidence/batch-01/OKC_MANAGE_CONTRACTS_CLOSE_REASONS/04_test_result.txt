@@ -1,0 +1,4 @@
+Own test 2026-12-01: GAPFILL_AB_PF1_CL1 (100004744483146, own test).
+Import: Completed successfully; 2 rows processed, 0 failed; IMPORT: PASS.
+REST read-back: codes 2 -> 3, added 1, removed 0, changed 0; type row unchanged: READBACK PASS.
+Export compare: only the new code (plus the type and seeded codes that a first import makes visible) added; removed 0, changed 0: RESULT PASS.

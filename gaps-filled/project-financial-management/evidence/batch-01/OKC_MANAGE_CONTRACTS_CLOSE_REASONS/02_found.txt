@@ -1,0 +1,4 @@
+Read-only export (FSCR export_setup_task_csv.py --data), 2026-12-01: ZIP written.
+Files: ASM_SETUP_CSV_METADATA.xml, FND_APP_SET_ENABLED_LOOKUP.csv, ORA_FND_APP_SET_ENABLED_LOOKUP_CODE.csv; 0 rows each before the first import. Export scope: one lookup type, OKC_CLOSE_REASON.
+REST: setEnabledLookups/OKC_CLOSE_REASON GET HTTP 200 (CustomizationLevel E); child lookupCodes GET HTTP 200 (codes before: 2).
+No user names, tokens, server addresses or environment names in this file.
