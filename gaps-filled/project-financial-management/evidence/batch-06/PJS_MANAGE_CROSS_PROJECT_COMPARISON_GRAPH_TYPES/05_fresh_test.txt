@@ -1,0 +1,3 @@
+Fresh F GAPFILL_AB_PF6_GT2F, REST: PASS; RESTORE PASS (NONBILLABLE_COST); export codes 10 == first REST read
+Fresh R GAPFILL_AB_PF6_GT3R, REST: PASS on v1.0.1; RESTORE PASS (EFFORT); export codes 10 == first REST read; no wrong sentence
+Own read-back after the fresh tests (REST): all 10 codes equal the first read; nothing left changed.

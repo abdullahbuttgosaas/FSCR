@@ -1,0 +1,4 @@
+Read-only export (FSCR export_setup_task_csv.py --data), 2026-12-01: ZIP written.
+Files: ASM_SETUP_CSV_METADATA.xml + 5 CSV: PJF_PROJECT_CLASS_CATEGORY (2 rows), _TRANSLATION (2), PJF_PROJECT_CLASS_CODE (4), _TRANSLATION (4), PJF_CLASS_CODE_ST (8).
+REST: classCategories, projectClassCategories, projectClassificationCategories: HTTP 404 (no REST resource found).
+No user names, tokens, server addresses or environment names in this file.

@@ -1,0 +1,6 @@
+Own test 2026-12-01: TIMECARDS description + marker GAPFILL_AB_PF6_GT1, restored.
+CSV try 1 (ProcessId 100004744486066): FND-7103 'value AUTH for attribute REST Access Secured is invalid' on the unchanged type row (JBO-27024, 0 rows processed); REST check: nothing changed.
+CSV try 2 (ProcessId 100004743527509): RestAccessSecured empty -> ORA-01407 cannot update to NULL, 0 rows; nothing changed.
+Try 3, REST: PATCH TIMECARDS Description + ' GAPFILL_AB_PF6_GT1' HTTP 200 at 19:59; GET shows it; PATCH old Description HTTP 200 at 20:00.
+restore_check.py: changed by the test ['TIMECARDS'] only; restored == before for all 10 codes (7 fields); type row unchanged: RESTORE PASS.
+Export after: 10 codes, TIMECARDS description equals the first read.

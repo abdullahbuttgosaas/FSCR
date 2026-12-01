@@ -1,0 +1,4 @@
+Read-only export (FSCR export_setup_task_csv.py --data), 2026-12-01: ZIP written.
+Files: ASM_SETUP_CSV_METADATA.xml, FND_APP_STANDARD_LOOKUP.csv, ORA_FND_APP_STANDARD_LOOKUP_CODE.csv; 0 rows each; scope = lookup type PJS_PERF_KEY_AREAS.
+REST: standardLookups/PJS_PERF_KEY_AREAS GET HTTP 200 (CustomizationLevel U); lookupCodes 5 seeded codes KPA_1..KPA_5.
+No user names, tokens, server addresses or environment names in this file.

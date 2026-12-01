@@ -7,15 +7,66 @@ Owner: Ahsan Ahmed. First part filled by AB (Abdullah Butt) on 2026-12-01 as a h
 | Status | Count |
 |---|---|
 | Missing tasks (gap_index.csv) | 199 (171 route only, 28 neither) |
-| tested | 20 (sitting 1: 10, sitting 2: 10) |
+| tested | 30 (sitting 1: 10, sitting 2: 10, sitting 3: 10) |
 | written (unsafe to test) | 0 |
 | failed | 0 |
 | screen-only | 0 |
-| open (not started) | 179 |
+| open (not started) | 169 |
 
-`MODULE_TRACKER.csv` matches these counts (199 rows: 20 tested, 179 open). It is built from the cards by `scripts\build_module_tracker.py` (`python -I scripts\build_module_tracker.py`); never edit it by hand.
+`MODULE_TRACKER.csv` matches these counts (199 rows: 30 tested, 169 open). It is built from the cards by `scripts\build_module_tracker.py` (`python -I scripts\build_module_tracker.py`); never edit it by hand.
 
-Time over both sittings: working 79 + 64 = 143 min, waiting 56 + 40 = 96 min (task minutes from the cards).
+Time over three sittings: working 79 + 64 + 87 = 230 min, waiting 56 + 40 + 45 = 141 min (task minutes from the cards).
+
+---
+
+## Sitting 3 (AB, 2026-12-01, batches 05 and 06)
+
+**10 tested, 0 written, 0 failed, 0 screen-only.** All 10 own tests passed (9 on the first try; graph types on try 3 after two refused CSV tries, by REST). All 10 fresh F tests passed; one wrong sentence (graph types, Step 3) was fixed and its R re-test passed. No retest is pending.
+
+| Batch | Task | Skill folder | Own test record | Write / test / wait min |
+|---|---|---|---|---|
+| 05 | Manage KPI Categories | `manage-kpi-categories` | GAPFILL_AB_PF5_KC1 | 2 / 4 / 4 |
+| 05 | Manage Status Indicators | `manage-status-indicators` | GAPFILL_AB_PF5_SI1 | 2 / 4 / 4 |
+| 05 | Manage Trend Indicators | `manage-trend-indicators` | GAPFILL_AB_PF5_TI1 | 2 / 4 / 4 |
+| 05 | Manage Deliverable Types | `manage-deliverable-types` | GAPFILL_AB_PF5_DT1 | 4 / 4 / 4 |
+| 05 | Manage Issue Types | `manage-issue-types` | GAPFILL_AB_PF5_IT1 | 4 / 4 / 4 |
+| 06 | Manage Burden Cost Codes | `manage-burden-cost-codes` | GAPFILL_AB_PF6_BC1 | 3 / 4 / 4 |
+| 06 | Manage Project Class Categories | `manage-project-class-categories` | GAPFILL_AB_PF6_CC1 | 4 / 4 / 4 |
+| 06 | Manage Enterprise Project Codes | `manage-enterprise-project-codes` | GAPFILL_AB_PF6_EP1 (slot TEXT_ATTR02) | 5 / 5 / 5 |
+| 06 | Manage Enterprise Task Codes | `manage-enterprise-task-codes` | GAPFILL_AB_PF6_ET1 (slot TEXT_ATTR03) | 4 / 4 / 4 |
+| 06 | Manage Cross Project Comparison Graph Types | `manage-cross-project-comparison-graph-types` | TIMECARDS description, changed and restored | 10 / 10 / 8 |
+| | **Total** | | | **40 / 47 / 45** (working 87 min, waiting 45 min) |
+
+Wall clock: 19:40 to about 20:25 (tasks ran in parallel; sign-in at 19:43 and 20:05 not counted). Reports: `BATCH_05_RESULT.md`, `BATCH_06_RESULT.md`. Evidence: `evidence\batch-05\`, `evidence\batch-06\` (txt, scanned: no user names, tokens, server addresses or environment names).
+
+### Test records created (all new; nothing existing was left changed)
+
+- Lookup codes (level U types, enabled Y): PJS_PERF_KEY_AREAS `GAPFILL_AB_PF5_KC1`, `KC2F`; PJS_PERF_INDICATORS `SI1`, `SI2F`; PJS_PERF_TREND_INDICATORS `TI1`, `TI2F`.
+- Deliverable types (class DOCUMENT, start 2026/01/01, US translation): `GAPFILL_AB_PF5_DT1`, `DT2F`. Issue types: `IT1`, `IT2F`.
+- Burden cost codes (ReportDirectFlag N): `GAPFILL_AB_PF6_BC1`, `BC2F`.
+- Project class categories (every flag N, no project type, no codes): `GAPFILL_AB_PF6_CC1`, `CC2F`.
+- Enterprise codes (TEXT, disabled, global): project codes `GAPFILL_AB_PF6_EP1` (TEXT_ATTR02), `EP2F` (TEXT_ATTR04); task codes `ET1` (TEXT_ATTR03), `ET2F` (TEXT_ATTR05). These 4 slots stay used.
+- Test-and-restore (no record left): Description of seeded graph-type codes TIMECARDS (own), NONBILLABLE_COST (F), EFFORT (R), each restored in the same run and proven equal to the first read.
+- Every ProcessId is on the task's `STATUS.md` card, `CHANGELOG.md` and the batch report.
+
+### Failed tasks
+
+None.
+
+### Lessons learned (added in sitting 3)
+
+1. **Lookup level decides the route.** Level E or U: add a new code (template works for U too). Level **S** (system): the CSV refuses even an unchanged type row (FND-7103 on `RestAccessSecured=AUTH`, ORA-01407 when empty), so a code cannot be changed by CSV. REST `standardLookups/<TYPE>/child/lookupCodes/<CODE>` PATCH works for the Description: test-and-restore with both bodies written first (`manage-cross-project-comparison-graph-types\scripts\restore_check.py`).
+2. **`EnterpriseId`** (deliverable and issue types) can be left empty: Oracle sets it. Never copy it from an export.
+3. **Enterprise project and task codes** are one package with one list of fixed slots (`TEXT_ATTRnn`, `TASK_CODEnn_ID` on `PJF_PROJ_ELEMENTS_B`); `ObjectType` PJF_STRUCTURES = project code, PJF_TASKS = task code. A test uses a slot for good: keep it disabled, run the two tasks one after the other, and pick the lowest free slot from a new export.
+4. **Packages with several business objects** (class categories) can end the log with a "0 rows" line: `read_import_log.py` then prints a false FAIL; trust `Total Objects Failed: 0` and the export compare.
+5. **9 of 10 skills were generated from the two tested templates** (lookup and table) in about 4 minutes, and all passed their fresh tests unchanged.
+6. Fresh testers' common suggestions (not applied): say that before-counts grow with each run; a one-line "NAME not in the export" check; the row-count command lists CSV files only; `echo rc` after each FSCR command; a retry line for REST reads. One wording pass over all PFM skills + re-test later.
+
+### What is left (next sittings)
+
+169 open tasks. Ease 1 still open (12): Contract Types, Event Types (needs a revenue category: `manage-revenue-categories`), Expenditure Types (needs an expenditure category and a unit of measure), Financial Plan Types, Key Performance Indicators (may need a KPI category: `manage-kpi-categories`), and 7 attachment-category tasks (Grants Management, Project Billing, Project Control, Project Costing, Project Foundation, Project Management, Project Resource Management: follow `common-features\manage-attachment-categories` style; check each export scope first). Then 58 ease-2 tasks (flexfields, value sets, options, profile values) and 99 ease-3 tasks.
+
+Suggested next 10: the 7 attachment-category tasks (one shared pattern), Contract Types, Financial Plan Types, Key Performance Indicators.
 
 ---
 

@@ -1,0 +1,3 @@
+Own test 2026-12-01: GAPFILL_AB_PF6_ET1 (slot TEXT_ATTR03, disabled), ProcessId 100004743527546.
+Import: business object Project Task Code, Completed successfully; 1 row processed, 0 failed; IMPORT: PASS.
+Export compare (new before-export taken after the project-code test): code files 4 -> 5, added only TEXT_ATTR03, LOV files unchanged, removed 0, changed 0: RESULT PASS.

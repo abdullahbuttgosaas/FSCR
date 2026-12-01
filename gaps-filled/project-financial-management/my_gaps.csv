@@ -26,7 +26,7 @@ PJB_MANAGE_BILLING_CYCLES,Manage Billing Cycles,route only,3,,open,"guess by nam
 PJF_INTERCOMPANY_INDICATOR_BILLING_RESOURCE_BREAKDOWN_STRUCT,Manage Billing Resource Breakdown Structures: Intercompany Indicator,route only,2,,open,"guess by name: shared option or profile value: own test BU, USER level or test-and-restore; check before calling unsafe"
 PJF_MANAGE_BURDEN_COST_BASE_TYPES,Manage Burden Cost Base Types,route only,1,"none (seeded lookup type PJF_COST_BASE_TYPE, CustomizationLevel E)",done,card manage-burden-cost-base-types/STATUS.md status tested
 PJF_MANAGE_BURDEN_COST_BASES,Manage Burden Cost Bases,route only,3,,open,"guess by name: may need prerequisites (project types, BUs, resources, schedules); next sittings"
-PJF_MANAGE_BURDEN_COST_CODES,Manage Burden Cost Codes,route only,1,,open,guess by name: lookup-style or small stand-alone setup; next sittings
+PJF_MANAGE_BURDEN_COST_CODES,Manage Burden Cost Codes,route only,1,"none (stand-alone record, ReportDirectFlag N)",done,card manage-burden-cost-codes/STATUS.md status tested
 PJF_MANAGE_BURDEN_SCHEDULES,Manage Burden Schedules,route only,3,,open,"guess by name: may need prerequisites (project types, BUs, resources, schedules); next sittings"
 PJF_MANAGE_BURDEN_STRUCTURES,Manage Burden Structures,route only,3,,open,"guess by name: may need prerequisites (project types, BUs, resources, schedules); next sittings"
 PJC_MANAGE_CAPITALIZED_INTEREST_RATE_SCHEDULES,Manage Capitalized Interest Rate Schedules,route only,3,,open,"guess by name: may need prerequisites (project types, BUs, resources, schedules); next sittings"
@@ -46,12 +46,12 @@ OKC_MANAGE_CONTRACTS_PARTY_ROLE_AND_CONTACT_SOURCES,Manage Contract Role Sources
 OKC_MANAGE_CONTRACT_TYPES,Manage Contract Types,route only,1,,open,guess by name: lookup-style or small stand-alone setup; next sittings
 PJB_MANAGE_CONTRACT_TYPE_FOR_INTERCOMPANY_BILLING,Manage Contract Types: Intercompany Billing Indicator,route only,2,,open,"guess by name: shared option or profile value: own test BU, USER level or test-and-restore; check before calling unsafe"
 PJB_MANAGE_CONTRACT_TYPE_FOR_INTERPROJECT_BILLING,Manage Contract Types: Interproject Billing Indicator,route only,2,,open,"guess by name: shared option or profile value: own test BU, USER level or test-and-restore; check before calling unsafe"
-PJS_MANAGE_CROSS_PROJECT_COMPARISON_GRAPH_TYPES,Manage Cross Project Comparison Graph Types,route only,1,,open,guess by name: lookup-style or small stand-alone setup; next sittings
-PJE_MANAGE_DELIVERABLE_TYPES,Manage Deliverable Types,route only,1,,open,guess by name: lookup-style or small stand-alone setup; next sittings
+PJS_MANAGE_CROSS_PROJECT_COMPARISON_GRAPH_TYPES,Manage Cross Project Comparison Graph Types,route only,1,"none (seeded system lookup type PJS_CROSS_PROJECT_CONTENT, CustomizationLevel S: no new codes)",done,card manage-cross-project-comparison-graph-types/STATUS.md status tested
+PJE_MANAGE_DELIVERABLE_TYPES,Manage Deliverable Types,route only,1,none (stand-alone record),done,card manage-deliverable-types/STATUS.md status tested
 PJR_MANAGE_EMPLOYEES_AND_CONTINGENT_WORKERS_FOR_PROJECT_RESOURCE_MANAGEMENT,Manage Employees and Contingent Workers for Project Resource Management,neither,3,,open,not probed yet: check for an FSM CSV (read-only export) and a REST resource before calling it screen-only
-PJT_MANAGE_ENTERPRISE_PROJECT_CODES,Manage Enterprise Project Codes,route only,1,,open,guess by name: lookup-style or small stand-alone setup; next sittings
+PJT_MANAGE_ENTERPRISE_PROJECT_CODES,Manage Enterprise Project Codes,route only,1,none (a free TEXT slot; shares one package and one slot list with PJT_MANAGE_ENTERPRISE_TASK_CODES),done,card manage-enterprise-project-codes/STATUS.md status tested
 ORA_PJF_MANAGE_ENTERPRISE_PROJECT_STRUCTURE,Manage Enterprise Project Structure: to Be Deprecated,route only,3,,open,"guess by name: may need prerequisites (project types, BUs, resources, schedules); next sittings"
-PJT_MANAGE_ENTERPRISE_TASK_CODES,Manage Enterprise Task Codes,route only,1,,open,guess by name: lookup-style or small stand-alone setup; next sittings
+PJT_MANAGE_ENTERPRISE_TASK_CODES,Manage Enterprise Task Codes,route only,1,none (a free TEXT slot; shares one package and one slot list with PJT_MANAGE_ENTERPRISE_PROJECT_CODES),done,card manage-enterprise-task-codes/STATUS.md status tested
 PJF_MANAGE_EVENT_TYPES,Manage Event Types,route only,1,,open,guess by name: lookup-style or small stand-alone setup; next sittings
 PJF_MANAGE_EXPENDITURE_CATEGORIES,Manage Expenditure Categories,route only,1,none (stand-alone record),done,card manage-expenditure-categories/STATUS.md status tested
 PJF_MANAGE_EXPENDITURE_TYPES,Manage Expenditure Types,route only,1,,open,guess by name: lookup-style or small stand-alone setup; next sittings
@@ -73,9 +73,9 @@ PJB_MANAGE_INVOICE_FORMATS_FOR_INTERPROJECT_BILLING,Manage Invoice Formats: Inte
 PJB_MANAGE_INVOICE_METHODS,Manage Invoice Methods,route only,3,,open,"guess by name: may need prerequisites (project types, BUs, resources, schedules); next sittings"
 PJB_MANAGE_INTERCOMPANY_BILLING_INDICATOR_ON_INVOICE_METHODS,Manage Invoice Methods: Intercompany Billing Indicator,route only,2,,open,"guess by name: shared option or profile value: own test BU, USER level or test-and-restore; check before calling unsafe"
 PJB_MANAGE_EXTENSIBLE_MARKUP_LANGUAGE_PUBLISHER_PRINT_FORMATS,Manage Invoice Templates,neither,3,,open,not probed yet: check for an FSM CSV (read-only export) and a REST resource before calling it screen-only
-PJE_MANAGE_ISSUE_TYPES,Manage Issue Types,route only,1,,open,guess by name: lookup-style or small stand-alone setup; next sittings
+PJE_MANAGE_ISSUE_TYPES,Manage Issue Types,route only,1,none (stand-alone record),done,card manage-issue-types/STATUS.md status tested
 PJF_MANAGE_JOB_MAPPINGS,Manage Job Mappings,route only,3,,open,"guess by name: may need prerequisites (project types, BUs, resources, schedules); next sittings"
-PJS_MANAGE_KPI_CATEGORIES,Manage KPI Categories,route only,1,,open,guess by name: lookup-style or small stand-alone setup; next sittings
+PJS_MANAGE_KPI_CATEGORIES,Manage KPI Categories,route only,1,"none (seeded lookup type PJS_PERF_KEY_AREAS, CustomizationLevel U)",done,card manage-kpi-categories/STATUS.md status tested
 PJS_MANAGE_KEY_PERFORMANCE_INDICATORS,Manage Key Performance Indicators,route only,1,,open,guess by name: lookup-style or small stand-alone setup; next sittings
 ORA_GMS_MANAGE_KEYWORDS,Manage Keywords,route only,1,none (stand-alone record),done,card manage-grants-keywords/STATUS.md status tested
 PJF_MANAGE_LABOR_COSTING_MULTIPLIERS,Manage Labor Costing Multipliers,route only,3,,open,"guess by name: may need prerequisites (project types, BUs, resources, schedules); next sittings"
@@ -94,7 +94,7 @@ ORA_PJB_MANAGE_ATTACHMENT_CATEGORIES,Manage Project Billing Attachment Categorie
 PJB_MANAGE_PROJECT_BILLING_DESCRIPTIVE_FLEXFIELDS,Manage Project Billing Descriptive Flexfields,route only,2,,open,"guess by name: same pattern as Common Features DFF / value set / attachment tasks (disabled context, own value set)"
 ORA_PJB_MANAGE_MESSAGES,Manage Project Billing Messages,neither,3,,open,"guess (not probed): messages tasks are blocked in other modules (upload job name not published, uploadFileToUcm refused)"
 ORA_PJB_MANAGE_VALUE_SETS,Manage Project Billing Value Sets,route only,2,,open,"guess by name: same pattern as Common Features DFF / value set / attachment tasks (disabled context, own value set)"
-PJF_MANAGE_CLASS_CATEGORIES,Manage Project Class Categories,route only,1,,open,guess by name: lookup-style or small stand-alone setup; next sittings
+PJF_MANAGE_CLASS_CATEGORIES,Manage Project Class Categories,route only,1,"none (stand-alone record, every flag N, no project type)",done,card manage-project-class-categories/STATUS.md status tested
 ORA_PJO_MANAGE_ATTACHMENT_CATEGORIES,Manage Project Control Attachment Categories,route only,1,,open,guess by name: lookup-style or small stand-alone setup; next sittings
 PJO_MANAGE_PROJECT_CONTROL_DESCRIPTIVE_FLEXFIELDS,Manage Project Control Descriptive Flexfields,route only,2,,open,"guess by name: same pattern as Common Features DFF / value set / attachment tasks (disabled context, own value set)"
 ORA_PJO_MANAGE_MESSAGES,Manage Project Control Messages,neither,3,,open,"guess (not probed): messages tasks are blocked in other modules (upload job name not published, uploadFileToUcm refused)"
@@ -172,14 +172,14 @@ ORA_GMS_MANAGE_SPONSORS,Manage Sponsors,route only,3,,open,"guess by name: may n
 PJO_MANAGE_SPREAD_CURVES,Manage Spread Curves,route only,3,,open,"guess by name: may need prerequisites (project types, BUs, resources, schedules); next sittings"
 PJT_MANAGE_SPRINTS,Manage Sprints,route only,3,,open,"guess by name: may need prerequisites (project types, BUs, resources, schedules); next sittings"
 PJC_MANAGE_STANDARD_UNIT_COSTS,Manage Standard Unit Costs,route only,3,,open,"guess by name: may need prerequisites (project types, BUs, resources, schedules); next sittings"
-PJS_MANAGE_STATUS_INDICATORS,Manage Status Indicators,route only,1,,open,guess by name: lookup-style or small stand-alone setup; next sittings
+PJS_MANAGE_STATUS_INDICATORS,Manage Status Indicators,route only,1,"none (seeded lookup type PJS_PERF_INDICATORS, CustomizationLevel U)",done,card manage-status-indicators/STATUS.md status tested
 PJR_MANAGE_TARGET_UTILIZATION_PERCENTAGES,Manage Target Utilization Percentages,route only,3,,open,"guess by name: may need prerequisites (project types, BUs, resources, schedules); next sittings"
 PJT_MANAGE_TASK_CONFIGURATIONS,Manage Task Configurations for Project Execution Management,neither,3,,open,not probed yet: check for an FSM CSV (read-only export) and a REST resource before calling it screen-only
 PJF_MANAGE_TASK_CONFIGURATIONS,Manage Task Configurations for Project Financial Management,neither,3,,open,not probed yet: check for an FSM CSV (read-only export) and a REST resource before calling it screen-only
 ORA_GMS_MANAGE_TERMS_AND_CONDITIONS,Manage Terms and Conditions,route only,3,,open,"guess by name: may need prerequisites (project types, BUs, resources, schedules); next sittings"
 PJF_MANAGE_TRANSFER_PRICE_RULES,Manage Transfer Price Rules,route only,3,,open,"guess by name: may need prerequisites (project types, BUs, resources, schedules); next sittings"
 PJF_MANAGE_TRANSFER_PRICE_SCHEDULES,Manage Transfer Price Schedules,route only,3,,open,"guess by name: may need prerequisites (project types, BUs, resources, schedules); next sittings"
-PJS_MANAGE_TREND_INDICATORS,Manage Trend Indicators,route only,1,,open,guess by name: lookup-style or small stand-alone setup; next sittings
+PJS_MANAGE_TREND_INDICATORS,Manage Trend Indicators,route only,1,"none (seeded lookup type PJS_PERF_TREND_INDICATORS, CustomizationLevel U)",done,card manage-trend-indicators/STATUS.md status tested
 PJF_MANAGE_BILLING_INDICATOR_ON_WORK_TYPES,Manage Work Types: Billing Indicator,route only,2,,open,"guess by name: shared option or profile value: own test BU, USER level or test-and-restore; check before calling unsafe"
 PJF_TASK_MANAGERS_MUST_BE_PROJECT_MEMBERS_PROFILE_OPTION,Require Task Managers to be Project Team Members,route only,2,,open,"guess by name: shared option or profile value: own test BU, USER level or test-and-restore; check before calling unsafe"
 PJC_PROJECT_ALLOCATION_METHOD_BASIS_AMOUNT_ZERO_PROFILE_OPT,Specify Allocation Method for Zero-Basis Amounts,route only,2,,open,"guess by name: shared option or profile value: own test BU, USER level or test-and-restore; check before calling unsafe"

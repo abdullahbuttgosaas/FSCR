@@ -1,0 +1,4 @@
+Read-only export (FSCR export_setup_task_csv.py --data), 2026-12-01: ZIP written.
+Files: ASM_SETUP_CSV_METADATA.xml, PJE_PROJECT_ISSUE_TYPE.csv (5 columns), PJE_PROJECT_ISSUE_TYPE_TRANSLATION.csv (5 columns); 4 rows each.
+REST: issueTypes, projectIssueTypes: HTTP 404 (no REST resource found).
+No user names, tokens, server addresses or environment names in this file.

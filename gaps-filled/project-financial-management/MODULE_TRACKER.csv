@@ -26,7 +26,7 @@ PJB_MANAGE_BILLING_CYCLES,Manage Billing Cycles,route only,open,N,N,"guess by na
 PJF_INTERCOMPANY_INDICATOR_BILLING_RESOURCE_BREAKDOWN_STRUCT,Manage Billing Resource Breakdown Structures: Intercompany Indicator,route only,open,N,N,"guess by name: shared option or profile value: own test BU, USER level or test-and-restore; check before calling unsafe",,0,
 PJF_MANAGE_BURDEN_COST_BASE_TYPES,Manage Burden Cost Base Types,route only,tested,Y,Y,,"GAPFILL_AB_PF4_BT1 (100004744482406, own test); GAPFILL_AB_PF4_BT2F (100004744483874, fresh F (v1.0.0))",6,2026-12-01
 PJF_MANAGE_BURDEN_COST_BASES,Manage Burden Cost Bases,route only,open,N,N,"guess by name: may need prerequisites (project types, BUs, resources, schedules); next sittings",,0,
-PJF_MANAGE_BURDEN_COST_CODES,Manage Burden Cost Codes,route only,open,N,N,guess by name: lookup-style or small stand-alone setup; next sittings,,0,
+PJF_MANAGE_BURDEN_COST_CODES,Manage Burden Cost Codes,route only,tested,Y,Y,,"GAPFILL_AB_PF6_BC1 (100004744485833, own test); GAPFILL_AB_PF6_BC2F (100004744487374, fresh F (v1.0.0))",7,2026-12-01
 PJF_MANAGE_BURDEN_SCHEDULES,Manage Burden Schedules,route only,open,N,N,"guess by name: may need prerequisites (project types, BUs, resources, schedules); next sittings",,0,
 PJF_MANAGE_BURDEN_STRUCTURES,Manage Burden Structures,route only,open,N,N,"guess by name: may need prerequisites (project types, BUs, resources, schedules); next sittings",,0,
 PJC_MANAGE_CAPITALIZED_INTEREST_RATE_SCHEDULES,Manage Capitalized Interest Rate Schedules,route only,open,N,N,"guess by name: may need prerequisites (project types, BUs, resources, schedules); next sittings",,0,
@@ -46,12 +46,12 @@ OKC_MANAGE_CONTRACTS_PARTY_ROLE_AND_CONTACT_SOURCES,Manage Contract Role Sources
 OKC_MANAGE_CONTRACT_TYPES,Manage Contract Types,route only,open,N,N,guess by name: lookup-style or small stand-alone setup; next sittings,,0,
 PJB_MANAGE_CONTRACT_TYPE_FOR_INTERCOMPANY_BILLING,Manage Contract Types: Intercompany Billing Indicator,route only,open,N,N,"guess by name: shared option or profile value: own test BU, USER level or test-and-restore; check before calling unsafe",,0,
 PJB_MANAGE_CONTRACT_TYPE_FOR_INTERPROJECT_BILLING,Manage Contract Types: Interproject Billing Indicator,route only,open,N,N,"guess by name: shared option or profile value: own test BU, USER level or test-and-restore; check before calling unsafe",,0,
-PJS_MANAGE_CROSS_PROJECT_COMPARISON_GRAPH_TYPES,Manage Cross Project Comparison Graph Types,route only,open,N,N,guess by name: lookup-style or small stand-alone setup; next sittings,,0,
-PJE_MANAGE_DELIVERABLE_TYPES,Manage Deliverable Types,route only,open,N,N,guess by name: lookup-style or small stand-alone setup; next sittings,,0,
+PJS_MANAGE_CROSS_PROJECT_COMPARISON_GRAPH_TYPES,Manage Cross Project Comparison Graph Types,route only,tested,Y,Y,,"TIMECARDS description + marker GAPFILL_AB_PF6_GT1, restored (own test, 2026-12-01 19:59-20:00); GAPFILL_AB_PF6_GT2F (fresh F v1.0.0: NONBILLABLE_COST changed and restored, RESTORE PASS); GAPFILL_AB_PF6_GT3R (fresh R v1.0.1: EFFORT changed and restored, RESTORE PASS). No record is left changed.",20,2026-12-01
+PJE_MANAGE_DELIVERABLE_TYPES,Manage Deliverable Types,route only,tested,Y,Y,,"GAPFILL_AB_PF5_DT1 (100004744482910, own test); GAPFILL_AB_PF5_DT2F (100004743527643, fresh F (v1.0.0))",8,2026-12-01
 PJR_MANAGE_EMPLOYEES_AND_CONTINGENT_WORKERS_FOR_PROJECT_RESOURCE_MANAGEMENT,Manage Employees and Contingent Workers for Project Resource Management,neither,open,N,N,not probed yet: check for an FSM CSV (read-only export) and a REST resource before calling it screen-only,,0,
-PJT_MANAGE_ENTERPRISE_PROJECT_CODES,Manage Enterprise Project Codes,route only,open,N,N,guess by name: lookup-style or small stand-alone setup; next sittings,,0,
+PJT_MANAGE_ENTERPRISE_PROJECT_CODES,Manage Enterprise Project Codes,route only,tested,Y,Y,,"GAPFILL_AB_PF6_EP1 (slot TEXT_ATTR02, disabled) (100004743527423, own test); GAPFILL_AB_PF6_EP2F (100004744486420, fresh F (v1.0.0))",10,2026-12-01
 ORA_PJF_MANAGE_ENTERPRISE_PROJECT_STRUCTURE,Manage Enterprise Project Structure: to Be Deprecated,route only,open,N,N,"guess by name: may need prerequisites (project types, BUs, resources, schedules); next sittings",,0,
-PJT_MANAGE_ENTERPRISE_TASK_CODES,Manage Enterprise Task Codes,route only,open,N,N,guess by name: lookup-style or small stand-alone setup; next sittings,,0,
+PJT_MANAGE_ENTERPRISE_TASK_CODES,Manage Enterprise Task Codes,route only,tested,Y,Y,,"GAPFILL_AB_PF6_ET1 (slot TEXT_ATTR03, disabled) (100004743527546, own test); GAPFILL_AB_PF6_ET2F (100004743527652, fresh F (v1.0.0))",8,2026-12-01
 PJF_MANAGE_EVENT_TYPES,Manage Event Types,route only,open,N,N,guess by name: lookup-style or small stand-alone setup; next sittings,,0,
 PJF_MANAGE_EXPENDITURE_CATEGORIES,Manage Expenditure Categories,route only,tested,Y,Y,,"GAPFILL_AB_PF4_EC1 (100004743527248, own test); GAPFILL_AB_PF4_EC2F (100004744485437, fresh F (v1.0.0))",8,2026-12-01
 PJF_MANAGE_EXPENDITURE_TYPES,Manage Expenditure Types,route only,open,N,N,guess by name: lookup-style or small stand-alone setup; next sittings,,0,
@@ -73,9 +73,9 @@ PJB_MANAGE_INVOICE_FORMATS_FOR_INTERPROJECT_BILLING,Manage Invoice Formats: Inte
 PJB_MANAGE_INVOICE_METHODS,Manage Invoice Methods,route only,open,N,N,"guess by name: may need prerequisites (project types, BUs, resources, schedules); next sittings",,0,
 PJB_MANAGE_INTERCOMPANY_BILLING_INDICATOR_ON_INVOICE_METHODS,Manage Invoice Methods: Intercompany Billing Indicator,route only,open,N,N,"guess by name: shared option or profile value: own test BU, USER level or test-and-restore; check before calling unsafe",,0,
 PJB_MANAGE_EXTENSIBLE_MARKUP_LANGUAGE_PUBLISHER_PRINT_FORMATS,Manage Invoice Templates,neither,open,N,N,not probed yet: check for an FSM CSV (read-only export) and a REST resource before calling it screen-only,,0,
-PJE_MANAGE_ISSUE_TYPES,Manage Issue Types,route only,open,N,N,guess by name: lookup-style or small stand-alone setup; next sittings,,0,
+PJE_MANAGE_ISSUE_TYPES,Manage Issue Types,route only,tested,Y,Y,,"GAPFILL_AB_PF5_IT1 (100004744484637, own test); GAPFILL_AB_PF5_IT2F (100004743527593, fresh F (v1.0.0))",8,2026-12-01
 PJF_MANAGE_JOB_MAPPINGS,Manage Job Mappings,route only,open,N,N,"guess by name: may need prerequisites (project types, BUs, resources, schedules); next sittings",,0,
-PJS_MANAGE_KPI_CATEGORIES,Manage KPI Categories,route only,open,N,N,guess by name: lookup-style or small stand-alone setup; next sittings,,0,
+PJS_MANAGE_KPI_CATEGORIES,Manage KPI Categories,route only,tested,Y,Y,,"GAPFILL_AB_PF5_KC1 (100004743528040, own test); GAPFILL_AB_PF5_KC2F (100004743527631, fresh F (v1.0.0))",6,2026-12-01
 PJS_MANAGE_KEY_PERFORMANCE_INDICATORS,Manage Key Performance Indicators,route only,open,N,N,guess by name: lookup-style or small stand-alone setup; next sittings,,0,
 ORA_GMS_MANAGE_KEYWORDS,Manage Keywords,route only,tested,Y,Y,,"GAPFILL_AB_PF2_KW1 (100004744485028, own try 1, refused, nothing created); GAPFILL_AB_PF2_KW2 (100004744483539, own test); GAPFILL_AB_PF2_KW3F (100004744484401, fresh F (v1.0.0))",9,2026-12-01
 PJF_MANAGE_LABOR_COSTING_MULTIPLIERS,Manage Labor Costing Multipliers,route only,open,N,N,"guess by name: may need prerequisites (project types, BUs, resources, schedules); next sittings",,0,
@@ -94,7 +94,7 @@ ORA_PJB_MANAGE_ATTACHMENT_CATEGORIES,Manage Project Billing Attachment Categorie
 PJB_MANAGE_PROJECT_BILLING_DESCRIPTIVE_FLEXFIELDS,Manage Project Billing Descriptive Flexfields,route only,open,N,N,"guess by name: same pattern as Common Features DFF / value set / attachment tasks (disabled context, own value set)",,0,
 ORA_PJB_MANAGE_MESSAGES,Manage Project Billing Messages,neither,open,N,N,"guess (not probed): messages tasks are blocked in other modules (upload job name not published, uploadFileToUcm refused)",,0,
 ORA_PJB_MANAGE_VALUE_SETS,Manage Project Billing Value Sets,route only,open,N,N,"guess by name: same pattern as Common Features DFF / value set / attachment tasks (disabled context, own value set)",,0,
-PJF_MANAGE_CLASS_CATEGORIES,Manage Project Class Categories,route only,open,N,N,guess by name: lookup-style or small stand-alone setup; next sittings,,0,
+PJF_MANAGE_CLASS_CATEGORIES,Manage Project Class Categories,route only,tested,Y,Y,,"GAPFILL_AB_PF6_CC1 (100004744484669, own test); GAPFILL_AB_PF6_CC2F (100004743527617, fresh F (v1.0.0))",8,2026-12-01
 ORA_PJO_MANAGE_ATTACHMENT_CATEGORIES,Manage Project Control Attachment Categories,route only,open,N,N,guess by name: lookup-style or small stand-alone setup; next sittings,,0,
 PJO_MANAGE_PROJECT_CONTROL_DESCRIPTIVE_FLEXFIELDS,Manage Project Control Descriptive Flexfields,route only,open,N,N,"guess by name: same pattern as Common Features DFF / value set / attachment tasks (disabled context, own value set)",,0,
 ORA_PJO_MANAGE_MESSAGES,Manage Project Control Messages,neither,open,N,N,"guess (not probed): messages tasks are blocked in other modules (upload job name not published, uploadFileToUcm refused)",,0,
@@ -172,14 +172,14 @@ ORA_GMS_MANAGE_SPONSORS,Manage Sponsors,route only,open,N,N,"guess by name: may 
 PJO_MANAGE_SPREAD_CURVES,Manage Spread Curves,route only,open,N,N,"guess by name: may need prerequisites (project types, BUs, resources, schedules); next sittings",,0,
 PJT_MANAGE_SPRINTS,Manage Sprints,route only,open,N,N,"guess by name: may need prerequisites (project types, BUs, resources, schedules); next sittings",,0,
 PJC_MANAGE_STANDARD_UNIT_COSTS,Manage Standard Unit Costs,route only,open,N,N,"guess by name: may need prerequisites (project types, BUs, resources, schedules); next sittings",,0,
-PJS_MANAGE_STATUS_INDICATORS,Manage Status Indicators,route only,open,N,N,guess by name: lookup-style or small stand-alone setup; next sittings,,0,
+PJS_MANAGE_STATUS_INDICATORS,Manage Status Indicators,route only,tested,Y,Y,,"GAPFILL_AB_PF5_SI1 (100004743527383, own test); GAPFILL_AB_PF5_SI2F (100004743527604, fresh F (v1.0.0))",6,2026-12-01
 PJR_MANAGE_TARGET_UTILIZATION_PERCENTAGES,Manage Target Utilization Percentages,route only,open,N,N,"guess by name: may need prerequisites (project types, BUs, resources, schedules); next sittings",,0,
 PJT_MANAGE_TASK_CONFIGURATIONS,Manage Task Configurations for Project Execution Management,neither,open,N,N,not probed yet: check for an FSM CSV (read-only export) and a REST resource before calling it screen-only,,0,
 PJF_MANAGE_TASK_CONFIGURATIONS,Manage Task Configurations for Project Financial Management,neither,open,N,N,not probed yet: check for an FSM CSV (read-only export) and a REST resource before calling it screen-only,,0,
 ORA_GMS_MANAGE_TERMS_AND_CONDITIONS,Manage Terms and Conditions,route only,open,N,N,"guess by name: may need prerequisites (project types, BUs, resources, schedules); next sittings",,0,
 PJF_MANAGE_TRANSFER_PRICE_RULES,Manage Transfer Price Rules,route only,open,N,N,"guess by name: may need prerequisites (project types, BUs, resources, schedules); next sittings",,0,
 PJF_MANAGE_TRANSFER_PRICE_SCHEDULES,Manage Transfer Price Schedules,route only,open,N,N,"guess by name: may need prerequisites (project types, BUs, resources, schedules); next sittings",,0,
-PJS_MANAGE_TREND_INDICATORS,Manage Trend Indicators,route only,open,N,N,guess by name: lookup-style or small stand-alone setup; next sittings,,0,
+PJS_MANAGE_TREND_INDICATORS,Manage Trend Indicators,route only,tested,Y,Y,,"GAPFILL_AB_PF5_TI1 (100004744482927, own test); GAPFILL_AB_PF5_TI2F (100004744487420, fresh F (v1.0.0))",6,2026-12-01
 PJF_MANAGE_BILLING_INDICATOR_ON_WORK_TYPES,Manage Work Types: Billing Indicator,route only,open,N,N,"guess by name: shared option or profile value: own test BU, USER level or test-and-restore; check before calling unsafe",,0,
 PJF_TASK_MANAGERS_MUST_BE_PROJECT_MEMBERS_PROFILE_OPTION,Require Task Managers to be Project Team Members,route only,open,N,N,"guess by name: shared option or profile value: own test BU, USER level or test-and-restore; check before calling unsafe",,0,
 PJC_PROJECT_ALLOCATION_METHOD_BASIS_AMOUNT_ZERO_PROFILE_OPT,Specify Allocation Method for Zero-Basis Amounts,route only,open,N,N,"guess by name: shared option or profile value: own test BU, USER level or test-and-restore; check before calling unsafe",,0,

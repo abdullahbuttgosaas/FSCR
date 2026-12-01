@@ -1,6 +1,6 @@
 # CONTEXT: full memory of the FSCR work
 
-Read this first in every session. Plain words. "unconfirmed" = not confirmed from files. "per Abdullah" = stated by Abdullah, not found in a file. Last full rewrite: 2026-11-23 on the PC (DESKTOP-TJ1S90V). Sections 8, 9, 11, 12 updated 2026-11-28 (after Sourcing sitting 3, module finished) on the PC.
+Read this first in every session. Plain words. "unconfirmed" = not confirmed from files. "per Abdullah" = stated by Abdullah, not found in a file. Last full rewrite: 2026-11-23 on the PC (DESKTOP-TJ1S90V). Sections 8, 9, 11, 12 updated 2026-12-01 (after Project Financial Management sitting 4, stopped at sign-in) on the PC.
 
 ---
 
@@ -106,7 +106,7 @@ Open: owners for HCM, Logistics and PLM; how to split the big modules (PFM, GL, 
 
 ## 8. Index rule
 
-`gaps-filled\gap_index.csv` is **built, never hand-edited**. Run `python rebuild_index.py` in `gaps-filled\`: it reads every `STATUS.md`, updates `gap_index.csv` and writes `gap_progress.tsv` (standard library only; keeps CRLF). Expected now (2026-12-01): **935 rows, 248 tested, 22 written, 62 screen-only, 14 failed** (PFM 20 tested) (failed cards count as open in the index; Procurement 19 / 3 / 3, 1 open; Sourcing 21 / 0 / 3, 2 failed shown as open). Screen-only tasks are listed in each module's `screen-only.csv` and on their own cards.
+`gaps-filled\gap_index.csv` is **built, never hand-edited**. Run `python rebuild_index.py` in `gaps-filled\`: it reads every `STATUS.md`, updates `gap_index.csv` and writes `gap_progress.tsv` (standard library only; keeps CRLF). Expected now (2026-12-01): **935 rows, 258 tested, 22 written, 62 screen-only, 14 failed** (PFM 30 tested) (failed cards count as open in the index; Procurement 19 / 3 / 3, 1 open; Sourcing 21 / 0 / 3, 2 failed shown as open). Screen-only tasks are listed in each module's `screen-only.csv` and on their own cards.
 
 ## 9. What is done
 
@@ -217,7 +217,7 @@ Open: owners for HCM, Logistics and PLM; how to split the big modules (PFM, GL, 
 
 **Security re-check (2026-11-24, read only):** `boss_scope` set in the pack's git-ignored `fusionEnv.properties`; BOSS sign-in works. 6 of 6 Security tasks read OK; no load done; Execution stays blank. Blocked by: no `rmc_scope` (tasks 3, 4), no Risk Administrator role (tasks 2, 5, 6), and safety approval (tasks 1, 2, 5, 6). Report: `fscr-main\fscr-module-test-pack\evidence\Security\SECURITY_RERUN_RESULT.md`.
 
-**Project Financial Management (2026-12-01, AB, handover first part for owner Ahsan Ahmed):** folder `gaps-filled\project-financial-management` (199 gaps: 171 route only, 28 neither). Sitting 1 (batches 01-02, prefix `GAPFILL_AB_PF1_`/`PF2_`): 10 tested (3 OKC set-enabled contract reasons, project priority values, rate change reasons, award purpose codes, institution contact official types, grants certifications, keywords, reference types). Sitting 2 (batches 03-04, prefix `GAPFILL_AB_PF3_`/`PF4_`): 10 tested (contract contact roles, note types, party roles, relationship types, contract risks; award types, burden cost base types, revenue categories, service types, expenditure categories), all own tests first try, all fresh F PASS, no R re-test. Total **20 tested, 0 written, 0 failed, 0 screen-only, 179 open**. Next 10 suggested in `MODULE_RESULT.md`. Work folders `E:\GoSaaS\gw\pfm1`, `pfm2` (outside git).
+**Project Financial Management (2026-12-01, AB, handover first part for owner Ahsan Ahmed):** folder `gaps-filled\project-financial-management` (199 gaps: 171 route only, 28 neither). Sitting 1 (batches 01-02, prefix `GAPFILL_AB_PF1_`/`PF2_`): 10 tested (3 OKC set-enabled contract reasons, project priority values, rate change reasons, award purpose codes, institution contact official types, grants certifications, keywords, reference types). Sitting 2 (batches 03-04, prefix `GAPFILL_AB_PF3_`/`PF4_`): 10 tested (contract contact roles, note types, party roles, relationship types, contract risks; award types, burden cost base types, revenue categories, service types, expenditure categories), all own tests first try, all fresh F PASS, no R re-test. Sitting 3 (batches 05-06, prefix `GAPFILL_AB_PF5_`/`PF6_`): 10 tested (KPI categories, status and trend indicators, deliverable types, issue types; burden cost codes, project class categories, enterprise project and task codes, cross project comparison graph types by REST test-and-restore). Sitting 4 (2026-12-01 evening) did no Oracle work: two sign-ins timed out (nobody finished the browser page) and AB stopped the session; nothing created. Total **30 tested, 0 written, 0 failed, 0 screen-only, 169 open**. Next 10 suggested in `MODULE_RESULT.md` (7 attachment-category tasks, Contract Types, Financial Plan Types, Key Performance Indicators). Work folders `E:\GoSaaS\gw\pfm1`, `pfm2`, `pfm3`, `pfm4` (outside git; pfm4 holds only two sign-in logs and helper copies).
 
 ### Runs (dates = file dates in each run folder)
 
@@ -380,6 +380,8 @@ Open: owners for HCM, Logistics and PLM; how to split the big modules (PFM, GL, 
 
 - **Project Financial Management lookups (2026-12-01):** check the export file names first: OKC contract reasons are set-enabled (`FND_APP_SET_ENABLED_LOOKUP`, SetCode COMMON), but contract contact roles, note types (`ZMM_NOTE_TYPE`, shared by many apps), party roles and relationship types are standard. The export of a lookup task is empty until a first code is imported, then it lists the type and all codes. Lookup skills can be generated from one tested template (8 passed unchanged in sitting 2).
 - **PFM small tables** (grants certifications/keywords/references, contract risks, expenditure categories): send a start date (`YYYY/MM/DD`), else JBO-27014; most have no REST resource, so the export compare is the proof.
+- **PFM sitting 3 (2026-12-01):** lookup level decides the route: level E/U add a code by CSV; level S (system) the CSV refuses (FND-7103 / ORA-01407), use REST `lookupCodes` PATCH of one Description as test-and-restore (`restore_check.py`). Enterprise project and task codes share one package and one list of fixed TEXT slots: each test uses a slot for good; keep it disabled and run the two one after the other. `EnterpriseId` can stay empty.
+- **Sign-in needs AB at the PC:** a one-paste sitting cannot start while nobody finishes the browser page (each try waits 10 minutes). Start a sitting only when AB can sign in.
 
 ## 12. Pending
 
@@ -406,7 +408,7 @@ Open: owners for HCM, Logistics and PLM; how to split the big modules (PFM, GL, 
 - **Receivables (AM):** tracker and MODULE_RESULT say 10 tested; cards say 11 (AB's alternate name mapping card shows open in AM's tracker). Tell AM. `BATCH_01_RESULT.md` line 26 may hold a user name: ask AM to remove it. Prefix `FSCRT_AM_GF_` has an extra underscore before GF.
 - Delete `E:\dev\` by hand (stray `null` file, about 300 KB of REST describe JSON).
 - Ask the admin why `uploadFileToUcm` is refused for the test user (optional; `importBulkData` works).
-- **Project Financial Management (AB first part, owner Ahsan Ahmed):** 20 tested, 179 open. AB to upload `gaps-filled\project-financial-management` to Drive (FSCR > gaps-filled, Replace); next sitting = paste the gap-fill prompt again (next 10 in `MODULE_RESULT.md`), or hand over to Ahsan. Testers' common wording suggestions (variable block per step, mkdir RUN, code-count inside Step 2) are not applied: one wording pass + re-test later.
+- **Project Financial Management (AB first part, owner Ahsan Ahmed):** 30 tested, 169 open (sitting 4 not started: sign-in timed out, AB stopped). AB to upload `gaps-filled\project-financial-management` to Drive (FSCR > gaps-filled, Replace); next sitting = paste the gap-fill prompt again (next 10 in `MODULE_RESULT.md`), or hand over to Ahsan. Testers' common wording suggestions (variable block per step, mkdir RUN, code-count inside Step 2) are not applied: one wording pass + re-test later.
 - Commit is done; **AB to run `git push`**.
 
 ## 13. Session commands (Claude: follow exactly when Abdullah types these words)
