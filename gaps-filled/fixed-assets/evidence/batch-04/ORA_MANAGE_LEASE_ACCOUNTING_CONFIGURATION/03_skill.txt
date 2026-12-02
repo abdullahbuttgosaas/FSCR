@@ -1,0 +1,4 @@
+Skill written: fixed-assets/manage-lease-accounting-configuration/SKILL.md
+Status written (unsafe to test): changes a shared setting that cannot be put back.
+Reason: needs Lease Accounting system options for a business unit (shared setting that cannot be put back).
+Proof try: GAPFILL_AB_F4_DI1, ProcessId 100004744498735, refused: FUN_FUNCON_DISC_IND_SYS_SET_ER (system options needed first); FUN_FUNCON_DISC_LINES_START_DT. Nothing created (no new row in a second export / import counted 0 succeeded).

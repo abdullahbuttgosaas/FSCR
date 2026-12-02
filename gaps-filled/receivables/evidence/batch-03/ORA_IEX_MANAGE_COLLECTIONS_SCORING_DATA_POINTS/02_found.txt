@@ -1,0 +1,9 @@
+Read-only task export (before):
+== ORA_IEX_SCORE_COMP_TYPE.csv: 51 rows, 10 columns
+   columns: ScoreCompName, ScoreCompValue, ActiveFlag, JtfObjectCode, FunctionFlag, Description, MetricFlag, DisplayOrder, CreatedBy, LastUpdatedBy
+   row: {'ScoreCompName': 'Transaction Delinquency Check', 'ScoreCompValue': 'SELECT Nvl(Count(1), 0) FROM IEX_DELINQUENCIES_NEW_V WHERE Payment_Schedule_id = :payment_schedule_id', 'ActiveFlag': 'Y', 'JtfObjectCode': 'IEX_INVOICES', 'FunctionFlag': 'N', 'Description': 'Determines if the payment schedule is delinquent'}
+   row: {'ScoreCompName': 'Delinquency Determination', 'ScoreCompValue': 'SELECT Nvl(Count(1), 0) FROM IEX_DELINQUENCIES_NEW_V WHERE Payment_Schedule_id = :payment_schedule_id', 'ActiveFlag': 'Y', 'JtfObjectCode': 'IEX_INVOICES', 'FunctionFlag': 'N', 'Description': 'Identifies whether a transaction is overdue'}
+== ORA_IEX_SCORE_COMP_TYPE_TRANSLATION.csv: 51 rows, 8 columns
+   columns: ORA_IEX_SCORE_COMP_TYPE.ScoreCompName, Language, SourceLang, ScoreCompName, Description, SecurityGroupId, CreatedBy, LastUpdatedBy
+   row: {'ORA_IEX_SCORE_COMP_TYPE.ScoreCompName': 'Transaction Delinquency Check', 'Language': 'US', 'SourceLang': 'US', 'ScoreCompName': 'Transaction Delinquency Check', 'Description': 'Determines if the payment schedule is delinquent'}
+   row: {'ORA_IEX_SCORE_COMP_TYPE.ScoreCompName': 'Delinquency Determination', 'Language': 'US', 'SourceLang': 'US', 'ScoreCompName': 'Delinquency Determination', 'Description': 'Identifies whether a transaction is overdue'}

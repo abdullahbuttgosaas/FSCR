@@ -1,0 +1,9 @@
+Read-only task-level export (--data) before the test: files, columns and row counts.
+
+[file] ASM_SETUP_CSV_METADATA.xml
+
+== ORA_FND_APP_DOCSEQ_LEGAL.csv: 28 row(s)
+   columns: Name, ApplicationId, AuditTableName, CreatedBy, CreationDate, DbSequenceName, EndDate, InitialValue, LastUpdateDate, LastUpdateLogin, LastUpdatedBy, MessageFlag, ModuleId, StartDate, TableName, Type, ValidateTransactionDate
+
+== ORA_FND_APP_DOCSEQ_LEGAL_ASSIGNMENT.csv: 28 row(s)
+   columns: ORA_FND_APP_DOCSEQ_LEGAL.Name, ApplicationId, CategoryCode, LegalEntityIdentifier, MethodCode, StartDate, CreatedBy, CreationDate, EndDate, LastUpdateDate, LastUpdateLogin, LastUpdatedBy

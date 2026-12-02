@@ -1,0 +1,13 @@
+Read-only task export (before):
+== IBY_CREDIT_CARD_BRAND.csv: 20 rows, 12 columns
+   columns: CardIssuerCode, AuthorizationValidityPeriod, CardIssuerName, CreatedBy, CreationDate, LastUpdatedBy, LastUpdateLogin, LastUpdateDate, CardIssuerAcceptedFlag, DigitCheckFlag, Description, Code
+   row: {'CardIssuerCode': 'AMEX', 'AuthorizationValidityPeriod': '21', 'CardIssuerName': 'American Express', 'CardIssuerAcceptedFlag': 'Y', 'DigitCheckFlag': 'Y'}
+   row: {'CardIssuerCode': 'CARTASI', 'AuthorizationValidityPeriod': '21', 'CardIssuerName': 'Carta Si', 'CardIssuerAcceptedFlag': 'Y', 'DigitCheckFlag': 'Y'}
+== IBY_CREDIT_CARD_BRAND_TRANSLATION.csv: 20 rows, 13 columns
+   columns: IBY_CREDIT_CARD_BRAND.CardIssuerCode, IBY_CREDIT_CARD_BRAND.AuthorizationValidityPeriod, IBY_CREDIT_CARD_BRAND.CardIssuerName, CardIssuerCode, CardIssuerName, Description, CreatedBy, CreationDate, LastUpdatedBy, LastUpdateDate, LastUpdateLogin, Language, SourceLang
+   row: {'IBY_CREDIT_CARD_BRAND.CardIssuerCode': 'AMEX', 'IBY_CREDIT_CARD_BRAND.AuthorizationValidityPeriod': '21', 'IBY_CREDIT_CARD_BRAND.CardIssuerName': 'American Express', 'CardIssuerCode': 'AMEX', 'CardIssuerName': 'American Express', 'Language': 'US', 'SourceLang': 'US'}
+   row: {'IBY_CREDIT_CARD_BRAND.CardIssuerCode': 'CARTASI', 'IBY_CREDIT_CARD_BRAND.AuthorizationValidityPeriod': '21', 'IBY_CREDIT_CARD_BRAND.CardIssuerName': 'Carta Si', 'CardIssuerCode': 'CARTASI', 'CardIssuerName': 'Carta Si', 'Language': 'US', 'SourceLang': 'US'}
+== ORA_IBY_CREDIT_CARD__ISSUER_RANGE.csv: 95 rows, 8 columns
+   columns: CardIssuerCode, CardNumberPrefix, CardNumberLength, CreatedBy, CreationDate, LastUpdatedBy, LastUpdateDate, LastUpdateLogin
+   row: {'CardIssuerCode': 'VISA', 'CardNumberPrefix': '4', 'CardNumberLength': '16'}
+   row: {'CardIssuerCode': 'VISA', 'CardNumberPrefix': '4', 'CardNumberLength': '13'}

@@ -1,0 +1,30 @@
+Own live test, record FSCRT_HF_GF_MMC1 + FSCRT_HF_GF_MMP1.
+
+--- Import (ProcessId 100004744492041) ---
+Business object: Min-Max Planning Policy Profile Assignment. Status: Completed successfully. Status details:
+Detail Object: MscPolicyAssocEnt2. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 7:23 PM. Ended: 12/1/26 7:23 PM.
+Business object: Min-Max Planning Policy Profile Assignment Organization. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Min-Max Planning Policy Profile Assignment business object.
+Total Objects Processed: 2
+Total Objects Succeeded: 2
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+Request ID: 4,504,657. Status: Completed successfully. Submitted By: <hidden>. Process Date: 12/1/26 7:23 PM.
+IMPORT RESULT: OK (0 failed objects)
+
+--- Read-back: export compare ---
+ORA_MIN_MAX_PLANNING_CLASSIFICATION.csv: before 7, after 7, FSCRT_HF_GF_ rows added 0 [], existing changed or missing 0
+ORA_MIN_MAX_PLANNING_CLASSIFICATION_CRITERIA.csv: before 7, after 7, FSCRT_HF_GF_ rows added 0 [], existing changed or missing 0
+ORA_MIN_MAX_PLANNING_CLASSIFICATION_CRITERIA_VALUE.csv: before 7, after 7, FSCRT_HF_GF_ rows added 0 [], existing changed or missing 0
+ORA_MIN_MAX_PLANNING_CLASSIFICATION_GROUP.csv: before 1, after 1, FSCRT_HF_GF_ rows added 0 [], existing changed or missing 0
+ORA_MIN_MAX_PLANNING_CLASSIFICATION_GROUP_TRANSLATION.csv: before 1, after 1, FSCRT_HF_GF_ rows added 0 [], existing changed or missing 0
+ORA_MIN_MAX_PLANNING_CLASSIFICATION_TRANSLATION.csv: before 7, after 7, FSCRT_HF_GF_ rows added 0 [], existing changed or missing 0
+ORA_MIN_MAX_PLANNING_POLICY_PROFILE.csv: before 7, after 7, FSCRT_HF_GF_ rows added 0 [], existing changed or missing 0
+ORA_MIN_MAX_PLANNING_POLICY_PROFILE_ASSIGNMENT.csv: before 3, after 5, FSCRT_HF_GF_ rows added 2 ['FSCRT_HF_GF_MMC1', 'FSCRT_HF_GF_MMC1R', 'FSCRT_HF_GF_MMP1'], existing changed or missing 0
+ORA_MIN_MAX_PLANNING_POLICY_PROFILE_ASSIGNMENT_ORG.csv: before 3, after 5, FSCRT_HF_GF_ rows added 2 ['FSCRT_HF_GF_MMC1', 'FSCRT_HF_GF_MMC1R', 'FSCRT_HF_GF_MMP1'], existing changed or missing 0
+ORA_MIN_MAX_PLANNING_POLICY_PROFILE_TRANSLATION.csv: before 7, after 7, FSCRT_HF_GF_ rows added 0 [], existing changed or missing 0
+ignored columns: ORA_MIN_MAX_PLANNING_CLASSIFICATION_CRITERIA_VALUE.csv:CategoryName
+RESULT: PASS (only prefix rows added, existing changed 0)
+
+Note: without --ignore-col the compare reports 2 changed rows in ORA_MIN_MAX_PLANNING_CLASSIFICATION_CRITERIA_VALUE.csv. Proven export noise: the two before-exports of this package (no import in between) already differed in CategoryName for the same CriteriaValue ids; CriteriaValue itself never changed.
+REST read-back: none (no REST resource used for this object; names tried returned 404).

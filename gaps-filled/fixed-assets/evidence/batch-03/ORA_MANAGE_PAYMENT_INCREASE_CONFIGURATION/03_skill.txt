@@ -1,0 +1,4 @@
+Skill written: fixed-assets/manage-payment-increase-configuration/SKILL.md
+Status written (unsafe to test): changes a shared setting that cannot be put back.
+Reason: needs a business unit with Lease Accounting system options (shared setting that cannot be put back).
+Proof try: GAPFILL_AB_F3_PX1, ProcessId 100004744498447, refused: BuName isn't valid; FUN_FLATRAN_IND_VAL_EFF_FROM. Nothing created (no new row in a second export / import counted 0 succeeded).

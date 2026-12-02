@@ -1,0 +1,22 @@
+Own live test, record FSCRT_HF_GF_TST1.
+
+--- Own test import 1 (ProcessId 100004743513746) ---
+Business object: Inventory Transaction Source Type. Status: Completed successfully. Status details:
+Detail Object: InventorytransactionSourceType. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 12:36 PM. Ended: 12/1/26 12:36 PM.
+Business object: Inventory Transaction Type. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Inventory Transaction Source Type business object.
+Total Objects Processed: 2
+Total Objects Succeeded: 2
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+Request ID: 4,503,156. Status: Completed successfully. Submitted By: <hidden>. Process Date: 12/1/26 12:36 PM.
+IMPORT RESULT: OK (0 failed objects)
+
+--- Read-back: export compare ---
+INV_INVENTORY_TRANSACTION_SOURCE_TYPE.csv: before 42, after 43, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_TST1'], existing changed or missing 0
+INV_INVENTORY_TRANSACTION_SOURCE_TYPE_TRANSLATION.csv: before 42, after 43, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_TST1'], existing changed or missing 0
+INV_INVENTORY_TRANSACTION_TYPE.csv: before 44, after 45, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_TST1'], existing changed or missing 0
+INV_INVENTORY_TRANSACTION_TYPE_TRANSLATION.csv: before 44, after 45, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_TST1'], existing changed or missing 0
+RESULT: PASS (only prefix rows added, existing changed 0)
+
+REST read-back: inventoryTransactionTypes (count 1)

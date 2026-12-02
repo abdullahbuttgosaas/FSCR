@@ -1,0 +1,3 @@
+Fresh v1.0.0: GAPFILL_AB_B11_U2F, ProcessId 100004744500303, PASS (1 -> 2), wrong sentences reported, fixed in v1.0.1.
+R re-test v1.0.1: GAPFILL_AB_B11_U3R, ProcessId 100004744497726, PASS (2 -> 3), wording faults reported, fixed in v1.0.2.
+R re-test v1.0.2: GAPFILL_AB_B11_U4R, ProcessId 100004743540956, IMPORT PASS, USER [(GAPFILL_AB_B11_U4R, Y)], user values 3 -> 4, SITE [] unchanged. Verdict PASS, no wrong sentence.

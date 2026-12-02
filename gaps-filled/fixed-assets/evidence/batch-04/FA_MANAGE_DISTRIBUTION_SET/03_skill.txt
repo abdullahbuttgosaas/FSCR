@@ -1,0 +1,4 @@
+Skill written: fixed-assets/manage-asset-distribution-sets/SKILL.md
+Status written (unsafe to test): uses up a permanent slot.
+Reason: needs an asset book; none exists, and a book needs System Controls (uses up a permanent slot).
+Proof try: GAPFILL_AB_F4_DS1, ProcessId 100004743540970, refused: FA_SHARED_BOOK_NOT_EXIST (The book doesn't exist). Nothing created (no new row in a second export / import counted 0 succeeded).

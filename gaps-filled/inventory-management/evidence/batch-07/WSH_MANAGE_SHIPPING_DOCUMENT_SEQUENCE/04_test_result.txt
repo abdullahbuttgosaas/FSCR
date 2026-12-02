@@ -1,0 +1,28 @@
+Own live test, record FSCRT_HF_GF_SDS1. Tries and diagnoses: see CHANGELOG.md.
+
+--- Own import try 1 (ProcessId 100004743535561) ---
+Business object: Application Document Sequence. Status: Completed with errors. Status details: ATGT2P: SDF Upload Failure on file DocumentSequencesLoaderSD.xml Error: Status=8 File=/tmp/atgt2p/e7a52475-d3f1-4c3b-b1f0-d1a206cd2b19/DocumentSequencesLoaderSD.xml\nwith Data Validation error(s)\nException[0]: DocumentSequencesLoader[Name:FSCRT_HF_GF_SDS1]oracle.apps.fnd.applseed.rt.loader.exception.SDL [...]
+Detail Object: DocumentSequencesLoaderSD.xml. Status: Completed successfully. Status Details: A total of 0 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 7:59 PM. Ended: 12/1/26 7:59 PM.
+Total Objects Processed: 1
+Total Objects Succeeded: 0
+Total Objects Failed: 1
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+Request ID: 4,504,771. Status: Completed with errors. Submitted By: <hidden>. Process Date: 12/1/26 7:59 PM.
+IMPORT RESULT: NOT OK (see the lines above)
+--- Own import try 2 (ProcessId 100004744491854) ---
+Business object: Application Document Sequence. Status: Completed successfully. Status details:
+Detail Object: DocumentSequencesLoaderSD.xml. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:01 PM. Ended: 12/1/26 8:01 PM.
+Total Objects Processed: 1
+Total Objects Succeeded: 1
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+Request ID: 4,504,783. Status: Completed successfully. Submitted By: <hidden>. Process Date: 12/1/26 8:01 PM.
+IMPORT RESULT: OK (0 failed objects)
+--- Read-back: export compare (before the first try / after the last) ---
+FND_APP_DOCSEQ.csv: before 0, after 1, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_SDS1'], existing changed or missing 0
+ORA_FND_APP_DOCSEQ_ASSIGNMENT.csv: before 0, after 0, FSCRT_HF_GF_ rows added 0 [], existing changed or missing 0
+RESULT: PASS (only prefix rows added, existing changed 0)
+
+REST read-back: none (no REST resource is used for this object).

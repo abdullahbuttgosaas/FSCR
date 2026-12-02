@@ -1,0 +1,13 @@
+Read-only task export (before):
+== IEX_DUNNING_PLAN.csv: 2 rows, 19 columns
+   columns: Name, Description, StartDate, EndDate, EnabledFlag, DunningLevel, CreationDate, CreatedBy, LastUpdateDate, LastUpdatedBy, LastUpdateLogin, ProgramUpdateDate, AgedStagedFlag, IncludeCurrent, IncludeDisputed, IncludeTrxCopy, IncludeCreditMemo, BucketName, SetCode
+   row: {'Name': 'Aged Dunning', 'Description': 'Seeded Aged Dunning Configuration ready to use for testing or production use', 'StartDate': '1970/01/01', 'EnabledFlag': 'Y', 'AgedStagedFlag': 'A', 'IncludeCurrent': 'Y', 'IncludeTrxCopy': 'N', 'BucketName': 'Delinquency  Bucket', 'SetCode': 'COMMON'}
+   row: {'Name': 'Staged Dunning', 'Description': 'Seeded Staged Dunning Configuration ready to use for testing or production use', 'StartDate': '1970/01/01', 'EnabledFlag': 'Y', 'AgedStagedFlag': 'S', 'IncludeCurrent': 'Y', 'IncludeTrxCopy': 'N', 'SetCode': 'COMMON'}
+== IEX_DUN_CONF_DETAIL.csv: 8 rows, 15 columns
+   columns: IEX_DUNNING_PLAN.Name, StageNumber, BucketSequenceNum, BucketName, SetCode, XdoTemplateId, CallbackFlag, CallbackDays, WaitDays, CreatedBy, CreationDate, LastUpdatedBy, LastUpdateDate, LastUpdateLogin, TemplateName
+   row: {'IEX_DUNNING_PLAN.Name': 'Aged Dunning', 'BucketSequenceNum': '1', 'BucketName': 'Delinquency  Bucket', 'SetCode': 'COMMON', 'XdoTemplateId': '1', 'CallbackFlag': 'N', 'CallbackDays': '0', 'TemplateName': 'Soft Dunning Letter'}
+   row: {'IEX_DUNNING_PLAN.Name': 'Aged Dunning', 'BucketSequenceNum': '2', 'BucketName': 'Delinquency  Bucket', 'SetCode': 'COMMON', 'XdoTemplateId': '2', 'CallbackFlag': 'N', 'CallbackDays': '0', 'TemplateName': 'Medium Dunning Letter'}
+== IEX_DUNNING_PLAN_TRANSLATION.csv: 2 rows, 10 columns
+   columns: IEX_DUNNING_PLAN.Name, Name, Description, Language, SourceLang, CreatedBy, CreationDate, LastUpdateDate, LastUpdatedBy, LastUpdateLogin
+   row: {'IEX_DUNNING_PLAN.Name': 'Aged Dunning', 'Name': 'Aged Dunning', 'Description': 'Seeded Aged Dunning Configuration ready to use for testing or production use', 'Language': 'US', 'SourceLang': 'US'}
+   row: {'IEX_DUNNING_PLAN.Name': 'Staged Dunning', 'Name': 'Staged Dunning', 'Description': 'Seeded Staged Dunning Configuration ready to use for testing or production use', 'Language': 'US', 'SourceLang': 'US'}

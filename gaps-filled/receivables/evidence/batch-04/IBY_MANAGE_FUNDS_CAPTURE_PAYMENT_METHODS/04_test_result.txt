@@ -1,0 +1,27 @@
+Own live test, import ProcessId 100004744496329
+Import log (safe lines):
+Business object: Funds Capture Payment Method. Status: Completed successfully. Status details:
+\tDetail Object: FundsCapturePaymentMethod. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/2/26 11:24 AM. Ended: 12/2/26 11:24 AM.
+Business object: Funds Capture Payment Method Attribute. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Funds Capture Payment Method business object.
+Total Objects Processed: 2
+Total Objects Succeeded: 2
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+
+After-export compared with before:
+IBY_FC_PAYMENT_METHOD.csv: before 11, after 12, added 1, removed or changed 0
+   +  {'EndDate': '4712/12/31', 'InstrBillingAddress': 'OPTIONAL', 'InstrSecurityCode': 'DISABLED', 'InstrumentType': 'MANUAL', 'PaymentChannelCode': 'FSCRT_AM_GF_PM1', 'PaymentChannelName': 'FSCRT_AM_GF_PM1 test method', 'SeededFlag': 'N', 'StartDate': '2026/12/02'}
+IBY_FC_PAYMENT_METHOD_TRANSLATION.csv: before 11, after 12, added 1, removed or changed 0
+   +  {'IBY_FC_PAYMENT_METHOD.EndDate': '4712/12/31', 'IBY_FC_PAYMENT_METHOD.PaymentChannelCode': 'FSCRT_AM_GF_PM1', 'IBY_FC_PAYMENT_METHOD.PaymentChannelName': 'FSCRT_AM_GF_PM1 test method', 'IBY_FC_PAYMENT_METHOD.StartDate': '2026/12/02', 'Language': 'US', 'PaymentChannelCode': 'FSCRT_AM_GF_PM1', 'PaymentChannelName': 'FSCRT_AM_GF_PM1 test method', 'SourceLang': 'US'}
+ORA_IBY_FC_PAYMENT_METH_ATTR.csv: before 99, after 108, added 9, removed or changed 0
+   +  {'AttributeApplicability': 'OPTIONAL', 'AttributeCode': 'ADDITIONAL_INFO', 'IBY_FC_PAYMENT_METHOD.EndDate': '4712/12/31', 'IBY_FC_PAYMENT_METHOD.PaymentChannelCode': 'FSCRT_AM_GF_PM1', 'IBY_FC_PAYMENT_METHOD.PaymentChannelName': 'FSCRT_AM_GF_PM1 test method', 'IBY_FC_PAYMENT_METHOD.StartDate': '2026/12/02', 'PaymentFlow': 'FUNDS_CAPTURE', 'PaymentMethodCode': 'FSCRT_AM_GF_PM1'}
+   +  {'AttributeApplicability': 'OPTIONAL', 'AttributeCode': 'INSTR_BILLING_ADDRESS', 'IBY_FC_PAYMENT_METHOD.EndDate': '4712/12/31', 'IBY_FC_PAYMENT_METHOD.PaymentChannelCode': 'FSCRT_AM_GF_PM1', 'IBY_FC_PAYMENT_METHOD.PaymentChannelName': 'FSCRT_AM_GF_PM1 test method', 'IBY_FC_PAYMENT_METHOD.StartDate': '2026/12/02', 'PaymentFlow': 'FUNDS_CAPTURE', 'PaymentMethodCode': 'FSCRT_AM_GF_PM1'}
+   +  {'AttributeApplicability': 'DISABLED', 'AttributeCode': 'INSTR_SECURITY_CODE', 'IBY_FC_PAYMENT_METHOD.EndDate': '4712/12/31', 'IBY_FC_PAYMENT_METHOD.PaymentChannelCode': 'FSCRT_AM_GF_PM1', 'IBY_FC_PAYMENT_METHOD.PaymentChannelName': 'FSCRT_AM_GF_PM1 test method', 'IBY_FC_PAYMENT_METHOD.StartDate': '2026/12/02', 'PaymentFlow': 'FUNDS_CAPTURE', 'PaymentMethodCode': 'FSCRT_AM_GF_PM1'}
+   +  {'AttributeApplicability': 'DISABLED', 'AttributeCode': 'PAYMENT_INSTRUMENT', 'IBY_FC_PAYMENT_METHOD.EndDate': '4712/12/31', 'IBY_FC_PAYMENT_METHOD.PaymentChannelCode': 'FSCRT_AM_GF_PM1', 'IBY_FC_PAYMENT_METHOD.PaymentChannelName': 'FSCRT_AM_GF_PM1 test method', 'IBY_FC_PAYMENT_METHOD.StartDate': '2026/12/02', 'PaymentFlow': 'FUNDS_CAPTURE', 'PaymentMethodCode': 'FSCRT_AM_GF_PM1'}
+   +  {'AttributeApplicability': 'OPTIONAL', 'AttributeCode': 'PO_LINE_NUMBER', 'IBY_FC_PAYMENT_METHOD.EndDate': '4712/12/31', 'IBY_FC_PAYMENT_METHOD.PaymentChannelCode': 'FSCRT_AM_GF_PM1', 'IBY_FC_PAYMENT_METHOD.PaymentChannelName': 'FSCRT_AM_GF_PM1 test method', 'IBY_FC_PAYMENT_METHOD.StartDate': '2026/12/02', 'PaymentFlow': 'FUNDS_CAPTURE', 'PaymentMethodCode': 'FSCRT_AM_GF_PM1'}
+   +  {'AttributeApplicability': 'OPTIONAL', 'AttributeCode': 'PO_NUMBER', 'IBY_FC_PAYMENT_METHOD.EndDate': '4712/12/31', 'IBY_FC_PAYMENT_METHOD.PaymentChannelCode': 'FSCRT_AM_GF_PM1', 'IBY_FC_PAYMENT_METHOD.PaymentChannelName': 'FSCRT_AM_GF_PM1 test method', 'IBY_FC_PAYMENT_METHOD.StartDate': '2026/12/02', 'PaymentFlow': 'FUNDS_CAPTURE', 'PaymentMethodCode': 'FSCRT_AM_GF_PM1'}
+   +  {'AttributeApplicability': 'DISABLED', 'AttributeCode': 'VOICE_AUTH_CODE', 'IBY_FC_PAYMENT_METHOD.EndDate': '4712/12/31', 'IBY_FC_PAYMENT_METHOD.PaymentChannelCode': 'FSCRT_AM_GF_PM1', 'IBY_FC_PAYMENT_METHOD.PaymentChannelName': 'FSCRT_AM_GF_PM1 test method', 'IBY_FC_PAYMENT_METHOD.StartDate': '2026/12/02', 'PaymentFlow': 'FUNDS_CAPTURE', 'PaymentMethodCode': 'FSCRT_AM_GF_PM1'}
+   +  {'AttributeApplicability': 'DISABLED', 'AttributeCode': 'VOICE_AUTH_DATE', 'IBY_FC_PAYMENT_METHOD.EndDate': '4712/12/31', 'IBY_FC_PAYMENT_METHOD.PaymentChannelCode': 'FSCRT_AM_GF_PM1', 'IBY_FC_PAYMENT_METHOD.PaymentChannelName': 'FSCRT_AM_GF_PM1 test method', 'IBY_FC_PAYMENT_METHOD.StartDate': '2026/12/02', 'PaymentFlow': 'FUNDS_CAPTURE', 'PaymentMethodCode': 'FSCRT_AM_GF_PM1'}
+   +  {'AttributeApplicability': 'DISABLED', 'AttributeCode': 'VOICE_AUTH_FLAG', 'IBY_FC_PAYMENT_METHOD.EndDate': '4712/12/31', 'IBY_FC_PAYMENT_METHOD.PaymentChannelCode': 'FSCRT_AM_GF_PM1', 'IBY_FC_PAYMENT_METHOD.PaymentChannelName': 'FSCRT_AM_GF_PM1 test method', 'IBY_FC_PAYMENT_METHOD.StartDate': '2026/12/02', 'PaymentFlow': 'FUNDS_CAPTURE', 'PaymentMethodCode': 'FSCRT_AM_GF_PM1'}
+RESULT: only prefix rows added, nothing removed or changed

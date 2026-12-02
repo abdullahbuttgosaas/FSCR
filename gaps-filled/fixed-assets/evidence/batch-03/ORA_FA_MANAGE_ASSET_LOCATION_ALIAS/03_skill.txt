@@ -1,0 +1,4 @@
+Skill written: fixed-assets/manage-asset-location-aliases/SKILL.md
+Status written (unsafe to test): uses up a permanent slot.
+Reason: needs a Fixed Assets key flexfield structure and System Controls (uses up a permanent slot).
+Proof try: GAPFILL_AB_F3_LA1, ProcessId 100004744499714, refused: Unable to find the StructureInstanceCode. Nothing created (no new row in a second export / import counted 0 succeeded).

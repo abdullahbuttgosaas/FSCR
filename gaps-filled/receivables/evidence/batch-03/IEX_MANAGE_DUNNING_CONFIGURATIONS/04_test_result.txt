@@ -1,0 +1,19 @@
+Own live test, import ProcessId 100004744494609
+Import log (safe lines):
+Business object: Collections Dunning Configuration. Status: Completed successfully. Status details:
+\tDetail Object: DunningPlan. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/2/26 11:13 AM. Ended: 12/2/26 11:13 AM.
+Business object: Collections Dunning Configuration Detail. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Collections Dunning Configuration business object.
+Total Objects Processed: 2
+Total Objects Succeeded: 2
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+
+After-export compared with before:
+IEX_DUNNING_PLAN.csv: before 2, after 3, added 1, removed or changed 0
+   +  {'AgedStagedFlag': 'S', 'Description': 'FSCRT_AM_GF test staged dunning', 'EnabledFlag': 'N', 'IncludeCurrent': 'Y', 'IncludeTrxCopy': 'N', 'Name': 'FSCRT_AM_GF_DN1', 'SetCode': 'COMMON', 'StartDate': '2026/12/02'}
+IEX_DUNNING_PLAN_TRANSLATION.csv: before 2, after 3, added 1, removed or changed 0
+   +  {'Description': 'FSCRT_AM_GF test staged dunning', 'IEX_DUNNING_PLAN.Name': 'FSCRT_AM_GF_DN1', 'Language': 'US', 'Name': 'FSCRT_AM_GF_DN1', 'SourceLang': 'US'}
+IEX_DUN_CONF_DETAIL.csv: before 8, after 9, added 1, removed or changed 0
+   +  {'CallbackDays': '0', 'CallbackFlag': 'N', 'IEX_DUNNING_PLAN.Name': 'FSCRT_AM_GF_DN1', 'StageNumber': '1', 'TemplateName': 'Soft Dunning Letter', 'WaitDays': '0'}
+RESULT: only prefix rows added, nothing removed or changed

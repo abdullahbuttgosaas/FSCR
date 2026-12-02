@@ -1,0 +1,23 @@
+Own live test, record FSCRT_HF_GF_LOC1.
+
+--- Own test import 1 (ProcessId 100004743519257) ---
+Business object: Inventory Organization Location Address Usage. Status: Completed successfully. Status details:
+Detail Object: LocationMigration. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 12:51 PM. Ended: 12/1/26 12:51 PM.
+Business object: Inventory Organization Location Detail. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Inventory Organization Location Address Usage business object.
+Business object: Inventory Organization Location. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Inventory Organization Location Address Usage business object.
+Total Objects Processed: 3
+Total Objects Succeeded: 3
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+Request ID: 4,503,292. Status: Completed successfully. Submitted By: <hidden>. Process Date: 12/1/26 12:52 PM.
+IMPORT RESULT: OK (0 failed objects)
+
+--- Read-back: export compare ---
+ORA_PO_INVENTORY_ORGANIZATION_LOCATION_ADDRESS_USAGE.csv: before 138, after 139, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_LOC1', 'FSCRT_HF_GF_LOC1,COMMON,MAIN,FSCRT_HF_GF_LOC1,COMMON,MAIN'], existing changed or missing 0
+ORA_PO_INVENTORY_ORGANIZATION_LOCATION_DETAIL.csv: before 138, after 139, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_LOC1', 'FSCRT_HF_GF_LOC1,COMMON'], existing changed or missing 0
+ORA_PO_INVENTORY_ORGANIZATION_LOCATION_DETAIL_TRANSLATION.csv: before 138, after 139, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_LOC1', 'FSCRT_HF_GF_LOC1,COMMON'], existing changed or missing 0
+PO_INVENTORY_ORG_LOCATION.csv: before 133, after 134, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_LOC1', 'FSCRT_HF_GF_LOC1,COMMON'], existing changed or missing 0
+RESULT: PASS (only prefix rows added, existing changed 0)
+
+REST read-back: none (export compare only)

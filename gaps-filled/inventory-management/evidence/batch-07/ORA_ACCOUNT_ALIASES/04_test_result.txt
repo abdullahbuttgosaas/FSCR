@@ -1,0 +1,28 @@
+Own live test, record alias B in an existing test organization, Description FSCRT_HF_GF_AA2. Tries and diagnoses: see CHANGELOG.md.
+
+--- Own import try 1 (ProcessId 100004743536509) ---
+Business object: Inventory Account Alias. Status: Completed with errors. Status details: Review and report the errors for this object to product Inventory Management.
+Detail Object: AccountAlias. Status: Completed with errors. Status Details: A total of 1 rows were processed. 1 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:05 PM. Ended: 12/1/26 8:06 PM.
+Row Identifier: 300000395547609 300000333823019. Status: Error. Message Code: FND_VS_VAL_NOT_IN_LIST. Message Text:  28Company 1110 is not in the list of values.JBO-27024: Failed to validate a row with key oracle.jbo.Key[300000395547610 ] in AccountAliasEO__DefCustomizer__JBO-27014: Attribute DistributionAccount in AccountAliasEO__DefCustomizer__ is required.
+Total Objects Processed: 1
+Total Objects Succeeded: 0
+Total Objects Failed: 1
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+Request ID: 4,504,802. Status: Completed with errors. Submitted By: <hidden>. Process Date: 12/1/26 8:06 PM.
+IMPORT RESULT: NOT OK (see the lines above)
+--- Own import try 2 (ProcessId 100004744494008) ---
+Business object: Inventory Account Alias. Status: Completed successfully. Status details:
+Detail Object: AccountAlias. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:08 PM. Ended: 12/1/26 8:08 PM.
+Total Objects Processed: 1
+Total Objects Succeeded: 1
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+Request ID: 4,504,813. Status: Completed successfully. Submitted By: <hidden>. Process Date: 12/1/26 8:08 PM.
+IMPORT RESULT: OK (0 failed objects)
+--- Read-back: export compare (before the first try / after the last) ---
+INV_ACCOUNT_ALIAS.csv: before 6, after 7, FSCRT_HF_GF_ rows added 1 [], existing changed or missing 0
+RESULT: PASS (only prefix rows added, existing changed 0)
+
+REST read-back: none (no REST resource is used for this object).

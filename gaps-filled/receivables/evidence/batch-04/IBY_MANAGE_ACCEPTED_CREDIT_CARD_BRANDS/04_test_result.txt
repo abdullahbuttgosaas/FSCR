@@ -1,0 +1,19 @@
+Own live test, import ProcessId 100004743538513
+Import log (safe lines):
+Business object: Credit Card Brand. Status: Completed successfully. Status details:
+\tDetail Object: CreditCardIssuerRange. Status: Completed successfully. Status Details: A total of 0 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/2/26 11:24 AM. Ended: 12/2/26 11:24 AM.
+\tDetail Object: CreditCardBrand. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/2/26 11:24 AM. Ended: 12/2/26 11:24 AM.
+Business object: Credit Card Issuer Range. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Credit Card Brand business object.
+Total Objects Processed: 2
+Total Objects Succeeded: 2
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+
+After-export compared with before:
+IBY_CREDIT_CARD_BRAND.csv: before 20, after 21, added 1, removed or changed 0
+   +  {'AuthorizationValidityPeriod': '21', 'CardIssuerAcceptedFlag': 'N', 'CardIssuerCode': 'FSCRT_AM_GF_CB1', 'CardIssuerName': 'FSCRT_AM_GF_CB1 test brand', 'DigitCheckFlag': 'Y'}
+IBY_CREDIT_CARD_BRAND_TRANSLATION.csv: before 20, after 21, added 1, removed or changed 0
+   +  {'CardIssuerCode': 'FSCRT_AM_GF_CB1', 'CardIssuerName': 'FSCRT_AM_GF_CB1 test brand', 'IBY_CREDIT_CARD_BRAND.AuthorizationValidityPeriod': '21', 'IBY_CREDIT_CARD_BRAND.CardIssuerCode': 'FSCRT_AM_GF_CB1', 'IBY_CREDIT_CARD_BRAND.CardIssuerName': 'FSCRT_AM_GF_CB1 test brand', 'Language': 'US', 'SourceLang': 'US'}
+ORA_IBY_CREDIT_CARD__ISSUER_RANGE.csv: before 95, after 95, added 0, removed or changed 0
+RESULT: only prefix rows added, nothing removed or changed

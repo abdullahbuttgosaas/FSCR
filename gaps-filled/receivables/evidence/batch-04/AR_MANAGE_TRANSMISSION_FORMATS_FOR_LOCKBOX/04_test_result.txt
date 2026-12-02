@@ -1,0 +1,29 @@
+Own live test, import ProcessId 100004744496341
+Import log (safe lines):
+Business object: Receivables Lockbox Transmission Format Transmission Fields. Status: Completed successfully. Status details:
+\tDetail Object: TransmissionFormat. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/2/26 11:24 AM. Ended: 12/2/26 11:24 AM.
+Business object: Receivables Transmission Format. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Receivables Lockbox Transmission Format Transmission Fields business object.
+Business object: Receivables Transmission Record Format. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Receivables Lockbox Transmission Format Transmission Fields business object.
+Total Objects Processed: 3
+Total Objects Succeeded: 3
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+
+After-export compared with before:
+AR_TRANSMISSION_FIELD_FORMAT.csv: before 987, after 997, added 10, removed or changed 0
+   +  {'AR_TRANSMISSION_FORMAT.FormatName': 'FSCRT_AM_GF_TF1', 'AR_TRANSMISSION_RECORD_FORMAT.RecordIdentifier': '6', 'FieldEndPosition': '1', 'FieldStartPosition': '1', 'FieldTypeLookupCode': 'REC IDENT', 'FillCharacterLookupCode': 'ZERO', 'JustificationLookupCode': 'RIGHT'}
+   +  {'AR_TRANSMISSION_FORMAT.FormatName': 'FSCRT_AM_GF_TF1', 'AR_TRANSMISSION_RECORD_FORMAT.RecordIdentifier': '6', 'FieldEndPosition': '4', 'FieldStartPosition': '2', 'FieldTypeLookupCode': 'BATCH NAME', 'FillCharacterLookupCode': 'ZERO', 'JustificationLookupCode': 'RIGHT'}
+   +  {'AR_TRANSMISSION_FORMAT.FormatName': 'FSCRT_AM_GF_TF1', 'AR_TRANSMISSION_RECORD_FORMAT.RecordIdentifier': '6', 'FieldEndPosition': '7', 'FieldStartPosition': '5', 'FieldTypeLookupCode': 'ITEM NUM', 'FillCharacterLookupCode': 'ZERO', 'JustificationLookupCode': 'RIGHT'}
+   +  {'AR_TRANSMISSION_FORMAT.FormatName': 'FSCRT_AM_GF_TF1', 'AR_TRANSMISSION_RECORD_FORMAT.RecordIdentifier': '6', 'AmountFormatLookupCode': 'Y', 'FieldEndPosition': '17', 'FieldStartPosition': '8', 'FieldTypeLookupCode': 'REMIT AMT', 'FillCharacterLookupCode': 'ZERO', 'JustificationLookupCode': 'RIGHT'}
+   +  {'AR_TRANSMISSION_FORMAT.FormatName': 'FSCRT_AM_GF_TF1', 'AR_TRANSMISSION_RECORD_FORMAT.RecordIdentifier': '6', 'FieldEndPosition': '25', 'FieldStartPosition': '18', 'FieldTypeLookupCode': 'TRANSIT ROUTING', 'FillCharacterLookupCode': 'ZERO', 'JustificationLookupCode': 'RIGHT'}
+   +  {'AR_TRANSMISSION_FORMAT.FormatName': 'FSCRT_AM_GF_TF1', 'AR_TRANSMISSION_RECORD_FORMAT.RecordIdentifier': '6', 'FieldEndPosition': '35', 'FieldStartPosition': '26', 'FieldTypeLookupCode': 'ACCOUNT', 'FillCharacterLookupCode': 'ZERO', 'JustificationLookupCode': 'RIGHT'}
+   +  {'AR_TRANSMISSION_FORMAT.FormatName': 'FSCRT_AM_GF_TF1', 'AR_TRANSMISSION_RECORD_FORMAT.RecordIdentifier': '6', 'FieldEndPosition': '43', 'FieldStartPosition': '36', 'FieldTypeLookupCode': 'PAYMENT NUM', 'FillCharacterLookupCode': 'ZERO', 'JustificationLookupCode': 'RIGHT'}
+   +  {'AR_TRANSMISSION_FORMAT.FormatName': 'FSCRT_AM_GF_TF1', 'AR_TRANSMISSION_RECORD_FORMAT.RecordIdentifier': '6', 'DatePictureLookupCode': 'RRMMDD', 'FieldEndPosition': '49', 'FieldStartPosition': '44', 'FieldTypeLookupCode': 'RECEIPT DATE', 'FillCharacterLookupCode': 'BLANK', 'JustificationLookupCode': 'RIGHT'}
+   +  {'AR_TRANSMISSION_FORMAT.FormatName': 'FSCRT_AM_GF_TF1', 'AR_TRANSMISSION_RECORD_FORMAT.RecordIdentifier': '6', 'FieldEndPosition': '52', 'FieldStartPosition': '50', 'FieldTypeLookupCode': 'CURR CODE', 'FillCharacterLookupCode': 'BLANK', 'JustificationLookupCode': 'LEFT'}
+   +  {'AR_TRANSMISSION_FORMAT.FormatName': 'FSCRT_AM_GF_TF1', 'AR_TRANSMISSION_RECORD_FORMAT.RecordIdentifier': '6', 'FieldEndPosition': '64', 'FieldStartPosition': '55', 'FieldTypeLookupCode': 'EXCHANGE RATE', 'FillCharacterLookupCode': 'ZERO', 'JustificationLookupCode': 'RIGHT'}
+AR_TRANSMISSION_FORMAT.csv: before 16, after 17, added 1, removed or changed 0
+   +  {'Description': 'FSCRT_AM_GF test transmission format', 'FormatName': 'FSCRT_AM_GF_TF1', 'StatusLookupCode': 'A'}
+AR_TRANSMISSION_RECORD_FORMAT.csv: before 81, after 82, added 1, removed or changed 0
+   +  {'AR_TRANSMISSION_FORMAT.FormatName': 'FSCRT_AM_GF_TF1', 'RecordIdentifier': '6', 'RecordTypeLookupCode': 'PAYMENT'}
+RESULT: only prefix rows added, nothing removed or changed

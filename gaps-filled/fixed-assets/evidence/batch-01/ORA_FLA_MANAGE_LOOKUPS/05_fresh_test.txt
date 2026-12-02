@@ -1,0 +1,5 @@
+Fresh sub-agent v1.0.0: GAPFILL_AB_F1_LL1F, ProcessId 100004744498168, READBACK PASS, compare PASS (fault: compare printed a user name; fixed in v1.0.1).
+R re-test v1.0.1: GAPFILL_AB_F1_LL1R, ProcessId 100004744498377, PASS (fault: literal 
+, fixed v1.0.2).
+R re-test v1.0.2: GAPFILL_AB_F1_LL2R, ProcessId 100004744499579, PASS (wording fixed v1.0.3).
+R re-test v1.0.3: GAPFILL_AB_F1_LL3R, ProcessId 100004744499769, READBACK PASS 7 -> 8, compare PASS. Verdict PASS, no wrong sentence.

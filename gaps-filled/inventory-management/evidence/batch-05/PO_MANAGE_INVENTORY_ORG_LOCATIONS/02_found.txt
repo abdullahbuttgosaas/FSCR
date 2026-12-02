@@ -1,0 +1,15 @@
+Read-only task-level export (--data) before the test: files, columns and row counts.
+
+[file] ASM_SETUP_CSV_METADATA.xml
+
+== ORA_PO_INVENTORY_ORGANIZATION_LOCATION_ADDRESS_USAGE.csv: 138 row(s)
+   columns: PO_INVENTORY_ORG_LOCATION.InternalLocationCode, PO_INVENTORY_ORG_LOCATION.SetCode, AddressUsageType, LocationCode, LocationSetCode, EffectiveStartDate, EffectiveEndDate, ViewInstanceName, GroupingKey, LogicalStartDate, LogicalEndDate, AddressLine1, AddressLine2, AddressLine3, AddressLine4, Building, Country, DerivedLocale, DqValidationLevel, FloorNumber, LongPostalCode, PostalCode, Region1, Region2, Region3, TimezoneCode, TownOrCity, AddlAddressAttribute1, AddlAddressAttribute2, AddlAddressAttribute3, AddlAddressAttribute4, AddlAddressAttribute5, Country1, LocAddressUsageId, LocationId, AddressId1
+
+== ORA_PO_INVENTORY_ORGANIZATION_LOCATION_DETAIL.csv: 138 row(s)
+   columns: PO_INVENTORY_ORG_LOCATION.InternalLocationCode, PO_INVENTORY_ORG_LOCATION.SetCode, LocationCode, EffectiveStartDate, EffectiveEndDate, LocationSetCode, ViewInstanceName, GroupingKey, LogicalStartDate, LogicalEndDate, ActiveStatus, TelephoneNumber1, TelephoneNumber2, TelephoneNumber3, MainphoneAreaCode1, MainphoneCountryCode1, MainphoneExtension1, MainphoneSubscriberNum1, FaxAreaCode2, FaxCountryCode2, FaxExtension2, FaxSubscriberNum2, OtherphoneAreaCode3, OtherphoneCountryCode3, OtherphoneExtension3, OtherphoneSubscriberNum3, OfficialLanguageCode, EmailAddress, ShipToSiteFlag, ReceivingSiteFlag, BillToSiteFlag, OfficeSiteFlag, ShipToLocationSetCode, ShipToLocationCode, GeoHierarchyNodeValue, StandardWorkingHours, StandardWorkingFrequency, StandardAnnualWorkingDuration, AnnualWorkingDurationUnits, SetCode, DesignatedPersonNumber, OrganizationCode, GeoHierarchyNodeCode, LocationName, LocationCode1, AcLocationCode, Description, ActionCode, ActionReasonCode, ActionDate, DeliverToSiteFlag, ReceivableMaterials, LocationDetailsId, LocationId, ShipToLocationId, DesignatedReceiverId, InventoryOrganizationId, GeoHierarchyNodeId, ActionOccurrenceId, LocationSetId, ActionId, ActionReasonId
+
+== ORA_PO_INVENTORY_ORGANIZATION_LOCATION_DETAIL_TRANSLATION.csv: 138 row(s)
+   columns: PO_INVENTORY_ORG_LOCATION.InternalLocationCode, PO_INVENTORY_ORG_LOCATION.SetCode, ORA_PO_INVENTORY_ORGANIZATION_LOCATION_DETAIL.LocationCode, ORA_PO_INVENTORY_ORGANIZATION_LOCATION_DETAIL.EffectiveStartDate, ORA_PO_INVENTORY_ORGANIZATION_LOCATION_DETAIL.EffectiveEndDate, ORA_PO_INVENTORY_ORGANIZATION_LOCATION_DETAIL.LocationSetCode, ViewInstanceName, GroupingKey, LogicalStartDate, LogicalEndDate, EffectiveStartDate, EffectiveEndDate, AcLocationCode, Description, Language, LocationCode, LocationName, SourceLang, InternalLocationCode, SetCode, LocationSetId, LocationId, LocationDetailsId
+
+== PO_INVENTORY_ORG_LOCATION.csv: 133 row(s)
+   columns: SetId, InternalLocationCode, SetCode, ViewInstanceName, GroupingKey, CategoryCode, LocationImageUrl, EmployeeLocationFlag, LocationId

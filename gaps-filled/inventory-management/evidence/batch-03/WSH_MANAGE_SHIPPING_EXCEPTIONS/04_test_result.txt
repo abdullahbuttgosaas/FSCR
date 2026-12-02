@@ -1,0 +1,18 @@
+Own live test, record FSCRT_HF_GF_EXC1.
+
+--- Own test import 1 (ProcessId 100004744442387) ---
+Business object: Shipping Exception Definition. Status: Completed successfully. Status details:
+Detail Object: ExceptionDefinition. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 11/27/26 8:25 PM. Ended: 11/27/26 8:25 PM.
+Total Objects Processed: 1
+Total Objects Succeeded: 1
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+Request ID: 4,493,678. Status: Completed successfully. Submitted By: <hidden>. Process Date: 11/27/26 8:25 PM.
+IMPORT RESULT: OK (0 failed objects)
+
+--- Read-back: export compare ---
+WSH_EXCEPTION_DEFINITION.csv: before 33, after 34, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_EXC1'], existing changed or missing 0
+RESULT: PASS (only prefix rows added, existing changed 0)
+
+REST read-back: none for definitions (shippingExceptions holds logged exceptions)

@@ -1,0 +1,7 @@
+Read-only task export (before):
+== AR_APP_EXCEPTION_RULES.csv: 1 rows, 11 columns
+   columns: Name, SetCode, ActiveFlag, CreatedBy, CreationDate, Description, EndDate, LastUpdateDate, LastUpdateLogin, LastUpdatedBy, StartDate
+   row: {'Name': 'Over Payment Exception Rule', 'SetCode': 'COMMON', 'ActiveFlag': 'Y', 'Description': 'Application Exception Rule for Over Payment of less than 10', 'StartDate': '2010/12/01'}
+== AR_APP_EXCEPTION_RULE_DTLS.csv: 1 rows, 16 columns
+   columns: AR_APP_EXCEPTION_RULES.Name, AR_APP_EXCEPTION_RULES.SetCode, ReceivablesTrxName, BUName, SetCode, Condition, Action, Amount, CreatedBy, CreationDate, LastUpdateDate, LastUpdateLogin, LastUpdatedBy, Percent, SequenceNumber, UserReviewReqdFlag
+   row: {'AR_APP_EXCEPTION_RULES.Name': 'Over Payment Exception Rule', 'AR_APP_EXCEPTION_RULES.SetCode': 'COMMON', 'SetCode': 'COMMON', 'Condition': 'OVERPAY_LESS', 'Action': 'ACC', 'Amount': '10', 'SequenceNumber': '1', 'UserReviewReqdFlag': 'N'}

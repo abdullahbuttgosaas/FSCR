@@ -1,0 +1,19 @@
+Own live test, record FSCRT_HF_GF_CLK1.
+
+--- Own test import 1 (ProcessId 100004743515717) ---
+Business object: Application Standard Lookup. Status: Completed successfully. Status details:
+Detail Object: StandardLookupTypeSD.xml. Status: Completed successfully. Status Details: A total of 2 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 12:36 PM. Ended: 12/1/26 12:36 PM.
+Total Objects Processed: 1
+Total Objects Succeeded: 1
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+Request ID: 4,503,158. Status: Completed successfully. Submitted By: <hidden>. Process Date: 12/1/26 12:36 PM.
+IMPORT RESULT: OK (0 failed objects)
+
+--- Read-back: export compare ---
+FND_APP_STANDARD_LOOKUP.csv: before 0, after 2, FSCRT_HF_GF_ rows added 2 ['FSCRT_HF_GF_CLK1', 'FSCRT_HF_GF_SLK1'], existing changed or missing 0
+ORA_FND_APP_STANDARD_LOOKUP_CODE.csv: before 0, after 2, FSCRT_HF_GF_ rows added 2 ['FSCRT_HF_GF_CC1', 'FSCRT_HF_GF_CLK1', 'FSCRT_HF_GF_SC1', 'FSCRT_HF_GF_SLK1'], existing changed or missing 0
+RESULT: PASS (only prefix rows added, existing changed 0)
+
+REST read-back: standardLookups/<type>/child/lookupCodes (count 1)

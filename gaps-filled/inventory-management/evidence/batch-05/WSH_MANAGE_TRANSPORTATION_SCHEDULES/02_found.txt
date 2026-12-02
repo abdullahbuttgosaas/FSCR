@@ -1,0 +1,9 @@
+Read-only task-level export (--data) before the test: files, columns and row counts.
+
+[file] ASM_SETUP_CSV_METADATA.xml
+
+== ORA_WSH_TRANSPORTATION_SCHEDULE_SITE_ASSIGNMENT.csv: 2 row(s)
+   columns: WSH_CALENDAR_ASSIGNMENT.ScheduleAssignmentCode, ScheduleAssignmentCode, AssociationType, Attribute1, Attribute10, Attribute11, Attribute12, Attribute13, Attribute14, Attribute15, Attribute2, Attribute3, Attribute4, Attribute5, Attribute6, Attribute7, Attribute8, Attribute9, AttributeCategory, AttributeDate1, AttributeDate2, AttributeDate3, AttributeDate4, AttributeDate5, AttributeNumber1, AttributeNumber2, AttributeNumber3, AttributeNumber4, AttributeNumber5, AttributeNumber6, AttributeNumber7, AttributeNumber8, AttributeNumber9, AttributeNumber10, AttributeTimestamp1, AttributeTimestamp2, AttributeTimestamp3, AttributeTimestamp4, AttributeTimestamp5, EnabledFlag, JobDefinitionName, JobDefinitionPackage, LocationId, PartySiteId, ScheduleUsage, OrganizationCode, PartyNumber, PartySiteNumber, ScheduleName, ScheduleId1
+
+== WSH_CALENDAR_ASSIGNMENT.csv: 4 row(s)
+   columns: ScheduleAssignmentCode, AssociationType, Attribute1, Attribute10, Attribute11, Attribute12, Attribute13, Attribute14, Attribute15, Attribute2, Attribute3, Attribute4, Attribute5, Attribute6, Attribute7, Attribute8, Attribute9, AttributeCategory, AttributeDate1, AttributeDate2, AttributeDate3, AttributeDate4, AttributeDate5, AttributeNumber1, AttributeNumber2, AttributeNumber3, AttributeNumber4, AttributeNumber5, AttributeNumber6, AttributeNumber7, AttributeNumber8, AttributeNumber9, AttributeNumber10, AttributeTimestamp1, AttributeTimestamp2, AttributeTimestamp3, AttributeTimestamp4, AttributeTimestamp5, EnabledFlag, JobDefinitionName, JobDefinitionPackage, LocationId, PartySiteId, ScheduleUsage, PartyNumber, PartyNumber1, ScheduleName, ScheduleId1, ObjectVersionNumber1, OrganizationName, PartySiteName, OrgLocationCode, PartyName

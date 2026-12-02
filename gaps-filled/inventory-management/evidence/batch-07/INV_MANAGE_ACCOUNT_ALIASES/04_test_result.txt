@@ -1,0 +1,28 @@
+Own live test, record alias A in an existing test organization, Description FSCRT_HF_GF_AA1. Tries and diagnoses: see CHANGELOG.md.
+
+--- Own import try 1 (ProcessId 100004743533931) ---
+Business object: Inventory Account Alias. Status: Completed with errors. Status details: Review and report the errors for this object to product Inventory Management.
+Detail Object: AccountAlias. Status: Completed with errors. Status Details: A total of 1 rows were processed. 1 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 7:59 PM. Ended: 12/1/26 7:59 PM.
+Row Identifier: 300000395687165 300000328075001. Status: Error. Message Code: FND_VS_VAL_NOT_IN_LIST. Message Text:  Account Alias FSCRT_HF_GF_AA1 is not in the list of values.
+Total Objects Processed: 1
+Total Objects Succeeded: 0
+Total Objects Failed: 1
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+Request ID: 4,504,769. Status: Completed with errors. Submitted By: <hidden>. Process Date: 12/1/26 7:59 PM.
+IMPORT RESULT: NOT OK (see the lines above)
+--- Own import try 2 (ProcessId 100004743533974) ---
+Business object: Inventory Account Alias. Status: Completed successfully. Status details:
+Detail Object: AccountAlias. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:01 PM. Ended: 12/1/26 8:01 PM.
+Total Objects Processed: 1
+Total Objects Succeeded: 1
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+Request ID: 4,504,785. Status: Completed successfully. Submitted By: <hidden>. Process Date: 12/1/26 8:01 PM.
+IMPORT RESULT: OK (0 failed objects)
+--- Read-back: export compare (before the first try / after the last) ---
+INV_ACCOUNT_ALIAS.csv: before 5, after 6, FSCRT_HF_GF_ rows added 1 [], existing changed or missing 0
+RESULT: PASS (only prefix rows added, existing changed 0)
+
+REST read-back: none (no REST resource is used for this object).

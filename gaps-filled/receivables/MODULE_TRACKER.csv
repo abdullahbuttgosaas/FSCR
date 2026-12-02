@@ -9,24 +9,24 @@ AR_MANAGE_AUTOMATCH_RULE_SETS,Manage AutoMatch Rule Sets,route only,tested,Y,Y,,
 AR_MANAGE_REVENUE_SCHEDULING_RULES,Manage Revenue Scheduling Rules,route only,tested,Y,Y,,FSCRT_AM_GF_RS1; FSCRT_AM_GF_RSF,9,2026-11-30
 AR_MANAGE_APPLICATION_RULE_SETS,Manage Application Rule Sets,route only,tested,Y,Y,,FSCRT_AM_GF_AR1; FSCRT_AM_GF_ARF,9,2026-11-30
 AR_MANAGE_BALANCE_FORWARD_BILLING_CYCLES,Manage Balance Forward Billing Cycles,route only,open,N,N,next: later sitting - only one seeded EVENT cycle to copy; date cycle codes must be found (moved out of batch 02 for the easier Strategy Tasks),,,2026-11-30
-AR_MANAGE_RECEIVABLES_CUSTOMER_PROFILE_CLASSES,Manage Receivables Customer Profile Classes,route only,open,N,N,next: later sitting - profile class; may need payment terms/statement cycle (PREFIX ones exist),,,
-AR_MANAGE_STANDARD_MEMO_LINES,Manage Standard Memo Lines,route only,open,N,N,next: later sitting - memo line; may need accounts and a set,,,
-AR_MANAGE_TRANSMISSION_FORMATS_FOR_LOCKBOX,Manage Transmission Formats for Lockbox,route only,open,N,N,next: later sitting - format with record and field rows (large),,,
-IBY_MANAGE_ACCEPTED_CREDIT_CARD_BRANDS,Manage Accepted Credit Card Brands,route only,open,N,N,next: later sitting - brand + issuer ranges,,,
-IBY_MANAGE_FUNDS_CAPTURE_PAYMENT_METHODS,Manage Funds Capture Payment Methods,route only,open,N,N,next: later sitting - method with attribute rows,,,
+AR_MANAGE_RECEIVABLES_CUSTOMER_PROFILE_CLASSES,Manage Receivables Customer Profile Classes,route only,tested,Y,Y,,FSCRT_AM_GF_PC1; FSCRT_AM_GF_PCF,10,2026-12-02
+AR_MANAGE_STANDARD_MEMO_LINES,Manage Standard Memo Lines,route only,tested,Y,Y,,FSCRT_AM_GF_ML1; FSCRT_AM_GF_MLF,10,2026-12-02
+AR_MANAGE_TRANSMISSION_FORMATS_FOR_LOCKBOX,Manage Transmission Formats for Lockbox,route only,tested,Y,Y,,FSCRT_AM_GF_TF1; FSCRT_AM_GF_TFF,11,2026-12-02
+IBY_MANAGE_ACCEPTED_CREDIT_CARD_BRANDS,Manage Accepted Credit Card Brands,route only,tested,Y,Y,,FSCRT_AM_GF_CB1; FSCRT_AM_GF_CBF,11,2026-12-02
+IBY_MANAGE_FUNDS_CAPTURE_PAYMENT_METHODS,Manage Funds Capture Payment Methods,route only,tested,Y,Y,,FSCRT_AM_GF_PM1; FSCRT_AM_GF_PMF,11,2026-12-02
 IBY_MANAGE_FUNDS_CAPTURE_PROCESS_PROFILES,Manage Funds Capture Process Profiles,route only,open,N,N,next: later sitting - profile with system EFT rows,,,
-IBY_MANAGE_LOOKUPS:_FUNDS_CAPTURE,Manage Funds Capture Lookups,route only,open,N,N,next: later sitting - generic lookups; 5 rows to copy,,,
-IEX_MANAGE_DUNNING_CONFIGURATIONS,Manage Dunning Configurations,route only,open,N,N,next: later sitting - dunning plan + details; 2 plans to copy,,,
+IBY_MANAGE_LOOKUPS:_FUNDS_CAPTURE,Manage Funds Capture Lookups,route only,tested,Y,Y,,FSCRT_AM_GF_FL2; FSCRT_AM_GF_FLF,10,2026-12-02
+IEX_MANAGE_DUNNING_CONFIGURATIONS,Manage Dunning Configurations,route only,tested,Y,Y,,FSCRT_AM_GF_DN1; FSCRT_AM_GF_DNF,10,2026-12-02
 ORA_AR_MANAGE_CREDIT_CASE_FOLDER_TEMPLATES,Manage Credit Case Folder Templates,route only,open,N,N,next: later sitting - large detail package (2880 detail rows),,,
 ORA_IEX_MANAGE_COLLECTIONS_SCORING,Manage Collections Scoring,route only,open,N,N,next: later sitting - scoring with components and filters,,,
-ORA_IEX_MANAGE_COLLECTIONS_SCORING_DATA_POINTS,Manage Collections Scoring Data Points,route only,open,N,N,next: later sitting - data point rows; 51 to copy,,,
-ORA_IEX_MANAGE_COLLECTIONS_STRATEGIES,Manage Collections Strategies,route only,open,N,N,next: later sitting - strategy templates; need strategy tasks,,,
+ORA_IEX_MANAGE_COLLECTIONS_SCORING_DATA_POINTS,Manage Collections Scoring Data Points,route only,tested,Y,Y,,FSCRT_AM_GF_DP1; FSCRT_AM_GF_DPF,10,2026-12-02
+ORA_IEX_MANAGE_COLLECTIONS_STRATEGIES,Manage Collections Strategies,route only,tested,Y,Y,,FSCRT_AM_GF_SG1; FSCRT_AM_GF_SGF,11,2026-12-02
 ORA_IEX_MANAGE_COLLECTIONS_STRATEGY_TASKS,Manage Collections Strategy Tasks,route only,tested,Y,Y,,FSCRT_AM_GF_ST1; FSCRT_AM_GF_STF,9,2026-11-30
 AR_MANAGE_APPROVAL_LIMITS,Manage Approval Limits,route only,open,N,N,next: later sitting - empty export; needs a user (a new PREFIX user may be needed),,,
 AR_MANAGE_CUSTOMER_PAYING_RELATIONSHIP_ASSIGNMENTS,Manage Customer Paying Relationship Assignments,route only,open,N,N,next: later sitting - empty export; needs customers and a relationship type,,,
 AR_MANAGE_LATE_CHARGE_SCHEDULES,Manage Late Charge Schedules,route only,open,N,N,next: later sitting - empty export; needs interest tiers (PREFIX tier exists),,,
 AR_MANAGE_LOCKBOX,Manage Lockbox,route only,open,N,N,next: later sitting - empty export; needs a receipt source and bank account,,,
-AR_MANAGE_RECEIPT_APPLICATION_EXCEPTION_RULES,Manage Receipt Application Exception Rules,route only,open,N,N,next: later sitting - rule + detail; needs receivables activities,,,
+AR_MANAGE_RECEIPT_APPLICATION_EXCEPTION_RULES,Manage Receipt Application Exception Rules,route only,tested,Y,Y,,FSCRT_AM_GF_EX1; FSCRT_AM_GF_EXF,11,2026-12-02
 AR_MANAGE_RECEIVABLES_ACTIVITIES,Manage Receivables Activities,route only,open,N,N,next: later sitting - activity needs a BU and GL accounts,,,
 AR_MANAGE_RECEIVABLES_DESCRIPTIVE_FLEXFIELDS,Manage Receivables Descriptive Flexfields,route only,open,N,N,next: later sitting - flexfield: a new PREFIX context may be possible,,,
 AR_MANAGE_RECEIVABLES_DISTRIBUTION_SETS,Manage Receivables Distribution Sets,route only,open,N,N,next: later sitting - empty export; needs GL account combinations,,,

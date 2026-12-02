@@ -7,12 +7,56 @@ Module: Receivables (ERP). Initials: AM. Prefix: FSCRT_AM_GF_. Route used: FSCR 
 
 | Status | Count |
 |---|---:|
-| tested | 10 |
+| tested | 20 |
 | written (unsafe to test) | 0 |
 | failed | 0 |
 | screen-only | 0 |
-| left (open) | 64 |
+| left (open) | 54 |
 | **Total missing tasks** | **74** |
+
+## Sitting 2 (02/12/2026, batches 03 and 04)
+
+Counts this sitting: tested 10, written-unsafe 0, failed 0, screen-only 0. Left for the next sitting: 54.
+
+| Task | Status | Working min | Waiting min | Test records |
+|---|---|---:|---:|---|
+| AR_MANAGE_STANDARD_MEMO_LINES | tested | 10 | 4 | FSCRT_AM_GF_ML1, _MLF |
+| ORA_IEX_MANAGE_COLLECTIONS_SCORING_DATA_POINTS | tested | 10 | 4 | FSCRT_AM_GF_DP1, _DPF |
+| IBY_MANAGE_LOOKUPS:_FUNDS_CAPTURE | tested | 10 | 6 | FSCRT_AM_GF_FL2, _FLF (FL1 refused, nothing created) |
+| IEX_MANAGE_DUNNING_CONFIGURATIONS | tested | 10 | 4 | FSCRT_AM_GF_DN1, _DNF |
+| AR_MANAGE_RECEIVABLES_CUSTOMER_PROFILE_CLASSES | tested | 10 | 4 | FSCRT_AM_GF_PC1, _PCF |
+| IBY_MANAGE_ACCEPTED_CREDIT_CARD_BRANDS | tested | 11 | 4 | FSCRT_AM_GF_CB1, _CBF |
+| AR_MANAGE_RECEIPT_APPLICATION_EXCEPTION_RULES | tested | 11 | 4 | FSCRT_AM_GF_EX1, _EXF |
+| AR_MANAGE_TRANSMISSION_FORMATS_FOR_LOCKBOX | tested | 11 | 4 | FSCRT_AM_GF_TF1, _TFF |
+| IBY_MANAGE_FUNDS_CAPTURE_PAYMENT_METHODS | tested | 11 | 4 | FSCRT_AM_GF_PM1, _PMF |
+| ORA_IEX_MANAGE_COLLECTIONS_STRATEGIES | tested | 11 | 4 | FSCRT_AM_GF_SG1, _SGF |
+| **Total** | | **105** | **42** | 20 records (one more try, FSCRT_AM_GF_FL1, was refused and created nothing) |
+
+Extra waiting time this sitting, not counted per task: sign-in about 4 minutes.
+Failed tasks: none. Written (unsafe): none. Screen-only: none yet.
+Totals over both sittings: working 224 minutes, waiting 89 minutes per task (plus sign-ins and the first sitting's
+6-minute survey export).
+
+### What is left for the next sitting
+54 open tasks in `my_gaps.csv`: Balance Forward Billing Cycles; lookups and note types with empty exports (Receivables
+Lookups, Collections Lookups, Collections Task Standard Lookups, Receivables/Collections Note Types and their
+mappings: rows written in full, following the funds-capture lookup skill's ChangeSinceLastRefresh finding); Standard
+Messages; Collections Scoring, Scoring and Strategy Assignments, Task Template; Collectors; Credit Case Folder
+Templates and Credit Scoring Models; Late Charge Schedules, Distribution Sets, Receivables Activities, Lockbox,
+Paying Relationship Assignments, Reversal Reasons, Approval Limits, Revenue Contingency Assignment Rules, Funds
+Capture Process Profiles, Internal Payees, PUID sequences, Document Sequences; shared settings to judge for
+test-and-restore (Revenue Policies, Collections Methods and Preferences, Bill Management System Options, profile
+options); flexfields; country tasks (Brazil, China); and the 8 "neither" tasks (REST checks).
+
+### Records created this sitting (all new, nothing existing changed)
+Memo lines FSCRT_AM_GF_ML1, MLF; scoring data points DP1, DPF; funds capture lookup codes FL2, FLF; dunning
+configurations DN1, DNF (disabled); profile classes PC1, PCF; credit card brands CB1, CBF (not accepted); exception
+rules EX1, EXF (inactive); transmission formats TF1, TFF; payment methods PM1, PMF; strategies SG1, SGF (disabled).
+ProcessIds are in each CHANGELOG.md and in BATCH_03_RESULT.md / BATCH_04_RESULT.md.
+
+### Changes to helpers this sitting
+`rest_read.py` now hides the whole server address in error text (all copies); new `copy_record_rows.py`; live tests
+take a fresh before-export per task.
 
 ## Sitting 1 (30/11/2026, batches 01 and 02)
 

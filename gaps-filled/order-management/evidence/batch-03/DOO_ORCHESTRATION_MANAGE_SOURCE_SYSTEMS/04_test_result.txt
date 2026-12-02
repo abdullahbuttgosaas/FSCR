@@ -1,0 +1,5 @@
+Manage Upstream and Fulfillment Source Systems (DOO_ORCHESTRATION_MANAGE_SOURCE_SYSTEMS) - 04_test_result
+
+FAILED. Try 1 import 100004743516265: 0 rows processed, after-export 100004743514488: 0 new rows. Try 2 import 100004744482857: Completed successfully, AppsDestInstance 1 row processed 0 failed, 'Planning Instance' Data Load Pending, Total Objects for External Loading 1; after-export 100004744482874: TOTAL new prefix rows 0; existing changed or missing 0 (the seeded destination row is unchanged).
+
+Source: gaps-filled/order-management/source-systems

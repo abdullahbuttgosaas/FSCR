@@ -1,6 +1,6 @@
 # CONTEXT: full memory of the FSCR work
 
-Read this first in every session. Plain words. "unconfirmed" = not confirmed from files. "per Abdullah" = stated by Abdullah, not found in a file. Last full rewrite: 2026-11-23 on the PC (DESKTOP-TJ1S90V). Sections 8, 9, 11, 12 updated 2026-12-02 (after the General Ledger colleague sync) on the PC, and again 2026-12-02 on the Linux laptop (Maintenance sitting 1).
+Read this first in every session. Plain words. "unconfirmed" = not confirmed from files. "per Abdullah" = stated by Abdullah, not found in a file. Last full rewrite: 2026-11-23 on the PC (DESKTOP-TJ1S90V). Sections 8, 9, 11, 12 updated 2026-12-02 (after the General Ledger colleague sync) on the PC, again 2026-12-02 evening on the PC (Fixed Assets sitting 1, colleague sync 3), and again 2026-12-02 on the Linux laptop (Maintenance sitting 1).
 
 ---
 
@@ -289,6 +289,8 @@ All **15** Maintenance gaps judged in one sitting, prefix `GAPFILL_AB_M1_`: **11
 | Cash Management 2 | `gaps-filled\cash-management\BATCH_03_RESULT.md`, `BATCH_04_RESULT.md`, `MODULE_RESULT.md` | 2026-12-01 | 3 tested (transaction creation rules, cash transaction type mapping, payment instruments), 3 written unsafe (CP transaction grouping, CP options, PCF extraction options), 2 failed (bank accounts: legal entity refused as owner, no data grant; financing programs: REST 403), 1 screen-only (Create Cash Positioning Report). Cash Management finished: 13 tested, 3 written, 2 failed, 1 screen-only, 0 open |
 | Colleague sync | `gaps-filled\receivables\` (copied in), `gap_index.csv`, dashboard | 2026-12-01 | Receivables (AM) added: 10 tested by AM + AB's alternate name mapping card = 11 tested, 63 open. All 19 modules: 228 tested, 22 written, 14 failed, 62 screen-only of 935. Dashboard deployed: 641 skills available now of 1326 (391 before) |
 | Colleague sync 2 | `gaps-filled\general-ledger\` (copied in), `gap_index.csv`, `dashboard\update.py`, dashboard | 2026-12-02 | General Ledger (SS) added: 25 tested, 5 written, 5 failed, 34 screen-only, 86 open (cards). Scan clean. All 19 modules: 282 tested, 27 written, 19 failed, 96 screen-only, 511 open of 935. Dashboard deployed: 700 skills available now of 1326 |
+| Fixed Assets 1 | `gaps-filled\fixed-assets\BATCH_01..04_RESULT.md`, `MODULE_RESULT.md` | 2026-12-02 | Fixed Assets finished in one sitting: 11 tested (bonus rules, ceilings, depreciation methods, FA and lease lookups, FA profile options USER level, FA DFFs, 2 lease DFFs, price indexes, cash generating units), 7 written unsafe (payment increase, property, lease accounting configuration, 3 aliases, distribution sets), 0 failed; prefix `GAPFILL_AB_F<batch>_`; new test user `GAPFILL_AB_B11_U4R` |
+| Colleague sync 3 | `gaps-filled\inventory-management\`, `order-management\`, `receivables\` (copied in), `gap_index.csv`, dashboard | 2026-12-02 | Inventory (35 tested, 38 open), Order Management (17 tested, 2 written, 1 failed, 9 screen-only, 6 open; 50 evidence files added, Drive " (1)" copies renamed), Receivables (21 tested, 53 open). Scans clean. All modules: 346 tested, 38 written, 20 failed, 98 screen-only, 433 open of 935. Dashboard deployed: 775 skills available now of 1326 (391 before) |
 | Security re-check | `fscr-main\fscr-module-test-pack\evidence\Security\SECURITY_RERUN_RESULT.md` | 2026-11-24 | read-only, boss_scope set; 6 of 6 read OK, loads blocked |
 
 ## 10. Time measured
@@ -391,6 +393,9 @@ All **15** Maintenance gaps judged in one sitting, prefix `GAPFILL_AB_M1_`: **11
 - **Linux laptop sign-in:** first time run FSCR `fusion_auth_setup.py trust` with the values from `fscr-signin-values.txt` (never printed), then `fusion_login.py --token-cache auto`; the token cache is `~/.fusionaim`. FSCR copy used: `fscr-official-clone` (its `fusionEnv.properties` is filled, git-ignored).
 - **Sign-in needs AB at the PC:** a one-paste sitting cannot start while nobody finishes the browser page (each try waits 10 minutes). Start a sitting only when AB can sign in.
 
+- **Fixed Assets (2026-12-02):** this environment has no FA System Controls, key flexfield structures, books, categories, keys or locations, and no business unit has Lease Accounting system options (`ORA_FLA_SYSTEM_OPTION.csv` 0 rows; own test BUs have no ledger). Tasks hanging off those are written unsafe with a refused proof try. Lease tables refuse ATTRIBUTE15 (FND-2637), use ATTRIBUTE_CHAR1. Cash generating unit import does not check `BookTypeCode` (a PREFIX non-book code was accepted). Depreciation method codes max 12 characters; `read_import_log.py` prints a false FAIL when the last total is 0 rows. FA lookup exports stay empty (REST proof); FA profile options export lists an option only after a first import.
+- **Colleague sync from Drive downloads:** unzip into a new scratch folder, compare with names stripped of " (1)", copy only new files under normal names, scan, then rebuild the index. Drive adds " (1)" to every name when a folder is downloaded twice.
+
 ## 12. Pending
 
 - Drive upload of `gaps-filled\_drive_ready\gaps-filled`.
@@ -419,6 +424,8 @@ All **15** Maintenance gaps judged in one sitting, prefix `GAPFILL_AB_M1_`: **11
 - Delete `E:\dev\` by hand (stray `null` file, about 300 KB of REST describe JSON).
 - Ask the admin why `uploadFileToUcm` is refused for the test user (optional; `importBulkData` works).
 - **Project Financial Management (AB first part, owner Ahsan Ahmed):** 30 tested, 169 open (sitting 4 not started: sign-in timed out, AB stopped). AB to upload `gaps-filled\project-financial-management` to Drive (FSCR > gaps-filled, Replace); next sitting = paste the gap-fill prompt again (next 10 in `MODULE_RESULT.md`), or hand over to Ahsan. Testers' common wording suggestions (variable block per step, mkdir RUN, code-count inside Step 2) are not applied: one wording pass + re-test later.
+- **Fixed Assets:** finished: 11 tested, 7 written (unsafe), 0 open. AB to upload `gaps-filled\fixed-assets` to Drive (FSCR > gaps-filled, Replace). The 7 written need an environment with Fixed Assets (System Controls, key flexfields, a book) and Lease Accounting (system options on a business unit with a ledger) set up.
+- **Order Management / Receivables / General Ledger trackers:** 5 GL tracker rows say written with no card (still open); Receivables tracker shows AB's alternate name mapping as open (card tested); GL journal categories has 2 cards. Tell the owners.
 - Commit is done; **AB to run `git push`**.
 
 ## 13. Session commands (Claude: follow exactly when Abdullah types these words)

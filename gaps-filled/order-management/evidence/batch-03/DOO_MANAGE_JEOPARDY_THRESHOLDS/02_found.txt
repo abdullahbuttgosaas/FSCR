@@ -1,0 +1,5 @@
+Manage Jeopardy Thresholds (DOO_MANAGE_JEOPARDY_THRESHOLDS) - 02_found
+
+Export package: 4 CSVs (DOO_JEOPARDY_THRESHOLD, ORA_DOO_JEOPARDY_THRESHOLD_SETUP, ORA_DOO_TRANS_ORCH_JEOPARDY_HEADERS, ORA_DOO_TRANS_ORCH_JEOPARDY_THRESHOLDS); 1 existing threshold. TaskType holds the task type code; process name and task code optional.
+
+Source: gaps-filled/order-management/jeopardy-thresholds

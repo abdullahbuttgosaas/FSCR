@@ -1,0 +1,10 @@
+Fresh sub-agent tests (given only the task name, the SKILL.md path, FSCR root, prefix, record name, run folder and approval).
+
+Fresh test F: record FSCRT_HF_GF_RVS1F, ProcessId 100004743468099
+  IMPORT RESULT: OK (0 failed objects)
+  FND_APP_FLEX_VALUE_SET.csv: before 11, after 12, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_RVS1F'], existing changed or missing 0
+  ORA_FND_APP_FLEX_VALUE_SET_VALUE.csv: before 14, after 15, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_RV1F', 'FSCRT_HF_GF_RVS1F'], existing changed or missing 0
+  RESULT: PASS (only prefix rows added, existing changed 0)
+  Read back by Claude (export compare above, REST LIKE query lists the record). Result: PASS
+
+Wording fixes between runs: see CHANGELOG.md. The last run reported no wrong sentence.

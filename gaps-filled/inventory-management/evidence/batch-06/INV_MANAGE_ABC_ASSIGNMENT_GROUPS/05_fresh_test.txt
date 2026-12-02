@@ -1,0 +1,17 @@
+Fresh sub-agent tests (given only the task name, the SKILL.md path, FSCR root, prefix, record name, run folder and approval).
+
+Fresh test F: FSCRT_HF_GF_AAG1F, import ProcessId 100004744492166
+  IMPORT RESULT: OK (0 failed objects)
+  INV_ABC_ASSIGNMENT_GROUP.csv: before 49, after 50, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_AAG1F', 'FSCRT_HF_GF_ACS1F'], existing changed or missing 0
+  INV_ABC_ASSIGNMENT_GROUP_CLASS.csv: before 125, after 126, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_AAG1F', 'FSCRT_HF_GF_ABC1F', 'FSCRT_HF_GF_ACS1F'], existing changed or missing 0
+  RESULT: PASS (only prefix rows added, existing changed 0)
+  Read back by Claude (export compare re-run on the tester's exports). Result: PASS
+
+Fresh test R: FSCRT_HF_GF_AAG1R, import ProcessId 100004744491765
+  IMPORT RESULT: OK (0 failed objects)
+  INV_ABC_ASSIGNMENT_GROUP.csv: before 50, after 51, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_AAG1R', 'FSCRT_HF_GF_ACS1'], existing changed or missing 0
+  INV_ABC_ASSIGNMENT_GROUP_CLASS.csv: before 126, after 127, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_AAG1R', 'FSCRT_HF_GF_ABC1R', 'FSCRT_HF_GF_ACS1'], existing changed or missing 0
+  RESULT: PASS (only prefix rows added, existing changed 0)
+  Read back by Claude (export compare re-run on the tester's exports). Result: PASS
+
+Wording fixes between runs: see CHANGELOG.md. The last run reported no wrong sentence.

@@ -1,0 +1,15 @@
+Read-only task-level export (--data) before the test: files, columns and row counts.
+
+[file] ASM_SETUP_CSV_METADATA.xml
+
+== INV_ABC_ASSIGNMENT_GROUP.csv: 48 row(s)
+   columns: AssignmentGroupName, OrganizationCode, CompileName, SecondaryInventory, ItemScopeType, RequestId, JobDefinitionName, JobDefinitionPackage, Attribute1, Attribute10, Attribute11, Attribute12, Attribute13, Attribute14, Attribute15, Attribute2, Attribute3, Attribute4, Attribute5, Attribute6, Attribute7, Attribute8, Attribute9, AttributeCategory
+
+== INV_ABC_ASSIGNMENT_GROUP_CLASS.csv: 124 row(s)
+   columns: INV_ABC_ASSIGNMENT_GROUP.AssignmentGroupName, INV_ABC_ASSIGNMENT_GROUP.OrganizationCode, INV_ABC_ASSIGNMENT_GROUP.CompileName, SequenceNumber, ItemSeqNumber, PercentOfItems, PercentOfValue, RequestId, JobDefinitionName, JobDefinitionPackage, AbcClassName
+
+== INV_ABC_CLASS.csv: 160 row(s)
+   columns: AbcClassName, OrganizationCode, Description, EnableDate, DisableDate, RequestId, JobDefinitionName, JobDefinitionPackage
+
+== INV_ABC_COMPILE_HEADER.csv: 68 row(s)
+   columns: CompileName, OrganizationCode, Description, ItemScopeCode, ContentScopeTrans, CompileType, SecondaryInventory, CostType, StartDate, CutoffDate, CompileStatus, CompileItems, CompileDate, CumulativeQuantity, CumulativeValue, ScheduleDesignator, MrpPlanName, MrpForecastName, RequestId, JobDefinitionName, JobDefinitionPackage, Attribute1, Attribute10, Attribute11, Attribute12, Attribute13, Attribute14, Attribute15, Attribute2, Attribute3, Attribute4, Attribute5, Attribute6, Attribute7, Attribute8, Attribute9, AttributeCategory

@@ -1,32 +1,32 @@
 task_code,task_name,level,ease,depends_on,decision,reason
-AR_MANAGE_AUTOINVOICE_LINE_ORDERING_RULES,Manage AutoInvoice Line Ordering Rules,route only,easy,,batch 01,rule + order-by rows; 4 rules to copy
-AR_MANAGE_INTEREST_TIERS,Manage Interest Tiers,route only,easy,,batch 01,stand-alone aging bucket of type INTTIER; shares the IEX_AGING_BUCKET package with IEX_MANAGE_AGING_METHODS
-AR_MANAGE_REVENUE_CONTINGENCIES,Manage Revenue Contingencies,route only,easy,,batch 01,stand-alone contingency row; 15 rows to copy
-AR_MANAGE_STATEMENT_CYCLES,Manage Statement Cycles,route only,easy,,batch 01,stand-alone cycle row; export has 7 rows to copy codes from
-IEX_MANAGE_AGING_METHODS,Manage Aging Methods,route only,easy,,batch 01,"stand-alone aging bucket; same package as Interest Tiers, run after it"
-AR_MANAGE_AUTOCASH_RULE_SETS,Manage AutoCash Rule Sets,route only,easy,,batch 02,rule set + hierarchy rows; 2 sets to copy
-AR_MANAGE_AUTOMATCH_RULE_SETS,Manage AutoMatch Rule Sets,route only,easy,,batch 02,rule set rows; 2 sets to copy
-AR_MANAGE_REVENUE_SCHEDULING_RULES,Manage Revenue Scheduling Rules,route only,easy,,batch 02,rule + schedule rows; 11 rules to copy
-AR_MANAGE_APPLICATION_RULE_SETS,Manage Application Rule Sets,route only,medium,,batch 02,three-level rule set; 3 sets to copy
+AR_MANAGE_AUTOINVOICE_LINE_ORDERING_RULES,Manage AutoInvoice Line Ordering Rules,route only,easy,,batch 01 (tested),rule + order-by rows; 4 rules to copy
+AR_MANAGE_INTEREST_TIERS,Manage Interest Tiers,route only,easy,,batch 01 (tested),stand-alone aging bucket of type INTTIER; shares the IEX_AGING_BUCKET package with IEX_MANAGE_AGING_METHODS
+AR_MANAGE_REVENUE_CONTINGENCIES,Manage Revenue Contingencies,route only,easy,,batch 01 (tested),stand-alone contingency row; 15 rows to copy
+AR_MANAGE_STATEMENT_CYCLES,Manage Statement Cycles,route only,easy,,batch 01 (tested),stand-alone cycle row; export has 7 rows to copy codes from
+IEX_MANAGE_AGING_METHODS,Manage Aging Methods,route only,easy,,batch 01 (tested),"stand-alone aging bucket; same package as Interest Tiers, run after it"
+AR_MANAGE_AUTOCASH_RULE_SETS,Manage AutoCash Rule Sets,route only,easy,,batch 02 (tested),rule set + hierarchy rows; 2 sets to copy
+AR_MANAGE_AUTOMATCH_RULE_SETS,Manage AutoMatch Rule Sets,route only,easy,,batch 02 (tested),rule set rows; 2 sets to copy
+AR_MANAGE_REVENUE_SCHEDULING_RULES,Manage Revenue Scheduling Rules,route only,easy,,batch 02 (tested),rule + schedule rows; 11 rules to copy
+AR_MANAGE_APPLICATION_RULE_SETS,Manage Application Rule Sets,route only,medium,,batch 02 (tested),three-level rule set; 3 sets to copy
 AR_MANAGE_BALANCE_FORWARD_BILLING_CYCLES,Manage Balance Forward Billing Cycles,route only,medium,,later sitting,only one seeded EVENT cycle to copy; date cycle codes must be found; moved out of batch 02 because Strategy Tasks is easier (seeded rows to copy)
-AR_MANAGE_RECEIVABLES_CUSTOMER_PROFILE_CLASSES,Manage Receivables Customer Profile Classes,route only,easy,,later sitting,profile class; may need payment terms/statement cycle (PREFIX ones exist)
-AR_MANAGE_STANDARD_MEMO_LINES,Manage Standard Memo Lines,route only,easy,,later sitting,memo line; may need accounts and a set
-AR_MANAGE_TRANSMISSION_FORMATS_FOR_LOCKBOX,Manage Transmission Formats for Lockbox,route only,easy,,later sitting,format with record and field rows (large)
-IBY_MANAGE_ACCEPTED_CREDIT_CARD_BRANDS,Manage Accepted Credit Card Brands,route only,easy,,later sitting,brand + issuer ranges
-IBY_MANAGE_FUNDS_CAPTURE_PAYMENT_METHODS,Manage Funds Capture Payment Methods,route only,easy,,later sitting,method with attribute rows
+AR_MANAGE_RECEIVABLES_CUSTOMER_PROFILE_CLASSES,Manage Receivables Customer Profile Classes,route only,easy,,batch 03 (tested),profile class; may need payment terms/statement cycle (PREFIX ones exist)
+AR_MANAGE_STANDARD_MEMO_LINES,Manage Standard Memo Lines,route only,easy,,batch 03 (tested),memo line; may need accounts and a set
+AR_MANAGE_TRANSMISSION_FORMATS_FOR_LOCKBOX,Manage Transmission Formats for Lockbox,route only,easy,,batch 04 (tested),format with record and field rows (large)
+IBY_MANAGE_ACCEPTED_CREDIT_CARD_BRANDS,Manage Accepted Credit Card Brands,route only,easy,,batch 04 (tested),brand + issuer ranges
+IBY_MANAGE_FUNDS_CAPTURE_PAYMENT_METHODS,Manage Funds Capture Payment Methods,route only,easy,,batch 04 (tested),method with attribute rows
 IBY_MANAGE_FUNDS_CAPTURE_PROCESS_PROFILES,Manage Funds Capture Process Profiles,route only,easy,,later sitting,profile with system EFT rows
-IBY_MANAGE_LOOKUPS:_FUNDS_CAPTURE,Manage Funds Capture Lookups,route only,easy,,later sitting,generic lookups; 5 rows to copy
-IEX_MANAGE_DUNNING_CONFIGURATIONS,Manage Dunning Configurations,route only,easy,,later sitting,dunning plan + details; 2 plans to copy
+IBY_MANAGE_LOOKUPS:_FUNDS_CAPTURE,Manage Funds Capture Lookups,route only,easy,,batch 03 (tested),generic lookups; 5 rows to copy
+IEX_MANAGE_DUNNING_CONFIGURATIONS,Manage Dunning Configurations,route only,easy,,batch 03 (tested),dunning plan + details; 2 plans to copy
 ORA_AR_MANAGE_CREDIT_CASE_FOLDER_TEMPLATES,Manage Credit Case Folder Templates,route only,easy,,later sitting,large detail package (2880 detail rows)
 ORA_IEX_MANAGE_COLLECTIONS_SCORING,Manage Collections Scoring,route only,easy,,later sitting,scoring with components and filters
-ORA_IEX_MANAGE_COLLECTIONS_SCORING_DATA_POINTS,Manage Collections Scoring Data Points,route only,easy,,later sitting,data point rows; 51 to copy
-ORA_IEX_MANAGE_COLLECTIONS_STRATEGIES,Manage Collections Strategies,route only,easy,,later sitting,strategy templates; need strategy tasks
-ORA_IEX_MANAGE_COLLECTIONS_STRATEGY_TASKS,Manage Collections Strategy Tasks,route only,easy,,batch 02,stand-alone strategy task; 12 rows to copy
+ORA_IEX_MANAGE_COLLECTIONS_SCORING_DATA_POINTS,Manage Collections Scoring Data Points,route only,easy,,batch 03 (tested),data point rows; 51 to copy
+ORA_IEX_MANAGE_COLLECTIONS_STRATEGIES,Manage Collections Strategies,route only,easy,,batch 04 (tested),strategy templates; need strategy tasks
+ORA_IEX_MANAGE_COLLECTIONS_STRATEGY_TASKS,Manage Collections Strategy Tasks,route only,easy,,batch 02 (tested),stand-alone strategy task; 12 rows to copy
 AR_MANAGE_APPROVAL_LIMITS,Manage Approval Limits,route only,medium,a user (a new PREFIX user may be needed),later sitting,empty export; needs a user (a new PREFIX user may be needed)
 AR_MANAGE_CUSTOMER_PAYING_RELATIONSHIP_ASSIGNMENTS,Manage Customer Paying Relationship Assignments,route only,medium,customers and a relationship type,later sitting,empty export; needs customers and a relationship type
 AR_MANAGE_LATE_CHARGE_SCHEDULES,Manage Late Charge Schedules,route only,medium,interest tiers (PREFIX tier exists),later sitting,empty export; needs interest tiers (PREFIX tier exists)
 AR_MANAGE_LOCKBOX,Manage Lockbox,route only,medium,a receipt source and bank account,later sitting,empty export; needs a receipt source and bank account
-AR_MANAGE_RECEIPT_APPLICATION_EXCEPTION_RULES,Manage Receipt Application Exception Rules,route only,medium,receivables activities,later sitting,rule + detail; needs receivables activities
+AR_MANAGE_RECEIPT_APPLICATION_EXCEPTION_RULES,Manage Receipt Application Exception Rules,route only,medium,receivables activities,batch 04 (tested),rule + detail; needs receivables activities
 AR_MANAGE_RECEIVABLES_ACTIVITIES,Manage Receivables Activities,route only,medium,a BU and GL accounts,later sitting,activity needs a BU and GL accounts
 AR_MANAGE_RECEIVABLES_DESCRIPTIVE_FLEXFIELDS,Manage Receivables Descriptive Flexfields,route only,medium,,later sitting,flexfield: a new PREFIX context may be possible
 AR_MANAGE_RECEIVABLES_DISTRIBUTION_SETS,Manage Receivables Distribution Sets,route only,medium,GL account combinations,later sitting,empty export; needs GL account combinations

@@ -1,0 +1,21 @@
+Own live test, record assignment of FSCRT_HF_GF_PR1 (seq 901, disabled).
+
+--- Import (ProcessId 100004743533439) ---
+Business object: Inventory Movement Rule Selection Criterion. Status: Completed successfully. Status details:
+Detail Object: InventoryRule. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 7:23 PM. Ended: 12/1/26 7:23 PM.
+Business object: Inventory Rule. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Inventory Movement Rule Selection Criterion business object.
+Total Objects Processed: 2
+Total Objects Succeeded: 2
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+Request ID: 4,504,656. Status: Completed successfully. Submitted By: <hidden>. Process Date: 12/1/26 7:23 PM.
+IMPORT RESULT: OK (0 failed objects)
+
+--- Read-back: export compare ---
+INV_RULE_SELECTION_CRITERION.csv: before 18, after 19, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_PR1'], existing changed or missing 0
+ORA_INV_RULE.csv: before 27, after 27, FSCRT_HF_GF_ rows added 0 [], existing changed or missing 0
+ORA_INV_RULE_TRANSLATION.csv: before 27, after 27, FSCRT_HF_GF_ rows added 0 [], existing changed or missing 0
+RESULT: PASS (only prefix rows added, existing changed 0)
+
+REST read-back: none (no REST resource used for this object; names tried returned 404).

@@ -1,0 +1,32 @@
+Own live test, import ProcessId 100004743539174
+Import log (safe lines):
+Business object: Collections Strategy Template Translated. Status: Completed successfully. Status details:
+\tDetail Object: IEXStrategyTemplateGroups. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/2/26 11:24 AM. Ended: 12/2/26 11:24 AM.
+Business object: Collections Strategy Object Filter. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Collections Strategy Template Translated business object.
+Business object: Collections Strategy Template. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Collections Strategy Template Translated business object.
+Business object: Collections Strategy Template Group. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Collections Strategy Template Translated business object.
+Business object: Collections Strategy Work Template. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Collections Strategy Template Translated business object.
+Business object: Collections Strategy Segments. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Collections Strategy Template Translated business object.
+Business object: Collections Strategy Segment Work Template. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Collections Strategy Template Translated business object.
+Business object: Collections Other Strategy Segments. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Collections Strategy Template Translated business object.
+Business object: Collections Other Strategy Segment Work Template. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Collections Strategy Template Translated business object.
+Total Objects Processed: 9
+Total Objects Succeeded: 9
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+
+After-export compared with before:
+ORA_COLLECTIONS_OTHER_STRATEGY_SEGMENTS.csv: before 0, after 0, added 0, removed or changed 0
+ORA_COLLECTIONS_OTHER_STRATEGY_SEGMENT_WORK_TEMPLATE.csv: before 0, after 0, added 0, removed or changed 0
+ORA_COLLECTIONS_STRATEGY_SEGMENTS.csv: before 0, after 0, added 0, removed or changed 0
+ORA_COLLECTIONS_STRATEGY_SEGMENT_WORK_TEMPLATE.csv: before 0, after 0, added 0, removed or changed 0
+ORA_COLLECTIONS_STRATEGY_TEMPLATE_TRANSLATED.csv: before 17, after 18, added 1, removed or changed 0
+   +  {'Language': 'US', 'ORA_IEX_STRATEGY_TEMPLATE.StrategyLevel': '10', 'ORA_IEX_STRATEGY_TEMPLATE.StrategyName': 'FSCRT_AM_GF_SG1', 'ORA_IEX_STRATEGY_TEMPLATE_GROUP.GroupName': 'Customer Collections Strategy Group', 'ORA_IEX_STRATEGY_TEMPLATE_GROUP.StrategyLevel': '10', 'SourceLang': 'US', 'StrategyName': 'FSCRT_AM_GF_SG1'}
+ORA_IEX_STRATEGY_OBJ_FILTER.csv: before 5, after 5, added 0, removed or changed 0
+ORA_IEX_STRATEGY_TEMPLATE.csv: before 17, after 18, added 1, removed or changed 0
+   +  {'CategoryType': 'DELINQUENT', 'ChangeStrategyYn': 'Y', 'CheckListYn': 'N', 'EnabledFlag': 'N', 'ORA_IEX_STRATEGY_TEMPLATE_GROUP.GroupName': 'Customer Collections Strategy Group', 'ORA_IEX_STRATEGY_TEMPLATE_GROUP.StrategyLevel': '10', 'StrategyLevel': '10', 'StrategyName': 'FSCRT_AM_GF_SG1', 'StrategyRank': '99', 'ValidFromDt': '2026/12/02'}
+ORA_IEX_STRATEGY_TEMPLATE_GROUP.csv: before 11, after 11, added 0, removed or changed 0
+ORA_IEX_STRATEGY_WORK_TEMPLATE.csv: before 40, after 41, added 1, removed or changed 0
+   +  {'Name': 'FSCRT_AM_GF_ST1', 'ORA_IEX_STRATEGY_TEMPLATE.StrategyLevel': '10', 'ORA_IEX_STRATEGY_TEMPLATE.StrategyName': 'FSCRT_AM_GF_SG1', 'ORA_IEX_STRATEGY_TEMPLATE_GROUP.GroupName': 'Customer Collections Strategy Group', 'ORA_IEX_STRATEGY_TEMPLATE_GROUP.StrategyLevel': '10', 'WorkItemOrder': '100', 'WorkItemTempId1': '300000395547418'}
+RESULT: only prefix rows added, nothing removed or changed

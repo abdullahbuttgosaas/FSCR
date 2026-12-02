@@ -1,0 +1,99 @@
+Own live test, record zone type FSCRT_HF_GF_ZT1 and zone FSCRT_HF_GF_ZN1. Tries and diagnoses: see CHANGELOG.md.
+
+--- Own import try 1 (ProcessId 100004744492336) ---
+Business object: Trading Community Geography Zone. Status: Completed with errors. Status details: Review and report the errors for this object to product Trading Community Model.
+Detail Object: GeographyType. Status: Completed with errors. Status Details: A total of 1 rows were processed. 1 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:01 PM. Ended: 12/1/26 8:01 PM.
+Row Identifier: FSCRT_HF_GF_ZT1 300000395566490. Status: Error. Message Code: . Message Text:
+JBO-25026: Row oracle.jbo.Key[FSCRT_HF_GF_ZT1 300000395566490 ] with XML tag GeographyTypeVORow cannot be loaded.JBO-27014: Attribute CreatedByModule in GeographyTypeEO is required.
+Total Objects Processed: 1
+Total Objects Succeeded: 0
+Total Objects Failed: 1
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+Request ID: 4,504,784. Status: Completed with errors. Submitted By: <hidden>. Process Date: 12/1/26 8:01 PM.
+IMPORT RESULT: NOT OK (see the lines above)
+--- Own import try 2 (ProcessId 100004743533993) ---
+Business object: Trading Community Geography Zone. Status: In progress. Status details:
+Detail Object: GeographyType. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:02 PM. Ended: 12/1/26 8:02 PM.
+Business object: Trading Community Geography Zone. Status: In progress. Status details:
+Detail Object: GeoRelationshipType. Status: Completed successfully. Status Details: A total of 0 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:02 PM. Ended: 12/1/26 8:02 PM.
+Detail Object: GeographyType. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:02 PM. Ended: 12/1/26 8:02 PM.
+Business object: Trading Community Geography Zone. Status: Completed with errors. Status details: Review and report the errors for this object to product Trading Community Model.
+Detail Object: ZoneGeographyMig. Status: Completed with errors. Status Details: A total of 1 rows were processed. 1 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:02 PM. Ended: 12/1/26 8:02 PM.
+Row Identifier: FSCRT_HF_GF_ZN1, FSCRT_HF_GF_ZT1, 2026-12-01, , SHIPPING. Status: Error. Message Code: . Message Text:
+JBO-25026: Row oracle.jbo.Key[300000395558505 ] with XML tag ZoneGeographyMigVORow cannot be loaded.JBO-27014: Attribute EndDate in ZoneGeographySeedEO is required.
+Detail Object: GeoRelationshipType. Status: Completed successfully. Status Details: A total of 0 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:02 PM. Ended: 12/1/26 8:02 PM.
+Detail Object: GeographyType. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:02 PM. Ended: 12/1/26 8:02 PM.
+Total Objects Processed: 1
+Total Objects Succeeded: 0
+Total Objects Failed: 1
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+Request ID: 4,504,793. Status: Completed with errors. Submitted By: <hidden>. Process Date: 12/1/26 8:03 PM.
+IMPORT RESULT: NOT OK (see the lines above)
+--- Own import try 3 (ProcessId 100004744493008) ---
+Business object: Trading Community Geography Zone. Status: In progress. Status details:
+Detail Object: GeographyType. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:04 PM. Ended: 12/1/26 8:04 PM.
+Business object: Trading Community Geography Zone. Status: In progress. Status details:
+Detail Object: GeoRelationshipType. Status: Completed successfully. Status Details: A total of 0 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:04 PM. Ended: 12/1/26 8:04 PM.
+Detail Object: GeographyType. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:04 PM. Ended: 12/1/26 8:04 PM.
+Business object: Trading Community Geography Zone. Status: Completed with errors. Status details: Review and report the errors for this object to product Trading Community Model.
+Detail Object: ZoneGeographyMig. Status: Completed with errors. Status Details: A total of 1 rows were processed. 1 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:04 PM. Ended: 12/1/26 8:04 PM.
+Row Identifier: FSCRT_HF_GF_ZN1, FSCRT_HF_GF_ZT1, 2026-12-01, 4712-12-31, SHIPPING. Status: Error. Message Code: . Message Text:
+JBO-25026: Row oracle.jbo.Key[300000395558507 ] with XML tag ZoneGeographyMigVORow cannot be loaded.JBO-27014: Attribute MultipleParentFlag in ZoneGeographySeedEO is required.
+Detail Object: GeoRelationshipType. Status: Completed successfully. Status Details: A total of 0 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:04 PM. Ended: 12/1/26 8:04 PM.
+Detail Object: GeographyType. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:04 PM. Ended: 12/1/26 8:04 PM.
+Total Objects Processed: 1
+Total Objects Succeeded: 0
+Total Objects Failed: 1
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+Request ID: 4,504,795. Status: Completed with errors. Submitted By: <hidden>. Process Date: 12/1/26 8:04 PM.
+IMPORT RESULT: NOT OK (see the lines above)
+--- Own import try 4 (ProcessId 100004744493024) ---
+Business object: Trading Community Geography Zone. Status: In progress. Status details:
+Detail Object: GeographyType. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:04 PM. Ended: 12/1/26 8:04 PM.
+Business object: Trading Community Geography Zone. Status: In progress. Status details:
+Detail Object: GeoRelationshipType. Status: Completed successfully. Status Details: A total of 0 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:04 PM. Ended: 12/1/26 8:04 PM.
+Detail Object: GeographyType. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:04 PM. Ended: 12/1/26 8:04 PM.
+Business object: Trading Community Geography Zone. Status: In progress. Status details:
+Detail Object: ZoneGeographyMig. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:04 PM. Ended: 12/1/26 8:04 PM.
+Detail Object: GeoRelationshipType. Status: Completed successfully. Status Details: A total of 0 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:04 PM. Ended: 12/1/26 8:04 PM.
+Detail Object: GeographyType. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:04 PM. Ended: 12/1/26 8:04 PM.
+Business object: Trading Community Geography Zone. Status: In progress. Status details:
+Detail Object: GeoRelationshipMig. Status: Completed successfully. Status Details: A total of 0 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:04 PM. Ended: 12/1/26 8:04 PM.
+Detail Object: GeoRelationshipType. Status: Completed successfully. Status Details: A total of 0 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:04 PM. Ended: 12/1/26 8:04 PM.
+Detail Object: GeographyType. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:04 PM. Ended: 12/1/26 8:04 PM.
+Detail Object: ZoneGeographyMig. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:04 PM. Ended: 12/1/26 8:04 PM.
+Business object: Trading Community Geography Zone. Status: In progress. Status details:
+Detail Object: GeographyRangeMig. Status: Completed successfully. Status Details: A total of 0 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:04 PM. Ended: 12/1/26 8:04 PM.
+Detail Object: GeoRelationshipMig. Status: Completed successfully. Status Details: A total of 0 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:04 PM. Ended: 12/1/26 8:04 PM.
+Detail Object: GeoRelationshipType. Status: Completed successfully. Status Details: A total of 0 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:04 PM. Ended: 12/1/26 8:04 PM.
+Detail Object: GeographyType. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:04 PM. Ended: 12/1/26 8:04 PM.
+Detail Object: ZoneGeographyMig. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:04 PM. Ended: 12/1/26 8:04 PM.
+Business object: Trading Community Geography Zone. Status: Completed successfully. Status details:
+Detail Object: HierarchyNodeM. Status: Completed successfully. Status Details: A total of 0 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:04 PM. Ended: 12/1/26 8:04 PM.
+Detail Object: GeoRelationshipMig. Status: Completed successfully. Status Details: A total of 0 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:04 PM. Ended: 12/1/26 8:04 PM.
+Detail Object: GeoRelationshipType. Status: Completed successfully. Status Details: A total of 0 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:04 PM. Ended: 12/1/26 8:04 PM.
+Detail Object: GeographyRangeMig. Status: Completed successfully. Status Details: A total of 0 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:04 PM. Ended: 12/1/26 8:04 PM.
+Detail Object: GeographyType. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:04 PM. Ended: 12/1/26 8:04 PM.
+Detail Object: ZoneGeographyMig. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 8:04 PM. Ended: 12/1/26 8:04 PM.
+Total Objects Processed: 1
+Total Objects Succeeded: 1
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+Request ID: 4,504,796. Status: Completed successfully. Submitted By: <hidden>. Process Date: 12/1/26 8:04 PM.
+IMPORT RESULT: OK (0 failed objects)
+--- Read-back: export compare (before the first try / after the last) ---
+HZ_GEOGRAPHIES_ZONE.csv: before 0, after 1, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_ZN1', 'FSCRT_HF_GF_ZT1'], existing changed or missing 0
+ORA_HZ_GEOGRAPHY_RANGE.csv: before 0, after 0, FSCRT_HF_GF_ rows added 0 [], existing changed or missing 0
+ORA_HZ_GEO_HIERARCHY_NODE.csv: before 0, after 0, FSCRT_HF_GF_ rows added 0 [], existing changed or missing 0
+ORA_HZ_GEO_RELATIONSHIP.csv: before 0, after 0, FSCRT_HF_GF_ rows added 0 [], existing changed or missing 0
+ORA_HZ_GEO_RELATIONSHIP_TYPE.csv: before 0, after 0, FSCRT_HF_GF_ rows added 0 [], existing changed or missing 0
+ORA_HZ_GEO_ZONE_IDENTIFIER.csv: before 0, after 0, FSCRT_HF_GF_ rows added 0 [], existing changed or missing 0
+ORA_TRADING_COMMUNITY_GEOGRAPHY_TYPE.csv: before 2, after 3, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_ZT1'], existing changed or missing 0
+ORA_TRADING_COMMUNITY_GEOGRAPHY_TYPE_TRANSLATION.csv: before 2, after 3, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_ZT1'], existing changed or missing 0
+RESULT: PASS (only prefix rows added, existing changed 0)
+
+REST read-back: none (no REST resource is used for this object).

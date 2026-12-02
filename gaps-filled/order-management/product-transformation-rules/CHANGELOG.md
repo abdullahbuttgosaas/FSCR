@@ -1,0 +1,4 @@
+# CHANGELOG - Manage Product Transformation Rules (DOO_MANAGE_TRANSFORMATION_RULES)
+
+## 2026-12-01 (sitting 2, batch 04)
+- Read-only export; safe ways checked (new PREFIX record, test-and-restore) and none possible; SKILL.md written, not loaded. Unsafe to test: the import overwrites the one shared rule dictionary row (ProdTransform, held in 4 CSVs of the package, used by the transformation, pretransformation, process assignment and approval rules of every order). Rules are XML inside one cell, so no new PREFIX record exists. Test-and-restore not proven: unknown whether the import keeps version and id, and other people's orders would run through the changed dictionary meanwhile. Safe with: an environment of your own, or the dictionary owner's agreement plus a proven unchanged round trip first. Export 100004744484648.

@@ -1,0 +1,14 @@
+Fresh sub-agent tests (given only the task name, the SKILL.md path, FSCR root, prefix, record name, run folder and approval).
+
+Fresh test F: record FSCRT_HF_GF_EXC1F, ProcessId 100004744442477
+  IMPORT RESULT: OK (0 failed objects)
+  WSH_EXCEPTION_DEFINITION.csv: before 34, after 35, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_EXC1F'], existing changed or missing 0
+  RESULT: PASS (only prefix rows added, existing changed 0)
+  Read back by Claude (export compare above). Result: PASS
+
+Wording fixes between runs: see CHANGELOG.md. The last run reported no wrong sentence.
+
+Re-test after a wording fix (01/12/2026): record FSCRT_HF_GF_EXC1R, ProcessId 100004743520335
+  IMPORT RESULT: OK (0 failed objects)
+  WSH_EXCEPTION_DEFINITION.csv: before 35, after 36, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_EXC1R'], existing changed or missing 0
+  RESULT: PASS. Read back by Claude (export compare). No wrong sentence reported.

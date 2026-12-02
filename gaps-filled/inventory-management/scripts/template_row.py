@@ -4,7 +4,7 @@ column, drops audit columns (CreatedBy, CreationDate, LastUpdatedBy, LastUpdateD
 applies --set overrides. The template record itself is never changed or loaded.
 Usage:
   python template_row.py --export <export.zip> --key-col <CSV>:<column> [--key-col ...] --template "<existing code>"
-         --new <NEW_CODE> --out rows.json [--set <CSV>:<column>=<value> ...]
+         --new <NEW_CODE> --out rows.json [--set <CSV>:<column>=<value> ...] [--substr] [--drop <column> ...]
 --key-col names, for each CSV to copy, the column that holds the record's code (for example
 INV_INVENTORY_STATUS.csv:StatusCode and INV_INVENTORY_STATUS_TRANSACTION_CONTROL.csv:INV_INVENTORY_STATUS.StatusCode).
 Read only. No sign-in, no network."""
@@ -12,7 +12,10 @@ import argparse, csv, io, json, re, sys, zipfile
 AUDIT = re.compile(r"^(CreatedBy|CreationDate|LastUpdatedBy|LastUpdateDate|LastUpdateLogin)$")
 ap = argparse.ArgumentParser(); ap.add_argument("--export", required=True); ap.add_argument("--key-col", action="append", required=True)
 ap.add_argument("--template", required=True); ap.add_argument("--new", required=True); ap.add_argument("--out", required=True)
-ap.add_argument("--set", action="append", default=[]); a = ap.parse_args()
+ap.add_argument("--set", action="append", default=[])
+ap.add_argument("--substr", action="store_true", help="also replace the template code inside longer values (for example GroupingKey a,b,c)")
+ap.add_argument("--drop", action="append", default=[], help="column to leave out (for example internal ids)")
+a = ap.parse_args()
 z = zipfile.ZipFile(a.export); out = {}
 for kc in a.key_col:
     n, col = kc.split(":", 1)
@@ -21,7 +24,7 @@ for kc in a.key_col:
     if not sel: sys.exit(f"{n}: no row with {col} = template")
     new = []
     for r in sel:
-        d = {k: (a.new if v == a.template else v) for k, v in r.items() if v != "" and not AUDIT.match(k)}
+        d = {k: (a.new if v == a.template else (v.replace(a.template, a.new) if a.substr else v)) for k, v in r.items() if v != "" and not AUDIT.match(k) and k not in a.drop}
         new.append(d)
     out[n] = new
 for s in a.set:

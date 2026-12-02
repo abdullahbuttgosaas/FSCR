@@ -1,0 +1,4 @@
+Try 1 ProcessId 100004744500128: FND-2637, refused, nothing created.
+Try 2: context GAPFILL_AB_F2_CX2 (disabled), segment GAPFILL_AB_F2_SG2 on ATTRIBUTE_CHAR1.
+ProcessId 100004744500187: Completed successfully, 3 rows 0 failed.
+Export compare: parent, context, segment and context-segment rows added (first context on this flexfield), removed 0, changed 0. RESULT: PASS. DEPLOYED unchanged.

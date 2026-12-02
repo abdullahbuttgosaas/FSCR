@@ -1,0 +1,5 @@
+Manage Task Status Conditions (DOO_MANAGE_TASK_STATUS_CONDITIONS) - 02_found
+
+Export package: 1 CSV DOO_STATUS_DEF (38 rows, 4 task types). Rows refer to the task type code; the source status must be in the task type's status list (ORA_DOO_PROCESS_TASK_STATUS, Manage Status Values) - found by try 1's JBO-25072.
+
+Source: gaps-filled/order-management/task-status-conditions

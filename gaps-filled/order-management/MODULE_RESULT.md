@@ -3,12 +3,58 @@
 ## Cumulative counts (all sittings)
 | Status | Count |
 |---|---:|
-| tested | 10 |
-| written (unsafe to test) | 0 |
-| failed | 0 |
+| tested | 17 |
+| written (unsafe to test) | 2 |
+| failed | 1 |
 | screen-only | 9 |
-| left (open) | 16 |
+| left (open) | 6 |
 | **Missing tasks in total** | **35** |
+
+## Sitting 2 - 2026-12-01 (batches 03-04), filled by AK
+Counts this sitting: tested 7, written-unsafe 2, failed 1 (10 of the 10-task sitting limit), screen-only 0, left 6.
+
+| Task | Status | Working min | Waiting min |
+|---|---|---:|---:|
+| Manage Jeopardy Thresholds | tested | 12 | 5 |
+| Manage Task Status Conditions | tested | 15 | 8 |
+| Manage Constraint Entities | tested | 11 | 5 |
+| Manage Processing Constraints | tested | 16 | 6 |
+| Manage Upstream and Fulfillment Source Systems | failed | 15 | 9 |
+| Manage Order Attributes That Identify Change | tested | 15 | 6 |
+| Manage Order Descriptive Flexfields | tested | 15 | 5 |
+| Manage Pricing Descriptive Flexfields | tested | 11 | 5 |
+| Manage Product Transformation Rules | written (unsafe) | 7 | 1 |
+| Manage Pricing Process Assignments | written (unsafe) | 6 | 1 |
+| **Total** | | **123** | **51** |
+
+Plus sign-in waiting about 8 minutes (two sign-ins) and about 112 minutes waiting for the user's decisions (not task time).
+
+Failed: **Manage Upstream and Fulfillment Source Systems**. Cause: the task-level CSV import does not create source
+systems. Two tries (child row only; then with the seeded destination row re-sent unchanged, approved by the user)
+created 0 rows and changed nothing; both logs show business object "Planning Instance" Data Load Pending ("Total
+Objects for External Loading: 1"). Next step: create the test source system in the Setup and Maintenance page and read
+it back by export.
+
+Unsafe (written, not loaded): **Manage Product Transformation Rules** (overwrites the one shared rule dictionary
+used by every order; no PREFIX record; restore not proven) and **Manage Pricing Process Assignments** (changes the
+algorithm of a shared seeded pricing operation for everyone; the import cannot remove it). Each SKILL.md says what
+would make it safe.
+
+Left for the next sitting (6, easiest first): Manage Orchestration Process Definitions; Manage Posttransformation
+Defaulting Rules; Manage Pretransformation Defaulting Rules; Manage Pretransformation Rules for Sales Orders; Manage
+Process Assignment Rules for Sales Orders; Manage External Integration Routing Rules for Sales Orders. Note: the
+defaulting/transformation rule tasks may share the rule-dictionary package found unsafe in batch 04 (check their export first).
+
+Test records created this sitting (all new, FSCRT_AK_GF_ names or own 7-character codes; nothing existing edited or deleted):
+- Jeopardy thresholds FSCRT_AK_GF_JT1, _JTF
+- Task status lists and conditions on task types FSCRT_AK_GF_TT1, _TTF, _TTR
+- Constraint entities FSCRT_AK_GF_CE1, _CEF
+- Processing constraints FSCRT_AK_GF_PC1 (record set AKGFRS1, template AKGFVT1), FSCRT_AK_GF_PCF (AKGFRSF, AKGFVTF), disabled
+- Change attributes DOO_ORDER_HEADERS_V / PartialShipAllowedFlag on FSCRT_AK_GF_TT1, _TTF, _TTR
+- Flexfield contexts FSCRT_AK_GF_C1, _CF, _CR on DOO_PROCESS_DEFS_ADD_INFO and on QP_COST_LIST_CHARGES_FLEX (disabled, not deployed)
+
+Helper change: `build_fsm_package.py` got `--own-code` (user-approved short codes that cannot hold the prefix). No
+FSCR file was changed.
 
 ## Sitting 1 - 2026-11-26 (batches 01-02), filled by AK
 Counts this sitting: tested 10, written-unsafe 0, failed 0, screen-only 9 (checks, not counted), left 16.

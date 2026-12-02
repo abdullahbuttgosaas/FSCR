@@ -1,0 +1,15 @@
+Read-only task-level export (--data) before the test: files, columns and row counts.
+
+[file] ASM_SETUP_CSV_METADATA.xml
+
+== INV_INVENTORY_TRANSACTION_SOURCE_TYPE.csv: 42 row(s)
+   columns: TransactionSourceTypeName, Description, DescriptiveFlexContextCode, EndDate, StartDate, Attribute1, Attribute2, Attribute3, Attribute4, Attribute5, Attribute6, Attribute7, Attribute8, Attribute9, Attribute10, Attribute11, Attribute12, Attribute13, Attribute14, Attribute15, AttributeCategory
+
+== INV_INVENTORY_TRANSACTION_SOURCE_TYPE_TRANSLATION.csv: 42 row(s)
+   columns: INV_INVENTORY_TRANSACTION_SOURCE_TYPE.TransactionSourceTypeName, Language, SourceLang, TransactionSourceTypeName, Description
+
+== INV_INVENTORY_TRANSACTION_TYPE.csv: 44 row(s)
+   columns: INV_INVENTORY_TRANSACTION_SOURCE_TYPE.TransactionSourceTypeName, TransactionTypeName, Description, TransactionActionId, StatusControlFlag, LocationRequiredFlag, TransactionSourceTypeName, TxnSourceTypeOVN, EndDate, StartDate, Attribute1, Attribute2, Attribute3, Attribute4, Attribute5, Attribute6, Attribute7, Attribute8, Attribute9, Attribute10, Attribute11, Attribute12, Attribute13, Attribute14, Attribute15, AttributeCategory
+
+== INV_INVENTORY_TRANSACTION_TYPE_TRANSLATION.csv: 44 row(s)
+   columns: INV_INVENTORY_TRANSACTION_SOURCE_TYPE.TransactionSourceTypeName, INV_INVENTORY_TRANSACTION_TYPE.TransactionTypeName, Language, SourceLang, TransactionTypeName, Description

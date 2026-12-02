@@ -1,0 +1,5 @@
+Manage Order Attributes That Identify Change (DOO_MANAGE_ORDER_ATTRIBUTES_IDENTIFYING_CHANGE) - 02_found
+
+Export 100004743527407: DOO_CHANGE_DELTA_ATTRIB.csv (TaskType, OrchestrationApplicationCode, DatabaseObjectName, AttributeCode, EnabledFlag, SeededFlag + audit columns), 3 rows, views DOO_ORDER_HEADERS_V and DOO_ORDER_FLINES_V, all SeededFlag N.
+
+Source: gaps-filled/order-management/order-attributes-identifying-change

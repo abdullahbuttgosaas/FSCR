@@ -1,0 +1,13 @@
+Read-only task export (before):
+== AR_TRANSMISSION_FORMAT.csv: 16 rows, 26 columns
+   columns: FormatName, Attribute1, Attribute10, Attribute11, Attribute12, Attribute13, Attribute14, Attribute15, Attribute2, Attribute3, Attribute4, Attribute5, Attribute6, Attribute7, Attribute8, Attribute9, AttributeCategory, CreatedBy, CreationDate, Description, LastUpdateDate, LastUpdateLogin, LastUpdatedBy, ModuleId, StatusLookupCode, ZenginCharSet
+   row: {'FormatName': 'ORA_ZENGIN_LOCKBOX_VAN', 'Description': 'Transmission format for Zengin Format data with VAN support', 'ModuleId': '61ECAF4AABFCE990E040449821C61C97', 'StatusLookupCode': 'A'}
+   row: {'FormatName': 'DEFAULT', 'Description': 'DEFAULT', 'ModuleId': '61ECAF4AABFCE990E040449821C61C97', 'StatusLookupCode': 'A'}
+== AR_TRANSMISSION_RECORD_FORMAT.csv: 81 rows, 25 columns
+   columns: AR_TRANSMISSION_FORMAT.FormatName, RecordIdentifier, Attribute1, Attribute10, Attribute11, Attribute12, Attribute13, Attribute14, Attribute15, Attribute2, Attribute3, Attribute4, Attribute5, Attribute6, Attribute7, Attribute8, Attribute9, AttributeCategory, CreatedBy, CreationDate, Description, LastUpdateDate, LastUpdateLogin, LastUpdatedBy, RecordTypeLookupCode
+   row: {'AR_TRANSMISSION_FORMAT.FormatName': 'ORA_ZENGIN_LOCKBOX_VAN', 'RecordIdentifier': '6', 'Description': 'Receipt', 'RecordTypeLookupCode': 'PAYMENT'}
+   row: {'AR_TRANSMISSION_FORMAT.FormatName': 'ORA_ZENGIN_LOCKBOX_VAN', 'RecordIdentifier': '5', 'Description': 'Lockbox Header', 'RecordTypeLookupCode': 'LB HDR'}
+== AR_TRANSMISSION_FIELD_FORMAT.csv: 987 rows, 17 columns
+   columns: AR_TRANSMISSION_FORMAT.FormatName, AR_TRANSMISSION_RECORD_FORMAT.RecordIdentifier, FieldTypeLookupCode, AmountFormatLookupCode, CreatedBy, CreationDate, DatePictureLookupCode, Description, FieldEndPosition, FieldStartPosition, FillCharacterLookupCode, JustificationLookupCode, LastUpdateDate, LastUpdateLogin, LastUpdatedBy, OverflowRecIndicator, TimePictureLookupCode
+   row: {'AR_TRANSMISSION_FORMAT.FormatName': 'ORA_ZENGIN_LOCKBOX_VAN', 'AR_TRANSMISSION_RECORD_FORMAT.RecordIdentifier': '6', 'FieldTypeLookupCode': 'REC IDENT', 'FieldEndPosition': '1', 'FieldStartPosition': '1', 'FillCharacterLookupCode': 'BLANK', 'JustificationLookupCode': 'LEFT'}
+   row: {'AR_TRANSMISSION_FORMAT.FormatName': 'ORA_ZENGIN_LOCKBOX_VAN', 'AR_TRANSMISSION_RECORD_FORMAT.RecordIdentifier': '6', 'FieldTypeLookupCode': 'RECEIPT DATE', 'DatePictureLookupCode': 'RRMMDD', 'FieldEndPosition': '15', 'FieldStartPosition': '10', 'FillCharacterLookupCode': 'BLANK', 'JustificationLookupCode': 'RIGHT'}

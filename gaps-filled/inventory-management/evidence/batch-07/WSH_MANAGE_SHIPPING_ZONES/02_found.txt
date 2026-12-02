@@ -1,0 +1,27 @@
+Read-only task-level export (--data) before the test: files, columns and row counts.
+
+[file] ASM_SETUP_CSV_METADATA.xml
+
+== HZ_GEOGRAPHIES_ZONE.csv: 0 row(s)
+   columns: CountryCode, GeographyName, GeographyType, CreatedBy, CreatedByModule, EndDate, GeographyCode, GeographyElement1, GeographyElement10, GeographyElement1Code, GeographyElement2, GeographyElement2Code, GeographyElement3, GeographyElement3Code, GeographyElement4, GeographyElement4Code, GeographyElement5, GeographyElement5Code, GeographyElement6, GeographyElement7, GeographyElement8, GeographyElement9, GeographyUse, JobDefinitionName, JobDefinitionPackage, LastUpdatedBy, MultipleParentFlag, RequestId, StartDate, TimezoneCode
+
+== ORA_HZ_GEOGRAPHY_RANGE.csv: 0 row(s)
+   columns: GeographyFrom, GeographyTo, StartDate, EndDate, MasGeographyName, MasGeographyType, MasStartDate, MasEndDate, ZoneGeographyName, ZoneGeographyType, IdentifierType, GeographyType, GeographyUse, CreatedByModule, LastUpdatedBy, CreatedBy, RequestId, JobDefinitionName, JobDefinitionPackage, ZoneGeographyUse, ZoneStartDate, ZoneEndDate, MasGeographyUse, MasGeographyElement1, MasGeographyElement2, MasGeographyElement3, MasGeographyElement4, MasGeographyElement5, MasGeographyElement6, MasGeographyElement7, MasGeographyElement8, MasGeographyElement9, MasGeographyElement10
+
+== ORA_HZ_GEO_HIERARCHY_NODE.csv: 0 row(s)
+   columns: ParentGeographyName, ParentGeographyType, ChildGeographyName, ChildGeographyType, EffectiveStartDate, EffectiveEndDate, HierarchyType, ParentTableName, ParentObjectType, ChildTableName, ChildObjectType, LevelNumber, TopParentFlag, LeafChildFlag, Status, CreatedBy, LastUpdatedBy, ActualContentSource, ConflictId, UserLastUpdateDate, ParentGeographyUse, ParentStartDate, ParentEndDate, ParentGeographyElement1, ParentGeographyElement2, ParentGeographyElement3, ParentGeographyElement4, ParentGeographyElement5, ParentGeographyElement6, ParentGeographyElement7, ParentGeographyElement8, ParentGeographyElement9, ParentGeographyElement10, ChildGeographyUse, ChildStartDate, ChildEndDate, ChildGeographyElement1, ChildGeographyElement2, ChildGeographyElement3, ChildGeographyElement4, ChildGeographyElement5, ChildGeographyElement6, ChildGeographyElement7, ChildGeographyElement8, ChildGeographyElement9, ChildGeographyElement10, RelStartDate, RelEndDate, RelStatus
+
+== ORA_HZ_GEO_RELATIONSHIP.csv: 0 row(s)
+   columns: SubjectType, ObjectType, RelationshipCode, SubjGeographyName, ObjGeographyName, SubjectTableName, ObjectTableName, DirectionalFlag, Comments, StartDate, EndDate, Status, CreatedBy, LastUpdatedBy, RequestId, JobDefinitionName, JobDefinitionPackage, RelationshipType, CreatedByModule, DirectionCode, PercentageOwnership, ActualContentSource, DependentFlag, HeadOfHouseholdFlag, SubjectUsageCode, ObjectUsageCode, ConflictId, UserLastUpdateDate, CpdrfVerSor, CpdrfVerPillar, CpdrfLastUpd, SubjGeographyType, SubjGeographyUse, SubjStartDate, SubjEndDate, SubjGeographyElement1, SubjGeographyElement2, SubjGeographyElement3, SubjGeographyElement4, SubjGeographyElement5, SubjGeographyElement6, SubjGeographyElement7, SubjGeographyElement8, SubjGeographyElement9, SubjGeographyElement10, ObjGeographyType, ObjGeographyUse, ObjStartDate, ObjEndDate, ObjGeographyElement1, ObjGeographyElement2, ObjGeographyElement3, ObjGeographyElement4, ObjGeographyElement5, ObjGeographyElement6, ObjGeographyElement7, ObjGeographyElement8, ObjGeographyElement9, ObjGeographyElement10
+
+== ORA_HZ_GEO_RELATIONSHIP_TYPE.csv: 0 row(s)
+   columns: ForwardRelCode, BackwardRelCode, SubjectType, ObjectType, RelationshipType, DirectionCode, HierarchicalFlag, AllowRelateToSelfFlag, Status, CreatedBy, LastUpdatedBy, AllowCircularRelationships, CreatedByModule, MultipleParentAllowed
+
+== ORA_HZ_GEO_ZONE_IDENTIFIER.csv: 0 row(s)
+   columns: HZ_GEOGRAPHIES_ZONE.CountryCode, HZ_GEOGRAPHIES_ZONE.GeographyName, HZ_GEOGRAPHIES_ZONE.GeographyType, GeographyType, IdentifierType, IdentifierValue, CreatedBy, CreatedByModule, GeoDataProvider, GeographyUse, IdentifierSubtype, JobDefinitionName, JobDefinitionPackage, LanguageCode, LastUpdatedBy, PrimaryFlag, RequestId
+
+== ORA_TRADING_COMMUNITY_GEOGRAPHY_TYPE.csv: 2 row(s)
+   columns: GeographyType, GeographyUse, PostalCodeRangeFlag, LimitedByGeographyId, CreatedByModule, LastUpdatedBy, CreatedBy, RequestId, GeographyTypeName, GeographyName, BoundaryGeographyType, StartDate, EndDate, GeographyElement1, GeographyElement2, GeographyElement3, GeographyElement4, GeographyElement5, GeographyElement6, GeographyElement7, GeographyElement8, GeographyElement9, GeographyElement10
+
+== ORA_TRADING_COMMUNITY_GEOGRAPHY_TYPE_TRANSLATION.csv: 2 row(s)
+   columns: ORA_TRADING_COMMUNITY_GEOGRAPHY_TYPE.GeographyType, CreatedBy, GeographyType, GeographyTypeName, Language, LastUpdatedBy, SourceLang

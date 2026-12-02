@@ -1,0 +1,141 @@
+# Manage Carriers Lookups (ORA_RCS_MANAGE_SHIPPING_LOOKUPS): create a new record by FSM CSV
+
+## What it is and when to use
+Carriers lookups are the lists of values used by carriers and transit times (for example modes of transport and service levels). This skill creates a NEW user-level lookup type with your own codes; it never adds codes to the seeded lists (adding a mode or service level would change a shared list).
+
+Use this skill to create a NEW user-defined carriers lookup type with its codes through the setup task's FSM CSV import (task-level export, then
+task-level import of a package that holds only your new rows). It never changes an existing record.
+
+Route: FSM CSV (task-level export and import, FSCR `shared/setup-export/task-level-export` and
+`shared/setup-import/task-level-import`). VERIFIED.
+
+## Placeholders
+| Placeholder | Meaning |
+|---|---|
+| `<FSCR_ROOT>` | the FSCR repository (pack) root; run every command from there |
+| `<GF_SCRIPTS>` | `gaps-filled/inventory-management/scripts` inside `<FSCR_ROOT>` |
+| `<RUN_DIR>` | a run folder OUTSIDE the repository (exports hold user names) |
+| `<PREFIX>` | your test prefix, for example `FSCRT_AB_GF_` |
+| `<NAME>` | the new record's code: `<PREFIX>` plus a short upper-case suffix, max 30 characters in total |
+| `<TODAY>` | today's date |
+
+## Sign-in
+Use FSCR's PKCE login (the person types their own Oracle user name and password in the browser; never type or
+print them, and never print tokens or server addresses):
+```bash
+python3 core/auth/fusion-oauth-authentication/scripts/fusion_login.py --token-cache auto
+```
+If a valid sign-in is already cached (you were told so, or a read-only call works), skip this login and use
+`--token-cache auto --no-open-browser` on every command. A sign-in lasts about an hour. On HTTP 401/403 or a call
+that hangs, a new sign-in is needed: run the login above if you may, otherwise stop and report "SIGN-IN NEEDED".
+On Windows set `PYTHONUTF8=1` first.
+
+Privacy: FSCR starts every export and import file name with the environment name, and the process log names the
+submitting user. The export and import scripts also print `Wrote <file path>` lines that contain the environment
+name. Never paste file names, folder listings, script output or raw log text into a report; quote only codes,
+counts and ProcessIds. FSCR scripts print `StatusCode: (unknown)` even on success; that line is normal.
+
+## Prerequisites
+None. The record stands alone (VERIFIED: it loaded with no other record created first).
+
+## Step 1: Read-only export (before)
+```bash
+python3 shared/setup-export/task-level-export/scripts/export_setup_task_csv.py \
+  --task-code ORA_RCS_MANAGE_SHIPPING_LOOKUPS --data --wait-seconds 400 \
+  --output-dir "<RUN_DIR>/export_before" --token-cache auto --no-open-browser
+python3 <GF_SCRIPTS>/inspect_export.py "<RUN_DIR>/export_before/<export zip>"
+```
+`<export zip>` is the only `*.zip` file in that folder.
+Expected package (VERIFIED): `ASM_SETUP_CSV_METADATA.xml` plus `FND_APP_STANDARD_LOOKUP.csv` (lookup types) and `ORA_FND_APP_STANDARD_LOOKUP_CODE.csv` (codes). It may hold no rows (VERIFIED: 0 before the first test here). The same export also lists the user lookups of the SCM Common Lookups task (VERIFIED).
+Check that `<NAME>` is not in the export: `inspect_export.py "<zip>" --grep <NAME>` still prints each CSV's header
+and total row count, but there must be no line starting with `row:` whose key column equals `<NAME>` exactly
+(`--grep` matches part of a value, so an older record whose name merely starts the same way can show up; that one
+does not block you). If the exact name exists, pick
+another `<NAME>`; never reuse or update an existing record.
+If the export times out, run the same command once more; do not start a third.
+
+## Step 2: Build the rows
+Write `<RUN_DIR>/rows.json` with only your new row(s):
+```json
+{
+  "FND_APP_STANDARD_LOOKUP.csv": [
+    {
+      "LookupType": "<NAME>",
+      "Meaning": "<NAME> test lookup",
+      "Description": "<NAME> test lookup type",
+      "ModuleId": "<ModuleId read by REST, see below>",
+      "CustomizationLevel": "U",
+      "RestAccessSecured": "AUTH"
+    }
+  ],
+  "ORA_FND_APP_STANDARD_LOOKUP_CODE.csv": [
+    {
+      "FND_APP_STANDARD_LOOKUP.LookupType": "<NAME>",
+      "LookupCode": "<a code containing <PREFIX>>",
+      "Meaning": "<code> test code",
+      "EnabledFlag": "Y",
+      "StartDateActive": "<TODAY as YYYY/MM/DD>",
+      "DisplaySequence": "10"
+    }
+  ]
+}
+```
+**ModuleId is required** (VERIFIED for lookups: JBO-27014 without it). Read the carriers module's id live by REST from the seeded lookup type WSH_MODE_OF_TRANSPORT (VERIFIED: with that ModuleId the new type is exported by this task):
+```bash
+python3 core/fusion-api/rest-api-client/scripts/fusion_rest_client.py \
+  "/fscmRestApi/resources/11.13.18.05/standardLookups?q=LookupType='WSH_MODE_OF_TRANSPORT'&fields=LookupType,ModuleId" \
+  --token-cache auto --no-open-browser --output "<RUN_DIR>/module.json"
+```
+CustomizationLevel `U` and RestAccessSecured `AUTH` as on user lookups (VERIFIED).
+
+Build the import package (it keeps every CSV header and only your rows):
+```bash
+python3 <GF_SCRIPTS>/build_fsm_package.py --export "<RUN_DIR>/export_before/<export zip>" \
+  --rows "<RUN_DIR>/rows.json" --prefix <PREFIX> --out "<RUN_DIR>/load.zip" --max-len LookupType=30 --max-len LookupCode=30
+```
+Never import the full export: an FSM import merges by key and would re-send every existing record.
+
+## Step 3: Import
+```bash
+python3 shared/setup-import/task-level-import/scripts/import_setup_task_csv.py \
+  --task-code ORA_RCS_MANAGE_SHIPPING_LOOKUPS --zip-file "<RUN_DIR>/load.zip" --wait-seconds 400 \
+  --output-dir "<RUN_DIR>/import" --token-cache auto --no-open-browser
+```
+Note the ProcessId: the long number at the end of the written file names (for example 100004744433283). It is
+the key to the full process log. The "Request ID" inside the log is a different number (the ESS request).
+Check the log with the helper; do not print the raw log (it is one line with literal `\r\n` and names the
+environment and the submitter):
+```bash
+python3 <GF_SCRIPTS>/check_import_log.py "<RUN_DIR>/import/<the only *_process_log.txt file in that folder>"
+```
+It must end with `IMPORT RESULT: OK (0 failed objects)`. Look at the business object line too: an insert error
+shows there as `Completed with errors` with a JBO message even when the row count says `0 rows of them failed`.
+If the connection drops after the import started, do NOT import again: wait 2 minutes and go to Step 4.
+
+## Step 4: Read back
+1. Export again into `<RUN_DIR>/export_after` (same command as Step 1, other folder).
+2. Compare:
+   ```bash
+   python3 <GF_SCRIPTS>/compare_fsm_exports.py --before "<RUN_DIR>/export_before/<zip>" \
+     --after "<RUN_DIR>/export_after/<zip>" --prefix <PREFIX>
+   ```
+   It must end with `RESULT: PASS` and list `<NAME>` among the added codes; existing rows changed or missing
+   must be 0. Row counts differ from the worked example because other people add records over time.
+3. Read it back by REST as well (VERIFIED, resource exists):
+   ```bash
+   python3 core/fusion-api/rest-api-client/scripts/fusion_rest_client.py \
+     "/fscmRestApi/resources/11.13.18.05/standardLookups/<NAME>/child/lookupCodes" --token-cache auto --no-open-browser \
+     --output "<RUN_DIR>/rest_readback.json"
+   ```
+   `count` must be 1.
+
+## Rules and limits
+- LookupType and LookupCode: maximum 30 characters each (GUESS; 16- and 14-character values VERIFIED).
+- Create a NEW lookup type only; never add codes to WSH_MODE_OF_TRANSPORT, WSH_SERVICE_LEVELS or any other existing type.
+- This task and Manage SCM Common Lookups export the same rows: run their tests one after the other, never at the same time.
+- A REST resource exists: `standardLookups/<NAME>/child/lookupCodes` (VERIFIED).
+- New records only. Never edit, re-send or delete an existing record.
+- Never print or save sign-in values, tokens, server addresses or user names.
+
+## Worked example (VERIFIED; counts will differ in your run)
+Record lookup type FSCRT_HF_GF_CLK1 with code FSCRT_HF_GF_CC1. Export before: 0 types. Import ProcessId 100004743515717: 0 failed objects. Export after: the new type and code (plus the SCM Common Lookups test type), existing changed 0. REST count 1.

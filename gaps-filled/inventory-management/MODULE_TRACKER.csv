@@ -9,44 +9,44 @@ INV_MANAGE_MATERIAL_STATUSES,Manage Material Statuses,route only,tested,Y,Y,,FSC
 INV_MANAGE_PICKING_RULES,Manage Picking Rules,route only,tested,Y,Y,,FSCRT_HF_GF_PR1;PR1F;PR1R,12,26/11/2026
 INV_MANAGE_PICK_SLIP_GROUPING_RULES,Manage Pick Slip Grouping Rules,route only,tested,Y,Y,,FSCRT_HF_GF_PSG1;PSG1F;PSG1R,12,26/11/2026
 ORA_INV_MANAGE_INVENTORY_VALUE_SETS,Manage Inventory Value Sets,route only,tested,Y,Y,,FSCRT_HF_GF_VS1(V1);VS1F;VS1R,14,26/11/2026
-ORA_MANAGE_REGULATORY_AUTHORITY_FOR_PRODUCT_RECALL,Manage Regulatory Authority for Product Recall,route only,open,N,N,not started: new authority,,,
-ORA_RCS_MANAGE_SCM_COMMON_LOOKUPS,Manage SCM Common Lookups,route only,open,N,N,not started: new user lookup type with PREFIX code,,,
-ORA_RCS_MANAGE_SHIPPING_LOOKUPS,Manage Carriers Lookups,route only,open,N,N,not started: new user lookup type with PREFIX code,,,
-ORA_RCV_MANAGE_RECEIVING_VALUE_SETS,Manage Receiving Value Sets,route only,open,N,N,not started: new value set with PREFIX code,,,
-ORA_WSH_MANAGE_SHIPPING_VALUE_SETS,Manage Shipping Value Sets,route only,open,N,N,not started: new value set with PREFIX code,,,
-WSH_MANAGE_SHIPPING_EXCEPTIONS,Manage Shipping Exceptions,route only,open,N,N,not started: new user-defined exception,,,
-WSH_MANAGE_SHIPPING_LOOKUPS,Manage Shipping Lookups,route only,open,N,N,not started: new user lookup type with PREFIX code,,,
-WSH_MANAGE_SHIP_CONFIRM_RULES,Manage Ship Confirm Rules,route only,open,N,N,not started: new rule; leave document options off,,,
-INV_MANAGE_ABC_CLASSES,Manage ABC Classes,route only,open,N,N,not started: new class in a test org,,,
-INV_MANAGE_ACCOUNT_ALIASES,Manage Account Aliases,route only,open,N,N,not started: new alias,,,
-INV_MANAGE_INVENTORY_TRANSACTION_SOURCES_AND_TYPES,Manage Inventory Transaction Sources and Types,route only,open,N,N,not started: new user-defined source/type,,,
-INV_MANAGE_SUBINVENTORIES_AND_LOCATORS,Manage Subinventories and Locators,route only,open,N,N,not started: new subinventory in a test org,,,
-ORA_ACCOUNT_ALIASES,Account Aliases,route only,open,N,N,not started: feature task; same package,,,
-ORA_MANAGE_MIN_MAX_CLASSIFICATION_GROUPS,Manage Min-Max Planning Classification Groups,route only,open,N,N,not started: new classification under the default group,,,
-ORA_MANAGE_MIN_MAX_PLANNING_POLICY_PROFILES,Manage Min-Max Planning Policy Profiles,route only,open,N,N,not started: new policy profile,,,
-PO_MANAGE_INVENTORY_ORG_LOCATIONS,Manage Inventory Organization Locations,route only,open,N,N,not started: new location with PREFIX code,,,
+ORA_MANAGE_REGULATORY_AUTHORITY_FOR_PRODUCT_RECALL,Manage Regulatory Authority for Product Recall,route only,tested,Y,Y,,FSCRT_HF_GF_RA1;RA1F;RA1R,19,28/11/2026
+ORA_RCS_MANAGE_SCM_COMMON_LOOKUPS,Manage SCM Common Lookups,route only,tested,Y,Y,,FSCRT_HF_GF_SLK1(SC1);SLK1F(SC1F),12,01/12/2026
+ORA_RCS_MANAGE_SHIPPING_LOOKUPS,Manage Carriers Lookups,route only,tested,Y,Y,,FSCRT_HF_GF_CLK1(CC1);CLK1F(CC1F),12,01/12/2026
+ORA_RCV_MANAGE_RECEIVING_VALUE_SETS,Manage Receiving Value Sets,route only,tested,Y,Y,,FSCRT_HF_GF_RVS1(RV1);RVS1F(RV1F),12,28/11/2026
+ORA_WSH_MANAGE_SHIPPING_VALUE_SETS,Manage Shipping Value Sets,route only,tested,Y,Y,,FSCRT_HF_GF_WVS1(WV1);WVS1F(WV1F),12,01/12/2026
+WSH_MANAGE_SHIPPING_EXCEPTIONS,Manage Shipping Exceptions,route only,tested,Y,Y,,FSCRT_HF_GF_EXC1;EXC1F;EXC1R,12,28/11/2026
+WSH_MANAGE_SHIPPING_LOOKUPS,Manage Shipping Lookups,route only,tested,Y,Y,,FSCRT_HF_GF_WLK1(WC1);WLK1F(WC1F),12,28/11/2026
+WSH_MANAGE_SHIP_CONFIRM_RULES,Manage Ship Confirm Rules,route only,tested,Y,Y,,FSCRT_HF_GF_SCR1;SCR1F,12,28/11/2026
+INV_MANAGE_ABC_CLASSES,Manage ABC Classes,route only,tested,Y,Y,,FSCRT_HF_GF_ABC1;ABC1F;ABC1R,15,01/12/2026
+INV_MANAGE_ACCOUNT_ALIASES,Manage Account Aliases,route only,tested,Y,Y,,"alias A in an existing test organization, Description FSCRT_HF_GF_AA1; alias C, Description FSCRT_HF_GF_AA1F; alias B, Description FSCRT_HF_GF_AA1R",19,2026-12-01
+INV_MANAGE_INVENTORY_TRANSACTION_SOURCES_AND_TYPES,Manage Inventory Transaction Sources and Types,route only,tested,Y,Y,,FSCRT_HF_GF_TST1;TST1F,13,01/12/2026
+INV_MANAGE_SUBINVENTORIES_AND_LOCATORS,Manage Subinventories and Locators,route only,open,N,N,"open: subinventory codes are at most 10 characters (seen in the export), so a new subinventory cannot carry the FSCRT_HF_GF_ prefix; needs a naming decision (for example a short HFGF code with the prefix in the description) before it is loaded",,,
+ORA_ACCOUNT_ALIASES,Account Aliases,route only,tested,Y,Y,,"alias B in an existing test organization, Description FSCRT_HF_GF_AA2; alias C, Description FSCRT_HF_GF_AA2F",13,2026-12-01
+ORA_MANAGE_MIN_MAX_CLASSIFICATION_GROUPS,Manage Min-Max Planning Classification Groups,route only,tested,Y,Y,,FSCRT_HF_GF_MMC1;MMC1F;MMC1R,17,01/12/2026
+ORA_MANAGE_MIN_MAX_PLANNING_POLICY_PROFILES,Manage Min-Max Planning Policy Profiles,route only,tested,Y,Y,,FSCRT_HF_GF_MMP1;MMP1F,13,01/12/2026
+PO_MANAGE_INVENTORY_ORG_LOCATIONS,Manage Inventory Organization Locations,route only,tested,Y,Y,,FSCRT_HF_GF_LOC1;LOC1F;LOC1R,19,01/12/2026
 WSH_MANAGE_DEFAULT_PACKING_CONFIGURATIONS,Manage Default Packing Configurations,route only,open,N,N,not started: new packing configuration,,,
-WSH_MANAGE_SHIPPING_ZONES,Manage Shipping Zones,route only,open,N,N,not started: new zone with PREFIX name,,,
-WSH_MANAGE_TRANSPORTATION_SCHEDULES,Manage Transportation Schedules,route only,open,N,N,not started: new schedule,,,
-INV_MANAGE_ABC_ASSIGNMENT_GROUPS,Manage ABC Assignment Groups,route only,open,N,N,not started: new group,,,
-INV_MANAGE_ABC_CLASSIFICATION_SETS,Manage ABC Classification Sets,route only,open,N,N,not started: new set,,,
+WSH_MANAGE_SHIPPING_ZONES,Manage Shipping Zones,route only,tested,Y,Y,,zone type FSCRT_HF_GF_ZT1 and zone FSCRT_HF_GF_ZN1; zone FSCRT_HF_GF_ZN1F with type FSCRT_HF_GF_ZN1F_T; zone FSCRT_HF_GF_ZN1R with type FSCRT_HF_GF_ZN1R_T,20,2026-12-01
+WSH_MANAGE_TRANSPORTATION_SCHEDULES,Manage Transportation Schedules,route only,tested,Y,Y,,assignments_for_FSCRT_HF_GF_CAR1;CAR1F;CAR1R;CAR2R;CAR3R,30,01/12/2026
+INV_MANAGE_ABC_ASSIGNMENT_GROUPS,Manage ABC Assignment Groups,route only,tested,Y,Y,,FSCRT_HF_GF_AAG1; FSCRT_HF_GF_AAG1F; FSCRT_HF_GF_AAG1R,16,2026-12-01
+INV_MANAGE_ABC_CLASSIFICATION_SETS,Manage ABC Classification Sets,route only,tested,Y,Y,,FSCRT_HF_GF_ACS1;ACS1F,13,01/12/2026
 INV_MANAGE_INTERORGANIZATION_PARAMETERS,Manage Interorganization Parameters,route only,open,N,N,not started: new shipping network between two test orgs,,,
 INV_MANAGE_ITEM_TRANSACTION_DEFAULTS,Manage Item Transaction Defaults,route only,open,N,N,not started: new default for a test item,,,
 INV_MANAGE_LOT_AND_SERIAL_ATTRIBUTES_MAPPING,Manage Lot and Serial Attributes Mapping,route only,open,N,N,not started: new mapping,,,
-INV_MANAGE_PICKING_RULE_ASSIGNMENTS,Manage Picking Rule Assignments,route only,open,N,N,not started: new assignment of own rule,,,
+INV_MANAGE_PICKING_RULE_ASSIGNMENTS,Manage Picking Rule Assignments,route only,tested,Y,Y,,"assignment of FSCRT_HF_GF_PR1 (seq 901, disabled); assignment of FSCRT_HF_GF_PR1F (seq 902, disabled); assignment of FSCRT_HF_GF_PR1R (seq 903, disabled)",17,2026-12-01
 ORA_INV_MANAGE_INTERSUBINVENTORY_PARAMETERS,Manage Intersubinventory Parameters,route only,open,N,N,not started: new parameters between own subinventories,,,
 ORA_INV_MANAGE_INVENTORY_CONSUMPTION_RULES,Manage Consumption Rules,route only,open,N,N,not started: new consumption rule,,,
 ORA_INV_MANAGE_UNITS_OF_MEASURE_USAGES,Manage Units of Measure Usages,route only,open,N,N,not started: new usage for a test item,,,
-ORA_INV_POLICY_PROFILE_ASSIGNMENTS,Policy Profile Assignments,route only,open,N,N,not started: feature task; same package,,,
+ORA_INV_POLICY_PROFILE_ASSIGNMENTS,Policy Profile Assignments,route only,tested,Y,Y,,"FSCRT_HF_GF_MMC1R + FSCRT_HF_GF_MMP1; FSCRT_HF_GF_MMC1F + FSCRT_HF_GF_MMP1; FSCRT_HF_GF_MMC1R + FSCRT_HF_GF_MMP1R (prerequisite profile FSCRT_HF_GF_MMP1R created by the tester, ProcessId 100004744492281); FSCRT_HF_GF_MMC1 + FSCRT_HF_GF_MMP1R2; FSCRT_HF_GF_MMP1R (prerequisite profile)",18,2026-12-01
 ORA_MANAGE_ITEM_SPECIFIC_UOM_CONVERSIONS,Manage Item-Specific UOM Conversions,route only,open,N,N,not started: new conversion for a test item,,,
-ORA_MANAGE_MIN_MAX_PLANNING_POLICY_PROFILE_ASSIGNMENTS,Manage Min-Max Planning Policy Profile Assignments,route only,open,N,N,not started: assignment of own profile to own classification,,,
+ORA_MANAGE_MIN_MAX_PLANNING_POLICY_PROFILE_ASSIGNMENTS,Manage Min-Max Planning Policy Profile Assignments,route only,tested,Y,Y,,FSCRT_HF_GF_MMC1 + FSCRT_HF_GF_MMP1; FSCRT_HF_GF_MMC1F + FSCRT_HF_GF_MMP1F; FSCRT_HF_GF_MMC1R + FSCRT_HF_GF_MMP1F; FSCRT_HF_GF_MMC1 + FSCRT_HF_GF_MMP1F; FSCRT_HF_GF_MMC1F + FSCRT_HF_GF_MMP1R,22,2026-12-01
 ORA_RCS_ASSOCIATE_CUSTOMER_WITH_INVENTORY_ORGANIZATION,Associate Customer with Inventory Organization,route only,open,N,N,not started: association on a new PREFIX org or unsafe,,,
 ORA_RCS_ASSOCIATE_EXPIRED_LOT_SUBINVLOC_WITH_INVENTORY_ORGANIZATIONS,Associate Expired Lot Subinventories and Locators with Inventory Organizations,route only,open,N,N,not started: association on own subinventory,,,
 ORA_RCS_ASSOCIATE_FABOOK_WITH_INVENTORY_ORGANIZATION,Associate Fixed Asset Books with Inventory Organizations,route only,open,N,N,not started: association on a new PREFIX org or unsafe,,,
 ORA_RCS_ASSOCIATE_SOURCE_ORGANIZATION_WITH_INVENTORY_ORGANIZATION,Associate Source Organization with Inventory Organization,route only,open,N,N,not started: association on a new PREFIX org or unsafe,,,
-ORA_WSH_MANAGE_SHIPPING_LEGAL_ENTITY_DOCUMENT_SEQUENCES,Manage Shipping Legal Entity Document Sequences,route only,open,N,N,not started: new assignment,,,
-WSH_MANAGE_PICK_WAVE_RELEASE_RULES,Manage Pick Wave Release Rules,route only,open,N,N,not started: new rule referring to own rules,,,
-WSH_MANAGE_SHIPPING_DOCUMENT_SEQUENCE,Manage Shipping Document Sequences,route only,open,N,N,not started: new sequence with PREFIX name,,,
+ORA_WSH_MANAGE_SHIPPING_LEGAL_ENTITY_DOCUMENT_SEQUENCES,Manage Shipping Legal Entity Document Sequences,route only,tested,Y,Y,,FSCRT_HF_GF_LDS1; FSCRT_HF_GF_LDS1F; FSCRT_HF_GF_LDS1R,14,2026-12-01
+WSH_MANAGE_PICK_WAVE_RELEASE_RULES,Manage Pick Wave Release Rules,route only,tested,Y,Y,,FSCRT_HF_GF_PWR1; FSCRT_HF_GF_PWR1F; FSCRT_HF_GF_PWR1R; FSCRT_HF_GF_PWR1R2,19,2026-12-01
+WSH_MANAGE_SHIPPING_DOCUMENT_SEQUENCE,Manage Shipping Document Sequences,route only,tested,Y,Y,,FSCRT_HF_GF_SDS1; FSCRT_HF_GF_SDS1F; FSCRT_HF_GF_SDS1R; FSCRT_HF_GF_SDS1R2,17,2026-12-01
 INV_MANAGE_INVENTORY_ACCOUNT_ALIAS_KEY_FLEXFIELD,Manage Inventory Account Alias Key Flexfield,route only,open,N,N,not started: key flexfield structure used by everyone: likely unsafe,,,
 INV_MANAGE_INVENTORY_DESCRIPTIVE_FLEXFIELDS,Manage Inventory Descriptive Flexfields,route only,open,N,N,not started: flexfield deployment: new PREFIX context or unsafe,,,
 INV_MANAGE_INVENTORY_LOCATOR_KEY_FLEXFIELD,Manage Inventory Locator Key Flexfield,route only,open,N,N,not started: key flexfield structure used by everyone: likely unsafe,,,

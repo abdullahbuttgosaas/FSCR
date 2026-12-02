@@ -1,0 +1,33 @@
+Read-only task-level export (--data) before the test: files, columns and row counts.
+
+[file] ASM_SETUP_CSV_METADATA.xml
+
+== ORA_MIN_MAX_PLANNING_CLASSIFICATION.csv: 4 row(s)
+   columns: ORA_MIN_MAX_PLANNING_CLASSIFICATION_GROUP.GroupCode, ClassificationCode, ClassificationDesc, ClassificationName
+
+== ORA_MIN_MAX_PLANNING_CLASSIFICATION_CRITERIA.csv: 4 row(s)
+   columns: ORA_MIN_MAX_PLANNING_CLASSIFICATION_GROUP.GroupCode, ORA_MIN_MAX_PLANNING_CLASSIFICATION.ClassificationCode, ClassificationCode, CriteriaEntity, CriteriaOperator
+
+== ORA_MIN_MAX_PLANNING_CLASSIFICATION_CRITERIA_VALUE.csv: 4 row(s)
+   columns: ORA_MIN_MAX_PLANNING_CLASSIFICATION_GROUP.GroupCode, ORA_MIN_MAX_PLANNING_CLASSIFICATION.ClassificationCode, ORA_MIN_MAX_PLANNING_CLASSIFICATION_CRITERIA.ClassificationCode, ClassificationCode, CriteriaValue, CategoryName
+
+== ORA_MIN_MAX_PLANNING_CLASSIFICATION_GROUP.csv: 1 row(s)
+   columns: GroupCode, Description, GroupName, CatalogCode
+
+== ORA_MIN_MAX_PLANNING_CLASSIFICATION_GROUP_TRANSLATION.csv: 1 row(s)
+   columns: ORA_MIN_MAX_PLANNING_CLASSIFICATION_GROUP.GroupCode, GroupName, Description, Language, SourceLang
+
+== ORA_MIN_MAX_PLANNING_CLASSIFICATION_TRANSLATION.csv: 4 row(s)
+   columns: ORA_MIN_MAX_PLANNING_CLASSIFICATION_GROUP.GroupCode, ORA_MIN_MAX_PLANNING_CLASSIFICATION.ClassificationCode, ClassificationDesc, ClassificationName, Language, SourceLang
+
+== ORA_MIN_MAX_PLANNING_POLICY_PROFILE.csv: 7 row(s)
+   columns: PolicyProfileName, DefCarryingCost, DefDailyDemand, DefOrderingCost, DefStandardCost, EoqOverride, ExPercentage, HistoryDataDays, MaxCalcMethod, MaxOverride, MaxQty, MinOverride, OrdQty, PolicyDescription, PolicySpec, PolicyType, SsCalcMethod, SsDaysOfCoverage, SsOverride, PolicyCode
+
+== ORA_MIN_MAX_PLANNING_POLICY_PROFILE_ASSIGNMENT.csv: 3 row(s)
+   columns: ClassificationCode, PolicyCode, IncludeInCal, GroupCode
+
+== ORA_MIN_MAX_PLANNING_POLICY_PROFILE_ASSIGNMENT_ORG.csv: 3 row(s)
+   columns: ORA_MIN_MAX_PLANNING_POLICY_PROFILE_ASSIGNMENT.ClassificationCode, ORA_MIN_MAX_PLANNING_POLICY_PROFILE_ASSIGNMENT.PolicyCode, OrganizationId, SubinventoryId
+
+== ORA_MIN_MAX_PLANNING_POLICY_PROFILE_TRANSLATION.csv: 7 row(s)
+   columns: ORA_MIN_MAX_PLANNING_POLICY_PROFILE.PolicyProfileName, Language, PolicyDescription, PolicyProfileName, SourceLang

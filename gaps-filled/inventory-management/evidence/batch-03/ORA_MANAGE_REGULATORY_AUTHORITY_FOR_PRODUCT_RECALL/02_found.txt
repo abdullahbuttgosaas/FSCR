@@ -1,0 +1,6 @@
+Read-only task-level export (--data) before the test: files, columns and row counts.
+
+[file] ASM_SETUP_CSV_METADATA.xml
+
+== ORA_RECALL_REGULATORY_AUTHORITY.csv: 0 row(s)
+   columns: RegAuthorityName, BusinessUnitShortCode, Country, State, City, Address, PostalCode, Phone, RegAuthorityUrl

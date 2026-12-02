@@ -1,0 +1,15 @@
+Fresh sub-agent tests (given only the task name, the SKILL.md path, FSCR root, prefix, record name, run folder and approval).
+
+Fresh test F: record FSCRT_HF_GF_ABC1F, ProcessId 100004744479119
+  IMPORT RESULT: OK (0 failed objects)
+  INV_ABC_CLASS.csv: before 158, after 159, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_ABC1F'], existing changed or missing 0
+  RESULT: PASS (only prefix rows added, existing changed 0)
+  Read back by Claude (export compare above). Result: PASS
+
+Fresh test R: record FSCRT_HF_GF_ABC1R, ProcessId 100004744478345
+  IMPORT RESULT: OK (0 failed objects)
+  INV_ABC_CLASS.csv: before 159, after 160, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_ABC1R'], existing changed or missing 0
+  RESULT: PASS (only prefix rows added, existing changed 0)
+  Read back by Claude (export compare above). Result: PASS
+
+Wording fixes between runs: see CHANGELOG.md. The last run reported no wrong sentence.

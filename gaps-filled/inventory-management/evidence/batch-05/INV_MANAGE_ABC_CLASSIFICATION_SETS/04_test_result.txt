@@ -1,0 +1,23 @@
+Own live test, record FSCRT_HF_GF_ACS1.
+
+--- Own test import 1 (ProcessId 100004744473889) ---
+Business object: ABC Classification Set Header. Status: Completed successfully. Status details:
+Detail Object: AbcAssignmentGroupIE. Status: Completed successfully. Status Details: A total of 0 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 12:59 PM. Ended: 12/1/26 12:59 PM.
+Detail Object: AbcCompileHeaderIE. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 12:59 PM. Ended: 12/1/26 12:59 PM.
+Detail Object: AbcClassIE. Status: Completed successfully. Status Details: A total of 0 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/1/26 12:59 PM. Ended: 12/1/26 12:59 PM.
+Total Objects Processed: 1
+Total Objects Succeeded: 1
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+Request ID: 4,503,360. Status: Completed successfully. Submitted By: <hidden>. Process Date: 12/1/26 12:59 PM.
+IMPORT RESULT: OK (0 failed objects)
+
+--- Read-back: export compare ---
+INV_ABC_ASSIGNMENT_GROUP.csv: before 48, after 48, FSCRT_HF_GF_ rows added 0 [], existing changed or missing 0
+INV_ABC_ASSIGNMENT_GROUP_CLASS.csv: before 124, after 124, FSCRT_HF_GF_ rows added 0 [], existing changed or missing 0
+INV_ABC_CLASS.csv: before 158, after 158, FSCRT_HF_GF_ rows added 0 [], existing changed or missing 0
+INV_ABC_COMPILE_HEADER.csv: before 66, after 67, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_ACS1'], existing changed or missing 0
+RESULT: PASS (only prefix rows added, existing changed 0)
+
+REST read-back: none (export compare only)

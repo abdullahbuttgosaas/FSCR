@@ -1,0 +1,19 @@
+task_code,task_name,level,ease,depends_on,decision,reason
+ORA_FA_MANAGE_ASSET_CATEGORY_ALIAS,Manage Asset Category Aliases,route only,hard,a deployed category key flexfield structure instance named in FA System Controls,done,card status written (unsafe to test)
+FA_MANAGE_DISTRIBUTION_SET,Manage Asset Distribution Sets,route only,hard,"an existing asset book (needs FA System Controls, ledger, calendars)",done,card status written (unsafe to test)
+ORA_FA_MANAGE_ASSET_KEY_ALIAS,Manage Asset Key Aliases,route only,hard,a deployed asset key flexfield structure instance named in FA System Controls,done,card status written (unsafe to test)
+ORA_FA_MANAGE_ASSET_LOCATION_ALIAS,Manage Asset Location Aliases,route only,hard,a deployed location key flexfield structure instance named in FA System Controls,done,card status written (unsafe to test)
+ORA_FA_MANAGE_ASSET_PRICE_INDEXES,Manage Asset Price Indexes,route only,medium,an asset calendar (own GAPFILL_AB_CA1 on fiscal year GAPFILL_AB_F2_FY1),done,card manage-asset-price-indexes/STATUS.md status tested
+FA_MANAGE_BONUS_RULE,Manage Bonus Rules,route only,easy,none,done,card manage-bonus-rules/STATUS.md status tested
+FA_MANAGE_CASH_GENERATING_UNITS,Manage Cash Generating Units,route only,hard,"an asset book code (the import does not check it; no book exists here, so a PREFIX non-book code was used)",done,card manage-cash-generating-units/STATUS.md status tested
+FA_MANAGE_CEILING,Manage Ceilings,route only,easy,none,done,card manage-ceilings/STATUS.md status tested
+FA_MANAGE_DEPRECIATION_METHOD,Manage Depreciation Methods,route only,medium,none,done,card manage-depreciation-methods/STATUS.md status tested
+FA_MANAGE_FIXED_ASSETS_DESCRIPTIVE_FLEXFILEDS,Manage Fixed Assets Descriptive Flexfields,route only,medium,a deployed FA flexfield (FA_BONUS_RULES) and a text value set,done,card manage-fixed-assets-dffs/STATUS.md status tested
+FA_MANAGE_FIXED_ASSETS_LOOKUPS,Manage Fixed Assets Lookups,route only,easy,"an extensible FA lookup type (FA_MASS_ADD_PREPARE_RULES, level U)",done,card manage-fixed-assets-lookups/STATUS.md status tested
+FA_MANAGE_FIXED_ASSETS_PROFILE_OPTIONS,Manage Fixed Assets Profile Options,route only,medium,an FA profile option with USER level enabled and updatable (ORA_FA_ENABLE_GASB34); an own test user with no roles (SCIM id as LevelValue),done,card manage-fixed-assets-profile-options/STATUS.md status tested
+ORA_MANAGE_LEASE_ACCOUNTING_CONFIGURATION,Manage Lease Accounting Configuration,route only,hard,Lease Accounting system options for a business unit with a ledger,done,card status written (unsafe to test)
+ORA_FLA_MANAGE_CONFIG_DFF,Manage Lease Accounting Configuration Descriptive Flexfield,route only,medium,a deployed lease configuration flexfield (FLA_PAYMENT_TEMPLATES_ALL) and a text value set,done,card manage-lease-accounting-configuration-dff/STATUS.md status tested
+ORA_FLA_MANAGE_LOOKUPS,Manage Lease Accounting Lookups,route only,easy,"an extensible lease lookup type (ORA_FLA_OBLIGATION_TYPE_CODE, level U)",done,card manage-lease-accounting-lookups/STATUS.md status tested
+ORA_FLA_MANAGE_TRANS_DFF,Manage Lease Accounting Transaction Descriptive Flexfield,route only,medium,a deployed lease transaction flexfield (FLA_LEASE_OBLIGATIONS_DFF) and a text value set,done,card manage-lease-accounting-transaction-dff/STATUS.md status tested
+ORA_MANAGE_PAYMENT_INCREASE_CONFIGURATION,Manage Payment Increase Configuration,route only,medium,a business unit with Lease Accounting system options,done,card status written (unsafe to test)
+ORA_FLA_MANAGE_PROPERTY_CONFIGURATION,Manage Property Configuration,route only,medium,a business unit with Lease Accounting system options; property type and level lookup codes,done,card status written (unsafe to test)
