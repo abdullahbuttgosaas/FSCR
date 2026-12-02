@@ -1,0 +1,2 @@
+ORA_RCS_ASSOCIATE_SUPPLIER_W_MFG_ORG Associate Supplier with Contract Manufacturing Plant
+Own test 2026-12-03: plant GAPFILL_AB_MF1_O1 (inventory organization CSV, 100004743559510). Task CSV tries refused: 100004744524521 (no site), 100004744519752 (duplicate site name), 100004744519761 (FND_CMN_RCRD_VAL). Plant GAPFILL_AB_MF1_O2 (100004744521476); REST PATCH invOrgParameters HTTP 200; REST: ContractManufacturingFlag True with supplier and site; task export ORA_RCS_CONTRACT_MFG_ORG 0 -> 1 row (O2, Y, Y, supplier, site); CSV round trip 100004744525006 PASS, changed 0.

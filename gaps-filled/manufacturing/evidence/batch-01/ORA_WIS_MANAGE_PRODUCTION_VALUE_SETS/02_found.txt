@@ -1,0 +1,2 @@
+ORA_WIS_MANAGE_PRODUCTION_VALUE_SETS Manage Production Value Sets
+Task export (read only, 2026-12-03): ZIP written. FND_APP_FLEX_VALUE_SET.csv 652 rows, ORA_FND_APP_FLEX_VALUE_SET_VALUE.csv 3204 rows, plus 4 related/table/view value set files. Production module id read live from standardLookups ORA_WIS_CHARGE_TYPE (ORA_WIS_* lookups share one ModuleId).

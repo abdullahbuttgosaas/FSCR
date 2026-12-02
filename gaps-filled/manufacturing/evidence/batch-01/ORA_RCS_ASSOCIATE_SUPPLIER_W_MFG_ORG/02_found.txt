@@ -1,0 +1,2 @@
+ORA_RCS_ASSOCIATE_SUPPLIER_W_MFG_ORG Associate Supplier with Contract Manufacturing Plant
+Task export (read only, 2026-12-03): ZIP written. ORA_RCS_CONTRACT_MFG_ORG.csv 0 rows (columns OrganizationCode, MfgPlantFlag, ContractMfgFlag, SupplierName, SupplierSiteName). REST inventoryOrganizations: 159 organizations, 0 contract manufacturing plants, none owned by us. REST child invOrgParameters has updatable ContractManufacturingFlag, SupplierId, SupplierSiteId. Own test plant made by INV_MANAGE_INVENTORY_ORGANIZATIONS CSV.

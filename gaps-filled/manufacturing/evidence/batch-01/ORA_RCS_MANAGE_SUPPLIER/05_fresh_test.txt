@@ -1,0 +1,2 @@
+ORA_RCS_MANAGE_SUPPLIER Manage Intercompany and Contract Manufacturing Suppliers
+Fresh F (v1.0.0): GAPFILL_AB_MF1_SUP3F, 12343, HTTP 201 + address HTTP 201, read back PASS; 4 wording points fixed in v1.0.1. Re-test R (v1.0.1): GAPFILL_AB_MF1_SUP4R, 12344, PASS, no wrong sentence. AB read back SUP3F and SUP4R: count 1 each, SPEND_AUTHORIZED, ACTIVE.

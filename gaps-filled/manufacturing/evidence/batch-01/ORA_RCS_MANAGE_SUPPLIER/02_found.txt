@@ -1,0 +1,2 @@
+ORA_RCS_MANAGE_SUPPLIER Manage Intercompany and Contract Manufacturing Suppliers
+Task export (read only, 2026-12-03): refused by FSCR, CSVExportImportSupportedFlag N, no ZIP. Catalog: ExportImportSupportedFlag N. REST suppliers has create (same record as the supplier pages; tested before in Sourcing). Route: REST suppliers POST + child addresses POST.

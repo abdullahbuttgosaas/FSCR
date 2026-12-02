@@ -1,0 +1,2 @@
+ORA_RCS_MANAGE_SUPPLIER Manage Intercompany and Contract Manufacturing Suppliers
+Own test 2026-12-03: suppliers POST GAPFILL_AB_MF1_SUP1 (PROSPECTIVE, 12341) and GAPFILL_AB_MF1_SUP2 (SPEND_AUTHORIZED, 12342), HTTP 201; addresses HTTP 201; REST read-back count 1 each (ACTIVE, WEB_SERVICE). Sites refused: POZ-2130320 (prospective), POZ-2130514 (not a procurement agent in the business unit).

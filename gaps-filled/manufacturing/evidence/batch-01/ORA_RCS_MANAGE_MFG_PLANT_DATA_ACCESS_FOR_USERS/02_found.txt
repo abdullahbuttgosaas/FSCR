@@ -1,0 +1,2 @@
+ORA_RCS_MANAGE_MFG_PLANT_DATA_ACCESS_FOR_USERS Manage Manufacturing Plant Data Access for Users
+Task export (read only, 2026-12-03): refused by FSCR, CSVExportImportSupportedFlag N, no ZIP. REST dataSecurities q=SecurityContext='Manufacturing plant': count 9 (roles Production Supervisor, Production Operator, Manufacturing Engineer). Valid plant values: child securityContextValues of a grant row (77 entries). Route: REST dataSecurities POST on an own test user.

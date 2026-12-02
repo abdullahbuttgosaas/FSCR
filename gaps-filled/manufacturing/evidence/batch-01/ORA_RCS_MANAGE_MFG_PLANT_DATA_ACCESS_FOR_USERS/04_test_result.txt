@@ -1,0 +1,2 @@
+ORA_RCS_MANAGE_MFG_PLANT_DATA_ACCESS_FOR_USERS Manage Manufacturing Plant Data Access for Users
+Own test 2026-12-03: test user GAPFILL_AB_MF1_U1 (no roles, then Production Supervisor, SCIM read shows the role). dataSecurities POST try 1 'Seattle Manufacturing' refused (LOV_SecurityContextValue no matching row, nothing created); try 2 'TEST-WO' HTTP 201, id 300000395660491; read back by Userrf count 1, active. Plant list read from child securityContextValues (77 entries then).

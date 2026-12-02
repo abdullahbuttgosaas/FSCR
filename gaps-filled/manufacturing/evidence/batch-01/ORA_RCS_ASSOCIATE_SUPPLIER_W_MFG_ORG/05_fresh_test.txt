@@ -1,0 +1,2 @@
+ORA_RCS_ASSOCIATE_SUPPLIER_W_MFG_ORG Associate Supplier with Contract Manufacturing Plant
+Fresh F (v1.0.0) GAPFILL_AB_MF_O3F: FAIL with proven cause (project-tracked template, RCS-3360261); nothing else changed. Re-test R (v1.0.1) GAPFILL_AB_MF_O4R: plant import 100004744521594, PATCH HTTP 200, REST contract plant with supplier and site, task export compare 1 -> 2 rows added 1, PASS, no wrong sentence. AB read back: O2 and O4R ContractManufacturingFlag True; O1 and O3F plain plants.
