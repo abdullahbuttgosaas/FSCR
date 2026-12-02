@@ -1,0 +1,4 @@
+Own test GAPFILL_AB_CM2_OG1 (cost organization with the account's grant, element GAPFILL_AB_CM1_CE1): import ProcessId 100004743560139, Completed successfully, 0 failed objects.
+After-export compare: RESULT: PASS (only prefix rows added, existing changed 0); own: groups 18 -> 19, details 19 -> 20.
+no REST resource (costElementGroups, overheadCostElementGroups HTTP 404).
+Notes: own try 1 on a cost organization without a grant (ProcessId 100004744524864) refused FND_CMN_INVALID_ATTRB_API_SERV 'CostOrganizationId isn't valid' (nothing created); the account's dataSecurities show one Cost Accountant grant; try 2 on that cost organization passed. Fresh F PASS but found a wrong sentence: Prerequisite 2 said a new element can be checked in this task's own export (it lists only elements already in a group). Fixed in v1.0.1 (check in the cost elements export, with the command); R re-test PASS, no wrong sentence.

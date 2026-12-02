@@ -1,0 +1,3 @@
+Fresh sub-agent (no context; task name + SKILL.md path only): GAPFILL_AB_CM1_RT2F, ProcessId 100004744525184.
+Result: PASS, compare PASS, existing changed 0. No wrong sentence.
+Tester notes: suggestions not applied: say how to check <SET> (--grep COMMON); code blocks write python3 (the placeholder line says use python on Windows).

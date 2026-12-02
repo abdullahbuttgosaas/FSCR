@@ -1,0 +1,4 @@
+Own test GAPFILL_AB_CM2_BK1: import ProcessId 100004743560021, Completed successfully, 0 failed objects.
+After-export compare: RESULT: PASS (only prefix rows added, existing changed 0); own: cost books 12 -> 13.
+no REST resource (costBooks HTTP 404).
+Notes: fresh import poll ended in a read timeout (no log saved); log fetched later by ProcessId: Completed successfully, 0 failed.

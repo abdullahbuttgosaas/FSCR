@@ -1,0 +1,3 @@
+Fresh sub-agent (no context; task name + SKILL.md path only): GAPFILL_AB_CM1_AG2F / code GAPFILL_AB_CM1_AC2F, ProcessId 100004743559632.
+Result: PASS, compare PASS, existing changed 0. No wrong sentence.
+Tester notes: suggestions not applied: Step 1 row counts read as fixed (the skill says counts grow); say the code row is counted under the group in the log.

@@ -1,0 +1,4 @@
+Own test GAPFILL_AB_CM2_RO1: import ProcessId 100004744521674, Completed successfully, 0 failed objects.
+After-export compare: RESULT: PASS (only prefix rows added, existing changed 0); own: routes 3 -> 4.
+REST landedCostRoutes count 1 (own and fresh), InactiveFlag False.
+Notes: fresh import poll ended in a read timeout (no log saved); log fetched later by ProcessId: Completed successfully, 0 failed.

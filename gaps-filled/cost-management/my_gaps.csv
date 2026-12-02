@@ -1,0 +1,31 @@
+task_code,task_name,level,ease,depends_on,decision,reason
+ORA_FOS_MANAGE_DROP_SHIP_AGREEMENTS_NEW,Drop Ship Financial Flows,route only,5 hard,business units + legal entities + pricing rules,open,next sitting (not judged in sitting 1: sitting limit 10)
+ORA_FOS_IMPORT_CUSTOMER,Import Customers,neither,4 medium,check FSM CSV and REST first,open,next sitting (not judged in sitting 1: sitting limit 10)
+ORA_CML_SET_UP_CHARGE_NAMES,Manage Charge Names,route only,1 easy,none,done,card manage-charge-names/STATUS.md status tested
+CST_MANAGE_COST_ANALYSIS_GROUPS,Manage Cost Analysis Groups,route only,1 easy,none,done,card manage-cost-analysis-groups/STATUS.md status tested
+CST_MANAGE_COST_BOOKS,Manage Cost Books,route only,1 easy,none,done,card manage-cost-books/STATUS.md status tested
+CST_MANAGE_COST_COMPONENT_MAPPINGS,Manage Cost Component Mappings,route only,3 medium,cost elements,open,next sitting (not judged in sitting 1: sitting limit 10)
+CST_MANAGE_COST_ELEMENTS,Manage Cost Elements,route only,1 easy,none,done,card manage-cost-elements/STATUS.md status tested
+ORA_CST_MANAGE_COST_ORG_DATA_ACCESS,Manage Cost Organization Data Access for Users,neither,3 medium,own test user (REST dataSecurities like plant data access),open,next sitting (not judged in sitting 1: sitting limit 10)
+CST_MANAGE_COST_ORGANIZATION_RELATIONSHIPS,Manage Cost Organization Relationships,route only,5 hard,CST_MANAGE_COST_ORGANIZATIONS + an own inventory organization + cost book,open,next sitting (not judged in sitting 1: sitting limit 10)
+CST_MANAGE_COST_ORGANIZATIONS,Manage Cost Organizations,route only,4 medium,a legal entity and business unit (own GAPFILL_AB_B14_LE*/B15_BU* may serve),open,next sitting (not judged in sitting 1: sitting limit 10)
+CST_MANAGE_COST_PROFILES,Manage Cost Profiles,route only,3 medium,CST_MANAGE_VALUATION_STRUCTURES (own valuation structure); an existing cost component mapping group code (reference only),done,card manage-cost-profiles/STATUS.md status tested
+CST_MANAGE_DEFAULT_COST_PROFILES,Manage Default Cost Profiles,route only,4 medium,cost organization + cost book + cost profile,open,next sitting (not judged in sitting 1: sitting limit 10)
+ORA_RCS_MANAGE_DEFAULT_EXPENDITURE_TYPES,Manage Default Expenditure Types,route only,3 medium,expenditure types (PFM),open,next sitting (not judged in sitting 1: sitting limit 10)
+ORA_RCS_MANAGE_DEFAULT_EXPENDITURE_TYPES_LOOKUPS,Manage Default Expenditure Types Lookups,route only,1 easy,none (SCM common ModuleId read live from standardLookups ORA_RCS_COPY_ORG_STATUS),done,card default-expenditure-types-lookups/STATUS.md status tested
+CST_MANAGE_ITEM_COST_PROFILE,Manage Item Cost Profiles,route only,4 medium,cost organization + cost book + cost profile + item,open,next sitting (not judged in sitting 1: sitting limit 10)
+ORA_CML_SET_UP_REFERENCE_TYPES,Manage Landed Cost Reference Types,route only,1 easy,none,done,card manage-landed-cost-reference-types/STATUS.md status tested
+CST_MANAGE_OVERHEAD_COST_ELEMENT_GROUPS,Manage Overhead Cost Element Groups,route only,3 medium,CST_MANAGE_COST_ELEMENTS (own OVERHEAD cost element); a Cost Accountant data grant of the signed-in account on a cost organization (helper scripts/cost_org_access.py; ORA_CST_MANAGE_COST_ORG_DATA_ACCESS if none),done,card manage-overhead-cost-element-groups/STATUS.md status tested
+CST_MANAGE_OVERHEAD_EXPENSE_POOLS,Manage Overhead Expense Pools,route only,3 medium,overhead cost element,open,next sitting (not judged in sitting 1: sitting limit 10)
+ORA_FOS_DEFINE_PROFIT_CENTER_BUSINESS_UNIT_PARTY_RELATIONSHIP,Manage Profit Center Business Unit Party Relationship,route only,4 medium,own business unit + party,open,next sitting (not judged in sitting 1: sitting limit 10)
+ORA_RCS_MANAGE_PROJECT_ATTRIBUTE_DEFAULTS,Manage Project Attribute Defaults,route only,4 medium,organization-level defaults,open,next sitting (not judged in sitting 1: sitting limit 10)
+ORA_RCS_MANAGE_PROJECT_TYPE_COST_EXCLUSIONS,Manage Project Type Cost Exclusions,route only,4 medium,project type,open,next sitting (not judged in sitting 1: sitting limit 10)
+ORA_CML_SET_UP_ROUTES,Manage Routes,route only,1 easy,none,done,card manage-landed-cost-routes/STATUS.md status tested
+ORA_FOS_DEFINE_TRADE_AND_ACCOUNTING_RULES,Manage Supply Chain Financial Orchestration Documentation and Accounting Rules,route only,3 medium,none expected,open,next sitting (not judged in sitting 1: sitting limit 10)
+ORA_FOS_MANAGE_SUPPLY_CHAIN_FINANCIAL_TRADE_AGREEMENTS,Manage Supply Chain Financial Orchestration Flows,route only,5 hard,business units + legal entities + qualifiers + pricing rules,open,next sitting (not judged in sitting 1: sitting limit 10)
+ORA_FOS_MANAGE_TRADE_QUALIFIER,Manage Supply Chain Financial Orchestration Qualifiers,route only,3 medium,none expected,open,next sitting (not judged in sitting 1: sitting limit 10)
+ORA_FOS_MANAGE_SYSTEM_OPTIONS,Manage Supply Chain Financial Orchestration System Options,route only,5 hard,one global options row (test-and-restore or unsafe),open,next sitting (not judged in sitting 1: sitting limit 10)
+ORA_FOS_DEFINE_TRANSFER_PRICING_RULES,Manage Supply Chain Financial Orchestration Transfer Pricing Rules,route only,3 medium,none expected,open,next sitting (not judged in sitting 1: sitting limit 10)
+CST_MANAGE_VALUATION_STRUCTURES,Manage Valuation Structures,route only,2 easy,none (attribute combination must be new in the set),done,card manage-valuation-structures/STATUS.md status tested
+CST_MANAGE_VALUATION_UNITS,Manage Valuation Units,route only,4 medium,cost organization + valuation structure,open,next sitting (not judged in sitting 1: sitting limit 10)
+ORA_CST_QUICK_SETUP,Quick Setup,neither,5 hard,check FSM CSV and REST first (spreadsheet quick setup),open,next sitting (not judged in sitting 1: sitting limit 10)

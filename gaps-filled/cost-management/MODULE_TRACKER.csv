@@ -1,0 +1,31 @@
+task_code,task_name,level,status,skill_written,tested,reason_or_next_step,test_records,working_minutes,date
+ORA_FOS_MANAGE_DROP_SHIP_AGREEMENTS_NEW,Drop Ship Financial Flows,route only,open,N,N,next sitting (not judged in sitting 1: sitting limit 10),,0,
+ORA_FOS_IMPORT_CUSTOMER,Import Customers,neither,open,N,N,next sitting (not judged in sitting 1: sitting limit 10),,0,
+ORA_CML_SET_UP_CHARGE_NAMES,Manage Charge Names,route only,tested,Y,Y,,"GAPFILL_AB_CM1_CH1 (own test, 100004744519937); GAPFILL_AB_CM1_CH2F (fresh F v1.0.0, 100004744524908)",6,2026-12-03
+CST_MANAGE_COST_ANALYSIS_GROUPS,Manage Cost Analysis Groups,route only,tested,Y,Y,,"GAPFILL_AB_CM1_AG1 / code GAPFILL_AB_CM1_AC1 (own test, 100004744524731); GAPFILL_AB_CM1_AG2F / code GAPFILL_AB_CM1_AC2F (fresh F v1.0.0, 100004743559632)",6,2026-12-03
+CST_MANAGE_COST_BOOKS,Manage Cost Books,route only,tested,Y,Y,,"GAPFILL_AB_CM2_BK1 (own test, 100004743560021); GAPFILL_AB_CM2_BK2F (fresh F v1.0.0, 100004744525218)",6,2026-12-03
+CST_MANAGE_COST_COMPONENT_MAPPINGS,Manage Cost Component Mappings,route only,open,N,N,next sitting (not judged in sitting 1: sitting limit 10),,0,
+CST_MANAGE_COST_ELEMENTS,Manage Cost Elements,route only,tested,Y,Y,,"GAPFILL_AB_CM1_CE1 (OVERHEAD, set COMMON) (own test, 100004743559600); GAPFILL_AB_CM1_CE2F (fresh F v1.0.0, 100004743560046)",6,2026-12-03
+ORA_CST_MANAGE_COST_ORG_DATA_ACCESS,Manage Cost Organization Data Access for Users,neither,open,N,N,next sitting (not judged in sitting 1: sitting limit 10),,0,
+CST_MANAGE_COST_ORGANIZATION_RELATIONSHIPS,Manage Cost Organization Relationships,route only,open,N,N,next sitting (not judged in sitting 1: sitting limit 10),,0,
+CST_MANAGE_COST_ORGANIZATIONS,Manage Cost Organizations,route only,open,N,N,next sitting (not judged in sitting 1: sitting limit 10),,0,
+CST_MANAGE_COST_PROFILES,Manage Cost Profiles,route only,tested,Y,Y,,"GAPFILL_AB_CM2_CP1 (on GAPFILL_AB_CM2_VS1) (own test, 100004744525193); GAPFILL_AB_CM2_CP2F (on GAPFILL_AB_CM2_VS2F) (fresh F v1.0.0, 100004743560263)",7,2026-12-03
+CST_MANAGE_DEFAULT_COST_PROFILES,Manage Default Cost Profiles,route only,open,N,N,next sitting (not judged in sitting 1: sitting limit 10),,0,
+ORA_RCS_MANAGE_DEFAULT_EXPENDITURE_TYPES,Manage Default Expenditure Types,route only,open,N,N,next sitting (not judged in sitting 1: sitting limit 10),,0,
+ORA_RCS_MANAGE_DEFAULT_EXPENDITURE_TYPES_LOOKUPS,Manage Default Expenditure Types Lookups,route only,tested,Y,Y,,"GAPFILL_AB_CM1_LK1 / code GAPFILL_AB_CM1_LC1 (own test, 100004744525138); GAPFILL_AB_CM1_LK2F / code GAPFILL_AB_CM1_LC2F (fresh F v1.0.0, 100004743560068)",6,2026-12-03
+CST_MANAGE_ITEM_COST_PROFILE,Manage Item Cost Profiles,route only,open,N,N,next sitting (not judged in sitting 1: sitting limit 10),,0,
+ORA_CML_SET_UP_REFERENCE_TYPES,Manage Landed Cost Reference Types,route only,tested,Y,Y,,"GAPFILL_AB_CM1_RT1 (own test, 100004744521647); GAPFILL_AB_CM1_RT2F (fresh F v1.0.0, 100004744525184)",6,2026-12-03
+CST_MANAGE_OVERHEAD_COST_ELEMENT_GROUPS,Manage Overhead Cost Element Groups,route only,tested,Y,Y,,"GAPFILL_AB_CM2_OG1 (cost organization with the account's grant, element GAPFILL_AB_CM1_CE1) (own test, 100004743560139); GAPFILL_AB_CM2_OG2F (element GAPFILL_AB_CM1_CE2F) (fresh F v1.0.0, 100004743560231); GAPFILL_AB_CM2_OG3R (element GAPFILL_AB_CM1_CE1) (R v1.0.1, 100004743560253)",15,2026-12-03
+CST_MANAGE_OVERHEAD_EXPENSE_POOLS,Manage Overhead Expense Pools,route only,open,N,N,next sitting (not judged in sitting 1: sitting limit 10),,0,
+ORA_FOS_DEFINE_PROFIT_CENTER_BUSINESS_UNIT_PARTY_RELATIONSHIP,Manage Profit Center Business Unit Party Relationship,route only,open,N,N,next sitting (not judged in sitting 1: sitting limit 10),,0,
+ORA_RCS_MANAGE_PROJECT_ATTRIBUTE_DEFAULTS,Manage Project Attribute Defaults,route only,open,N,N,next sitting (not judged in sitting 1: sitting limit 10),,0,
+ORA_RCS_MANAGE_PROJECT_TYPE_COST_EXCLUSIONS,Manage Project Type Cost Exclusions,route only,open,N,N,next sitting (not judged in sitting 1: sitting limit 10),,0,
+ORA_CML_SET_UP_ROUTES,Manage Routes,route only,tested,Y,Y,,"GAPFILL_AB_CM2_RO1 (own test, 100004744521674); GAPFILL_AB_CM2_RO2F (fresh F v1.0.0, 100004743559672)",6,2026-12-03
+ORA_FOS_DEFINE_TRADE_AND_ACCOUNTING_RULES,Manage Supply Chain Financial Orchestration Documentation and Accounting Rules,route only,open,N,N,next sitting (not judged in sitting 1: sitting limit 10),,0,
+ORA_FOS_MANAGE_SUPPLY_CHAIN_FINANCIAL_TRADE_AGREEMENTS,Manage Supply Chain Financial Orchestration Flows,route only,open,N,N,next sitting (not judged in sitting 1: sitting limit 10),,0,
+ORA_FOS_MANAGE_TRADE_QUALIFIER,Manage Supply Chain Financial Orchestration Qualifiers,route only,open,N,N,next sitting (not judged in sitting 1: sitting limit 10),,0,
+ORA_FOS_MANAGE_SYSTEM_OPTIONS,Manage Supply Chain Financial Orchestration System Options,route only,open,N,N,next sitting (not judged in sitting 1: sitting limit 10),,0,
+ORA_FOS_DEFINE_TRANSFER_PRICING_RULES,Manage Supply Chain Financial Orchestration Transfer Pricing Rules,route only,open,N,N,next sitting (not judged in sitting 1: sitting limit 10),,0,
+CST_MANAGE_VALUATION_STRUCTURES,Manage Valuation Structures,route only,tested,Y,Y,,"GAPFILL_AB_CM2_VS1 (COMMON, BOTH, EXPENSE, COST_ORG_INV_ORG, VALU) (own test, 100004744521707); GAPFILL_AB_CM2_VS2F (COMMON, AUTO, EXPENSE, COST_ORG_INV_ORG, VALU) (fresh F v1.0.0, 100004744521725)",9,2026-12-03
+CST_MANAGE_VALUATION_UNITS,Manage Valuation Units,route only,open,N,N,next sitting (not judged in sitting 1: sitting limit 10),,0,
+ORA_CST_QUICK_SETUP,Quick Setup,neither,open,N,N,next sitting (not judged in sitting 1: sitting limit 10),,0,

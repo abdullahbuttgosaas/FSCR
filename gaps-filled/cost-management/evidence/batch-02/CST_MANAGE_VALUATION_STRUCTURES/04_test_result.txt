@@ -1,0 +1,4 @@
+Own test GAPFILL_AB_CM2_VS1 (COMMON, BOTH, EXPENSE, COST_ORG_INV_ORG, VALU): import ProcessId 100004744521707, Completed successfully, 0 failed objects.
+After-export compare: RESULT: PASS (only prefix rows added, existing changed 0); own: structures 8 -> 9.
+no REST resource (valuationStructures HTTP 404).
+Notes: own try 1 (type ASSET, ProcessId 100004744525175) refused CST_VSTRC_DUPLICATE_STRUCT_E (same attributes as an existing structure; nothing created), try 2 with type EXPENSE passed; fresh import poll ended in a read timeout (no log saved); log fetched later by ProcessId: Completed successfully, 0 failed.

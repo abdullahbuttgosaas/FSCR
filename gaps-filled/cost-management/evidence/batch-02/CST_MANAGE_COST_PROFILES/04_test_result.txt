@@ -1,0 +1,4 @@
+Own test GAPFILL_AB_CM2_CP1 (on GAPFILL_AB_CM2_VS1): import ProcessId 100004744525193, Completed successfully, 0 failed objects.
+After-export compare: RESULT: PASS (only prefix rows added, existing changed 0); own: profiles 16 -> 17.
+no REST resource (costProfiles HTTP 404).
+Notes: fresh F PASS first try.
