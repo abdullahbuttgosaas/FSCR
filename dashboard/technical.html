@@ -66,6 +66,12 @@ h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;margin:0 0 8px;font-weight:
 .fix li span{display:block;color:var(--ink2);font-size:13.5px;margin-top:2px;font-weight:400}
 @media (max-width:760px){.fix{grid-template-columns:1fr}}
 .opennote{margin:14px 0 0;color:var(--ink2);font-size:15.5px}
+.pjline{font-size:clamp(18px,2.1vw,22px);font-weight:650;margin:0}
+.pjsub{color:var(--ink2);margin:8px 0 14px}
+.pjlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.pjlist li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.pjlist li span:last-child{color:var(--ink2);text-align:right}
+@media (max-width:760px){.pjlist{grid-template-columns:1fr}}
 .sw{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
 
 /* c) kinds */
@@ -88,7 +94,7 @@ tbody tr:last-child{border-bottom:0}
 tbody tr:hover{background:var(--hover)}
 tfoot td{font-weight:700;border-top:2px solid var(--line);background:var(--head)}
 td.mod{font-weight:560}
-td.barc{width:34%;min-width:180px}
+td.barc{width:22%;min-width:140px}
 .mbar{display:flex;height:12px;gap:2px;width:0;transition:width 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .mbar span{height:100%}
 .mbar span:first-child{border-radius:3px 0 0 3px}.mbar span:last-child{border-radius:0 3px 3px 0}.mbar span:only-child{border-radius:3px}
@@ -117,7 +123,7 @@ td.barc{width:34%;min-width:180px}
   table{min-width:0;display:block;font-size:14px}
   thead{display:none}
   tbody,tfoot{display:block}
-  tr{display:grid;grid-template-columns:repeat(6,1fr);padding:10px 12px 12px;gap:2px 4px}
+  tr{display:grid;grid-template-columns:repeat(4,1fr);padding:10px 12px 12px;gap:6px 4px}
   td{padding:0;text-align:center!important;white-space:normal}
   td.mod,tfoot td:first-child{grid-column:1/-1;text-align:left!important;font-size:15px;margin-bottom:2px}
   td.barc{grid-column:1/-1;grid-row:2;width:auto;min-width:0;margin:2px 0 6px}
@@ -139,7 +145,7 @@ document.documentElement.className = "js";
 </head>
 <body>
 <nav class="topnav" aria-label="Pages">
-  <a class="brand" href="index.html"><i></i>FSCR gap filling</a>
+  <a class="brand" href="index.html"><i></i>FSCR Gap Filling</a>
   <ul><li><a class="lnk" href="index.html">Dashboard</a></li><li><a class="lnk" href="story.html">How it works</a></li><li><a class="lnk" href="technical.html" aria-current="page">Technical details</a></li></ul>
 </nav>
 
@@ -147,10 +153,10 @@ document.documentElement.className = "js";
   <header class="hero">
     <p class="eyebrow">Technical details</p>
     <h1>How the gaps in FSCR are <span class="g">filled and checked</span></h1>
-    <p>FSCR has skills for <span class="num" data-k="before">–</span> of <span class="num" data-k="total">–</span> ERP and SCM tasks. This page shows how each of the other <span class="num" data-k="missing">–</span> is handled, and where each one stands today.</p>
+    <p>Oracle-delivered skills cover <span class="num" data-k="oracle_delivered">–</span> of <span class="num" data-k="total">–</span> ERP and SCM tasks. This page shows how each of the other <span class="num" data-k="gaps">–</span> gaps is handled, and where each one stands today: <span class="num" data-k="filled">–</span> gaps filled, <span class="num" data-k="remaining">–</span> remaining gaps, <span class="num" id="pctHero">–</span> overall completion.</p>
     <ul class="toc">
       <li><a href="#flow">How one gap is filled</a></li><li><a href="#outcomes">Where a gap ends up</a></li>
-      <li><a href="#kinds">Easy, harder, needs help</a></li><li><a href="#modules">Each module</a></li><li><a href="#defs">Definitions</a></li>
+      <li><a href="#kinds">Easy, harder, needs help</a></li><li><a href="#modules">Each module</a></li><li><a href="#projection">Projection</a></li><li><a href="#defs">Definitions</a></li>
     </ul>
   </header>
 
@@ -176,28 +182,28 @@ document.documentElement.className = "js";
   <section class="blk" id="outcomes">
     <p class="eyebrow">Outcomes</p>
     <h2>Where a gap ends up</h2>
-    <p class="sub">Each gap that has been worked on ends in one of four places. The counts are the same as on the dashboard.</p>
+    <p class="sub">Each gap that has been worked on ends in one of four places. Tested live and written both count as filled; blocked and UI only stay in the remaining gaps. The counts are the same as on the dashboard.</p>
     <div class="cards">
-      <div class="oc rv" style="--c:var(--tested);--d:0s"><div class="k"><span class="sw" style="background:var(--tested)"></span>Tested</div><div class="v num" data-k="tested">–</div><p>Loaded into Oracle, read back, and passed a fresh test.</p></div>
-      <div class="oc rv" style="--c:var(--written);--d:.1s"><div class="k"><span class="sw" style="background:var(--written)"></span>Written</div><div class="v num" data-k="written">–</div><p>Skill written; live test pending, because the load cannot be put back or needs credentials.</p>
+      <div class="oc rv" style="--c:var(--tested);--d:0s"><div class="k"><span class="sw" style="background:var(--tested)"></span>Tested live</div><div class="v num" data-k="tested">–</div><p>Loaded into Oracle, read back, and passed a fresh test. Counts as filled.</p></div>
+      <div class="oc rv" style="--c:var(--written);--d:.1s"><div class="k"><span class="sw" style="background:var(--written)"></span>Written</div><div class="v num" data-k="written">–</div><p>Skill written and checked; it was not loaded live because the load cannot be put back or needs credentials. Counts as filled.</p>
         <div class="ext"><b>Some need outside input,</b> such as a partner account or provider credentials.</div></div>
-      <div class="oc rv" style="--c:var(--failed);--d:.2s"><div class="k"><span class="sw" style="background:var(--failed)"></span>Failed</div><div class="v num" data-k="failed">–</div><p>A proven cause, written down with a next step.</p>
+      <div class="oc rv" style="--c:var(--failed);--d:.2s"><div class="k"><span class="sw" style="background:var(--failed)"></span>Blocked</div><div class="v num" data-k="blocked">–</div><p>A proven cause, written down with a next step.</p>
         <div class="ext"><b>Some need outside input,</b> such as a missing permission or a job name Oracle does not publish.</div></div>
-      <div class="oc rv" style="--c:var(--screen);--d:.3s"><div class="k"><span class="sw" style="background:var(--screen)"></span>Screen-only</div><div class="v num" data-k="screen_only">–</div><p>No CSV or REST route; only the Oracle screen can do it.</p></div>
+      <div class="oc rv" style="--c:var(--screen);--d:.3s"><div class="k"><span class="sw" style="background:var(--screen)"></span>UI only</div><div class="v num" data-k="ui_only">–</div><p>No CSV or REST route; only the Oracle screen can do it, so it needs a consultant on screen. No date.</p></div>
     </div>
     <div class="outside rv">
       <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7"/><path d="M17 11l2 2 4-4"/></svg></span>
       <div><h3>Needs outside input: a consultant unlocks it</h3>
-        <p>For some written and failed tasks the skill is ready, but we cannot finish the test on our own. One thing is missing that only a consultant or the owner of the Oracle environment can give, for example:</p>
+        <p>For some written and blocked tasks the skill is ready, but we cannot finish the test on our own. One thing is missing that only a consultant or the owner of the Oracle environment can give, for example:</p>
         <ul class="need"><li>a permission on the test environment</li><li>the exact name of an Oracle background job that Oracle does not publish</li><li>a test account with a tax partner</li></ul>
         <ol class="fix">
           <li>We write down what is missing<span>One clear ask per task, on its status card.</span></li>
           <li>A consultant provides it<span>Grants the access, reads the job name once on the Oracle screen, or sets up the partner test account.</span></li>
-          <li>We run the normal test again<span>Load, read back, fresh check. If it passes, the task moves to Tested.</span></li>
+          <li>We run the normal test again<span>Load, read back, fresh check. If it passes, the task moves to Tested live.</span></li>
         </ol>
         <p style="font-size:13.5px;color:var(--ink3);margin-top:12px">No count is shown: the task files describe this in words, not as a separate status we can count.</p></div>
     </div>
-    <p class="opennote rv"><b class="num" data-k="open">–</b> tasks are still open: not started yet.</p>
+    <p class="opennote rv"><b class="num" data-k="not_worked">–</b> gaps are remaining and not yet worked.</p>
   </section>
 
   <!-- c) kinds -->
@@ -208,7 +214,7 @@ document.documentElement.className = "js";
     <div class="kinds">
       <div class="card kind rv" style="--c:var(--tested);--d:0s"><div class="meter" aria-hidden="true"><i class="f"></i><i></i><i></i><i></i></div><h3>Loads straight away</h3><p>Oracle offers a CSV package or a REST route. The skill loads one test record and reads it back.</p></div>
       <div class="card kind rv" style="--c:var(--before);--d:.1s"><div class="meter" aria-hidden="true"><i class="f"></i><i class="f"></i><i></i><i></i></div><h3>Needs prerequisites first</h3><p>The record hangs off something else, such as a test legal entity or business unit. That is built first, as a test record of its own.</p></div>
-      <div class="card kind rv" style="--c:var(--screen);--d:.2s"><div class="meter" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div><h3>Screen only</h3><p>No CSV and no REST route. A person does it on the Oracle screen; the proof is kept on the task's card.</p></div>
+      <div class="card kind rv" style="--c:var(--screen);--d:.2s"><div class="meter" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div><h3>UI only</h3><p>No CSV and no REST route. A person does it on the Oracle screen; the proof is kept on the task's card.</p></div>
       <div class="card kind rv" style="--c:var(--written);--d:.3s"><div class="meter" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div><h3>Needs someone to provide something</h3><p>A consultant or the environment owner has to give a permission, a name or an account before the test can run.</p></div>
     </div>
   </section>
@@ -217,13 +223,13 @@ document.documentElement.className = "js";
   <section class="blk" id="modules">
     <p class="eyebrow">By module</p>
     <h2>Each module</h2>
-    <p class="sub">Missing tasks per module and where they stand. Same data as the dashboard; longest gap list first.</p>
+    <p class="sub">Gaps per module and where they stand. Same data as the dashboard; highest completion first. Completion = gaps filled / gaps.</p>
     <ul class="legend">
-      <li><span class="sw s-tested"></span>Tested</li><li><span class="sw s-written"></span>Written</li><li><span class="sw s-failed"></span>Failed</li><li><span class="sw s-screen"></span>Screen-only</li><li><span class="sw s-open"></span>Open</li>
+      <li><span class="sw s-tested"></span>Tested live</li><li><span class="sw s-written"></span>Written</li><li><span class="sw s-failed"></span>Blocked</li><li><span class="sw s-screen"></span>UI only</li><li><span class="sw s-open"></span>Remaining (not yet worked)</li>
     </ul>
     <div class="tblwrap rv" id="tblwrap">
       <table>
-        <thead><tr><th scope="col">Module</th><th scope="col">Missing</th><th scope="col">Tested</th><th scope="col">Written</th><th scope="col">Failed</th><th scope="col">Screen-only</th><th scope="col">Open</th><th scope="col" style="text-align:left">Missing tasks</th></tr></thead>
+        <thead><tr><th scope="col">Module</th><th scope="col">Gaps</th><th scope="col">Filled</th><th scope="col">Tested live</th><th scope="col">Written</th><th scope="col">Blocked</th><th scope="col">UI only</th><th scope="col">Remaining</th><th scope="col">Completion</th><th scope="col" style="text-align:left">Gaps</th></tr></thead>
         <tbody id="tbody"></tbody>
         <tfoot id="tfoot"></tfoot>
       </table>
@@ -231,15 +237,32 @@ document.documentElement.className = "js";
     <p class="tnote" id="tnote"></p>
   </section>
 
-  <!-- e) definitions -->
+  <!-- e) projection -->
+  <section class="blk" id="projection">
+    <p class="eyebrow">Next week</p>
+    <h2>Projection</h2>
+    <p class="sub" id="pjMethod">–</p>
+    <div class="card">
+      <p class="pjline num" id="pjLine">–</p>
+      <p class="pjsub num" id="pjSub"></p>
+      <ul class="pjlist num" id="pjList"></ul>
+    </div>
+    <p class="tnote" id="pjNote"></p>
+  </section>
+
+  <!-- f) definitions -->
   <section class="blk" id="defs">
     <p class="eyebrow">Definitions</p>
     <h2>What the words mean</h2>
     <div class="defs">
-      <div class="card rv"><h3><span class="sw s-tested"></span>Tested</h3><p>Loaded into Oracle and checked by a fresh Claude.</p></div>
-      <div class="card rv" style="--d:.1s"><h3><span class="sw s-written"></span>Written</h3><p>Skill written, live test pending.</p></div>
+      <div class="card rv"><h3><span class="sw" style="background:var(--c-blue)"></span>Oracle-delivered skills</h3><p>Tasks that already had a skill from Oracle in FSCR.</p></div>
+      <div class="card rv" style="--d:.05s"><h3><span class="sw" style="background:var(--c-green)"></span>Gaps filled</h3><p>Tested live + written. Both count as filled.</p></div>
+      <div class="card rv" style="--d:.1s"><h3><span class="sw s-tested"></span>Tested live</h3><p>Loaded into Oracle and checked by a fresh Claude.</p></div>
+      <div class="card rv" style="--d:.15s"><h3><span class="sw s-written"></span>Written</h3><p>Skill written and checked, not loaded live because the load cannot be put back or needs credentials.</p></div>
+      <div class="card rv" style="--d:.2s"><h3><span class="sw" style="background:var(--c-red)"></span>Remaining gaps</h3><p>Blocked + UI only + remaining (not yet worked).</p></div>
+      <div class="card rv" style="--d:.25s"><h3><span class="sw s-failed"></span>Blocked</h3><p>Tried, with a proven cause and a next step written down.</p></div>
     </div>
-    <p class="tnote">Skills available = skills FSCR already had + tested + written. Security is left out of every count: it has no missing tasks.</p>
+    <p class="tnote">Module completion = gaps filled / the module's gaps. Overall completion = (Oracle-delivered skills + gaps filled) / total tasks. The three numbers add up to the total tasks. Security is left out of every count: it has no gaps.</p>
   </section>
 
   <div class="foot">
@@ -254,30 +277,51 @@ document.documentElement.className = "js";
 (function(){
   "use strict";
   var F = window.FSCR, $ = function(id){ return document.getElementById(id); };
-  var COLS = [["tested","s-tested"],["written","s-written"],["failed","s-failed"],["screen_only","s-screen"],["open","s-open"]];
-  var LBL = ["Missing","Tested","Written","Failed","Screen","Open"], ci = 0;
-  function cell(v){ var l = LBL[ci++ % 6]; return '<td class="num' + (v ? "" : " zero") + '" data-l="' + l + '">' + F.fmt(v) + "</td>"; }
+  var COLS = [["tested","s-tested"],["written","s-written"],["blocked","s-failed"],["ui_only","s-screen"],["not_worked","s-open"]];
+  var NAMES = {tested:"tested live", written:"written", blocked:"blocked", ui_only:"UI only", not_worked:"remaining (not yet worked)"};
+  var LBL = ["Gaps","Filled","Tested live","Written","Blocked","UI only","Remaining","Completion"], ci = 0;
+  var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function nice(x){ var p = x.split("-"); return (+p[2]) + " " + MON[+p[1]-1] + " " + p[0]; }
+  function cell(v, sfx){ var l = LBL[ci++ % 8]; return '<td class="num' + (v ? "" : " zero") + '" data-l="' + l + '">' + F.fmt(v) + (sfx || "") + "</td>"; }
   F.load().then(function(d){
     var s = d.summary;
     F.fill(document, s);
-    $("upd").textContent = d.updated;
+    $("upd").textContent = nice(d.updated);
+    $("pctHero").textContent = s.completion_pct + "%";
     var mods = d.modules.filter(function(m){ return m.in_charts; })
-      .sort(function(a,b){ return (b.missing - a.missing) || a.name.localeCompare(b.name); });
-    var max = Math.max.apply(null, mods.map(function(m){ return m.missing; }));
-    var sum = {missing:0, tested:0, written:0, failed:0, screen_only:0, open:0};
+      .sort(function(a,b){ return (b.completion_pct - a.completion_pct) || (b.filled - a.filled) || a.name.localeCompare(b.name); });
+    var max = Math.max.apply(null, mods.map(function(m){ return m.gaps; }));
+    var sum = {gaps:0, filled:0, tested:0, written:0, blocked:0, ui_only:0, remaining:0};
     $("tbody").innerHTML = mods.map(function(m, i){
       Object.keys(sum).forEach(function(k){ sum[k] += m[k]; });
       var segs = COLS.filter(function(c){ return m[c[0]] > 0; }).map(function(c){
-        return '<span class="' + c[1] + '" style="flex:' + m[c[0]] + ' 1 0" title="' + c[0].replace("_","-") + ": " + m[c[0]] + '"></span>';
+        return '<span class="' + c[1] + '" style="flex:' + m[c[0]] + ' 1 0" title="' + NAMES[c[0]] + ": " + m[c[0]] + '"></span>';
       }).join("");
-      return '<tr><td class="mod">' + m.name + '</td>' + cell(m.missing) + cell(m.tested) + cell(m.written) + cell(m.failed) +
-        cell(m.screen_only) + cell(m.open) + '<td class="barc"><div class="mbar" style="--d:' + (i*0.03).toFixed(2) + 's" data-w="' +
-        (100 * m.missing / max).toFixed(2) + '">' + segs + "</div></td></tr>";
+      return '<tr><td class="mod">' + m.name + '</td>' + cell(m.gaps) + cell(m.filled) + cell(m.tested) + cell(m.written) + cell(m.blocked) +
+        cell(m.ui_only) + cell(m.remaining) + cell(m.completion_pct, "%") + '<td class="barc"><div class="mbar" style="--d:' + (i*0.03).toFixed(2) + 's" data-w="' +
+        (100 * m.gaps / max).toFixed(2) + '">' + segs + "</div></td></tr>";
     }).join("");
-    $("tfoot").innerHTML = '<tr><td>All ' + mods.length + ' modules</td>' + cell(sum.missing) + cell(sum.tested) + cell(sum.written) +
-      cell(sum.failed) + cell(sum.screen_only) + cell(sum.open) + "<td></td></tr>";
+    $("tfoot").innerHTML = '<tr><td>All ' + mods.length + ' modules</td>' + cell(sum.gaps) + cell(sum.filled) + cell(sum.tested) + cell(sum.written) +
+      cell(sum.blocked) + cell(sum.ui_only) + cell(sum.remaining) + cell(Math.round(100 * sum.filled / sum.gaps), "%") + "<td></td></tr>";
     var lo = d.left_out || [];
-    $("tnote").textContent = (lo.length ? lo.join(", ") + " is left out: it has no missing tasks. " : "") + "Bar length = missing tasks, on one shared scale.";
+    $("tnote").textContent = (lo.length ? lo.join(", ") + " is left out: it has no gaps. " : "") + "Remaining = blocked + UI only + not yet worked. Bar length = gaps, on one shared scale.";
+    var pj = d.projection;
+    if (pj){
+      $("pjMethod").textContent = pj.method;
+      $("pjLine").textContent = pj.line + ".";
+      $("pjSub").textContent = (pj.override ? "The range is set by the team. The expected finish uses the pace that matches its middle (" + pj.pace_expected_per_day + " a day). "
+          : "The average daily pace (" + pj.pace_avg_per_day + " a day) times " + Math.round(pj.fill_share * 100) +
+        "%, the share of the gaps still to be worked on that is expected to be fillable (" + pj.pace_expected_per_day + " a day), times 7. ") + pj.eta_line + ". " +
+        d.summary.ui_only_line + " (" + F.fmt(d.summary.ui_only) + " so far).";
+      $("pjNote").textContent = pj.history_note + " Per-module trends use the date on each task's card. A module needs at least two different values in that window for a projection.";
+    } else {
+      $("pjMethod").textContent = "Limited history: not enough daily snapshots for a projection yet.";
+      $("pjLine").textContent = "No trend yet.";
+    }
+    $("pjList").innerHTML = mods.map(function(m){
+      var p = m.projection;
+      return "<li><span>" + m.name + "</span><span>" + (p ? "about " + F.fmt(p.expected) + " of " + F.fmt(m.gaps) + " filled" : "no trend yet") + "</span></li>";
+    }).join("");
     F.reveal("section.blk, .rv", function(el){
       if (el.id === "tblwrap") el.querySelectorAll(".mbar").forEach(function(b){ b.style.width = b.getAttribute("data-w") + "%"; });
     }, 0.15);

@@ -20,154 +20,175 @@ header{display:flex;justify-content:space-between;align-items:center;gap:16px;fl
 header h1{font-size:clamp(26px,3.6vw,40px);line-height:1.2;margin:0 0 4px;font-weight:700;letter-spacing:-.015em;background:var(--gr-main);-webkit-background-clip:text;background-clip:text;color:transparent}
 header p{margin:0;color:var(--ink2);font-size:15px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:20px;box-shadow:var(--shadow)}
-h2{font-size:18px;margin:0 0 4px;font-weight:620}
-.sub{color:var(--ink2);font-size:14px;margin:0 0 16px}
+h2{font-size:19px;margin:0 0 4px;font-weight:640}
+.sub{color:var(--ink2);font-size:14px;margin:0 0 18px}
 .num{font-variant-numeric:tabular-nums}
 
-/* headline */
-#headline{cursor:pointer;transition:border-color .2s,box-shadow .2s;display:block;width:100%;text-align:left;font:inherit;color:inherit}
-#headline:hover{border-color:var(--hl);box-shadow:var(--shadow),0 0 0 1px var(--hl)}
-#headline:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
-.hl{display:grid;grid-template-columns:1fr 1fr auto;gap:28px;align-items:center}
-.tile .lbl{font-size:15px;color:var(--ink2);font-weight:560}
-.tile.before .big{background:var(--gr-blue);-webkit-background-clip:text;background-clip:text;color:transparent}
-.tile.now .big{background:var(--gr-mint);-webkit-background-clip:text;background-clip:text;color:transparent}
-.tile .big{font-size:clamp(44px,7vw,68px);font-weight:680;line-height:1.05;letter-spacing:-.02em}
-.tile .of{font-size:16px;color:var(--ink2);font-weight:450;letter-spacing:0}
-.meter{height:12px;background:var(--open);border-radius:6px;overflow:hidden;margin:12px 0 8px}
-.meter i{display:block;height:100%;width:0;border-radius:6px;transition:width 1s cubic-bezier(.2,.7,.2,1)}
-.tile.before .meter i{background:var(--before);box-shadow:0 0 12px var(--before)}
-.tile.now .meter i{background:linear-gradient(90deg,var(--before) var(--split,70%),var(--tested) var(--split,70%))}
-.grey{color:var(--ink3);font-size:14px}
-.gain{margin-top:18px;font-size:clamp(18px,2.4vw,22px);font-weight:600}
-.gain b{color:var(--gainink)}
-.hint{margin-top:6px;color:var(--before);font-size:14px;font-weight:560}
-.ring{width:132px;height:132px}
-#ringArc{filter:drop-shadow(0 0 6px var(--before))}
-.ring text{font-family:inherit}
+/* headline: three vertical bars */
+.vbars{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,4vw,56px);max-width:760px;margin:6px auto 0;padding:0 4px}
+.vcol{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.plot{height:290px;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border-bottom:2px solid var(--line)}
+.vnum{font-size:clamp(30px,5vw,48px);font-weight:720;line-height:1.05;letter-spacing:-.02em}
+.vshare{display:inline-block;font-size:17px;font-weight:700;color:var(--ink);margin:6px 0 12px;padding:2px 12px;border-radius:999px;border:1px solid var(--line);background:var(--glass)}
+.vshare small{font-size:13px;font-weight:500;color:var(--ink2)}
+.vbar{width:min(132px,100%);height:0;border-radius:10px 10px 0 0;transition:height 1.1s cubic-bezier(.2,.7,.2,1)}
+.vlbl{margin-top:12px;font-size:16px;font-weight:620;line-height:1.3;display:flex;align-items:flex-start;gap:8px;justify-content:center}
+.vlbl .sw{margin-top:4px}
+.c-ui{background:var(--c-ui)} .c-blue{background:var(--c-blue)} .c-green{background:var(--c-green)} .c-red{background:var(--c-red)}
+.sw{width:13px;height:13px;border-radius:3px;display:inline-block;flex:none}
+.summary{margin:26px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:clamp(16px,1.9vw,18px);text-align:center;color:var(--ink2)}
+.summary b{color:var(--ink);font-weight:750}
+.summary small{display:block;font-size:13.5px;color:var(--ink3);margin-top:2px}
+.facts{max-width:760px;margin:16px auto 0;padding:0;list-style:none;display:grid;gap:8px}
+.facts li{display:flex;gap:10px;align-items:baseline;font-size:15.5px;line-height:1.5;color:var(--ink2)}
+.facts li .sw{position:relative;top:2px}
+.facts b{color:var(--ink);font-weight:720}
+.facts a{color:var(--focus)}
+.facts .as{display:block;font-size:13px;color:var(--ink3)}
 
-/* modules */
-#modules{overflow:hidden}
-#modules[hidden]{display:none}
-.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 18px;padding:0;list-style:none;font-size:14px;color:var(--ink2)}
+/* modules: completion bars */
+.mrows{display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:250px 1fr 130px;gap:14px;align-items:center;padding:6px 8px;margin:0 -8px;border-radius:10px;cursor:pointer;border:0;background:none;font:inherit;color:inherit;text-align:left;width:calc(100% + 16px)}
+.mrow:hover,.mrow.sel{background:var(--hover)}
+.mrow:focus-visible{outline:2px solid var(--focus)}
+.mrow .name{font-size:15px;font-weight:560;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow .rem{font-size:14px;color:var(--ink2);text-align:right;white-space:nowrap}
+.track{display:flex;height:30px;border-radius:7px;background:var(--track);overflow:hidden}
+.seg{flex:none;width:0;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:13px;font-weight:700;color:var(--c-segink);white-space:nowrap;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.seg+.seg{box-shadow:inset 1px 0 0 var(--card)}
+.seg .sl{opacity:1;transition:opacity .3s .8s}.seg.tight .sl{opacity:0}
+.mrow .pct{font-size:15px;font-weight:700;text-align:right;white-space:nowrap;line-height:1.15}
+.mrow .pct small{display:block;font-size:12px;font-weight:500;color:var(--ink2)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 16px;padding:0;list-style:none;font-size:14px;color:var(--ink2)}
 .legend li{display:flex;align-items:center;gap:7px}
-.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
-.rows{display:grid;gap:6px}
-.row{display:grid;grid-template-columns:230px 1fr 92px;gap:14px;align-items:center;padding:5px 8px;margin:0 -8px;border-radius:8px;cursor:pointer;border:0;background:none;font:inherit;color:inherit;text-align:left;width:calc(100% + 16px)}
-.row:hover,.row.sel{background:var(--hover)}
-.row:focus-visible{outline:2px solid var(--focus)}
-.row .name{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .val{font-size:13.5px;color:var(--ink2);text-align:right}
-.bar{display:flex;height:16px;gap:2px;width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
-.bar span{height:100%;min-width:0}
-.bar span:first-child{border-radius:4px 0 0 4px}
-.bar span:last-child{border-radius:0 4px 4px 0}
-.bar span:only-child{border-radius:4px}
-.s-before{background:var(--before)} .s-tested{background:var(--tested)} .s-written{background:var(--written)}
-.s-screen{background:var(--screen)} .s-open{background:var(--open);box-shadow:inset 0 0 0 1px var(--openline)} .s-failed{background:var(--failed)}
-.axisnote{font-size:13px;color:var(--ink3);margin-top:12px}
+.note{font-size:13.5px;color:var(--ink3);margin:14px 0 0}
 
-/* detail panel */
-#detail{border-color:var(--hl);animation:pop .25s ease-out}
+/* UI only */
+.uibig{margin:4px 0 20px}
+.uibig .n{font-size:clamp(52px,8vw,76px);font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--c-ui)}
+.uibig .t{font-size:15px;color:var(--ink2);margin-top:4px;font-weight:600}
+.uitop{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin:4px 0 22px}
+.uitop .uibig{margin:0}
+.notfinal{max-width:460px;padding:12px 16px;border-radius:12px;border:1px solid var(--c-ui);background:color-mix(in srgb,var(--c-ui) 12%,transparent);font-size:15px;line-height:1.5;color:var(--ink)}
+.notfinal b{color:var(--c-ui)}
+.h3sec{font-size:18px;font-weight:680;margin:0 0 12px;padding-left:10px;border-left:4px solid var(--c-ui)}
+.crit{display:flex;gap:12px;align-items:flex-start;margin:22px 0 0;padding:14px 16px;border-radius:12px;border:1px solid var(--c-red);border-left-width:5px;background:color-mix(in srgb,var(--c-red) 10%,transparent);font-size:15px;line-height:1.5;color:var(--ink)}
+.crit b{color:var(--c-red)}
+.crit svg{flex:none;margin-top:2px;color:var(--c-red)}
+.urows{display:grid;gap:7px}
+.urow{display:grid;grid-template-columns:250px 1fr;gap:14px;align-items:center}
+.urow .name{font-size:15px;font-weight:560;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.utrack{height:26px}
+.ubar{height:100%;width:0;min-width:30px;border-radius:6px;background:var(--c-ui);color:var(--c-uiink);display:flex;align-items:center;justify-content:flex-end;padding:0 9px;font-size:13.5px;font-weight:700;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.more{display:inline-block;margin-top:16px;font-size:15px;font-weight:600;color:var(--focus);text-decoration:none}
+.more:hover{text-decoration:underline}
+
+/* module panel */
+#detail{grid-column:1/-1;border:1px solid var(--hl);border-radius:14px;padding:18px;margin:2px 0 8px;background:var(--glass);animation:pop .25s ease-out}
 #detail[hidden]{display:none}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .dhead{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.dhead h3{margin:0;font-size:18px}
 .close{border:1px solid var(--line);background:var(--glass);border-radius:8px;padding:4px 12px;font:inherit;font-size:14px;color:var(--ink2);cursor:pointer}
 .close:hover{background:var(--hover)}
-.stats{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin:16px 0 10px}
-.stat{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0 10px}
+.stat{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card)}
 .stat .k{font-size:13px;color:var(--ink2);display:flex;align-items:center;gap:6px}
-.stat .v{font-size:24px;font-weight:650}
-.dwords{font-size:16px;margin:4px 0 0}
+.stat .v{font-size:22px;font-weight:680}
+.stat.key .v{color:var(--ink)}
+.dproj{margin:4px 0 0;font-size:15px}
 
-.tip{position:fixed;pointer-events:none;background:var(--tipbg);color:var(--tipink);border:1px solid var(--line);font-size:13px;line-height:1.4;padding:7px 10px;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.18);opacity:0;transition:opacity .12s;z-index:10;max-width:240px}
-.tip.on{opacity:1}
+/* trend */
+#trendBox{width:100%;margin-top:4px}
+#trendBox svg{display:block;width:100%;height:auto;overflow:visible}
+.tk{font-size:12px;fill:var(--ink3)}
+.tlab{font-size:12.5px;fill:var(--ink2);font-weight:600}
+
 footer{margin-top:22px;font-size:14px;color:var(--ink2)}
 footer p{margin:4px 0}
 .err{color:var(--err)}
 
 @media (max-width:760px){
   .wrap{padding:calc(var(--navh,52px) + 18px) 16px 36px}
-  .card{padding:18px}
-  .hl{grid-template-columns:1fr 1fr;gap:18px}
-  .ring{grid-column:1/-1;justify-self:center;width:112px;height:112px;order:-1}
-  .row{grid-template-columns:1fr auto;gap:4px 10px}
-  .row .bar{grid-column:1/-1;grid-row:2}
-  .stats{grid-template-columns:repeat(4,1fr)}
-}
-@media (max-width:420px){
-  .hl{grid-template-columns:1fr}
+  .card{padding:18px 16px}
+  .plot{height:220px}
+  .vlbl{font-size:14px;flex-direction:column;align-items:center;gap:4px}
+  .vlbl .sw{margin-top:0}
+  .vshare{font-size:12.5px}
+  .mrow{grid-template-columns:1fr auto;gap:4px 10px}
+  .mrow .track{grid-column:1/-1;grid-row:2}
   .stats{grid-template-columns:repeat(2,1fr)}
+  .split{grid-template-columns:1fr}
+  .urow{grid-template-columns:1fr;gap:3px}
+  .urow .name{font-size:14px}
 }
-@media (min-width:1400px){ body{font-size:18px} .wrap{max-width:1180px} .row .name{font-size:16px} }
+@media (min-width:1400px){ body{font-size:18px} .wrap{max-width:1180px} .mrow .name{font-size:16px} }
 @media (prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important} }
 </style>
 </head>
 <body>
 <nav class="topnav" aria-label="Pages">
-  <a class="brand" href="index.html"><i></i>FSCR gap filling</a>
+  <a class="brand" href="index.html"><i></i>FSCR Gap Filling</a>
   <ul><li><a class="lnk" href="index.html" aria-current="page">Dashboard</a></li><li><a class="lnk" href="story.html">How it works</a></li><li><a class="lnk" href="technical.html">Technical details</a></li></ul>
 </nav>
 <div class="wrap">
   <header>
     <div>
-      <h1 id="title">FSCR gap filling: ERP and SCM</h1>
+      <h1 id="title">FSCR Gap Filling: ERP and SCM</h1>
       <p id="updated">Last updated: …</p>
     </div>
     <a class="howbtn" href="story.html"><span class="play" aria-hidden="true"><svg width="10" height="11" viewBox="0 0 10 11"><path d="M1 1.2v8.6c0 .5.5.8.9.5l6.9-4.3c.4-.2.4-.8 0-1L1.9.7C1.5.4 1 .7 1 1.2z" fill="#fff"/></svg></span>See how it works<span class="arr" aria-hidden="true">→</span></a>
   </header>
 
-  <button class="card" id="headline" type="button" aria-expanded="false" aria-controls="modules">
-    <div class="hl">
-      <div class="tile before">
-        <div class="lbl">Skills before</div>
-        <div class="big num" id="hBefore">–</div>
-        <div class="meter"><i id="mBefore"></i></div>
-        <div class="grey num" id="hBeforeOf"></div>
-      </div>
-      <div class="tile now">
-        <div class="lbl">Skills available now</div>
-        <div class="big num" id="hNow">–</div>
-        <div class="meter"><i id="mNow"></i></div>
-        <div class="grey num" id="hNowOf"></div>
-      </div>
-      <svg class="ring" viewBox="0 0 120 120" role="img" aria-label="Skills available out of all tasks">
-        <circle cx="60" cy="60" r="50" fill="none" stroke="var(--open)" stroke-width="10"/>
-        <circle id="ringArc" cx="60" cy="60" r="50" fill="none" stroke="var(--before)" stroke-width="10" stroke-linecap="round"
-          transform="rotate(-90 60 60)" stroke-dasharray="0 314.16" style="transition:stroke-dasharray 1.1s cubic-bezier(.2,.7,.2,1)"/>
-        <text id="ringPct" x="60" y="56" text-anchor="middle" font-size="24" font-weight="650" fill="var(--ink)">–</text>
-        <text x="60" y="74" text-anchor="middle" font-size="11" fill="var(--ink2)">of all tasks</text>
-        <text x="60" y="88" text-anchor="middle" font-size="11" fill="var(--ink2)">have a skill</text>
-      </svg>
+  <section class="card" id="headline" aria-label="Summary">
+    <div class="vbars" id="vbars" role="img" aria-label="Oracle-delivered skills, gaps filled and remaining gaps">
+      <div class="vcol"><div class="plot"><div class="vnum num" id="nOD">–</div><div class="vshare num" id="pOD"></div><div class="vbar c-blue" id="bOD"></div></div>
+        <div class="vlbl"><span class="sw c-blue"></span>Oracle-delivered skills</div></div>
+      <div class="vcol"><div class="plot"><div class="vnum num" id="nF">–</div><div class="vshare num" id="pF"></div><div class="vbar c-green" id="bF"></div></div>
+        <div class="vlbl"><span class="sw c-green"></span>Gaps filled</div></div>
+      <div class="vcol"><div class="plot"><div class="vnum num" id="nR">–</div><div class="vshare num" id="pR"></div><div class="vbar c-red" id="bR"></div></div>
+        <div class="vlbl"><span class="sw c-red"></span>Remaining gaps</div></div>
     </div>
-    <div class="gain num" id="hGain"></div>
-    <div class="hint" id="hint">Show each module ▾</div>
-  </button>
-
-  <section class="card" id="modules" hidden>
-    <h2>Each module</h2>
-    <p class="sub">One bar per module, longest gap list first. Bar length = all tasks of the module. Tap a bar for its numbers.</p>
-    <ul class="legend" id="legend"></ul>
-    <div class="rows" id="rows"></div>
-    <div class="axisnote" id="leftout"></div>
+    <p class="summary num" id="summary"></p>
+    <ul class="facts num">
+      <li><span class="sw c-ui"></span><span id="fUi"></span></li>
+      <li><span class="sw c-red"></span><span id="fRest"></span></li>
+      <li><span class="sw c-green"></span><span id="proj"></span></li>
+    </ul>
   </section>
 
-  <section class="card" id="detail" hidden aria-live="polite">
-    <div class="dhead">
-      <div><h2 id="dName"></h2><p class="sub" id="dPillar" style="margin:0"></p></div>
-      <button class="close" id="dClose" type="button">Close</button>
+  <section class="card" id="modules">
+    <h2>Completion by module</h2>
+    <p class="sub">Each bar shows all of a module's tasks. The % shows how many of its gaps are filled. Select a module for details.</p>
+    <ul class="legend"><li><span class="sw c-blue"></span>Oracle-delivered skills</li><li><span class="sw c-green"></span>Gaps filled</li><li><span class="sw c-red"></span>Remaining gaps</li></ul>
+    <div class="mrows" id="rows"></div>
+    <div id="detail" hidden aria-live="polite">
+      <div class="dhead"><div><h3 id="dName"></h3><span class="sub" id="dPillar"></span></div><button class="close" id="dClose" type="button">Close</button></div>
+      <div class="stats" id="dStats"></div>
+      <p class="dproj num" id="dProj"></p>
     </div>
-    <div class="stats" id="dStats"></div>
-    <p class="dwords num" id="dWords"></p>
-    <p class="grey num" id="dGrey" style="margin:2px 0 0"></p>
+    <p class="note" id="leftout"></p>
+  </section>
+
+  <section class="card" id="ui">
+    <h2>Tasks that need a consultant on screen</h2>
+    <p class="sub">These tasks can only be performed directly through the Oracle application interface. Neither FSCR nor Oracle's official documentation provides Claude with sufficient information or guidance to execute these tasks independently. Therefore, completing them requires hands-on assistance and guidance from Oracle consultants.</p>
+    <div class="uitop">
+      <div class="uibig"><div class="n num" id="uiN">–</div><div class="t">UI only tasks found so far</div></div>
+      <p class="notfinal num" id="uiEst"></p>
+    </div>
+    <h3 class="h3sec">UI only tasks by module</h3>
+    <div class="urows" id="urows"></div>
+    <p class="crit" role="note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17.5v.01"/></svg>
+      <span><b>Critical:</b> Claude cannot configure these tasks independently. A consultant must provide hands-on assistance and develop detailed guidelines for Claude to implement the configurations. This will require additional time and token usage, and no target completion date has been established yet.</span></p>
+    <a class="more" href="technical.html#modules">Every count per module: Technical details <span aria-hidden="true">→</span></a>
   </section>
 
 
   <footer>
-    <p id="foot2" class="grey"></p>
+    <p id="foot" class="note"></p>
   </footer>
 </div>
-<div class="tip" id="tip" role="tooltip"></div>
 
 <script src="data/data.js"></script>
 <script src="assets/site.js"></script>
@@ -176,24 +197,9 @@ footer p{margin:4px 0}
   "use strict";
   var $ = function(id){ return document.getElementById(id); };
   var fmt = function(n){ return (n==null) ? "–" : Number(n).toLocaleString("en-US"); };
-  var pct = function(a,b){ return b ? Math.round(1000*a/b)/10 : 0; };
-  var SEG = [
-    {k:"before",  label:"Skills before",  cls:"s-before"},
-    {k:"tested",  label:"Tested",         cls:"s-tested"},
-    {k:"written", label:"Written",        cls:"s-written"},
-    {k:"failed",  label:"Failed",         cls:"s-failed"},
-    {k:"screen_only", label:"Screen-only", cls:"s-screen"},
-    {k:"open",    label:"Open",           cls:"s-open"}
-  ];
-  var tip = $("tip");
-  function showTip(html, e){
-    tip.innerHTML = html; tip.classList.add("on");
-    var w = tip.offsetWidth, h = tip.offsetHeight;
-    var x = Math.min(e.clientX + 14, window.innerWidth - w - 8);
-    var y = e.clientY - h - 12; if (y < 8) y = e.clientY + 18;
-    tip.style.left = Math.max(8,x) + "px"; tip.style.top = y + "px";
-  }
-  function hideTip(){ tip.classList.remove("on"); }
+  var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function dparse(s){ var p = s.split("-"); return Date.UTC(+p[0], +p[1]-1, +p[2]); }
+  function nice(s, noYear){ var p = s.split("-"); return (+p[2]) + " " + MON[+p[1]-1] + (noYear ? "" : " " + p[0]); }
 
   function getJSON(url){
     return fetch(url, {cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error(url); return r.json(); });
@@ -203,122 +209,162 @@ footer p{margin:4px 0}
     if (location.protocol === "file:" && window.DASHBOARD_DATA) return Promise.resolve(window.DASHBOARD_DATA);
     return Promise.all([getJSON("data/data.json"), getJSON("data/history.json")])
       .then(function(v){ var d = v[0]; d.history = v[1]; return d; })
-      .catch(function(){
-        if (window.DASHBOARD_DATA) return window.DASHBOARD_DATA;
-        throw new Error("no data");
-      });
+      .catch(function(){ if (window.DASHBOARD_DATA) return window.DASHBOARD_DATA; throw new Error("no data"); });
   }
 
-  function gainWords(before, avail){
-    var g = avail - before;
-    return "+" + fmt(g) + (g === 1 ? " skill, " : " skills, ") + pct(g, before) + "% more";
-  }
-
+  var D = null;
   function render(d){
-    var s = d.summary;
+    D = d;
+    var s = d.summary, sh = s.share_pct, pj = d.projection;
     $("title").textContent = d.title;
-    $("updated").textContent = "Last updated: " + d.updated;
-    $("hBefore").innerHTML = fmt(s.before);
-    $("hBeforeOf").textContent = "of " + fmt(s.total) + " tasks (" + pct(s.before,s.total) + "%)";
-    $("hNow").innerHTML = fmt(s.available);
-    $("hNowOf").textContent = "of " + fmt(s.total) + " tasks (" + pct(s.available,s.total) + "%)";
-    $("hGain").innerHTML = "<b>" + gainWords(s.before, s.available).replace(", ", "</b>, ");
-    var mNow = $("mNow");
-    mNow.style.setProperty("--split", pct(s.before, s.available) + "%");
-    var P = pct(s.available, s.total);
-    $("ringPct").textContent = Math.round(P) + "%";
+    $("updated").textContent = "Last updated: " + nice(d.updated);
+    $("nOD").textContent = fmt(s.oracle_delivered); $("pOD").innerHTML = sh.oracle_delivered + "% <small>of " + fmt(s.total) + " tasks</small>";
+    $("nF").textContent = fmt(s.filled);            $("pF").innerHTML = sh.filled + "% <small>of " + fmt(s.total) + " tasks</small>";
+    $("nR").textContent = fmt(s.remaining);         $("pR").innerHTML = sh.remaining + "% <small>of " + fmt(s.total) + " tasks</small>";
+    var max = Math.max(s.oracle_delivered, s.filled, s.remaining);
+    var H = function(v){ return (100 * v / max * 0.62).toFixed(1) + "%"; };  // tallest bar = 62% of the plot; room for the labels
+    $("summary").innerHTML = "Overall completion: <b>" + s.completion_pct + "%</b><small>Oracle-delivered skills plus gaps filled, out of " + fmt(s.total) + " tasks</small>";
+    $("fUi").innerHTML = "Of the " + fmt(s.remaining) + " remaining gaps, <b>" + fmt(s.ui_only) + '</b> have been identified so far as UI only (<a href="#ui">see below</a>).';
+    $("fRest").innerHTML = "The other <b>" + fmt(s.still_to_work) + "</b> are still to be worked on.";
+    $("proj").innerHTML = pj ? "Projection: about <b>" + pj.expected_text + "</b> gaps filled by " + nice(pj.by) + " (" + pj.pct_expected_text + " overall completion). " +
+      "Expected finish: <b>" + (pj.eta ? nice(pj.eta) : "no date yet") + '</b>.<span class="as">' + pj.assumption + "</span>" : "Projection: no trend yet.";
     requestAnimationFrame(function(){ requestAnimationFrame(function(){
-      $("mBefore").style.width = pct(s.before, s.total) + "%";
-      mNow.style.width = P + "%";
-      $("ringArc").setAttribute("stroke-dasharray", (3.1416*100*P/100).toFixed(1) + " 314.16");
+      $("bOD").style.height = H(s.oracle_delivered); $("bF").style.height = H(s.filled); $("bR").style.height = H(s.remaining);
     });});
 
-    // legend
-    $("legend").innerHTML = SEG.filter(function(g){ return g.k!=="failed" || s.failed>0; }).map(function(g){
-      return '<li><span class="sw ' + g.cls + '"></span>' + g.label + "</li>";
-    }).join("");
-
-    // module rows
+    // module rows: highest completion first
     var mods = d.modules.filter(function(m){ return m.in_charts; })
-      .sort(function(a,b){ return (b.missing - a.missing) || a.name.localeCompare(b.name); });
-    var max = Math.max.apply(null, mods.map(function(m){ return m.total || m.missing; }));
+      .sort(function(a,b){ return (b.completion_pct - a.completion_pct) || (b.filled - a.filled) || a.name.localeCompare(b.name); });
     var rows = $("rows"); rows.innerHTML = "";
-    mods.forEach(function(m){
+    mods.forEach(function(m, i){
       var row = document.createElement("button");
-      row.type = "button"; row.className = "row";
-      row.setAttribute("aria-label", m.name + ": " + (m.total==null ? "total not found" : fmt(m.available) + " of " + fmt(m.total) + " skills available"));
-      var segs = SEG.filter(function(g){ return (m[g.k]||0) > 0; }).map(function(g){
-        return '<span class="' + g.cls + '" data-k="' + g.k + '" style="flex:' + m[g.k] + ' 1 0"></span>';
-      }).join("");
-      var val = m.total==null ? "total not found" : fmt(m.available) + " / " + fmt(m.total);
-      row.innerHTML = '<span class="name">' + m.name + '</span><span class="bar" data-w="' +
-        (100*(m.total||m.missing)/max).toFixed(2) + '">' + segs + '</span><span class="val num">' + val + "</span>";
+      row.type = "button"; row.className = "mrow";
+      row.setAttribute("aria-label", m.name + ": " + m.total + " tasks, " + m.oracle_delivered + " Oracle-delivered skills, " + m.filled + " gaps filled, " +
+        m.remaining + " remaining gaps; " + m.completion_pct + "% gap completion");
+      var seg = function(v, c, k){ return '<span class="seg ' + c + '" data-k="' + k + '" data-w="' + (100*v/m.total).toFixed(3) + '" style="transition-delay:' + (i*30) +
+        'ms"><span class="sl num">' + fmt(v) + "</span></span>"; };
+      row.innerHTML = '<span class="name">' + m.name + '</span><span class="track">' + seg(m.oracle_delivered, "c-blue", "oracle_delivered") +
+        seg(m.filled, "c-green", "filled") + seg(m.remaining, "c-red", "remaining") + '</span><span class="pct num">' + m.completion_pct +
+        "%<small>gap completion</small></span>";
       row.addEventListener("click", function(){ openDetail(m, row); });
-      row.addEventListener("pointermove", function(e){
-        if (e.pointerType !== "mouse") return;
-        var k = e.target.getAttribute && e.target.getAttribute("data-k");
-        var lines = SEG.filter(function(g){ return g.k!=="failed" || m.failed>0; }).map(function(g){
-          var on = g.k===k ? ' style="font-weight:700"' : "";
-          return "<div" + on + '><span class="sw ' + g.cls + '" style="width:9px;height:9px;margin-right:6px"></span>' + g.label + ": " + fmt(m[g.k]) + "</div>";
-        }).join("");
-        showTip("<b>" + m.name + "</b><br>" + lines, e);
-      });
-      row.addEventListener("pointerleave", hideTip);
       rows.appendChild(row);
     });
-    var lo = (d.left_out||[]);
-    $("leftout").textContent = lo.length ? lo.join(", ") + " is left out: it has no missing tasks." : "";
-    $("foot2").textContent = "Counts from the gap index and the FSCR catalog totals. " + fmt(s.missing) +
-      " missing tasks in " + mods.length + " modules" + (lo.length ? " (" + lo.join(", ") + " left out, no gaps)." : ".");
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      rows.querySelectorAll(".seg").forEach(function(f){ f.style.width = f.getAttribute("data-w") + "%"; });
+    });});
+    fitLabels();
 
+    // UI only: overall share of the remaining gaps and count per module (most first)
+    $("uiN").textContent = fmt(s.ui_only);
+    var est = s.ui_only_estimate;
+    $("uiEst").innerHTML = "<b>Current count.</b> More tasks will move into this group as the remaining gaps are checked" +
+      (est ? "; the final number is expected to be around <b>" + fmt(est.low) + " to " + fmt(est.high) + "</b>." : ".");
+    var um = s.ui_only_modules || [], umax = um.length ? um[0].ui_only : 1, ur = $("urows");
+    ur.innerHTML = um.map(function(x, i){
+      return '<div class="urow" role="img" aria-label="' + x.name + ": " + x.ui_only + ' UI only tasks"><span class="name">' + x.name +
+        '</span><div class="utrack"><div class="ubar num" data-w="' + (100*x.ui_only/umax).toFixed(2) + '" style="transition-delay:' + (i*30) + 'ms">' + fmt(x.ui_only) + "</div></div></div>";
+    }).join("");
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      ur.querySelectorAll(".ubar").forEach(function(b){ b.style.width = b.getAttribute("data-w") + "%"; });
+    });});
+    var lo = d.left_out || [];
+    $("leftout").textContent = (lo.length ? lo.join(", ") + " is not shown: it has no gaps. " : "");
+    $("foot").textContent = "Counts from the gap index and the FSCR catalog totals: " + fmt(s.total) + " tasks in " + mods.length + " modules, " + fmt(s.gaps) + " gaps.";
+
+    drawTrend();
   }
 
-  var growDone = false;
-  function grow(){
-    if (growDone) return; growDone = true;
-    var bars = document.querySelectorAll("#rows .bar");
-    requestAnimationFrame(function(){ requestAnimationFrame(function(){
-      bars.forEach(function(b,i){ b.style.transitionDelay = (i*25) + "ms"; b.style.width = b.getAttribute("data-w") + "%"; });
-    });});
+  // hide a count label when its segment (at its final width) is too narrow for it
+  function fitLabels(){
+    document.querySelectorAll("#rows .track").forEach(function(t){
+      var w = t.clientWidth;
+      t.querySelectorAll(".seg").forEach(function(sg){
+        var need = sg.firstChild.scrollWidth + 10;
+        sg.classList.toggle("tight", w * parseFloat(sg.getAttribute("data-w")) / 100 < need);
+      });
+    });
   }
 
   var selRow = null;
   function openDetail(m, row){
+    var p = $("detail");
+    if (selRow === row && !p.hidden){ closeDetail(); return; }
     if (selRow) selRow.classList.remove("sel");
     selRow = row; row.classList.add("sel");
+    row.after(p);
     $("dName").textContent = m.name;
     $("dPillar").textContent = m.pillar ? m.pillar + " module" : "";
-    var items = [["Total","total",null],["Before","before","s-before"],["Tested","tested","s-tested"],["Written","written","s-written"],
-                 ["Screen-only","screen_only","s-screen"],["Open","open","s-open"],["Failed","failed","s-failed"]];
+    var items = [["Total tasks","total",null],["Oracle-delivered skills","oracle_delivered","c-blue"],["Gaps filled","filled","c-green"],["Remaining gaps","remaining","c-red"],["Gap completion","completion_pct",null]];
     $("dStats").innerHTML = items.map(function(it){
-      var v = m[it[1]]; var sw = it[2] ? '<span class="sw ' + it[2] + '"></span>' : "";
-      return '<div class="stat"><div class="k">' + sw + it[0] + '</div><div class="v num">' + (v==null ? "not found" : fmt(v)) + "</div></div>";
+      var v = m[it[1]], sw = it[2] ? '<span class="sw ' + it[2] + '"></span>' : "";
+      return '<div class="stat"><div class="k">' + sw + it[0] + '</div><div class="v num">' + fmt(v) + (it[1] === "completion_pct" ? "%" : "") + "</div></div>";
     }).join("");
-    if (m.total == null){
-      $("dWords").textContent = "Total not found in the FSCR catalog.";
-      $("dGrey").textContent = fmt(m.tested) + " tested, " + fmt(m.written) + " written";
-    } else {
-      $("dWords").innerHTML = "Skills before <b>" + fmt(m.before) + "</b> of " + fmt(m.total) +
-        " → available now <b>" + fmt(m.available) + "</b> of " + fmt(m.total) + ". " +
-        (m.available > m.before ? gainWords(m.before, m.available).replace(/% more$/, "% more") + "." :
-         (m.before === 0 ? "No skills yet." : "No change yet."));
-      if (m.before === 0 && m.available > 0) $("dWords").innerHTML = $("dWords").innerHTML.replace(/, [\d.]+% more/, " (none before)");
-      $("dGrey").textContent = fmt(m.tested) + " tested, " + fmt(m.written) + " written";
-    }
-    var p = $("detail"); p.hidden = false;
+    var pr = m.projection, by = D.projection ? nice(D.projection.by) : "";
+    $("dProj").innerHTML = "Gaps: <b>" + fmt(m.gaps) + "</b> of " + fmt(m.total) + " tasks; <b>" + fmt(m.filled) + "</b> filled, <b>" + fmt(m.remaining) + "</b> remaining. " +
+      (pr ? "Projected by " + nice(pr.by) + ": about " + fmt(pr.expected) + " gaps filled."
+          : "Projection: no trend yet.");
+    p.hidden = false;
     p.style.animation = "none"; p.offsetHeight; p.style.animation = "";
     p.scrollIntoView({behavior:"smooth", block:"nearest"});
   }
-  $("dClose").addEventListener("click", function(){ $("detail").hidden = true; if (selRow) selRow.classList.remove("sel"); });
+  function closeDetail(){ $("detail").hidden = true; if (selRow) selRow.classList.remove("sel"); selRow = null; }
+  $("dClose").addEventListener("click", closeDetail);
 
-  $("headline").addEventListener("click", function(){
-    var sec = $("modules"), open = sec.hidden;
-    sec.hidden = !open;
-    this.setAttribute("aria-expanded", String(open));
-    $("hint").textContent = open ? "Hide modules ▴" : "Show each module ▾";
-    if (open){ grow(); sec.scrollIntoView({behavior:"smooth", block:"nearest"}); }
-    else { $("detail").hidden = true; }
-  });
+  // trend: gaps filled per day, with the projected range for next week
+  function drawTrend(){
+    var d = D, h = (d.history || []).slice(), pj = d.projection, box = $("trendBox");
+    if (!box) return;  // the trend graph was taken off the dashboard (2026-12-03)
+    if (!h.length){ box.innerHTML = ""; return; }
+    var W = Math.max(300, box.clientWidth || 600), small = W < 520, Hh = small ? 230 : 260;
+    var L = small ? 38 : 46, R = small ? 54 : 70, T = 18, B = 30;
+    var x0 = dparse(h[0].date), x1 = pj ? dparse(pj.by) : dparse(h[h.length-1].date);
+    var sm = d.summary, cap = sm.fillable_max_high || 0;
+    var ymax = Math.max(pj ? pj.expected_high : 0, h[h.length-1].filled, cap);
+    var step = ymax > 600 ? 200 : ymax > 300 ? 100 : 50; ymax = Math.ceil(ymax / step) * step || step;
+    var X = function(t){ return L + (W - L - R) * (x1 === x0 ? 0 : (t - x0) / (x1 - x0)); };
+    var Y = function(v){ return T + (Hh - T - B) * (1 - v / ymax); };
+    var g = "";
+    for (var v = 0; v <= ymax; v += step){
+      g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="var(--grid)"/>' +
+           '<text class="tk num" x="' + (L - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + fmt(v) + "</text>";
+    }
+    var day = 86400000, nd = Math.round((x1 - x0) / day), every = small ? (nd > 10 ? 4 : 2) : (nd > 16 ? 3 : 2);
+    for (var k = 0; k <= nd; k += every){
+      var t = x0 + k * day, dt = new Date(t), s2 = dt.toISOString().slice(0,10);
+      g += '<text class="tk" x="' + X(t) + '" y="' + (Hh - 8) + '" text-anchor="middle">' + nice(s2, true) + "</text>";
+    }
+    if (cap){  // the most Claude can fill if 150 to 200 gaps end up UI only
+      g += '<rect x="' + L + '" y="' + Y(sm.fillable_max_high) + '" width="' + (W - L - R) + '" height="' + Math.max(2, Y(sm.fillable_max_low) - Y(sm.fillable_max_high)) + '" fill="var(--c-ui)" opacity=".16"/>';
+      g += '<text class="tlab" x="' + (L + 8) + '" y="' + (Y(sm.fillable_max_high) - 6) + '">' + (small ? "Most Claude can fill" : "Most Claude can fill (" + fmt(sm.fillable_max_low) + " to " + fmt(sm.fillable_max_high) + ")") + "</text>";
+    }
+    var pts = h.map(function(p){ return [X(dparse(p.date)), Y(p.filled), p]; });
+    var line = pts.map(function(p, i){ return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
+    if (pj){
+      var lx = pts[pts.length-1][0], ly = pts[pts.length-1][1], px = X(dparse(pj.by));
+      if (pj.expected_high > pj.expected_low)
+        g += '<path d="M' + lx + " " + ly + " L" + px + " " + Y(pj.expected_high) + " L" + px + " " + Y(pj.expected_low) + 'Z" fill="var(--c-green)" opacity=".16"/>';
+      g += '<line x1="' + lx + '" y1="' + ly + '" x2="' + px + '" y2="' + Y(pj.expected) + '" stroke="var(--c-green)" stroke-width="2.5" stroke-dasharray="6 5"/>';
+      g += '<circle class="pj" cx="' + px + '" cy="' + Y(pj.expected) + '" r="4.5" fill="var(--bg)" stroke="var(--c-green)" stroke-width="2"><title>Projected by ' + nice(pj.by) + ": about " + pj.expected_text + " gaps filled</title></circle>";
+      g += '<text class="tlab num" x="' + (px - 8) + '" y="' + (Y(pj.expected_high) - 8) + '" text-anchor="end">' + pj.expected_text + "</text>";
+    }
+    g += '<path d="' + line + '" fill="none" stroke="var(--c-green)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+    pts.forEach(function(p){
+      var rebuilt = p[2].source && p[2].source !== "update.py";
+      g += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4.5" fill="' + (rebuilt ? "var(--bg)" : "var(--c-green)") + '" stroke="var(--c-green)" stroke-width="2"><title>' +
+        nice(p[2].date) + ": " + fmt(p[2].filled) + " gaps filled" + (rebuilt ? " (rebuilt from the change log)" : "") + "</title></circle>";
+    });
+    var lp = pts[pts.length-1];
+    g += '<text class="tlab num" x="' + (lp[0] - 8) + '" y="' + (lp[1] - 10) + '" text-anchor="end">' + fmt(lp[2].filled) + "</text>";
+    box.innerHTML = '<svg viewBox="0 0 ' + W + " " + Hh + '" role="img" aria-label="Gaps filled per day">' + g + "</svg>";
+    var rebuiltN = h.filter(function(p){ return p.source && p.source !== "update.py"; }).length;
+    $("trendSub").textContent = "One point per day" + (pj ? "; the dashed line is the projection to " + nice(pj.by) + ". The violet band is the most Claude can fill if " +
+      sm.ui_only_estimate.low + " to " + sm.ui_only_estimate.high + " gaps end up as UI only." : ".");
+    $("trendNote").textContent = (pj ? pj.history_note + " " : "Limited history. ") +
+      (rebuiltN ? "Hollow points were rebuilt from the change log. " : "") +
+      (pj ? pj.eta_line + ". " + D.summary.ui_only_line + "." : "");
+  }
+  var rt = null;
+  window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(function(){ if (D){ drawTrend(); fitLabels(); } }, 150); });
 
   load().then(render).catch(function(){
     document.querySelector(".wrap").insertAdjacentHTML("beforeend",
