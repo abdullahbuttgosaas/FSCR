@@ -1,0 +1,15 @@
+Skill: gaps-filled/maintenance/manage-maintenance-value-sets/SKILL.md, version 1.0.1.
+Status: tested
+Route: FSM CSV (FND_APP_FLEX_VALUE_SET + value); read-back export compare + REST valueSets
+Sections:
+# Manage Maintenance Value Sets (ORA_MNT_MANAGE_MAINTENANCE_VALUE_SETS): create a new record by FSM CSV
+## What it is and when to use
+## Placeholders
+## Sign-in
+## Prerequisites
+## Step 1: Read-only export (before)
+## Step 2: Build the rows
+## Step 3: Import
+## Step 4: Read back
+## Rules and limits
+## Worked example (VERIFIED; counts will differ in your run)

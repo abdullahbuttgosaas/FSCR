@@ -1,0 +1,15 @@
+Skill: gaps-filled/maintenance/manage-asset-group-rules/SKILL.md, version 1.0.2.
+Status: tested
+Route: FSM CSV (ORA_CSE_ASSET_GROUP_RULE + translation); read-back export compare + REST assetGroupRules
+Sections:
+# Manage Asset Group Rules (ORA_CSE_MANAGE_ASSET_GROUP_RULES): create a new record by FSM CSV
+## What it is and when to use
+## Placeholders
+## Sign-in
+## Prerequisites
+## Step 1: Read-only export (before)
+## Step 2: Build the rows
+## Step 3: Import
+## Step 4: Read back
+## Rules and limits
+## Worked example (VERIFIED; counts will differ in your run)

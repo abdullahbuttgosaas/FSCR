@@ -1,0 +1,15 @@
+Skill: gaps-filled/maintenance/manage-maintenance-work-areas/SKILL.md, version 1.0.2.
+Status: tested
+Route: FSM CSV (ORA_WIS_WORK_AREA + translation); read-back export compare + REST workAreas
+Sections:
+# Manage Maintenance Work Areas (ORA_MNT_MANAGE_MAINTENANCE_WORK_AREAS): create a new record by FSM CSV
+## What it is and when to use
+## Placeholders
+## Sign-in
+## Prerequisites
+## Step 1: Read-only export (before)
+## Step 2: Build the rows
+## Step 3: Import
+## Step 4: Read back
+## Rules and limits
+## Worked example (VERIFIED; counts will differ in your run)

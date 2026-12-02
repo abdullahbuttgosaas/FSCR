@@ -1,0 +1,15 @@
+Skill: gaps-filled/maintenance/manage-maintenance-dffs/SKILL.md, version 1.0.2.
+Status: tested
+Route: FSM CSV (task import: flexfield parent row unchanged + new disabled context + segment) on asset-tracking flexfield CSE_FAILURE_EVENTS; read-back REST descriptiveFlexfields (expand=contexts.segments); export stays empty
+Sections:
+# Manage Maintenance Descriptive Flexfields (ORA_MNT_MANAGE_MAINTENANCE_DESCRIPTIVE_FLEXFIELDS): create a new record by FSM CSV
+## What it is and when to use
+## Placeholders
+## Sign-in
+## Prerequisites
+## Step 1: Read-only export (before)
+## Step 2: Build the package
+## Step 3: Import
+## Step 4: Read back
+## Rules and limits
+## Worked example (VERIFIED)

@@ -1,0 +1,14 @@
+Skill: gaps-filled/maintenance/maintenance-org-relationships/SKILL.md, version 1.0.0.
+Status: written
+Route: FSM CSV (ORA_MNT_ORG_RELATIONSHIPS) or REST maintenanceOrganizationRelationships (both exist, VERIFIED read)
+Sections:
+# Maintenance Organization Relationships (ORA_MAINTENANCE_ORGANIZATION_RELATIONSHIPSIONSHIPS): link a maintenance organization to another organization
+## What it is and when to use
+## Why not tested (the reason; what would make it safe)
+## Placeholders
+## Prerequisites
+## Step 1: Export (before)
+## Step 2: Build the row (GUESS)
+## Step 3: Import (GUESS)
+## Step 4: Read back
+## Rules and limits

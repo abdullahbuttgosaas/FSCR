@@ -1,0 +1,2 @@
+Own and fresh test records: GAPFILL_AB_M1_AS2, GAPFILL_AB_M1_AS3 (own test); GAPFILL_AB_M1_AS5F, GAPFILL_AB_M1_AS6F (fresh F v1.0.0); all item-less, not maintainable, no work orders
+Result: Maintenance batch 03 (sitting 1). Own test and fresh F: every row CREATED, read back count 1, RESULT: PASS. REST has no ProcessId: proof is GET before and after per row. Minutes are shares.

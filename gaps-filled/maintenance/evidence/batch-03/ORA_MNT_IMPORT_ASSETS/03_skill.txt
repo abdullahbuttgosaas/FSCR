@@ -1,0 +1,15 @@
+Skill: gaps-filled/maintenance/import-assets/SKILL.md, version 1.0.1.
+Status: tested
+Route: REST installedBaseAssets POST (no FSM CSV: flag N, export refused; FBDI job and template not found)
+Sections:
+# Import Assets (ORA_MNT_IMPORT_ASSETS): create a new asset by REST
+## What it is and when to use
+## Placeholders
+## Sign-in
+## Prerequisites
+## Step 1: Check the asset number is free
+## Step 2: Write the body
+## Step 3: Create (POST once)
+## Step 4: Read back
+## Rules and limits
+## Worked example (VERIFIED)

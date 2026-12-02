@@ -1,0 +1,15 @@
+Skill: gaps-filled/maintenance/manage-failure-sets/SKILL.md, version 1.0.2.
+Status: tested
+Route: FSM CSV (ORA_MNT_FAILURE_SET + translation); read-back export compare + REST assetFailureSets
+Sections:
+# Manage Failure Sets (ORA_MNT_MANAGE_FAILURE_SETS): create a new record by FSM CSV
+## What it is and when to use
+## Placeholders
+## Sign-in
+## Prerequisites
+## Step 1: Read-only export (before)
+## Step 2: Build the rows
+## Step 3: Import
+## Step 4: Read back
+## Rules and limits
+## Worked example (VERIFIED; counts will differ in your run)

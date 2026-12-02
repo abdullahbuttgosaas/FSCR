@@ -1,0 +1,14 @@
+Skill: gaps-filled/maintenance/upload-asset-data/SKILL.md, version 1.0.0.
+Status: tested
+Route: REST installedBaseAssets POST per CSV row with helper asset_upload.py (GET first, POST once, GET after); no FSM CSV (flag N, export refused)
+Sections:
+# Upload Asset Data (ORA_MNT_UPLOAD_ASSET_DATA): create several new assets from a file by REST
+## What it is and when to use
+## Placeholders
+## Sign-in
+## Prerequisites
+## Step 1: Write the file
+## Step 2: Upload
+## Step 3: Read back
+## Rules and limits
+## Worked example (VERIFIED)

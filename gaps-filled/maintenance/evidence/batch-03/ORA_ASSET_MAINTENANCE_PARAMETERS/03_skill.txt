@@ -1,0 +1,12 @@
+Skill: gaps-filled/maintenance/asset-maintenance-parameters/SKILL.md, version 1.0.0.
+Status: written
+Route: REST assetSystemOptions (FSCR names it for the sister task ORA_MANAGE_ASSET_MAINTENANCE_PARAMS); no FSM CSV (flag N, export refused)
+Sections:
+# Asset Maintenance Parameters (ORA_ASSET_MAINTENANCE_PARAMETERS): read or set the asset system options
+## What it is and when to use
+## Why not tested (unsafe)
+## Placeholders and sign-in
+## Step 1: Read (VERIFIED)
+## Step 2: Set (GUESS; only with the owner's written OK)
+## Step 3: Read back
+## Rules and limits
