@@ -6,7 +6,12 @@ algorithm runs for a pricing operation (for example pricing a sales order). **It
 changes the algorithm used for that operation by everyone in the environment, and the import cannot remove it again
 (see "Why it is unsafe"). Use it only in an environment of your own.
 
-Route: FSM CSV. No public REST resource found.
+Route: FSM CSV. REST resource `pricingProcessAssignments` exists for reading (VERIFIED, sitting 3):
+```bash
+python3 gaps-filled/common-features/scripts/rest_read.py /fscmRestApi/resources/11.13.18.05/pricingProcessAssignments --fields PricingOperationCode,AlgorithmName,SeededFlag --limit 100
+```
+In the worked example it returned 8 rows, **one seeded assignment for each of the 8 pricing operations**
+(SeededFlag true), e.g. PRICE_SALES_TRANSACTIONS -> Price Sales Transactions. Its describe lists no custom actions.
 
 ## Placeholders
 | Placeholder | Meaning | Rule |
@@ -14,7 +19,7 @@ Route: FSM CSV. No public REST resource found.
 | `<FSCR>` | FSCR repository root (run every command from here) | |
 | `<RUN>` | new, empty run folder outside any git repo and outside shared folders | |
 | `<PREFIX>` | your test prefix, e.g. `FSCRT_XX_GF_` | upper case |
-| `<OPERATION>` | pricing operation code | GUESS: a seeded code such as the sales-order pricing operation; none was seen in the export |
+| `<OPERATION>` | pricing operation code | one of the 8 seeded codes the REST GET returns (VERIFIED); every one already has a seeded assignment |
 | `<ALGORITHM>` | name of an algorithm of your own, e.g. `<PREFIX>ALG1` (made in the pricing administrator work area, Manage Algorithms) | must exist and be published (GUESS) |
 
 ## Notes for every run (VERIFIED)
@@ -32,7 +37,7 @@ python3 gaps-filled/common-features/scripts/inspect_export.py <RUN>/before/*.zip
 ```
 One CSV (VERIFIED): `ORA_QP_PRICING_PROCESS_ASSIGNMENT.csv` (PricingOperationCode, AlgorithmName, SeededFlag). In the
 worked example it had **0 rows**: no custom assignment exists, so every operation uses Oracle's seeded algorithm
-(the seeded assignments are not exported; GUESS).
+(the seeded assignments are not exported; VERIFIED by the REST GET above, which shows 8 seeded rows).
 
 ## Load (NOT RUN; GUESS)
 ```json
@@ -47,6 +52,10 @@ import with `import_task.sh <FSCR> ORA_QP_MANAGE_PRICING_PROCESS_ASSIGNMENTS ...
 - The row is new, but it **changes a setting other people's work uses** (rule (b)): pricing operations are shared and
   seeded, there is no `<PREFIX>` operation of your own, and while the assignment exists every price calculation of
   that operation, for every user, runs your algorithm instead of the seeded one.
+- Every operation already has a seeded assignment (VERIFIED by REST), so a new row either replaces the seeded
+  algorithm of a shared operation or adds a second one for it; there is no free operation of your own.
+- An algorithm of your own is needed first, and none can be created here: no CSV task in this module and no REST
+  resource (VERIFIED: `pricingAlgorithms` and `algorithms` return 404).
 - It **cannot be put back** by the CSV import: an import adds or updates rows and has no delete (GUESS from every
   import seen in this module), and the export holds no old value to restore (0 rows). Removing it needs the setup page.
 

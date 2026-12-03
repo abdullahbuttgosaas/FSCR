@@ -1,0 +1,7 @@
+Manage External Integration Routing Rules for Sales Orders (ORA_DOO_MANAGE_EXTERNAL_INTEGRATION_VIB_ROUTING_RULES) - 02_found
+
+Read-only FSM export 100004744539116: 4 CSVs (DOO_TRANSFORMATION_RULES, DOO_PROCESS_ASSIGNMENT_RULES, ORA_DOO_EXTERNAL_INTERFACE, ORA_FOM_ORDER_APPROVAL_RULE), each one row of the shared dictionary EILRouting version 1, owner doo; 9 rules, all active (they route fulfillment requests of real orders); the package also holds `DOO_WEB_SERVICE_DETAILS.csv` (the connectors, 2 rows).
+
+Unsafe check: Round-trip proof (2026-12-03, Manage Product Transformation Rules): the exported ProdTransform dictionary was imported unchanged (import 100004743566145, 1 row, 0 failed); the after-export 100004744540088 was not identical: Oracle rewrote two internal counters (data model UpdateNumber 199->95, linked base dictionary UpdateNumber 950->969), rules 0->0, all else equal. So no import can put the old value back and test-and-restore cannot be proven.
+
+Source: gaps-filled/order-management/external-integration-routing-rules

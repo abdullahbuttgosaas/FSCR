@@ -1,14 +1,13 @@
-# Manage Product Transformation Rules (DOO_MANAGE_TRANSFORMATION_RULES) - FSM CSV route for the shared rule dictionary (WRITTEN, NOT TESTED: unsafe)
+# Manage Product Transformation Rules (DOO_MANAGE_TRANSFORMATION_RULES) - FSM CSV route for the shared rule dictionary ProdTransform (WRITTEN, NOT TESTED: unsafe)
 
 ## What it is and when to use
-Order Management (Orders) setup task **Manage Product Transformation Rules**. Product transformation rules (and,
-in the same package, pretransformation, process assignment, external interface and approval rules) are Oracle
-Business Rules kept in **one shared rule dictionary**. This skill describes how the dictionary moves through FSCR's
-task-level CSV export/import. **It was not loaded**: an import overwrites the shared dictionary that every order of
-every user goes through (see "Why it is unsafe"). Use it to read the rules (export) and, only in an environment of your
-own, to move a dictionary.
+Order Management setup task **Manage Product Transformation Rules**. Product transformation rules change the items, attributes or structure of an order line when the order enters Order Management (for example replace a sales item by the item that is fulfilled). The rules are Oracle Business Rules kept in **one shared rule
+dictionary** (`ProdTransform`), which FSCR's task-level CSV export/import moves as one XML document in one CSV cell.
+**It was not loaded**: an import replaces that shared dictionary, which every order that enters Order Management (the transformation step) goes through, and Oracle rewrites
+the dictionary on import, so the old value cannot be put back (see "Why it is unsafe"). Use this skill to read the
+rules (export, safe anywhere) and, only in an environment of your own, to move the dictionary.
 
-Route: FSM CSV. No public REST resource found.
+Route: FSM CSV. No public REST resource found (GUESS: none listed for rule dictionaries).
 
 ## Placeholders
 | Placeholder | Meaning | Rule |
@@ -16,52 +15,82 @@ Route: FSM CSV. No public REST resource found.
 | `<FSCR>` | FSCR repository root (run every command from here) | |
 | `<RUN>` | new, empty run folder outside any git repo and outside shared folders (exports hold user names) | |
 | `<PREFIX>` | your test prefix, e.g. `FSCRT_XX_GF_` | upper case |
+| `<GF>` | `gaps-filled` | |
 
 ## Notes for every run (VERIFIED)
-- Use separate empty folders for every export; the compare step expects exactly one ZIP in each. Never list or print
-  the file names in `<RUN>` or the metadata XML (they name the environment); quote only ProcessIds, codes and counts.
-- Never print the `RuleDictionary` cell: it is a long XML document (7452 characters in the worked example).
+- Use a separate empty folder for every export. Never list or print the file names in `<RUN>` or the metadata XML
+  (they name the environment); quote only ProcessIds, codes and counts.
+- Never print the `RuleDictionary` cell: it is a long XML document. Use `rule_dictionary_tool.py compare` to summarise it.
+- `inspect_export.py` and `rule_dictionary_tool.py` raise Python's CSV field limit; other CSV readers must too
+  (`csv.field_size_limit(2**31-1)`).
 
 ## Sign-in
 `python3 core/auth/fusion-oauth-authentication/scripts/fusion_login.py --token-cache auto --open-browser`
 (the person signs in in the browser; never type or print a password or token). On 401/403 sign in again.
 
+## Prerequisites
+1. None for the export. For a load (own environment only): the person who owns the rules agrees, and nobody else runs
+   orders during the window.
+
 ## Export (read only, VERIFIED)
 ```bash
-bash gaps-filled/common-features/scripts/export_task.sh <FSCR> DOO_MANAGE_TRANSFORMATION_RULES <RUN>/before
-python3 gaps-filled/common-features/scripts/inspect_export.py <RUN>/before/*.zip --samples 0
+bash <GF>/common-features/scripts/export_task.sh <FSCR> DOO_MANAGE_TRANSFORMATION_RULES <RUN>/before
+python3 <GF>/common-features/scripts/inspect_export.py <RUN>/before/*.zip --samples 0
+python3 <GF>/common-features/scripts/rule_dictionary_tool.py compare <RUN>/before/*.zip <RUN>/before/*.zip
 ```
-Four CSVs (VERIFIED), each with one row and the same columns `RuleDictionaryName, RuleDictionaryVersion,
+Four CSVs (VERIFIED), each with one row and the columns `RuleDictionaryName, RuleDictionaryVersion,
 RuleDictionaryId, RuleDictionary, RuleDictionaryOwner`: `DOO_TRANSFORMATION_RULES.csv`,
-`DOO_PROCESS_ASSIGNMENT_RULES.csv`, `ORA_DOO_EXTERNAL_INTERFACE.csv`, `ORA_FOM_ORDER_APPROVAL_RULE.csv`. In the worked
-example all four rows held dictionary `ProdTransform` version 1. A rule is not a row: it lives inside the XML of the
-`RuleDictionary` cell, so there is no record of your own to add.
+`DOO_PROCESS_ASSIGNMENT_RULES.csv`, `ORA_DOO_EXTERNAL_INTERFACE.csv`, `ORA_FOM_ORDER_APPROVAL_RULE.csv`. All four hold
+the same dictionary `ProdTransform` (internal name `OrderTransformationCustom`, owner `doo`, version 1). In the worked example it held
+0 rules (one rule set with an empty decision table). The `compare` of the export with itself prints the dictionary name, size and rule names.
 
-## Load (NOT RUN; GUESS from the package layout)
-1. Copy the exported row of the dictionary, edit its `RuleDictionary` XML (add a rule whose condition can only match
-   your own test data, e.g. an item named with `<PREFIX>`), and keep name, version and id unchanged.
-2. Build a package with that one row (`build_fsm_package.py` refuses it: the row holds no `<PREFIX>` value, by design).
-3. Import with `import_task.sh <FSCR> DOO_MANAGE_TRANSFORMATION_RULES ...`, read the log with `read_import_log.py`.
-4. Read back by export and compare; the dictionary row will show as changed.
-5. Restore: import the first export's row unchanged, export again and prove it equals the first export.
+## Build rows (own environment only; GUESS except where marked)
+A rule is not a CSV row: it lives inside the XML. There is no record of your own to add, and a dictionary under
+another name is not read by order processing (it is not this task's record and the task export does not show it).
+```bash
+python3 <GF>/common-features/scripts/rule_dictionary_tool.py add-rule --export <RUN>/before/*.zip --name <PREFIX>R1 --out <RUN>/add.zip
+python3 <GF>/common-features/scripts/rule_dictionary_tool.py restore  --export <RUN>/before/*.zip --out <RUN>/restore.zip
+```
+`add-rule` copies the four rows and inserts one **inactive** rule `<PREFIX>R1` (print action only) into the first rule
+set; `restore` packages the exported rows unchanged. Write real rules on the setup page, not in the XML.
+
+## Import (own environment only)
+```bash
+bash <GF>/common-features/scripts/import_task.sh <FSCR> DOO_MANAGE_TRANSFORMATION_RULES <RUN>/add.zip <RUN>/import
+python3 <GF>/common-features/scripts/log_lines.py <RUN>/import
+```
+VERIFIED for the same package type (Manage Product Transformation Rules, unchanged round trip): detail object
+`RuleDictionarySetup` "1 rows were processed. 0 rows of them failed", "Total Objects Failed: 0".
+
+## Read back
+```bash
+bash <GF>/common-features/scripts/export_task.sh <FSCR> DOO_MANAGE_TRANSFORMATION_RULES <RUN>/after
+python3 <GF>/common-features/scripts/rule_dictionary_tool.py compare <RUN>/before/*.zip <RUN>/after/*.zip
+```
+Expect `added ['<PREFIX>R1(active=false)']` and otherwise the same rules (GUESS). Even an unchanged import shows
+`identical=False` (VERIFIED, see below).
 
 ## Why it is unsafe (reason for status written)
-- The load **overwrites an existing shared record** (the one dictionary row; rule (a) of the unsafe rule). The
-  dictionary is used by the transformation, pretransformation, process assignment and approval rules of every order
-  in the environment.
-- Test-and-restore is not proven possible: it is unknown whether the import keeps the dictionary version and id or
-  creates a new version (GUESS), so the restore may not give back an identical record; and between load and restore,
-  other people's orders would run through the changed dictionary.
-- No new `<PREFIX>` record can be created: rules are not rows.
+- (a) The load **overwrites an existing, seeded, shared record**: the one `ProdTransform` dictionary, used by every order that enters Order Management (the transformation step). No
+  `<PREFIX>` record can be created: rules are XML inside that one record, and order processing reads only this
+  dictionary name.
+- (b) **It cannot be put back.** VERIFIED on 2026-12-03 with the same package type (Manage Product Transformation
+  Rules, dictionary ProdTransform): the exported dictionary was imported **unchanged** (import 100004743566145,
+  0 failed), and the after-export (100004744540088) was **not identical**: Oracle rewrote two internal counters of the
+  XML on import (the data model's `UpdateNumber` 199 -> 95 and the linked base dictionary's `UpdateNumber` 950 -> 969);
+  rules and everything else unchanged. So a restore import cannot give back the old value either, and test-and-restore
+  cannot be proven ("export again and prove it matches the first export" fails by design).
+- Between a load and a restore, every order that enters Order Management (the transformation step) would run through the changed dictionary.
 
 ## What would make it safe
-An environment (or pod) used only by you, or the agreement of the dictionary's owner for a short test-and-restore
-window, plus one round trip first (re-import the exported row unchanged and prove the after-export equals the before
-export) to show that a restore gives back an identical record.
+An environment (or pod) used only by you; or the agreement of the rules' owner to accept a dictionary whose internal
+counters change (content proven equal by `rule_dictionary_tool.py compare`: same rule names, only `UpdateNumber`
+values differ) plus a short window with no other orders.
 
 ## Rules and limits
-- Never import this package in a shared environment without that agreement. Never print the dictionary XML.
+- Never import this package in a shared environment. Never print the dictionary XML.
+- The tool refuses a rule name without `FSCRT_` and refuses to add a rule that already exists.
 - Never print tokens, server addresses or user names; keep exports and logs in `<RUN>`.
 
-## Worked example (export only, VERIFIED live)
-Export ProcessId 100004744484648: 4 CSVs, one `ProdTransform` version 1 row each. Nothing was imported.
+## Worked example (VERIFIED live, ProcessIds only)
+Export 100004744538693 (sitting 3); 100004744484648 (sitting 2): 4 CSVs, one `ProdTransform` version 1 row each, 0 rules (one rule set with an empty decision table). Nothing of this task was imported.

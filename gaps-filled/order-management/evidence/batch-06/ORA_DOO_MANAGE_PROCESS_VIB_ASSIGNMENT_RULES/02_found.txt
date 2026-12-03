@@ -1,0 +1,7 @@
+Manage Process Assignment Rules for Sales Orders (ORA_DOO_MANAGE_PROCESS_VIB_ASSIGNMENT_RULES) - 02_found
+
+Read-only FSM export 100004744538689: 4 CSVs (DOO_TRANSFORMATION_RULES, DOO_PROCESS_ASSIGNMENT_RULES, ORA_DOO_EXTERNAL_INTERFACE, ORA_FOM_ORDER_APPROVAL_RULE), each one row of the shared dictionary AssignLaunch version 1, owner doo; one decision table that assigns orchestration processes to order lines (live).
+
+Unsafe check: Round-trip proof (2026-12-03, Manage Product Transformation Rules): the exported ProdTransform dictionary was imported unchanged (import 100004743566145, 1 row, 0 failed); the after-export 100004744540088 was not identical: Oracle rewrote two internal counters (data model UpdateNumber 199->95, linked base dictionary UpdateNumber 950->969), rules 0->0, all else equal. So no import can put the old value back and test-and-restore cannot be proven.
+
+Source: gaps-filled/order-management/process-assignment-rules-sales-orders

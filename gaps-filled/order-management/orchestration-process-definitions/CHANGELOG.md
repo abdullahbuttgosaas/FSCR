@@ -1,0 +1,12 @@
+# CHANGELOG - Manage Orchestration Process Definitions (DOO_MANAGE_ORCHESTRATION_PROCESS_DEFINITIONS)
+
+## 2026-12-03 (sitting 3, batch 05)
+- Export 100004744537446: 13 CSVs, 2 released processes. Draft status code NEW read by REST (DOO_PROCESS_RELEASE_STATUS_CD).
+- Try 1, import 100004744537668 (copy of the 6-step process as FSCRT_AK_GF_OP1, with dependencies and status conditions): process and dictionary processed; 6 dependency and 12 status-condition rows refused 'You must provide a valid value for the ProcessName attribute'. After-export 100004744538811: 0 new rows (drafts are not exported), 0 changed.
+- Try 2, import 100004744537902 (without those rows): refused DOO_ORCHD_UNIQUE_PROCESSNAME 'Process name FSCRT_AK_GF_OP1 already exists' -> try 1 had created the process; this is the read back. After-export 100004744538938: 0 changed. (Its dictionary row FSCRT_AK_GF_OP1D was re-sent unchanged and accepted.)
+- Try 3, import 100004744539279 (dependency and status-condition rows alone, process existing): all 18 refused, same message -> proven: these rows need a released process.
+- SKILL.md written; copy_process.py (task scripts) and shared log_lines.py added; CSV field limit raised in the shared helpers.
+- Fresh test F (FSCRT_AK_GF_OPF): export 100004744535872, import 100004743567050 (14 processed, 0 failed), probe 100004743566333 (DOO_ORCHD_UNIQUE_PROCESSNAME), after-export 100004743566571 (0 changed). PASS. Own read back: probe 100004743566650 (DOO_ORCHD_UNIQUE_PROCESSNAME).
+- Wording fixes after F (wrong/incomplete sentences reported): pass message matched by code (text continues 'Enter a unique process name.'); more interim lines to ignore; totals line now VERIFIED; a passing probe shows 'Completed with errors' and 'Total Objects Failed: 14'; re-run of a failed export allowed; <RUN>/after listed.
+- Re-test R (FSCRT_AK_GF_OPR): export 100004744540358, import 100004744539612 (0 failed), probe 100004744541111, after-export 100004744541230 (0 changed). PASS, no wrong sentence. Own read back: probe 100004743567243 (DOO_ORCHD_UNIQUE_PROCESSNAME).
+- Tester suggestions not applied: say next to the import limit that the probe is a second import; note that empty activity CSVs are not listed by the compare; say to pass <FSCR> as an absolute path; say to redirect script output to files; tie rule for the source process; pass the path into the one-liner with python3 -I.

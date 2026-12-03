@@ -1,0 +1,5 @@
+Manage Orchestration Process Definitions (DOO_MANAGE_ORCHESTRATION_PROCESS_DEFINITIONS) - 03_skill
+
+SKILL.md: gaps-filled/order-management/orchestration-process-definitions/SKILL.md with scripts/copy_process.py (copies a released process as a new draft under a PREFIX name with its own dictionary; --probe for the read back).
+
+Source: gaps-filled/order-management/orchestration-process-definitions

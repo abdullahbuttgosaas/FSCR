@@ -1,0 +1,5 @@
+Manage Pricing Process Assignments (ORA_QP_MANAGE_PRICING_PROCESS_ASSIGNMENTS) - 02_found
+
+REST GET pricingProcessAssignments (sitting 3): 8 items, SeededFlag true for all; operations CALCULATE_SALES_ORDER_TOTALS, CALCULATE_SALES_TOTALS, CALC_ROLLUP_FOR_IMPORT, GET_SALES_PRICING_STRATEGY, ORA_QP_ACCUMULATE_TRANSACTIONS, PRICE_MATERIAL_TRANSFERS, PRICE_SALES_TRANSACTIONS, VALIDATE_SALES_PRICES. FSM export 100004743528063: ORA_QP_PRICING_PROCESS_ASSIGNMENT.csv 0 rows. REST pricingAlgorithms and algorithms: 404.
+
+Source: gaps-filled/order-management/pricing-process-assignments

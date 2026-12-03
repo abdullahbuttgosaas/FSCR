@@ -3,12 +3,57 @@
 ## Cumulative counts (all sittings)
 | Status | Count |
 |---|---:|
-| tested | 17 |
-| written (unsafe to test) | 2 |
+| tested | 18 |
+| written (unsafe to test) | 7 |
 | failed | 1 |
 | screen-only | 9 |
-| left (open) | 6 |
+| left (open) | 0 |
 | **Missing tasks in total** | **35** |
+
+## Sitting 3 - 2026-12-03 (batches 05-06), filled by AK
+Counts this sitting: tested 1, written-unsafe 5 new (+2 re-opened and judged again, still unsafe), failed 0, screen-only 0,
+left 0. That is 6 tasks that changed status, under the sitting limit of 10, and no task is left.
+
+| Task | Status | Working min | Waiting min |
+|---|---|---:|---:|
+| Manage Orchestration Process Definitions | tested | 22 | 9 |
+| Manage Product Transformation Rules (re-judged) | written (unsafe) | 12 | 4 |
+| Manage Pretransformation Defaulting Rules | written (unsafe) | 5 | 1 |
+| Manage Pretransformation Rules for Sales Orders | written (unsafe) | 4 | 1 |
+| Manage Posttransformation Defaulting Rules | written (unsafe) | 4 | 1 |
+| Manage External Integration Routing Rules for Sales Orders | written (unsafe) | 5 | 1 |
+| Manage Process Assignment Rules for Sales Orders | written (unsafe) | 5 | 1 |
+| Manage Pricing Process Assignments (re-judged) | written (unsafe) | 4 | 1 |
+| **Total** | | **61** | **19** |
+
+Plus about 1 minute of sign-in waiting (one sign-in).
+
+**Unsafe (written, not loaded).** All six rule-dictionary tasks each export one seeded, shared Oracle Business Rules
+dictionary that every order uses: ProdTransform, PreDefault (shared by two of the tasks), PostDefault, EILRouting and
+AssignLaunch.
+- No PREFIX record is possible, because the rules are XML inside that one record.
+- Restore is impossible, proven live: an **unchanged** re-import of ProdTransform (import 100004743566145) came back
+  **not identical**, because Oracle rewrote two internal UpdateNumber counters.
+- Pricing Process Assignments: REST now shows one seeded assignment for each of the 8 operations. A load re-points a
+  shared operation, no algorithm of one's own can be made, and the import has no delete.
+
+**Side effect, reported.** The ProdTransform round trip changed only those two internal counters of the seeded
+dictionary. Its rules and content are unchanged.
+
+Failed tasks: none this sitting. Still failed from sitting 2: Manage Upstream and Fulfillment Source Systems (cause
+and next step in its card).
+
+Left for the next sitting: nothing.
+
+Test records created this sitting (all new, nothing existing edited or deleted except the counter side effect above):
+- Draft orchestration processes FSCRT_AK_GF_OP1, FSCRT_AK_GF_OPF and FSCRT_AK_GF_OPR, with their own rule
+  dictionaries FSCRT_AK_GF_OP1D, _OPFD and _OPRD. Status NEW, never released or deployed.
+
+Helpers:
+- New: `common-features/scripts/rule_dictionary_tool.py`, `common-features/scripts/log_lines.py` and
+  `orchestration-process-definitions/scripts/copy_process.py`.
+- Changed: the CSV field limit is raised in `inspect_export.py`, `compare_fsm_exports.py` and `build_fsm_package.py`.
+- No FSCR file was changed.
 
 ## Sitting 2 - 2026-12-01 (batches 03-04), filled by AK
 Counts this sitting: tested 7, written-unsafe 2, failed 1 (10 of the 10-task sitting limit), screen-only 0, left 6.

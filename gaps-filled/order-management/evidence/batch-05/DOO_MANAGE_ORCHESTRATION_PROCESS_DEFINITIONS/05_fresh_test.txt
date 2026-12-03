@@ -1,0 +1,5 @@
+Manage Orchestration Process Definitions (DOO_MANAGE_ORCHESTRATION_PROCESS_DEFINITIONS) - 05_fresh_test
+
+F: FSCRT_AK_GF_OPF import 100004743567050 (Processed 14, Failed 0), probe 100004743566333 DOO_ORCHD_UNIQUE_PROCESSNAME, after-export 100004743566571 changed 0: PASS. Wording fixed. R: FSCRT_AK_GF_OPR import 100004744539612, probe 100004744541111, after-export 100004744541230 changed 0: PASS, no wrong sentence. Own read backs: probes 100004743566650 (OPF), 100004743567243 (OPR).
+
+Source: gaps-filled/order-management/orchestration-process-definitions

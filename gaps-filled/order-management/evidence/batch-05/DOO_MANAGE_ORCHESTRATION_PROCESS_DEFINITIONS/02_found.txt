@@ -1,0 +1,5 @@
+Manage Orchestration Process Definitions (DOO_MANAGE_ORCHESTRATION_PROCESS_DEFINITIONS) - 02_found
+
+Read-only export 100004744537446: 13 CSVs (DOO_ORCHESTRATION_PROCESS 2 rows, steps 21, step names 21, dependencies 25, status conditions 13, rule dictionaries 2, status rule sets 2 ...). Only released processes are exported. REST: no resource for process definitions (404 on 5 names). Lookup DOO_PROCESS_RELEASE_STATUS_CD: EDIT, NEW, OBSOLETE, REJECTED, RELEASED.
+
+Source: gaps-filled/order-management/orchestration-process-definitions
