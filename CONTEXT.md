@@ -478,7 +478,7 @@ Payables (AK) updated in place (batches 03-04: 10 new skill folders, 2 batch res
 
 - **Order Management (AK):** synced (sync 6): 18 tested, 7 written, 1 failed, 9 screen-only. 9 screen-only tasks are in `screen-only.csv` with no cards: tell AK. `GL_MISSING_CARDS_CHECK.md` (untracked until End session) is a read-only note about the 10 General Ledger tasks with no card.
 - **Order Management / Receivables / General Ledger trackers:** 5 GL tracker rows say written with no card (still open); Receivables tracker shows AB's alternate name mapping as open (card tested); GL journal categories has 2 cards. Tell the owners.
-- **Dashboard held back (2026-12-03):** on Abdullah's ask the live dashboard shows the numbers from before colleague syncs 4 and 5 (384 filled, 551 remaining, 58%; data from commit ee72897). The index has the newer counts, so the next `update.py` run brings them back: ask Abdullah before updating the dashboard.
+- **Dashboard updated (2026-12-03, evening):** live again with current numbers: gaps filled 492 (443 tested, 49 written), remaining 443 (UI only 101), overall 67% (was 384 / 58% at end of 2 Dec, +108 in one day). Hand-set projection 520 to 550 by 10 Dec still shown; computed finish now 16 Jan 2027.
 - **Dashboard:** after 10 Dec 2026 `PROJECTION_OVERRIDE` in `dashboard\update.py` stops applying and the computed projection comes back: set a new range or `None`. Update `UI_ONLY_ESTIMATE` when the team has a better figure. Rebuild `reports\FSCR_Dashboard_Slides.pptx` if the slides are needed again (no PowerPoint or LibreOffice on the PC to preview it).
 - Commit is done; **AB to run `git push`**.
 
