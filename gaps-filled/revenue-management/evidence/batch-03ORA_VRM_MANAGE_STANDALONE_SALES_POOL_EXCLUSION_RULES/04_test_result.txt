@@ -1,0 +1,2 @@
+Own test GAPFILL_AB_RV3_EX2 (group only): import ProcessId 100004744538035. Try 1 (group + query row), ProcessId 100004744534975: 8 objects failed, JBO-27020 on DetailedSelectStatement (nothing created). Diagnosis: Oracle-side loader fault for the query object. Try 2 (group only): 8 objects succeeded; groups 0 -> 1; seeded context row changed 0; compare PASS.
+Minutes: 8 writing, 9 testing, 4 waiting.

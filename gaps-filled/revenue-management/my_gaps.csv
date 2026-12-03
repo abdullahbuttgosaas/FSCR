@@ -1,0 +1,23 @@
+task_code,task_name,level,ease,depends_on,decision,reason
+ORA_MANAGE_ADDITIONAL_SATISFACTION_EVENT_RULES,Manage Additional Satisfaction Event Rules,route only,,none,done,card manage-additional-satisfaction-event-rules/STATUS.md status tested
+ORA_VRM_MANAGE_CONTRACT_IDENTIFICATION_RULES,Manage Contract Identification Rules,route only,,none,done,card manage-contract-identification-rules/STATUS.md status tested
+ORA_VRM_MANAGE_RECEIVABLES_SYSTEM_OPTIONS_IN_EBUSINESS_SUITE_FOR_COEXISTENCE,Manage E-Business Suite Receivables System Options for Coexistence,neither,,none,screen-only,card manage-ebs-receivables-system-options-coexistence/STATUS.md status screen-only
+ORA_VRM_MANAGE_IMPLIED_PERFORMANCE_OBLIGATION_TEMPLATES,Manage Implied Performance Obligation Templates,route only,,none,done,card manage-implied-performance-obligation-templates/STATUS.md status tested
+ORA_VRM_MANAGE_REVENUE_ITEM_GROUPS,Manage Item Groups for Revenue Management,route only,,none,done,card manage-revenue-item-groups/STATUS.md status tested
+ORA_VRM_MANAGE_PERFORMANCE_OBLIGATION_IDENTIFICATION_RULES,Manage Performance Obligation Identification Rules,route only,,none,done,card manage-performance-obligation-identification-rules/STATUS.md status tested
+ORA_VRM_MANAGE_PERFORMANCE_OBLIGATION_TEMPLATES,Manage Performance Obligation Templates,route only,,a working template row to copy (none exists),failed,card manage-performance-obligation-templates/STATUS.md status failed
+ORA_VRM_MANAGE_PERFORMANCE_SATISFACTION_PLANS,Manage Performance Satisfaction Plans,route only,,none,done,card manage-performance-satisfaction-plans/STATUS.md status tested
+ORA_VRM_MANAGE_REVENUE_PRICING_DIMENSION_ASSIGNMENTS,Manage Pricing Dimension Assignments for Revenue Management,route only,,"none (uses a seeded structure name of key flexfield VRM, read live)",done,card manage-pricing-dimension-assignments/STATUS.md status tested
+ORA_VRM_MANAGE_REVENUE_PRICING_DIMENSION_BANDS,Manage Pricing Dimension Bands for Revenue Management,route only,,manage-pricing-dimension-value-sets (own value set),done,card manage-pricing-dimension-bands/STATUS.md status tested
+ORA_VRM_MANAGE_REVENUE_PRICING_DIMENSION_STRUCTURES,Manage Pricing Dimension Structures for Revenue Management,route only,,manage-pricing-dimension-value-sets (own value set),done,card manage-pricing-dimension-structures/STATUS.md status tested
+ORA_VRM_MANAGE_REVENUE_PRICING_DIMENSION_VALUE_SETS,Manage Pricing Dimension Value Sets for Revenue Management,route only,,none,done,card manage-pricing-dimension-value-sets/STATUS.md status tested
+ORA_VRM_MANAGE_REVENUE_MANAGEMENT_DESCRIPTIVE_FLEXFIELDS,Manage Revenue Management Descriptive Flexfields,route only,,none,done,card manage-revenue-management-dffs/STATUS.md status tested
+ORA_VRM_MANAGE_REVENUE_MANAGEMENT_LOOKUPS,Manage Revenue Management Lookups,route only,,none,done,card manage-revenue-management-lookups/STATUS.md status tested
+ORA_VRM_MANAGE_REVENUE_MANAGEMENT_NOTE_DESCRIPTIVE_FLEXFIELDS,Manage Revenue Management Note Descriptive Flexfields,route only,,none,done,card manage-revenue-management-note-dffs/STATUS.md status tested
+ORA_VRM_MANAGE_REVENUE_MANAGEMENT_NOTE_TYPE_MAPPING,Manage Revenue Management Note Type Mapping,route only,,manage-revenue-management-note-types (a note type),done,card manage-revenue-management-note-type-mapping/STATUS.md status tested
+ORA_VRM_MANAGE_REVENUE_MANAGEMENT_NOTE_TYPES,Manage Revenue Management Note Types,route only,,none,done,card manage-revenue-management-note-types/STATUS.md status tested
+ORA_VRM_MANAGE_SOURCE_DOCUMENT_TYPES,Manage Source Document Types,route only,,none,done,card manage-source-document-types/STATUS.md status tested
+ORA_VRM_MANAGE_STANDALONE_SALES_POOL_EXCLUSION_RULES,Manage Standalone Sales Pool Exclusion Rules,route only,,none (seeded context VRM_AUTO_EXCLUSION_RULES is the parent),done,card manage-standalone-sales-pool-exclusion-rules/STATUS.md status tested
+ORA_VRM_MANAGE_REVENUE_PRICE_EFFECTIVE_PERIODS,Manage Standalone Selling Price Effective Periods,route only,,none,done,card manage-price-effective-periods/STATUS.md status tested
+ORA_VRM_MANAGE_REVENUE_PRICE_PROFILES,Manage Standalone Selling Price Profiles,route only,,a working profile row to copy (none exists),failed,card manage-standalone-selling-price-profiles/STATUS.md status failed
+ORA_VRM_MANAGE_REVENUE_SYSTEM_OPTIONS,Manage System Options for Revenue Management,route only,,an existing ledger (read live),written (unsafe to test),card manage-revenue-system-options/STATUS.md status written

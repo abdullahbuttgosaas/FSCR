@@ -1,0 +1,2 @@
+task_code,task_name,reason
+ORA_VRM_MANAGE_RECEIVABLES_SYSTEM_OPTIONS_IN_EBUSINESS_SUITE_FOR_COEXISTENCE,Manage E-Business Suite Receivables System Options for Coexistence,"no FSM CSV (export flag N, no ZIP, 2026-12-03) and no REST resource (revenueManagementSystemOptions, receivablesSystemOptionsForCoexistence, ebsReceivablesSystemOptions, revenueSystemOptions HTTP 404); proof on manage-ebs-receivables-system-options-coexistence/STATUS.md"
