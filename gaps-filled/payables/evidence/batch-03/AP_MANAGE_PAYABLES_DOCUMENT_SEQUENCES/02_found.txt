@@ -1,0 +1,5 @@
+02 FOUND - AP_MANAGE_PAYABLES_DOCUMENT_SEQUENCES
+Read-only export ProcessId 100004744435657: FND_APP_DOCSEQ.csv 0 rows, ORA_FND_APP_DOCSEQ_ASSIGNMENT.csv 0 rows (headers only; rows written in full).
+REST documentSequences (GET) reads sequences; REST genericLookups gives the Payables ModuleId.
+
+-- source: gaps-filled/payables/evidence/batch-03/AP_MANAGE_PAYABLES_DOCUMENT_SEQUENCES/02_found.txt

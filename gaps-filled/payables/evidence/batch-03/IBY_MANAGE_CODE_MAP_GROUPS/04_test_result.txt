@@ -1,0 +1,5 @@
+04 TEST RESULT - own live test
+Record FSCRT_AK_GF_CM1 (CE_BALANCE_CODE 010 -> OPBD), ProcessId 100004744435709: CodeMapGroup 1 row processed, 0 failed.
+Compare (after ProcessId 100004743459648): group 2->3, field 2->3, value 4->5, translation 2->3, removed/changed 0. RESULT OK.
+
+-- source: gaps-filled/payables/evidence/batch-03/IBY_MANAGE_CODE_MAP_GROUPS/04_test_result.txt

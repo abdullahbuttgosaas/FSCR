@@ -1,0 +1,5 @@
+05 FRESH TEST
+F: FSCRT_AK_GF_DSET1F, ProcessId 100004743460909, PASS (21->22, 42->43, REST 1 item). Reported wrong sentence (account line breaks) -> fixed.
+R: FSCRT_AK_GF_DSET1R, ProcessId 100004743457590, PASS (22->23, 43->44, REST 1 item). No wrong sentence.
+
+-- source: gaps-filled/payables/evidence/batch-04/AP_MANAGE_DISTRIBUTION_SETS/05_fresh_test.txt

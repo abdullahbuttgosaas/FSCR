@@ -1,0 +1,5 @@
+05 FRESH TEST
+F: FSCRT_AK_GF_DS1F, ProcessId 100004743462078, PASS (1->2, REST 1 item). Reported: <APPLICATION_ID> missing from placeholders -> fixed.
+R: FSCRT_AK_GF_DS1R, ProcessId 100004743462154, PASS (2->3, REST 1 item). No wrong sentence.
+
+-- source: gaps-filled/payables/evidence/batch-03/AP_MANAGE_PAYABLES_DOCUMENT_SEQUENCES/05_fresh_test.txt

@@ -1,0 +1,7 @@
+02 FOUND - IBY_MANAGE_FLEXFIELDS:_EXTERNAL_CONNECTIVITY
+Read-only export ProcessId 100004743457372: 13 CSVs, all empty (no IBY flexfield configured).
+Read-only export of FND_MANAGE_DESCRIPTIVE_FLEXFIELDS (ProcessId 100004743461234): no IBY flexfield.
+REST descriptiveFlexfields lists 13 IBY flexfields (e.g. IBY_BEPINFO Payment Systems, IBY_BEPKEYS) with name, description, delimiter.
+Same export scope as Manage Disbursement Flexfields.
+
+-- source: gaps-filled/payables/evidence/batch-04/IBY_MANAGE_FLEXFIELDS-_EXTERNAL_CONNECTIVITY/02_found.txt

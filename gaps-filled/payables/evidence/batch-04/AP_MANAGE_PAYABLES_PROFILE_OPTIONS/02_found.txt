@@ -1,0 +1,6 @@
+02 FOUND - AP_MANAGE_PAYABLES_PROFILE_OPTIONS
+Read-only export ProcessId 100004743462063: FND_APP_PROFILE_OPTION.csv 1, FND_APP_PROFILE_VALUE.csv 1, ORA_FND_APP_PROFILE_OPTION_LEVEL.csv 3.
+REST profileOptions (GET) reads options; REST genericLookups gives the Payables ModuleId.
+Safe way: a new PREFIX option (no existing value changed).
+
+-- source: gaps-filled/payables/evidence/batch-04/AP_MANAGE_PAYABLES_PROFILE_OPTIONS/02_found.txt

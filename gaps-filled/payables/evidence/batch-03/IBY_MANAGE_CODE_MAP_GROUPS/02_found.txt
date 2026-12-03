@@ -1,0 +1,5 @@
+02 FOUND - IBY_MANAGE_CODE_MAP_GROUPS
+Read-only export ProcessId 100004743457358: IBY_CODE_MAP_GROUP.csv 2, ORA_IBY_CODE_MAP_FIELD.csv 2, IBY_CODE_MAP_GROUP_TRANSLATION.csv 2, ORA_IBY_CODE_MAP_FIELD_VALUE.csv 4 rows.
+Seeded groups map bank statement balance codes (field CE_BALANCE_CODE). No REST resource (probes codeMapGroups, paymentCodeMapGroups: error).
+
+-- source: gaps-filled/payables/evidence/batch-03/IBY_MANAGE_CODE_MAP_GROUPS/02_found.txt

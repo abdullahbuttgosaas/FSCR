@@ -1,0 +1,7 @@
+04 TEST RESULT - own live test (path B)
+Record: context FSCRT_AK_GF_CTX2 on IBY_PAYMENT_METHODS; parent row built from REST values.
+Import ProcessId 100004743463047: 2 rows processed, 0 failed.
+After export ProcessId 100004743459986: context +1; parent + Context Data Element rows enter scope (created 2021, unchanged); removed/changed 0.
+REST parent before/after identical (name, description, delimiter, LastUpdateDate).
+
+-- source: gaps-filled/payables/evidence/batch-04/IBY_MANAGE_FLEXFIELDS-_DISBURSEMENTS/04_test_result.txt

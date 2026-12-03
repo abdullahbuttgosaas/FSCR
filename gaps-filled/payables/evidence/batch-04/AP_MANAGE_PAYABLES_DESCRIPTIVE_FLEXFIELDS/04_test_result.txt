@@ -1,0 +1,5 @@
+04 TEST RESULT - own live test
+Record: context FSCRT_AK_GF_CTX1 on AP_INVOICES, flexfield row copied unchanged. ProcessId 100004743457478: 2 rows processed, 0 failed.
+Compare: contexts 3->4, flexfield and segments added 0 changed 0. RESULT OK. Not deployed.
+
+-- source: gaps-filled/payables/evidence/batch-04/AP_MANAGE_PAYABLES_DESCRIPTIVE_FLEXFIELDS/04_test_result.txt

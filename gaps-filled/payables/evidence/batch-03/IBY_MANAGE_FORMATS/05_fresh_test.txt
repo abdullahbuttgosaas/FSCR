@@ -1,0 +1,5 @@
+05 FRESH TEST
+F: FSCRT_AK_GF_FM1F, ProcessId 100004743461090, PASS (214->215). Reported: template lookup could pick a test row -> fixed (seeded row only).
+R: FSCRT_AK_GF_FM1R, ProcessId 100004743462139, PASS (215->216). No wrong sentence.
+
+-- source: gaps-filled/payables/evidence/batch-03/IBY_MANAGE_FORMATS/05_fresh_test.txt

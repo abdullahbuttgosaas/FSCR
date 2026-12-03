@@ -1,0 +1,7 @@
+04 TEST RESULT - own live test
+try 1 FSCRT_AK_GF_DSET1 (no EnterpriseId) ProcessId 100004743461156: refused, AP_AT_LEAST_ONE_CHILD (line not attached); nothing created
+try 2 round trip FSCRT_AK_GF_DSET2 (existing skeleton set copied) ProcessId 100004743461178: OK, set +1, line +1
+try 3 FSCRT_AK_GF_DSET3 = try 1 + EnterpriseId, ProcessId 100004743461221: OK
+Compare: set 20->21, line 41->42, removed/changed 0. RESULT OK. REST percentage 100.
+
+-- source: gaps-filled/payables/evidence/batch-04/AP_MANAGE_DISTRIBUTION_SETS/04_test_result.txt

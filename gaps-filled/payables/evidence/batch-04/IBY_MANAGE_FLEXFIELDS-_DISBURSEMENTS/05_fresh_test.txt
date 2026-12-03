@@ -1,0 +1,5 @@
+05 FRESH TEST
+F: FSCRT_AK_GF_CTX2F, path A, ProcessId 100004744437014, PASS (contexts 2->3). Reported wrong sentence: the import deploys the flexfield -> fixed (EnabledFlag N for tests).
+R: FSCRT_AK_GF_CTX2R (EnabledFlag N), path A, ProcessId 100004743463089, PASS (contexts 4->5, EnabledFlag N). No wrong sentence.
+
+-- source: gaps-filled/payables/evidence/batch-04/IBY_MANAGE_FLEXFIELDS-_DISBURSEMENTS/05_fresh_test.txt

@@ -1,0 +1,7 @@
+04 TEST RESULT - own live test (path B)
+Record: context FSCRT_AK_GF_CTX3 on IBY_BEPINFO; parent row built from REST values (dff_parent_from_rest.py).
+Import ProcessId 100004743457637: 2 rows processed, 0 failed.
+After export ProcessId 100004743460000: context +1; parent + Context Data Element rows enter scope (created 2021, unchanged); removed/changed 0.
+REST parent before/after: same name, description, delimiter, LastUpdateDate. Finding: import deployed the flexfield (DeploymentDate = import minute).
+
+-- source: gaps-filled/payables/evidence/batch-04/IBY_MANAGE_FLEXFIELDS-_EXTERNAL_CONNECTIVITY/04_test_result.txt

@@ -1,0 +1,7 @@
+04 TEST RESULT - own live test
+Record FSCRT_AK_GF_DS1 (Type A, initial 1, AP_INVOICES_ALL)
+try 1 ProcessId 100004743459633: refused, JBO-27014 ModuleId is required
+try 2 ProcessId 100004743460416: 1 row processed, 0 failed
+Compare: FND_APP_DOCSEQ.csv 0->1, removed/changed 0. RESULT OK. REST documentSequences 1 item.
+
+-- source: gaps-filled/payables/evidence/batch-03/AP_MANAGE_PAYABLES_DOCUMENT_SEQUENCES/04_test_result.txt

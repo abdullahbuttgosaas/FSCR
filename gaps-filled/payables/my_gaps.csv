@@ -9,16 +9,16 @@ IBY_MANAGE_PAYMENT_CODES,Manage Payment Codes,route only,easy,-,filled,tested (f
 AP_MANAGE_TAX_REGIONS,Manage Tax Regions,route only,easy,-,filled,tested (fresh test passed)
 IBY_MANAGE_PAYMENT_METHODS,Manage Payment Methods,route only,easy,-,filled,tested (fresh test passed)
 IBY_MANAGE_PAYMENT_SYSTEMS,Manage Payment Systems,route only,easy,"an existing bank (BankName); seeded format, transmission protocol and payment scheme codes",failed,"create refused with FND_CMN_CMPLT_FLDS ""You must complete the required fields"" even for an exact round trip of a working screen-created payment system (ProcessId 100004743428187), so the export lacks a field the import requires; next step: try a 10-character Suffix (FSCRT_AK_2), then compare with the task's CSV template export for mandatory attributes"
-IBY_MANAGE_CODE_MAP_GROUPS,Manage Code Map Groups,route only,easy,-,fill,new code map group with PREFIX
-AP_MANAGE_PAYABLES_DOCUMENT_SEQUENCES,Manage Payables Document Sequences,route only,medium,a Payables document sequence category,fill,new sequence with PREFIX
-AP_MANAGE_INTEREST_RATES,Manage Interest Rates,route only,medium,-,fill,new rate period; judge against the unsafe rule (shared rate table by date)
-IBY_MANAGE_TRANSMISSION_CONFIGURATIONS,Manage Transmission Configurations,route only,medium,an existing transmission protocol (read only),fill,new configuration with PREFIX
-IBY_MANAGE_FORMATS,Manage Formats,route only,medium,an existing BI Publisher template (read only),fill,new format with PREFIX
-AP_MANAGE_DISTRIBUTION_SETS,Manage Distribution Sets,route only,medium,a business unit; a valid charge account,fill,new distribution set with PREFIX
-AP_MANAGE_PAYABLES_DESCRIPTIVE_FLEXFIELDS,Manage Payables Descriptive Flexfields,route only,medium,-,fill,new DFF context with PREFIX; judge against the unsafe rule
-IBY_MANAGE_FLEXFIELDS:_DISBURSEMENTS,Manage Disbursement Flexfields,route only,medium,-,fill,new DFF context with PREFIX; judge against the unsafe rule
-IBY_MANAGE_FLEXFIELDS:_EXTERNAL_CONNECTIVITY,Manage Payment System Connectivity Flexfields,route only,medium,-,fill,new DFF context with PREFIX; judge against the unsafe rule
-AP_MANAGE_PAYABLES_PROFILE_OPTIONS,Manage Payables Profile Options,route only,medium,-,fill,"value at user level for own user, or test-and-restore"
+IBY_MANAGE_CODE_MAP_GROUPS,Manage Code Map Groups,route only,easy,-,filled,tested (fresh test passed)
+AP_MANAGE_PAYABLES_DOCUMENT_SEQUENCES,Manage Payables Document Sequences,route only,medium,Payables ModuleId read live by REST genericLookups (any AP lookup type),filled,tested (fresh test passed)
+AP_MANAGE_INTEREST_RATES,Manage Interest Rates,route only,medium,approval of the environment owner for a global rate period,written (unsafe to test),"unsafe to test: an interest period has no name/code column, so it cannot carry the FSCRT_AK_ name the pack requires (CLAUDE.md rule 2), and it is a permanent row of the single global rate table used by every business unit's interest invoices; records may not be deleted, so it cannot be put back, and test-and-restore does not apply (it adds a period, it changes no existing value). Safe when: the environment owner approves one far-future non-overlapping test period (e.g. a month in 2099), or a private test environment is used."
+IBY_MANAGE_TRANSMISSION_CONFIGURATIONS,Manage Transmission Configurations,route only,medium,"a seeded transmission protocol (e.g. FILE_PULL, read only)",filled,tested (fresh test passed)
+IBY_MANAGE_FORMATS,Manage Formats,route only,medium,an existing BI Publisher template of the format type (read only),filled,tested (fresh test passed)
+AP_MANAGE_DISTRIBUTION_SETS,Manage Distribution Sets,route only,medium,"an existing business unit and its ledger (REST finBusinessUnitsLOV, ledgersLOV); a valid charge account of that ledger",filled,tested (fresh test passed)
+AP_MANAGE_PAYABLES_DESCRIPTIVE_FLEXFIELDS,Manage Payables Descriptive Flexfields,route only,medium,a Payables flexfield already present in the export (e.g. AP_INVOICES),filled,tested (fresh test passed)
+IBY_MANAGE_FLEXFIELDS:_DISBURSEMENTS,Manage Disbursement Flexfields,route only,medium,"an IBY descriptive flexfield (e.g. IBY_PAYMENT_METHODS, read live by REST descriptiveFlexfields)",filled,tested (fresh test passed)
+IBY_MANAGE_FLEXFIELDS:_EXTERNAL_CONNECTIVITY,Manage Payment System Connectivity Flexfields,route only,medium,"an IBY descriptive flexfield (e.g. IBY_BEPINFO, read live by REST descriptiveFlexfields)",filled,tested (fresh test passed)
+AP_MANAGE_PAYABLES_PROFILE_OPTIONS,Manage Payables Profile Options,route only,medium,Payables ModuleId read live by REST genericLookups,filled,tested (fresh test passed)
 ORA_MANAGE_PAYABLES_QUEUE_DEFINITIONS,Manage User-Defined Rules for Payables,route only,medium,a business unit,fill,new user-defined rule with PREFIX
 ORA_IBY_MANAGE_USER_DEFINED_RULES_FOR_EMP_BANK_ACCT_APPROVALS,Manage User-Defined Rules for Employee Bank Account Approvals,route only,medium,-,fill,new approval rule with PREFIX
 IBY_MANAGE_PAYMENT_METHOD_DEFAULTING_RULES,Manage Payment Method Defaulting Rules,route only,medium,IBY_MANAGE_PAYMENT_METHODS,fill,new defaulting rule with PREFIX; check priority impact

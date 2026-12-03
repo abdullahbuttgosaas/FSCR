@@ -1,0 +1,6 @@
+02 FOUND - AP_MANAGE_INTEREST_RATES
+Read-only export ProcessId 100004743460346: AP_INTEREST_PERIOD.csv 1 row; columns StartDate, EndDate, AnnualInterestRate (+ who/date). No name or code column.
+No REST resource (probe payablesInterestRates: error).
+Decision: written (unsafe to test) - no FSCRT_AK_ name possible; permanent row of the global rate table; cannot be put back.
+
+-- source: gaps-filled/payables/evidence/batch-03/AP_MANAGE_INTEREST_RATES/02_found.txt

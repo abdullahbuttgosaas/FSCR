@@ -1,0 +1,5 @@
+04 TEST RESULT - own live test
+Record FSCRT_AK_GF_PO1 (SITE value Y), ProcessId 100004743457728: 3 rows processed, 0 failed.
+Compare: option 1->2, value 1->2, level 3->6 (PRODUCT/USER by Oracle), removed/changed 0. RESULT OK. REST profileOptions 1 item.
+
+-- source: gaps-filled/payables/evidence/batch-04/AP_MANAGE_PAYABLES_PROFILE_OPTIONS/04_test_result.txt

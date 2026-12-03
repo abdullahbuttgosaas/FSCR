@@ -1,0 +1,5 @@
+02 FOUND - AP_MANAGE_DISTRIBUTION_SETS
+Read-only export ProcessId 100004743460607: AP_DISTRIBUTION_SET.csv 19 rows (27 cols), AP_DISTRIBUTION_SET_LINE.csv 40 rows (33 cols).
+REST payablesDistributionSets (GET) reads sets; finBusinessUnitsLOV and ledgersLOV give the BU and its ledger.
+
+-- source: gaps-filled/payables/evidence/batch-04/AP_MANAGE_DISTRIBUTION_SETS/02_found.txt
