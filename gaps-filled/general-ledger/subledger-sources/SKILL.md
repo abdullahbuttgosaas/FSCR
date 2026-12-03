@@ -7,8 +7,10 @@ The task "Manage Sources" lists these registered (standard) sources. Use this sk
 through the FSM setup task CSV import, for example to test the import route. It never updates an existing source.
 VERIFIED (loaded and read back live).
 
-Important: every source in the export is an application-registered source (`SourceTypeCode` = `S`, seeded by Oracle
-applications such as `CST` Revenue Management or `PSX`). The export holds no customer-owned sources. Customer sources
+Important: the sources in this export are application-registered sources (`SourceTypeCode` = `S`), mostly seeded by
+Oracle applications such as `CST` (Cost Management; Revenue Management sources are registered under it). Sources loaded through this task (for example earlier
+test sources) look exactly like seeded ones (also type `S`), so never assume a row is Oracle-seeded: recognise your own
+by its prefix, and never copy or re-send any row except as the template described below. Custom sources
 built from other sources are a different task (custom sources). A new source added here is only a catalog entry: it
 does nothing until an event class and an accounting rule use it, and it does not change accounting.
 
@@ -80,7 +82,7 @@ again (use `--resume-id` to read the result).
 1. `python3 shared/setup-export/fsm-csv-export/scripts/fsm_csv_export.py --scope task --task-code XLA_MANAGE_SOURCES --token-cache auto --wait-seconds 400 --output-dir <RUN>/after --no-open-browser`
 2. `python3 gaps-filled/common-features/scripts/compare_fsm_exports.py --before <RUN>/before/*.zip --after <RUN>/after/*.zip --prefix <PREFIX>`
    The last line must be `SUMMARY added_prefix_rows=2 removed_or_changed_existing_rows=0 -> PASS` (one row in each CSV).
-3. `inspect_export.py <RUN>/after/*.zip --match <CODE>` shows the source with `EnabledFlag` `N`.
+3. `python3 gaps-filled/common-features/scripts/inspect_export.py <RUN>/after/*.zip --match <CODE>` shows the source with `EnabledFlag` `N`.
 
 ## Rules and limits
 - New sources only; never put an existing source row in the ZIP (an FSM import merges by key = update of a seeded source).

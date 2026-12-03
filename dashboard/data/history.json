@@ -225,13 +225,13 @@
  },
  {
   "date": "2026-12-03",
-  "filled": 384,
-  "tested": 346,
-  "written": 38,
+  "filled": 419,
+  "tested": 377,
+  "written": 42,
   "source": "update.py",
   "modules": {
    "Common Features": 110,
-   "General Ledger": 30,
+   "General Ledger": 35,
    "Payables": 9,
    "Receivables": 21,
    "Cash Management": 16,
@@ -244,8 +244,8 @@
    "Sourcing and Supplier Management": 21,
    "Inventory Management": 35,
    "Order Management": 19,
-   "Manufacturing": 0,
-   "Cost Management": 0,
+   "Manufacturing": 5,
+   "Cost Management": 25,
    "Supply Planning": 3,
    "Maintenance": 13
   },

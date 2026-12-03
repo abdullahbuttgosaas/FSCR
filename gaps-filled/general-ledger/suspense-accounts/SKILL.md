@@ -39,27 +39,29 @@ If a cached token still works (`--token-cache auto`), skip this. Otherwise:
 `python3 shared/setup-export/fsm-csv-export/scripts/fsm_csv_export.py --scope task --task-code GL_MANAGE_SUSPENSE_ACCOUNTS --token-cache auto --wait-seconds 400 --output-dir <RUN>/before --no-open-browser`
 File (VERIFIED): `GL_SUSPENSE_ACCOUNT.csv`, one row per ledger + source + category. Columns: `Name` (ledger name),
 `JeSourceKey`, `JeCategoryKey`, who-columns, `Attribute1-5`, `AttributeCategory`, `ChartOfAccountsIdTrans` (empty),
-`ChartOfAccountsId`, `CcidSegments` (the account, one segment value per line, padded with new lines to 30 lines).
-Show rows with `inspect_export.py` (it hides CreatedBy/LastUpdatedBy).
+`ChartOfAccountsId`, `CcidSegments` (the account, one segment value per line, followed by new lines up to 30 new-line characters in total).
+Show rows with `inspect_export.py <zip> --rows 5` or `--match <TEXT>` (without one of them it prints only counts and
+columns; it hides CreatedBy/LastUpdatedBy/LastUpdateLogin).
 
 ## Name check (right after the export)
-`python3 gaps-filled/common-features/scripts/inspect_export.py <RUN>/before/*.zip --match <SOURCE>` prints no `row:` line.
+`python3 gaps-filled/common-features/scripts/inspect_export.py <RUN>/before/*.zip --match <SOURCE>` prints no `row:` line with `JeSourceKey` exactly `<SOURCE>` (`--match` is a substring match: rows of a longer key
+that contains `<SOURCE>` may appear and do not count).
 If a row for `<LEDGER>` + `<SOURCE>` + `<CATEGORY>` exists, stop: a second load with the same key updates it.
 
 ## Build rows (copy a working row, change only source and category)
-Copy the `<LEDGER>` row of the before export as `<RUN>/rows.json`, empty its who-columns, set the source and category keys:
+Copy the `<LEDGER>` default row (source and category `Other`) of the before export as `<RUN>/rows.json`, empty its who-columns, set the source and category keys:
 ```python
 import zipfile, glob, csv, io, json
 z = zipfile.ZipFile(glob.glob("<RUN>/before/*.zip")[0])
 rows = list(csv.DictReader(io.StringIO(z.read("GL_SUSPENSE_ACCOUNT.csv").decode("utf-8-sig"))))
-r = dict([x for x in rows if x["Name"] == "<LEDGER>"][0])
+r = dict([x for x in rows if x["Name"] == "<LEDGER>" and x["JeSourceKey"] == "Other" and x["JeCategoryKey"] == "Other"][0])
 for k in ("CreatedBy", "LastUpdatedBy", "LastUpdateLogin", "CreationDate", "LastUpdateDate"):
     r[k] = ""
 r.update(JeSourceKey="<SOURCE>", JeCategoryKey="<CATEGORY>")
 json.dump({"GL_SUSPENSE_ACCOUNT.csv": [r]}, open("<RUN>/rows.json", "w"), indent=1)
 ```
-Keep `CcidSegments` exactly as exported (with its new lines). Never change `Name`, `JeSourceKey` or `JeCategoryKey` of
-the copied row back to the original values: the row would replace the ledger's existing rule.
+Keep `CcidSegments` exactly as exported (with its new lines). Never leave `JeSourceKey` / `JeCategoryKey` at the copied row's values (`Other`): the row would then
+update the ledger's existing default rule.
 `python3 gaps-filled/common-features/scripts/build_fsm_package.py --export <RUN>/before/*.zip --rows <RUN>/rows.json --prefix <SOURCE> --stamp-now --out <RUN>/suspense.zip`
 
 ## Import
@@ -86,3 +88,5 @@ No REST resource for suspense accounts was used; the export is the proof.
 ## Worked example
 Copied an existing ledger's default row; source `FSCRT_SS_GF_JS1`, category `FSCRT_SS_GF_JC1` -> FSM ProcessId 4504073
 (request UCMFA04586988), Succeeded 1/1; compare PASS (`added_prefix_rows=1`, 0 changed; 4 rows before, 5 after).
+Fresh test: source `FSCRT_SS_GF_JS1F`, category `FSCRT_SS_GF_JC1F` -> FSM ProcessId 4507101, Succeeded 1/1; compare PASS
+(`added_prefix_rows=1`, 0 changed; 5 before, 6 after: a ledger may already hold earlier test rows, so counts vary).

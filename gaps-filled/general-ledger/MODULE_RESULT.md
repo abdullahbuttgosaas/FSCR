@@ -1,5 +1,78 @@
 # General Ledger - gap fill result (tester SS, prefix FSCRT_SS_GF_)
 
+## Sittings 3-4 - 01/12/2026 and 02/12/2026 (batches 05-09)
+
+Sitting 3 ran batches 05-08 and was stopped (usage limit, then Stop) with runs uploaded but unread. Sitting 4 read
+every interrupted run back without re-importing, finished the cards, and ran batch 09 to reach 50 final statuses.
+
+### Counts these sittings
+| Status | Count |
+|---|---:|
+| tested | 22 |
+| written (unsafe to test) | 4 |
+| failed | 5 |
+| screen-only (classified, see screen-only.csv) | 34 |
+
+### Tasks
+| Batch | Task | Status | Working min | Waiting min |
+|---|---|---|---:|---:|
+| 05 | ORA_FUN_MANAGE_INTERCOMPANY_FLEXFIELD_VALUE_SET | tested | 7 | 3 |
+| 05 | ORA_FV_MANAGE_AGENCY_LOCATION_CODES | written (unsafe to test) | 6 | 3 |
+| 05 | ORA_FV_MANAGE_BUSINESS_EVENT_TYPE_CODES | written (unsafe to test) | 6 | 2 |
+| 05 | ORA_FV_MANAGE_FEDERAL_LOOKUPS | tested | 7 | 4 |
+| 05 | XLA_MANAGE_SUBLEDGER_ACCOUNTING_LOOKUPS | tested | 8 | 4 |
+| 06 | ORA_FIN_JV_MANAGE_MEASURE_TYPES | failed | 6 | 4 |
+| 06 | ORA_FIN_JV_MANAGE_PERIODIC_ADJUSTMENT_FACTORS | failed | 6 | 3 |
+| 06 | ORA_FIN_JV_OPERATIONAL_MEASURE_TYPES | failed | 6 | 4 |
+| 06 | ORA_FIN_JV_PERIODIC_ADJUSTMENT_FACTORS | failed | 6 | 3 |
+| 06 | XLA_MANAGE_DESCRIPTION_RULE | tested | 7 | 3 |
+| 06 | XLA_MANAGE_MAPPING_SET | tested | 7 | 3 |
+| 07 | ORA_XLA_MANAGE_FORMULA | tested | 7 | 3 |
+| 07 | XLA_MANAGE_ACCOUNT_RULE | tested | 7 | 3 |
+| 07 | XLA_MANAGE_SUPPORTING_REFERENCE | tested | 10 | 5 |
+| 07 | XLA_MANAGE_TRANSACTION_ACCOUNT_DEFINITION | tested | 7 | 3 |
+| 08 | FUN_MANAGE_LEDGER_BALANCING_OPTIONS | tested | 30 | 15 |
+| 08 | GL_MANAGE_ACCOUNTING_PERIODS | tested | 30 | 15 |
+| 08 | GL_MANAGE_HISTORICAL_RATES | tested | 23 | 12 |
+| 08 | GL_MANAGE_SUSPENSE_ACCOUNTS | tested | 25 | 12 |
+| 08 | ORA_XCC_MANAGE_BUDGETS_CALENDARS | tested | 18 | 12 |
+| 08 | XLA_MANAGE_ACCOUNTING_CLASS_USAGES | tested | 23 | 12 |
+| 08 | XLA_MANAGE_JOURNAL_LINE_RULE | tested | 32 | 15 |
+| 08 | XLA_MANAGE_SOURCES | tested | 25 | 12 |
+| 08 | XLA_MANAGE_SUBLEDGER_JOURNAL_ENTRY_RULE_SET | tested | 30 | 15 |
+| 09 | GL_CREATE_REVALUATION_DEFINITION | tested | 35 | 20 |
+| 09 | ORA_FIN_JV_MANAGE_ACCOUNT_SETS | failed | 11 | 5 |
+| 09 | ORA_FUN_MANAGE_FISCAL_DOCUMENT_SEQUENCES | written (unsafe to test) | 10 | 5 |
+| 09 | ORA_FV_MANAGE_FEDERAL_GROUPS | tested | 18 | 5 |
+| 09 | ORA_FV_MANAGE_TREASURY_ACCOUNT_SYMBOLS | written (unsafe to test) | 10 | 3 |
+| 09 | ORA_GL_MANAGE_CLEARING_ACCOUNTS_RECONCILIATION | tested | 23 | 10 |
+| 09 | XLA_MANAGE_ACCOUNTING_METHOD | tested | 18 | 6 |
+| | **Total** | | **464** | **224** |
+
+Minutes are approximate (tasks ran in parallel). Details per batch: BATCH_05..09_RESULT.md; per task: STATUS.md.
+
+### Failed tasks
+- Four JV tasks in batch 06 and ORA_FIN_JV_MANAGE_ACCOUNT_SETS in batch 09: Joint Venture Management is not enabled on
+  this environment (JV_FEATURE_DISABLED / JV_OH_FEATURE_DISABLED). Next step: an environment where JV is opted in.
+
+### Written (unsafe to test)
+- ORA_FV_MANAGE_AGENCY_LOCATION_CODES, ORA_FV_MANAGE_BUSINESS_EVENT_TYPE_CODES: codes max 8 characters (< prefix).
+- ORA_FUN_MANAGE_FISCAL_DOCUMENT_SEQUENCES: SeriesCode max 12 characters or fewer (< prefix); 2 tries refused on length.
+- ORA_FV_MANAGE_TREASURY_ACCOUNT_SYMBOLS: needs a parent Federal Account Symbol (keys 3 + 4 characters, cannot carry the prefix).
+- Each is safe with an agreed shorter test prefix or an approved test parent record.
+
+### Left for the next sitting
+- 70 open tasks: mostly Joint Venture (blocked while JV is not enabled), U.S. Federal, profile options, descriptive
+  flexfields, budgetary control enablement, and 5 "data access for users" tasks (need a test user; account creation
+  needs the person's explicit yes).
+
+### Test records created (all new, never updates)
+Journal entry rule sets JE1/JE1F; journal line rules JL1/JL1F/JL1R; rate types RT1/RT1F; calendars CA1, CA2, CAR, CBR;
+class usages CU2, CU3F (CU1 created nothing); sources SO1, SO1F, SO1R (disabled); suspense rules and ledger balancing
+options for test sources/categories JS1/JC1, JS1F/JC1F, JS1R/JC1R; accounting methods AM1, AM1F (disabled, no ledger);
+federal groups FG1, FG1F (+ levels BL1, BL1F); reconciliation types CR2, CR1F (disabled, start 2099); revaluation
+definitions RE4, RE5F (never run); plus the batch 05-07 records listed in BATCH_05..07_RESULT.md. All names start with FSCRT_SS_GF_.
+
 ## Sitting 2 - 01/12/2026 (batches 03-04)
 
 ### Counts this sitting
@@ -103,11 +176,13 @@ FSCRT_SS_GF_IT1, ITR; encumbrance types (disabled) FSCRT_SS_GF_ET1, ET1F; proces
 FSCRT_SS_GF_PS1, PS1F; budget scenario values FSCRT_SS_GF_BS1, BS1F, BS1R; carry forward rules FSCRT_SS_GF_CF1, CF1F.
 
 ## Cumulative counts (all sittings)
-| Status | Count |
-|---|---:|
-| tested | 16 |
-| written (unsafe to test) | 3 |
-| failed | 1 |
-| screen-only | 0 |
-| left (open) | 135 |
-| **missing tasks in module** | **155** |
+| Status | Count | Sheet column |
+|---|---:|---|
+| tested | 38 | Written & Tested |
+| written (unsafe to test) | 7 | Written (Not tested) |
+| failed | 6 | Failed |
+| screen-only | 34 | Screen-only |
+| left (open) | 70 | Left |
+| **missing tasks in module** | **155** | Total gaps |
+
+Final statuses (tested + written-unsafe + failed): 51.
