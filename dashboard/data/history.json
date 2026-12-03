@@ -225,13 +225,13 @@
  },
  {
   "date": "2026-12-03",
-  "filled": 492,
-  "tested": 443,
-  "written": 49,
+  "filled": 511,
+  "tested": 456,
+  "written": 55,
   "source": "update.py",
   "modules": {
    "Common Features": 110,
-   "General Ledger": 35,
+   "General Ledger": 54,
    "Payables": 19,
    "Receivables": 29,
    "Cash Management": 16,

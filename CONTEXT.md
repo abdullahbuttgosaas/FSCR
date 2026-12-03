@@ -252,6 +252,10 @@ Newer folder from Drive (`project-financial-mgmt`, renamed to `project-financial
 
 Payables (AK) updated in place (batches 03-04: 10 new skill folders, 2 batch results, evidence, 1 script; tracker, MODULE_RESULT, my_gaps changed; 0 removed). Scan clean; the first name Abdullah appears in two notes for him, left as is. By cards: 18 tested, 1 written, 1 failed, 7 screen-only, 13 open (before 9 tested, 23 open). Committed `38f94fa`. Index now 443 tested, 49 written, 101 screen-only, 342 open. Dashboard not updated.
 
+### General Ledger colleague sync 9 (2026-12-03, PC)
+
+General Ledger (SS, batch 10) copied in place: new skill folders, evidence batch-08 to 10, BATCH_10_RESULT.md; MODULE_RESULT, MODULE_TRACKER and screen-only.csv changed; 0 removed. Scan clean (the `token` hits are only the `--token-cache` flag). By cards: 41 tested, 13 written, 35 screen-only, 66 open (was 28, 7, 34, 86). Index rebuilt: 456 tested, 55 written, 102 screen-only, 322 open of 935. Left as is (colleague files): `cross-validation-rules` card has no `depends_on`; `GL_MANAGE_JOURNAL_CATEGORIES` has 2 cards. Commit `16b8e56`. Dashboard updated the same evening (see section 12).
+
 ### Runs (dates = file dates in each run folder)
 
 | Run | Folder | Date | What (from its report title / verdict) |
@@ -474,10 +478,12 @@ Payables (AK) updated in place (batches 03-04: 10 new skill folders, 2 batch res
 - **Revenue Management (AB, owner Ahsan Rehman):** finished: 18 tested, 2 failed, 1 written, 1 screen-only, 0 open. AB to upload `gaps-filledevenue-management` to Drive (FSCR > gaps-filled, Replace) and message: done; tell the owner. The 2 failed need one record made on the page each (performance obligation template, standalone selling price profile); the written one (system options) needs an environment we own.
 - **Project Financial Management (owner AA):** synced (sync 7): 60 tested, 139 open of 199. `MODULE_RESULT.md` line 3 holds two real names: ask AA / AB whether to remove (colleague files are not edited). The dashboard still shows the numbers from before colleague syncs 4 to 7 (AB's hold): ask before `update.py`.
 
+- **General Ledger (owner SS):** synced (sync 9): 41 tested, 13 written, 35 screen-only, 66 open of 155. Tell SS: `cross-validation-rules` card lacks `depends_on`; journal categories has 2 cards.
 - **Payables (owner Aleeza Khan):** synced (sync 8): 18 tested, 1 written, 1 failed, 13 open of 40; she continues. 13 tracker rows without cards are open or screen-only (no conflict).
 
 - **Order Management (AK):** synced (sync 6): 18 tested, 7 written, 1 failed, 9 screen-only. 9 screen-only tasks are in `screen-only.csv` with no cards: tell AK. `GL_MISSING_CARDS_CHECK.md` (untracked until End session) is a read-only note about the 10 General Ledger tasks with no card.
 - **Order Management / Receivables / General Ledger trackers:** 5 GL tracker rows say written with no card (still open); Receivables tracker shows AB's alternate name mapping as open (card tested); GL journal categories has 2 cards. Tell the owners.
+- **Dashboard updated again (2026-12-03, night, after General Ledger sync 9):** live with gaps filled 511 (456 tested, 55 written), remaining 424 (blocked 29, UI only 102, not yet worked 293), overall 68%, computed finish 14 Feb 2027. Lowest module Project Financial Management 30%.
 - **Dashboard updated (2026-12-03, evening):** live again with current numbers: gaps filled 492 (443 tested, 49 written), remaining 443 (UI only 101), overall 67% (was 384 / 58% at end of 2 Dec, +108 in one day). Hand-set projection 520 to 550 by 10 Dec still shown; computed finish now 16 Jan 2027.
 - **Dashboard:** after 10 Dec 2026 `PROJECTION_OVERRIDE` in `dashboard\update.py` stops applying and the computed projection comes back: set a new range or `None`. Update `UI_ONLY_ESTIMATE` when the team has a better figure. Rebuild `reports\FSCR_Dashboard_Slides.pptx` if the slides are needed again (no PowerPoint or LibreOffice on the PC to preview it).
 - Commit is done; **AB to run `git push`**.
