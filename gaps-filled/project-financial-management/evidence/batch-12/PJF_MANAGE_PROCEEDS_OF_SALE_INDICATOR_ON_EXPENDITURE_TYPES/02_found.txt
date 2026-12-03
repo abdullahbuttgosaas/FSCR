@@ -1,0 +1,4 @@
+Read-only export of PJF_MANAGE_PROCEEDS_OF_SALE_INDICATOR_ON_EXPENDITURE_TYPES: see SKILL.md Step 1 for files and columns.
+Route found: FSM CSV (5 expenditure-type CSVs), round-trip copy of a working expenditure type with ProceedsFlag=Y; read-back by second export.
+Depends on: a working expenditure type with a COMMON set row.
+Source: gaps-filled/project-financial-management/manage-expenditure-types-proceeds-of-sale/SKILL.md

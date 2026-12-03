@@ -1,0 +1,4 @@
+Read-only export of PJB_MANAGE_INTERCOMPANY_BILLING_INDICATOR_ON_INVOICE_METHODS: see SKILL.md Step 1 for files and columns.
+Route found: FSM CSV (ORA_PJB_BILLING_METHOD + ASSIGNMENTS + TRANSLATION), round-trip copy of a working invoice method with IntercompanyMethod=Y; read-back by second export.
+Depends on: a working invoice method to copy.
+Source: gaps-filled/project-financial-management/manage-invoice-methods-intercompany-billing/SKILL.md

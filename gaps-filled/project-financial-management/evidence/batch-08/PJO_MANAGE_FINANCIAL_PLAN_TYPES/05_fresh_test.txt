@@ -1,0 +1,4 @@
+Fresh F FSCRT_AA_GF_FPF (v1.0.0): ProcessId 100004744488636, RESULT PASS. Reported: worked-example count '6 plan types' is out of date after earlier runs; suggestion: primary-forecast flag stays Y. Both applied in v1.0.1 (count note; Step 3 sets PrimaryCostForecastFlag/PrimaryRevForecastFlag N).
+Fresh R FSCRT_AA_GF_FPR (v1.0.1): ProcessId 100004744490779, RESULT PASS, no wrong sentence; the export shows FPR with default, approved and primary flags all N.
+Own read-back in a new export: FP1, FPF, FPR present.
+Source: gaps-filled/project-financial-management/manage-financial-plan-types/CHANGELOG.md

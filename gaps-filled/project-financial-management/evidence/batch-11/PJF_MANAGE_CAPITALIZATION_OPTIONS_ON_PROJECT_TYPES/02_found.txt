@@ -1,0 +1,4 @@
+Read-only export of PJF_MANAGE_CAPITALIZATION_OPTIONS_ON_PROJECT_TYPES: see SKILL.md Step 1 for files and columns.
+Route found: FSM CSV (PJF_PROJECT_TYPE + TRANSLATION), round-trip copy of a plain COMMON project type with EnableCapitalizationFlag=Y, CipGroupingMethodCode and CapitalCostTypeCode read live; read-back by second export.
+Depends on: a plain project type in set COMMON; lookups PJC_CIP_GROUPING_METHOD and PJC_CAPITAL_COST_TYPE.
+Source: gaps-filled/project-financial-management/manage-project-types-capitalization-options/SKILL.md

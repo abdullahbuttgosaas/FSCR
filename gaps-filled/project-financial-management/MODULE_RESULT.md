@@ -1,21 +1,163 @@
 # Project Financial Management: module result
 
-Owner: Ahsan Ahmed. First part filled by AB (Abdullah Butt) on 2026-12-01 as a handover: the owner continues from the cards with the standard people prompt (`gaps-filled\PEOPLE_PROMPT.md`).
+Owner: Ahsan Ahmed (AA). First part (sittings 1 to 3) filled by AB (Abdullah Butt) on 2026-12-01 as a handover; sittings 4 to 6 by the owner with the people prompt.
 
 ## Cumulative counts (all sittings)
 
 | Status | Count |
 |---|---|
 | Missing tasks (gap_index.csv) | 199 (171 route only, 28 neither) |
-| tested | 30 (sitting 1: 10, sitting 2: 10, sitting 3: 10) |
+| tested | 60 (sittings 1 to 6: 10 each) |
 | written (unsafe to test) | 0 |
 | failed | 0 |
 | screen-only | 0 |
-| open (not started) | 169 |
+| open (not started or in progress) | 139 (two of them tried with the cause and next step in my_gaps.csv: Key Performance Indicators, Manage Project Types: Burdening Options) |
 
-`MODULE_TRACKER.csv` matches these counts (199 rows: 30 tested, 169 open). It is built from the cards by `scripts\build_module_tracker.py` (`python -I scripts\build_module_tracker.py`); never edit it by hand.
+`MODULE_TRACKER.csv` matches these counts (199 rows: 60 tested, 139 open). It is built from the cards by `scripts/build_module_tracker.py` (`python -I scripts/build_module_tracker.py`); never edit it by hand.
 
-Time over three sittings: working 79 + 64 + 87 = 230 min, waiting 56 + 40 + 45 = 141 min (task minutes from the cards).
+Time over six sittings: working 79 + 64 + 87 + 131 + 135 + 119 = 615 min, waiting 56 + 40 + 45 + 68 + 66 + 56 = 331 min (task minutes from the cards; sign-in time is not task time).
+
+---
+
+## Sitting 6 (AA, 2026-12-03, batches 11 and 12)
+
+**10 tested, 0 written, 0 failed, 0 screen-only.** Indicator tasks done safely as new PREFIX records (a new method, project type, expenditure type, work type or transaction source with the indicator set), plus period profiles, burden cost bases and billing cycles. 9 skills passed their first fresh test; Capitalization Options failed its first fresh test (the skill allowed cost type B, which Oracle refuses), was fixed in v1.0.2 and passed its re-test. Template wording faults found by the testers were fixed in v1.0.1 and every affected skill was re-tested. No retest is pending and no known wrong sentence is left. Manage Project Types: Burdening Options was tried once and stays open (no burden schedule exists; cause and next step in `my_gaps.csv`).
+
+New helpers: `scripts/row_check.py` (checks the new row's columns in an export), generators `scripts/gen/gen_s6_skills.py` and `gen_s6_cards.py`. Fixed: `scripts/read_import_log.py` now prints Oracle messages whose code is empty.
+
+| Batch | Task | Skill folder | Own test record | Write / test / wait min |
+|---|---|---|---|---|
+| 11 | Manage Invoice Methods: Intercompany Billing Indicator | `manage-invoice-methods-intercompany-billing` | FSCRT_AA_GF_IMI1 | 3 / 8 / 5 |
+| 11 | Manage Revenue Methods: Intercompany Billing Indicator | `manage-revenue-methods-intercompany-billing` | FSCRT_AA_GF_RMI1 | 3 / 7 / 5 |
+| 11 | Manage Period Profiles | `manage-period-profiles` | FSCRT_AA_GF_PP1 | 3 / 8 / 5 |
+| 11 | Manage Project Types: Billing Indicator | `manage-project-types-billing-indicator` | FSCRT_AA_GF_PTB1 | 3 / 8 / 5 |
+| 11 | Manage Project Types: Capitalization Options | `manage-project-types-capitalization-options` | FSCRT_AA_GF_PTC3 | 5 / 15 / 10 |
+| 12 | Manage Expenditure Types: Proceeds of Sale Indicator | `manage-expenditure-types-proceeds-of-sale` | FSCRT_AA_GF_ETP1 | 3 / 8 / 5 |
+| 12 | Manage Project Transaction Sources: Cross-Charge Indicator | `manage-transaction-sources-cross-charge` | FSCRT_AA_GF_TS1 | 3 / 8 / 5 |
+| 12 | Manage Burden Cost Bases | `manage-burden-cost-bases` | FSCRT_AA_GF_CB1 | 3 / 7 / 4 |
+| 12 | Manage Work Types: Billing Indicator | `manage-work-types-billing-indicator` | FSCRT_AA_GF_WTB2 | 3 / 9 / 6 |
+| 12 | Manage Billing Cycles | `manage-billing-cycles` | FSCRT_AA_GF_BC2 | 3 / 9 / 6 |
+| | **Total** | | | **32 / 87 / 56** (working 119 min, waiting 56 min) |
+
+Wall clock: 01:10 (sign-in, 2 min waiting, not counted) to about 01:50. Reports: `BATCH_11_RESULT.md`, `BATCH_12_RESULT.md`. Evidence: `evidence/batch-11/`, `evidence/batch-12/` (txt; scanned with `scripts/scan_evidence.py`).
+
+### Test records created (all new; nothing existing was changed)
+
+- Invoice methods `FSCRT_AA_GF_IMI1`, `IMIF`, `IMIR`; revenue methods `RMI1`, `RMIF` (IntercompanyMethod Y).
+- Period profiles `FSCRT_AA_GF_PP1`, `PPF`, `PPR`.
+- Project types: billing `PTB1`, `PTBF`, `PTBR`; capitalization `PTC3`, `PTCR`.
+- Expenditure types (ProceedsFlag Y) `ETP1`, `ETPF`, `ETPR`; transaction sources `TS1`, `TSF`, `TSR`; burden cost bases `CB1`, `CBF`, `CBR`; work types `WTB2`, `WTBF`, `WTBR`; billing cycles `BC2`, `BCF`, `BCR`.
+- Not created (refused): `PTC1`, `PTC2`, `PTCF`, `PTU1`, `WTB1`, `BC1`. All names start with `FSCRT_AA_GF_`; every ProcessId is on the cards and in the batch reports.
+
+### Failed tasks
+
+None.
+
+### Lessons learned (added in sitting 6)
+
+1. **Indicator tasks are safe as new records**: copy a plain record under a PREFIX name with the indicator on; never flip the flag on an existing record.
+2. **When every record is predefined, copy it and set PredefinedFlag N** (period profiles, transaction sources).
+3. **Lookups decide the hidden required columns**: when Oracle says "Select a ..." or JBO-27014, search `standardLookups` by meaning (e.g. "Grouping", "Cost Type", "Cycle").
+4. **Check a log reader against an empty message code**: Oracle sometimes gives only the text.
+5. **A fresh tester may choose another valid-looking code**: list only codes that were proven, or say which ones fail.
+
+### What is left for the next sitting
+
+139 open tasks. Suggested next: the burden chain (Manage Burden Structures, Manage Burden Schedules, then Project Types: Burdening Options), Key Performance Indicators (needs a measure code), Manage Billing Resource Breakdown Structures: Intercompany Indicator (RBS package keys elements by header name), the descriptive flexfield tasks, and the remaining business-unit option tasks (check test-and-restore before calling any unsafe).
+
+---
+
+## Sitting 5 (AA, 2026-12-03, batches 09 and 10)
+
+**10 tested, 0 written, 0 failed, 0 screen-only.** All 7 module value-set tasks and the 3 contract-type tasks. Every fresh F test passed. The 7 value-set skills share one template: testers reported wording faults twice (v1.0.1, v1.0.2) and the final re-tests on v1.0.2 passed with no wrong sentence. The 3 contract-type skills passed their F tests with no wrong sentence. No retest is pending and no known wrong sentence is left. Key Performance Indicators was tried once and stays open with its cause and next step (see `BATCH_10_RESULT.md` item 5 and `my_gaps.csv`).
+
+New helpers in `scripts/`: `value_set_package.py`, `value_set_readback.py`, `contract_type_package.py`; generators `scripts/gen/gen_value_set_skills.py`, `gen_value_set_cards.py`, `gen_contract_type_skills.py`, `gen_contract_type_cards.py`.
+
+| Batch | Task | Skill folder | Own test record | Write / test / wait min |
+|---|---|---|---|---|
+| 09 | Manage Grants Management Value Sets | `manage-grants-value-sets` | FSCRT_AA_GF_GMV1 | 3 / 10 / 6 |
+| 09 | Manage Project Billing Value Sets | `manage-project-billing-value-sets` | FSCRT_AA_GF_PBV1 | 3 / 10 / 6 |
+| 09 | Manage Project Control Value Sets | `manage-project-control-value-sets` | FSCRT_AA_GF_POV1 | 3 / 10 / 6 |
+| 09 | Manage Project Costing Value Sets | `manage-project-costing-value-sets` | FSCRT_AA_GF_PCV1 | 3 / 10 / 8 |
+| 09 | Manage Project Foundation Value Sets | `manage-project-foundation-value-sets` | FSCRT_AA_GF_PFV1 | 5 / 10 / 6 |
+| 10 | Manage Project Resource Management Value Sets | `manage-project-resource-management-value-sets` | FSCRT_AA_GF_PRV1 | 3 / 10 / 6 |
+| 10 | Manage Project Management Value Sets | `manage-project-management-value-sets` | FSCRT_AA_GF_PTV2 | 5 / 14 / 9 |
+| 10 | Manage Contract Types | `manage-contract-types` | FSCRT_AA_GF_CT1 | 6 / 12 / 9 |
+| 10 | Manage Contract Types: Intercompany Billing Indicator | `manage-contract-types-intercompany-billing` | FSCRT_AA_GF_CTIC1 | 3 / 6 / 5 |
+| 10 | Manage Contract Types: Interproject Billing Indicator | `manage-contract-types-interproject-billing` | FSCRT_AA_GF_CTIP1 | 3 / 6 / 5 |
+| | **Total** | | | **37 / 98 / 66** (working 135 min, waiting 66 min) |
+
+Wall clock: 23:56 (sign-in, 12 min waiting, not counted) to about 00:45; tasks and fresh tests ran in parallel where the export scopes allowed. Reports: `BATCH_09_RESULT.md`, `BATCH_10_RESULT.md`. Evidence: `evidence/batch-09/`, `evidence/batch-10/` (txt; scanned with `scripts/scan_evidence.py`).
+
+### Test records created (all new; nothing existing was changed)
+
+- Value sets (INDEP text, values V1 and V2): GMS `FSCRT_AA_GF_GMV1`, `GMVF`, `GMVR`, `GMV2R`; PJB `PBV1`, `PBVF`, `PBVR`, `PBV2R`; PJO `POV1`, `POVF`, `POVR`, `POV2R`; PJC `PCV1`, `PCVF`, `PCVR`, `PCV2R`; PJF `PFV1`, `PFVF`, `PFV2R`; PJR `PRV1`, `PRVF`, `PRVR`, `PRV2R`; PJT task (PJF module) `PTV2`, `PTVF`, `PTV2R`; plus `PTV1` (PJT module, outside the task scope).
+- Contract types: `FSCRT_AA_GF_CT1`, `CTF`, `CTIC1`, `CTICF`, `CTIP1`, `CTIPF`.
+- Not created (refused): `FSCRT_AA_GF_CT1` tries 1 and 2 (ProcessIds 100004744500884, 100004744508992), `FSCRT_AA_GF_KPI1` (100004744520222).
+- Every ProcessId is on the task's `STATUS.md` card, `CHANGELOG.md` and the batch report.
+
+### Failed tasks
+
+None.
+
+### Lessons learned (added in sitting 5)
+
+1. **Module-scoped value sets work like attachment categories**: one ModuleId per scope module, read from the lookup types; ValidationType `INDEP`. REST `valueSets?expand=values` is a second read-back.
+2. **A task's scope module is not always its product prefix**: ORA_PJT_MANAGE_VALUE_SETS lists PJF-module rows. When a record is created but missing from the task export, compare the ModuleId with the rows the export does list.
+3. **Set-enabled rows may need the set code and the set name** (contract types: SetCode + SetNameTrans).
+4. On macOS, run loops in bash: zsh does not split an unquoted variable into words, and the system bash has no associative arrays.
+
+### What is left for the next sitting
+
+149 open tasks. Suggested next, easiest first: Key Performance Indicators (needs a measure code first), the module descriptive flexfields (DFF context; check before calling unsafe), Manage Period Profiles, Manage Billing Cycles, Manage Burden Cost Bases, Manage Project Types indicator tasks (a new PREFIX project type with the flag set, as for contract types), Manage Work Types: Billing Indicator, Manage Expenditure Types: Proceeds of Sale Indicator.
+
+---
+
+## Sitting 4 (AA, 2026-12-01, batches 07 and 08)
+
+**10 tested, 0 written, 0 failed, 0 screen-only.** Every own test passed (PJF attachment categories on try 2: try 1 without a ModuleId created nothing). All 10 fresh F tests passed. 9 skills got a wording fix after their F test (the 7 attachment-category skills share one template; plus Event Types and Financial Plan Types) and all 9 R re-tests passed with no wrong sentence. Expenditure Types needed no fix. No retest is pending and no known wrong sentence is left.
+
+Housekeeping at the start of the sitting (files only, no Oracle change): the handover folder `project-financial-mgmt` was renamed to `project-financial-management`, the name in the people prompt and in every existing SKILL.md path. Two shared files the handover did not include were added back: `gaps-filled/gap_index.csv` (built from my_gaps.csv: same 199 tasks and levels) and `gaps-filled/common-features/scripts/rest_call.py` (a small wrapper around FSCR's own REST client that hides addresses). New helpers in `scripts/`: `attachment_category_package.py`, `attachment_category_readback.py`, `module_id_from_lookups.py`, `clone_record_package.py`, `scan_evidence.py`, and skill/card generators in `scripts/gen/`.
+
+| Batch | Task | Skill folder | Own test record | Write / test / wait min |
+|---|---|---|---|---|
+| 07 | Manage Grants Management Attachment Categories | `manage-grants-attachment-categories` | FSCRT_AA_GF_GMA1 | 2 / 9 / 6 |
+| 07 | Manage Project Billing Attachment Categories | `manage-project-billing-attachment-categories` | FSCRT_AA_GF_PBA1 | 2 / 9 / 6 |
+| 07 | Manage Project Control Attachment Categories | `manage-project-control-attachment-categories` | FSCRT_AA_GF_POA1 | 2 / 9 / 6 |
+| 07 | Manage Project Costing Attachment Categories | `manage-project-costing-attachment-categories` | FSCRT_AA_GF_PCA1 | 2 / 9 / 6 |
+| 07 | Manage Project Foundation Attachment Categories | `manage-project-foundation-attachment-categories` | FSCRT_AA_GF_PFA2 | 6 / 12 / 10 |
+| 08 | Manage Project Management Attachment Categories | `manage-project-management-attachment-categories` | FSCRT_AA_GF_PTA1 | 2 / 9 / 6 |
+| 08 | Manage Project Resource Management Attachment Categories | `manage-project-resource-management-attachment-categories` | FSCRT_AA_GF_PRA1 | 2 / 9 / 6 |
+| 08 | Manage Expenditure Types | `manage-expenditure-types` | FSCRT_AA_GF_ET1 | 6 / 8 / 6 |
+| 08 | Manage Financial Plan Types | `manage-financial-plan-types` | FSCRT_AA_GF_FP1 | 6 / 12 / 8 |
+| 08 | Manage Event Types | `manage-event-types` | FSCRT_AA_GF_EV1 | 5 / 10 / 8 |
+| | **Total** | | | **35 / 96 / 68** (working 131 min, waiting 68 min) |
+
+Wall clock: 21:27 (sign-in, not counted) to about 22:00; tasks and fresh tests ran in parallel. Reports: `BATCH_07_RESULT.md`, `BATCH_08_RESULT.md`. Evidence: `evidence/batch-07/`, `evidence/batch-08/` (txt; scanned with `scripts/scan_evidence.py`: no user names, tokens, server addresses or environment values).
+
+### Test records created (all new; nothing existing was changed)
+
+- Attachment categories (no entity mapping): GMS `FSCRT_AA_GF_GMA1`, `GMAF`, `GMAR`; PJB `PBA1`, `PBAF`, `PBAR`; PJO `POA1`, `POAF`, `POAR`; PJC `PCA1`, `PCAF`, `PCAR`; PJF `PFA2`, `PFAF`, `PFAR`; PJT `PTA1`, `PTAF`, `PTAR`; PJR `PRA1`, `PRAF`, `PRAR`.
+- Not created: `FSCRT_AA_GF_PFA1` (ProcessId 100004744490045, ModuleId empty): absent from this task's export and the global attachment-category export.
+- Expenditure types: `FSCRT_AA_GF_ET1`, `ETF`. Financial plan types: `FSCRT_AA_GF_FP1`, `FPF`, `FPR`. Event types: `FSCRT_AA_GF_EV1`, `EVF`, `EVR`.
+- Every ProcessId is on the task's `STATUS.md` card, `CHANGELOG.md` and the batch report.
+
+### Failed tasks
+
+None.
+
+### Lessons learned (added in sitting 4)
+
+1. **Attachment categories need the module's ModuleId.** Without it the log says 0 failed but nothing is stored. Read it live: all standard lookup types of the product (`standardLookups?q=LookupType LIKE 'PJF_%'&fields=LookupType,ModuleId`) carry the same ModuleId (`scripts/module_id_from_lookups.py`). This should work for any module-scoped "Manage ... Attachment Categories" task in other modules (GUESS).
+2. **Round trip as the build method**: when the export holds working records, `scripts/clone_record_package.py` copies one under a PREFIX name with its child rows; only name, description, dates and risky flags change. It worked first try for expenditure types (5 files) and financial plan types (8 files).
+3. **Never copy "default / approved / primary" flags** from a source record; set them to N.
+4. Fresh testers repeatedly asked for: a command that prints existing names in Step 1, a note that before-counts grow with every run, and saying that `read_import_log.py` exits 1 on its false FAIL. The attachment and event skills now cover the last two.
+
+### What is left (next sittings)
+
+159 open tasks. Ease 1 still open (2): Manage Contract Types (5 files, all empty: rows written in full, buyer/seller roles from the tested party-role lookups), Manage Key Performance Indicators (3 files, empty; needs a KPI category from `manage-kpi-categories`). Then 58 ease-2 tasks (flexfields, value sets, options, profile values: check each for a new PREFIX record or test-and-restore before calling anything unsafe) and 99 ease-3 tasks (prerequisite chains; the 28 "neither" tasks need a read-only export and a REST GET before any screen-only call).
+
+Suggested next 10: Contract Types, Key Performance Indicators, then ease-2 tasks that add a new record (value sets and flexfield contexts first).
 
 ---
 

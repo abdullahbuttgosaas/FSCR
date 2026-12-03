@@ -1,0 +1,4 @@
+Read-only export of PJF_CROSS_CHARGE_INDICATOR_ON_TRANSACTION_DOCUMENT_ENTRIES: see SKILL.md Step 1 for files and columns.
+Route found: FSM CSV (PJF_TXN_SOURCE, DOC, DOC_ENTRY + 3 translations), round-trip copy of the predefined Oracle Fusion Projects source with PredefinedFlag=N and CcProcessFlag=Y on every entry; read-back by second export.
+Depends on: none (copies a predefined source).
+Source: gaps-filled/project-financial-management/manage-transaction-sources-cross-charge/SKILL.md

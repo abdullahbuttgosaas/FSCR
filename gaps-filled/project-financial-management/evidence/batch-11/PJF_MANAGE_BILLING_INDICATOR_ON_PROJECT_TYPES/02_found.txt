@@ -1,0 +1,4 @@
+Read-only export of PJF_MANAGE_BILLING_INDICATOR_ON_PROJECT_TYPES: see SKILL.md Step 1 for files and columns.
+Route found: FSM CSV (PJF_PROJECT_TYPE + TRANSLATION; class categories dropped), round-trip copy of a plain COMMON project type with EnableBillingFlag=Y; read-back by second export.
+Depends on: a plain project type in set COMMON.
+Source: gaps-filled/project-financial-management/manage-project-types-billing-indicator/SKILL.md

@@ -1,0 +1,4 @@
+Fresh F FSCRT_AA_GF_PTCF (v1.0.1): ProcessId 100004744521430, FAIL: cost type B refused (empty message code); nothing created. Skill fixed in v1.0.2 (R only); log reader fixed.
+Re-test R FSCRT_AA_GF_PTCR (v1.0.2): ProcessId 100004744521450, PASS, no wrong sentence.
+Own read-back in a new export: all records present with the right values.
+Source: gaps-filled/project-financial-management/manage-project-types-capitalization-options/CHANGELOG.md

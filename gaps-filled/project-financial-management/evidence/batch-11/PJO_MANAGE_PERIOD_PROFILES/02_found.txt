@@ -1,0 +1,4 @@
+Read-only export of PJO_MANAGE_PERIOD_PROFILES: see SKILL.md Step 1 for files and columns.
+Route found: FSM CSV (PJO_PERIOD_PROFILE + DETAIL + TRANSLATION), round-trip copy of the predefined Accounting Period profile with PreDefinedFlag=N; read-back by second export.
+Depends on: none (copies a predefined profile).
+Source: gaps-filled/project-financial-management/manage-period-profiles/SKILL.md

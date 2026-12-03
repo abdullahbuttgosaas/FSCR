@@ -1,0 +1,4 @@
+Earlier tries: FSCRT_AA_GF_PTC1 (100004744522723, try 1: PJF_SETUP_GRP_METHOD_MISSING, nothing created); FSCRT_AA_GF_PTC2 (100004744523292, try 2: PJF_SETUP_COST_TYPE_MISS, nothing created).
+Own test FSCRT_AA_GF_PTC3: ProcessId 100004744523321. IMPORT PASS.
+Read-back: only the new rows added, removed 0, changed 0: RESULT PASS; EnableCapitalizationFlag Y, grouping ALL, cost type R: CHECK PASS.
+Source: gaps-filled/project-financial-management/manage-project-types-capitalization-options/STATUS.md

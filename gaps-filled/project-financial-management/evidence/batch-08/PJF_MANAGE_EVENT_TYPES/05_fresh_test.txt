@@ -1,0 +1,4 @@
+Fresh F FSCRT_AA_GF_EVF (v1.0.0): ProcessId 100004743531761, RESULT PASS. Wrong sentence reported: Step 1 said all files hold 0 rows; on a shared environment earlier test types are listed. Fixed in v1.0.1 (Step 1 and Step 5).
+Fresh R FSCRT_AA_GF_EVR (v1.0.1): ProcessId 100004744489453, RESULT PASS, no wrong sentence.
+Own read-back in a new export: EV1, EVF, EVR present.
+Source: gaps-filled/project-financial-management/manage-event-types/CHANGELOG.md

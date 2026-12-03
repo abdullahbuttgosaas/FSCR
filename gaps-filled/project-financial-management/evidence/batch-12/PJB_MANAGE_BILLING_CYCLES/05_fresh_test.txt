@@ -1,0 +1,5 @@
+Fresh F FSCRT_AA_GF_BCF (v1.0.0): ProcessId 100004744523509, RESULT PASS, CHECK PASS.
+Wrong sentences reported on v1.0.0 (template): fixed in v1.0.1.
+Re-test R FSCRT_AA_GF_BCR (v1.0.1): ProcessId 100004744523668, PASS, no wrong sentence.
+Own read-back in a new export: all records present with the right values.
+Source: gaps-filled/project-financial-management/manage-billing-cycles/CHANGELOG.md

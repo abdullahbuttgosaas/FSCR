@@ -1,0 +1,4 @@
+SKILL.md v1.0.1 written: manage-project-billing-attachment-categories/SKILL.md
+Steps: 1 export, 2 ModuleId by REST, 3 build (attachment_category_package.py), 4 import, 5 read-back (attachment_category_readback.py).
+Helpers: scripts/attachment_category_package.py, module_id_from_lookups.py, attachment_category_readback.py; common-features/scripts/rest_call.py.
+Source: gaps-filled/project-financial-management/manage-project-billing-attachment-categories/SKILL.md
