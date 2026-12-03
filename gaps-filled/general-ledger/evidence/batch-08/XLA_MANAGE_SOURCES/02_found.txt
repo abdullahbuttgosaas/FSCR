@@ -1,0 +1,5 @@
+Read-only FSM task export (file name withheld: it names the environment)
+XLA_STANDARD_SOURCE.csv: 71 rows
+  cols: ApplicationShortName,SourceCode,SourceTypeCode,CreatedBy,CreationDate,DatatypeCode,Description,EnabledFlag,EntityStateTrans,IdFlexCode,KeyFlexfieldFlag,LastUpdateDate,LastUpdateLogin,LastUpdatedBy,LookupType,Name,PlsqlFunctionName,SegmentCode,OverrideColumnMapping,SourceColumnName,SourceTableName,SumFlag,TranslatedFlag,VisibleFlag,FlexApplicationShortName,ViewApplicationShortName,ValueSetCode,SplitTransactionFlag,DimensionFlag
+XLA_STANDARD_SOURCE_TRANSLATION.csv: 71 rows
+  cols: XLA_STANDARD_SOURCE.ApplicationShortName,XLA_STANDARD_SOURCE.SourceCode,XLA_STANDARD_SOURCE.SourceTypeCode,CreatedBy,CreationDate,Description,Language,LastUpdateDate,LastUpdateLogin,LastUpdatedBy,Name,SourceCode,SourceLang,SourceTypeCode

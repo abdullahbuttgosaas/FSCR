@@ -1,0 +1,5 @@
+Read-only FSM task export (file name withheld: it names the environment)
+ORA_FV_GROUPS.csv: 0 rows
+  cols: GroupName,Attribute1,Attribute10,Attribute11,Attribute12,Attribute13,Attribute14,Attribute15,Attribute2,Attribute3,Attribute4,Attribute5,Attribute6,Attribute7,Attribute8,Attribute9,AttributeCategory,AttributeDate1,AttributeDate2,AttributeDate3,AttributeDate4,AttributeDate5,AttributeNumber1,AttributeNumber2,AttributeNumber3,AttributeNumber4,AttributeNumber5,BudgetLevelFreezeFlag,Description,ValueSetCode,BalanceTypeTreeCode,BudgetAccount,BudgetDistributionAccount,BudgetTypeTreeCode,CommitmentAccount,ConsumptionBudgetAccount,DistributionBudgetAccount,ExpenditureAccount,ObligationAccount
+ORA_FV_GROUP_BUDGET_LEVELS.csv: 0 rows
+  cols: ORA_FV_GROUPS.GroupName,BudgetLevelName,Attribute1,Attribute10,Attribute11,Attribute12,Attribute13,Attribute14,Attribute15,Attribute2,Attribute3,Attribute4,Attribute5,Attribute6,Attribute7,Attribute8,Attribute9,AttributeCategory,AttributeDate1,AttributeDate2,AttributeDate3,AttributeDate4,AttributeDate5,AttributeNumber1,AttributeNumber2,AttributeNumber3,AttributeNumber4,AttributeNumber5,BudgetSequenceNum,Description

@@ -1,5 +1,39 @@
 # General Ledger - gap fill result (tester SS, prefix FSCRT_SS_GF_)
 
+## Sitting 5 - 03/12/2026 (batch 10)
+
+12 tasks: the non-Joint-Venture, non-Federal tasks left (profile options, subledger application family, descriptive
+flexfields, close monitor, FX accounts, attribute defaulting, cross validation rules). See BATCH_10_RESULT.md.
+
+### Counts this sitting
+| Status | Count |
+|---|---:|
+| tested | 3 |
+| written (unsafe to test) | 6 |
+| failed | 2 |
+| screen-only | 1 |
+
+### Tasks
+| Batch | Task | Status | Working min | Waiting min |
+|---|---|---|---:|---:|
+| 10 | GL_MANAGE_GENERAL_LEDGER_PROFILE_OPTIONS | tested | 7 | 3 |
+| 10 | XLA_MANAGE_SUBLEDGER_ACCOUNTING_PROFILE_OPTIONS | tested | 7 | 3 |
+| 10 | XLA_MANAGE_SUBLEDGER_APPLICATION | tested | 22 | 16 |
+| 10 | XLA_MANAGE_SUBLEDGER_APPLICATION_TRANSACTION_OBJECTS | written (unsafe to test) | 8 | 0 |
+| 10 | XLA_MANAGE_ACCOUNTING_ATTRIBUTES | failed | 18 | 6 |
+| 10 | XLA_MANAGE_SUBLEDGER_ACCOUNTING_DESCRIPTIVE_FLEXFIELD | written (unsafe to test) | 9 | 2 |
+| 10 | GL_MANAGE_GENERAL_LEDGER_DESCRIPTIVE_FLEXFIELDS | written (unsafe to test) | 8 | 2 |
+| 10 | FUN_MANAGE_APPLICATION_DESCRIPTIVE_FLEXFIELD | written (unsafe to test) | 8 | 2 |
+| 10 | GL_MANAGE_CLOSE_MONITOR_SETUP | written (unsafe to test) | 5 | 0 |
+| 10 | ORA_MANAGE_ACCOUNTS_FOR_FX_TRANSFER_AND_FX_REVALUATION_IN_SPREADSHEET | written (unsafe to test) | 5 | 0 |
+| 10 | ORA_ATTRIBUTE_DEFAULTING_RULES | failed | 14 | 4 |
+| 10 | ORA_GL_CREATE_CROSS_VALIDATION_RULES_IN_SPREADSHEET | screen-only | 4 | 1 |
+
+What is left (58): 32 Joint Venture tasks (Joint Venture Management is not enabled here: JV_FEATURE_DISABLED), 13 U.S.
+Federal tasks, 5 data-access tasks (need a test user, waiting for a yes), Budgetary Control enablement / control budgets /
+encumbrance accounting (environment-wide switches), Intercompany system options (single settings row), Subledger
+Accounting options (ledger options rows), and 3 Brazil localization tasks.
+
 ## Sittings 3-4 - 01/12/2026 and 02/12/2026 (batches 05-09)
 
 Sitting 3 ran batches 05-08 and was stopped (usage limit, then Stop) with runs uploaded but unread. Sitting 4 read
@@ -178,11 +212,11 @@ FSCRT_SS_GF_PS1, PS1F; budget scenario values FSCRT_SS_GF_BS1, BS1F, BS1R; carry
 ## Cumulative counts (all sittings)
 | Status | Count | Sheet column |
 |---|---:|---|
-| tested | 38 | Written & Tested |
-| written (unsafe to test) | 7 | Written (Not tested) |
-| failed | 6 | Failed |
-| screen-only | 34 | Screen-only |
-| left (open) | 70 | Left |
+| tested | 41 | Written & Tested |
+| written (unsafe to test) | 13 | Written (Not tested) |
+| failed | 8 | Failed |
+| screen-only | 35 | Screen-only |
+| left (open) | 58 | Left |
 | **missing tasks in module** | **155** | Total gaps |
 
-Final statuses (tested + written-unsafe + failed): 51.
+Final statuses (tested + written-unsafe + failed): 62.

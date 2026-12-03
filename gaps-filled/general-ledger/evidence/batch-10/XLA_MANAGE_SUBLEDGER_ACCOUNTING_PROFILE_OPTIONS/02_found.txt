@@ -1,0 +1,7 @@
+Read-only FSM task export (file name withheld: it names the environment)
+FND_APP_PROFILE_OPTION.csv: 3 rows
+  cols: ProfileOptionName,ApplicationId,ModuleId,Description,SqlValidation,StartDateActive,EndDateActive,UserProfileOptionName,CreationDate,CreatedBy,LastUpdateDate,LastUpdatedBy,LastUpdateLogin
+FND_APP_PROFILE_VALUE.csv: 3 rows
+  cols: FND_APP_PROFILE_OPTION.ProfileOptionName,FND_APP_PROFILE_OPTION.ApplicationId,LevelName,LevelValue,ProfileOptionValue,CreationDate,CreatedBy,LastUpdateDate,LastUpdatedBy,LastUpdateLogin
+ORA_FND_APP_PROFILE_OPTION_LEVEL.csv: 9 rows
+  cols: FND_APP_PROFILE_OPTION.ProfileOptionName,FND_APP_PROFILE_OPTION.ApplicationId,LevelName,UpdateableFlag,EnabledFlag,CreationDate,CreatedBy,LastUpdateDate,LastUpdatedBy,LastUpdateLogin

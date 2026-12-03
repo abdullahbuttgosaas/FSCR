@@ -17,24 +17,24 @@ ORA_XCC_MANAGE_CONTROL_BUDGETS,Manage Control Budgets,route only,open,N,N,,,,
 ORA_XCC_ENABLE_ENCUMBRANCE_ACCOUNTING,Manage Encumbrance Accounting,route only,open,N,N,,,,
 ORA_GL_ENCUMBRANCE_CARRY_FORWARD_RULES,Manage General Ledger Encumbrance Carry Forward Rules,route only,tested,Y,Y,,"FSCRT_SS_GF_CF1; CF1F (try 1 refused, nothing created)",18,26/11/2026
 GL_DEFINE_BUDGET,Define Budget Scenarios,route only,tested,Y,Y,,FSCRT_SS_GF_BS1; BS1F; BS1R,16,26/11/2026
-ORA_GL_CREATE_CROSS_VALIDATION_RULES_IN_SPREADSHEET,Create Cross Validation Rules in Spreadsheet,route only,open,N,N,,,,
+ORA_GL_CREATE_CROSS_VALIDATION_RULES_IN_SPREADSHEET,Create Cross Validation Rules in Spreadsheet,route only,screen-only,Y,N,no rule file in either FSM CSV export; REST resources 404; screen or spreadsheet only,,,03/12/2026
 ORA_GL_MANAGE_ACCOUNTING_AUTOMATION,Manage Accounting Automation,route only,skipped-unsafe,Y,N,unsafe: children load only with the single shared setup row (re-send = update); safe with own setup or a REST exclusion resource,,,01/12/2026
 GL_MANAGE_ACCOUNTING_AND_REPORTING_SEQUENCES,Manage Accounting and Reporting Sequences,route only,tested,Y,Y,,FSCRT_SS_GF_SQ1; SQ1F,16,01/12/2026
-ORA_MANAGE_ACCOUNTS_FOR_FX_TRANSFER_AND_FX_REVALUATION_IN_SPREADSHEET,Manage Accounts for FX Transfer and FX Revaluation in Spreadsheet,route only,open,N,N,,,,
+ORA_MANAGE_ACCOUNTS_FOR_FX_TRANSFER_AND_FX_REVALUATION_IN_SPREADSHEET,Manage Accounts for FX Transfer and FX Revaluation in Spreadsheet,route only,skipped-unsafe,Y,N,no ledger of our own; a row changes FX processing of an existing ledger,,,03/12/2026
 ORA_GL_MANAGE_CLEARING_ACCOUNTS_RECONCILIATION,Manage Clearing Accounts Reconciliation,route only,tested,Y,Y,,,,02/12/2026
-GL_MANAGE_CLOSE_MONITOR_SETUP,Manage Close Monitor Setup,route only,open,N,N,,,,
-GL_MANAGE_GENERAL_LEDGER_DESCRIPTIVE_FLEXFIELDS,Manage General Ledger Descriptive Flexfields,route only,open,N,N,,,,
+GL_MANAGE_CLOSE_MONITOR_SETUP,Manage Close Monitor Setup,route only,skipped-unsafe,Y,N,no ledger set of our own; a row on someone else's ledger set changes their close monitor,,,03/12/2026
+GL_MANAGE_GENERAL_LEDGER_DESCRIPTIVE_FLEXFIELDS,Manage General Ledger Descriptive Flexfields,route only,skipped-unsafe,Y,N,new context needs the seeded flexfield parent row; try 4509772 skipped 0 rows,,,03/12/2026
 GL_MANAGE_HISTORICAL_RATES,Manage Historical Rates,route only,tested,Y,Y,,,,02/12/2026
 GL_CREATE_REVALUATION_DEFINITION,Manage Revaluations,route only,tested,Y,Y,,,,02/12/2026
 FUN_MANAGE_LEDGER_BALANCING_OPTIONS,Manage Additional Intercompany Balancing and Clearing Options,route only,tested,Y,Y,,,,02/12/2026
 FUN_MANAGE_INTERCOMPANY_BALANCING_RULES,Manage Intercompany Balancing Rules,route only,tested,Y,Y,,rules for FSCRT_SS_GF_JS1/JC1 and JS1F/JC1F,18,01/12/2026
-FUN_MANAGE_APPLICATION_DESCRIPTIVE_FLEXFIELD,Manage Intercompany Descriptive Flexfield,route only,open,N,N,,,,
+FUN_MANAGE_APPLICATION_DESCRIPTIVE_FLEXFIELD,Manage Intercompany Descriptive Flexfield,route only,skipped-unsafe,Y,N,new context needs the seeded flexfield parent row; try 4509785 skipped 0 rows,,,03/12/2026
 ORA_FUN_MANAGE_INTERCOMPANY_FLEXFIELD_VALUE_SET,Manage Intercompany Flexfield Value Set,route only,tested,Y,Y,,FSCRT_SS_GF_VS1/V1; VS1F/V1F,7,01/12/2026
 FUN_MANAGE_INTERCOMPANY_ORGANIZATIONS,Manage Intercompany Organizations,route only,tested,Y,Y,,FSCRT_SS_GF_IO1; IO1F,16,01/12/2026
 FUN_MANAGE_INTERCOMPANY_RECEIVABLES_ASSIGNMENT,Manage Intercompany Receivables Assignment,route only,tested,Y,Y,,FSCRT_SS_GF_IT2 + mapping; IT3 + mapping (ITR try refused),20,01/12/2026
 FUN_MANAGE_INTERCOMPANY_CUSTOMER_SUPPLIER_ASSOCIATION,Manage Intercompany Customer Supplier Association,route only,skipped-unsafe,Y,N,"unsafe: keyed by a shared legal entity (changes its intercompany invoicing, no CSV removal); safe with a test-owned legal entity",,,01/12/2026
 ORA_MANAGE_JOINT_VENTURE_SYSTEM_OPTIONS,Manage Joint Venture System Options,route only,open,N,N,,,,
-GL_MANAGE_GENERAL_LEDGER_PROFILE_OPTIONS,Manage General Ledger Profile Options,route only,open,N,N,,,,
+GL_MANAGE_GENERAL_LEDGER_PROFILE_OPTIONS,Manage General Ledger Profile Options,route only,tested,Y,Y,,FSCRT_SS_GF_PO1; FSCRT_SS_GF_PO2F,7,03/12/2026
 GL_MANAGE_STORAGE_PARAMETERS,Manage Storage Parameters,route only,tested,Y,Y,,FSCRT_SS_GF_SP1; SP1F,13,01/12/2026
 GL_MANAGE_SUSPENSE_ACCOUNTS,Manage Suspense Accounts,route only,tested,Y,Y,,,,02/12/2026
 GL_MANAGE_ACCOUNTING_PERIODS,Open First Period,route only,tested,Y,Y,,,,02/12/2026
@@ -45,7 +45,7 @@ ORA_FUN_MANAGE_FISCAL_ATTRIBUTE_TEMPLATES,Manage Fiscal Attribute Templates for 
 ORA_FUN_MANAGE_FISCAL_DOCUMENT_GENERATION_CONTROLS,Manage Fiscal Document Generation Controls for Brazil,route only,open,N,N,,,,
 ORA_FUN_MANAGE_FISCAL_DOCUMENT_SEQUENCES,Manage Localization Document Numbering,route only,skipped-unsafe,Y,N,"SeriesCode limit 12 or fewer < test prefix; 2 tries refused on length (4507113, 4507130), nothing created; needs an agreed shorter prefix",,,02/12/2026
 ORA_FUN_MANAGE_LOCALIZATION_SYSTEM_OPTIONS,Manage Localization System Options,route only,open,N,N,,,,
-ORA_ATTRIBUTE_DEFAULTING_RULES,Attribute Defaulting Rules,route only,open,N,N,,,,
+ORA_ATTRIBUTE_DEFAULTING_RULES,Attribute Defaulting Rules,route only,failed,Y,N,4509758 Succeeded with 0 rows; 4509775 Failed 'Insufficient data received from the service'; needs a full rule tree; nothing created,,,03/12/2026
 XLA_MANAGE_ACCOUNT_RULE,Manage Account Rules,route only,tested,Y,Y,,FSCRT_SS_GF_AR1; AR1F,7,01/12/2026
 XLA_MANAGE_MAPPING_SET,Manage Mapping Sets,route only,tested,Y,Y,,FSCRT_SS_GF_MS1; MS1F,7,01/12/2026
 ORA_XLA_MANAGE_FORMULA,Manage User-Defined Formulas,route only,tested,Y,Y,,FSCRT_SS_GF_FO1; FO1F,7,01/12/2026
@@ -56,12 +56,12 @@ XLA_MANAGE_SUBLEDGER_JOURNAL_ENTRY_RULE_SET,Manage Subledger Journal Entry Rule 
 XLA_MANAGE_SUPPORTING_REFERENCE,Manage Supporting References,route only,tested,Y,Y,,FSCRT_SS_GF_SR1; SR1F; SR1R,10,01/12/2026
 XLA_MANAGE_SUBLEDGER_ACCOUNTING_OPTIONS,Manage Subledger Accounting Options,route only,open,N,N,,,,
 XLA_MANAGE_SOURCES,Manage Sources,route only,tested,Y,Y,,,,02/12/2026
-XLA_MANAGE_SUBLEDGER_APPLICATION,Manage Subledger Application,route only,open,N,N,,,,
-XLA_MANAGE_SUBLEDGER_ACCOUNTING_PROFILE_OPTIONS,Manage Subledger Accounting Profile Options,route only,open,N,N,,,,
-XLA_MANAGE_SUBLEDGER_APPLICATION_TRANSACTION_OBJECTS,Manage Subledger Application Transaction Objects,route only,open,N,N,,,,
-XLA_MANAGE_ACCOUNTING_ATTRIBUTES,Manage Accounting Attributes,route only,open,N,N,,,,
+XLA_MANAGE_SUBLEDGER_APPLICATION,Manage Subledger Application,route only,tested,Y,Y,,FSCRT_SS_GF_SA2; FSCRT_SS_GF_SA4F (+ journal source FSCRT_SS_GF_JS2F),22,03/12/2026
+XLA_MANAGE_SUBLEDGER_ACCOUNTING_PROFILE_OPTIONS,Manage Subledger Accounting Profile Options,route only,tested,Y,Y,,FSCRT_SS_GF_XP1; FSCRT_SS_GF_XP2F,7,03/12/2026
+XLA_MANAGE_SUBLEDGER_APPLICATION_TRANSACTION_OBJECTS,Manage Subledger Application Transaction Objects,route only,skipped-unsafe,Y,N,no safe ObjectName (needs a real database view); load steps GUESS,,,03/12/2026
+XLA_MANAGE_ACCOUNTING_ATTRIBUTES,Manage Accounting Attributes,route only,failed,Y,N,"XLA_AAA_INVALID_APP_ECC (4509816, 4509836) on Manual/Third-Party Merge; normal event class needs a transaction view; nothing created",,,03/12/2026
 XLA_MANAGE_ACCOUNTING_CLASS_USAGES,Manage Accounting Class Usages,route only,tested,Y,Y,,,,02/12/2026
-XLA_MANAGE_SUBLEDGER_ACCOUNTING_DESCRIPTIVE_FLEXFIELD,Manage Subledger Accounting Descriptive Flexfields,route only,open,N,N,,,,
+XLA_MANAGE_SUBLEDGER_ACCOUNTING_DESCRIPTIVE_FLEXFIELD,Manage Subledger Accounting Descriptive Flexfields,route only,skipped-unsafe,Y,N,new context needs the seeded flexfield parent row in the ZIP (re-send of Oracle data); try 4509752 skipped 0 rows,,,03/12/2026
 XLA_MANAGE_SUBLEDGER_ACCOUNTING_LOOKUPS,Manage Subledger Accounting Lookups,route only,tested,Y,Y,,FSCRT_SS_GF_XL1/XC1; XL1F/XC1F,8,01/12/2026
 XLA_MANAGE_TRANSACTION_ACCOUNT_DEFINITION,Manage Transaction Account Definitions,route only,tested,Y,Y,,FSCRT_SS_GF_TA1; TA1F,7,01/12/2026
 XLA_MANAGE_TRANSACTION_ACCOUNT_TYPES,Manage Transaction Account Types,route only,screen-only,Y,N,CSV package is the mapping-sets package; no file creates a transaction account type; screen only,,,01/12/2026

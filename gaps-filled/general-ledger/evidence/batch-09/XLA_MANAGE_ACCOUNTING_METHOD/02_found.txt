@@ -1,0 +1,7 @@
+Read-only FSM task export (file name withheld: it names the environment)
+ORA_XLA_SLAM_JE_RULE_SETS.csv: 3165 rows
+  cols: XLA_ACCOUNTING_METHOD.AccountingMethodCode,XLA_ACCOUNTING_METHOD.AccountingMethodTypeCode,AccountingMethodCode,AccountingMethodTypeCode,AmbContextCode,ApplicationShortName,JournalRuleSetTypeCode,JournalRuleSetCode,EventClassCode,EventTypeCode,StartDateActive,EndDateActive,CreationDate,CreatedBy,LastUpdateDate,LastUpdatedBy,LastUpdateLogin,ExcludeAccountingFlag
+XLA_ACCOUNTING_METHOD.csv: 12 rows
+  cols: AccountingMethodCode,AccountingMethodTypeCode,Name,Description,EnabledFlag,CreationDate,CreatedBy,LastUpdateDate,LastUpdatedBy,LastUpdateLogin,TransactionCoaStrInstCode,AccountingCoaStrInstCode
+XLA_ACCOUNTING_METHOD_TRANSLATION.csv: 12 rows
+  cols: XLA_ACCOUNTING_METHOD.AccountingMethodCode,XLA_ACCOUNTING_METHOD.AccountingMethodTypeCode,AccountingMethodTypeCode,AccountingMethodCode,Language,Name,Description,SourceLang,CreationDate,CreatedBy,LastUpdateDate,LastUpdatedBy,LastUpdateLogin

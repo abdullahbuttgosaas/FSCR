@@ -1,0 +1,5 @@
+Read-only FSM task export (file name withheld: it names the environment)
+GL_DAILY_CONVERSION_TYPE.csv: 19 rows
+  cols: UserConversionType,LastUpdateDate,LastUpdatedBy,CreationDate,CreatedBy,LastUpdateLogin,Description,Attribute1,Attribute2,Attribute3,Attribute4,Attribute5,Attribute6,Attribute7,Attribute8,Attribute9,Attribute10,Attribute11,Attribute12,Attribute13,Attribute14,Attribute15,FemEnabledFlag,FemScenario,FemRateTypeCode,FemTimeframe,SecurityFlag,PivotCurrencyCode,EnforceInverseRateFlag,UserOverrideCrossRateFlag,EnableCrossRateFlag,AttributeCategory
+ORA_GL_CONVERSION_RATE_RULE.csv: 14 rows
+  cols: GL_DAILY_CONVERSION_TYPE.UserConversionType,FromCurrency,ToCurrency,EnabledFlag,LastUpdateDate,LastUpdatedBy,CreationDate,CreatedBy,LastUpdateLogin

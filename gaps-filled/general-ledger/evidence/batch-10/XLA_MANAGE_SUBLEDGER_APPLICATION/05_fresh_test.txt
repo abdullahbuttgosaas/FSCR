@@ -1,0 +1,5 @@
+
+{"zip": "app.zip", "status": "\u2705 Succeeded", "loaded": "16", "failed": "0", "fsm_process_id": "4509908"}
+SUMMARY added_prefix_rows=32 removed_or_changed_existing_rows=0 -> PASS
+{"zip": "app.zip", "status": "\u274c Failed", "loaded": "0", "failed": "16", "fsm_process_id": "4509867"}
+SUMMARY added_prefix_rows=0 removed_or_changed_existing_rows=0 -> CHECK
