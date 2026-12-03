@@ -1,0 +1,30 @@
+Own live test, import ProcessId 100004744527685
+Import log (safe lines):
+Business object: Collections Scoring Components. Status: Completed successfully. Status details:
+\tDetail Object: IEXScore. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/3/26 9:41 AM. Ended: 12/3/26 9:41 AM.
+Business object: Collections Scoring Object Filter. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Collections Scoring Components business object.
+Business object: Collections Scoring Formula. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Collections Scoring Components business object.
+Business object: Collections Selected Scoring Data Point Detail. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Collections Scoring Components business object.
+Business object: Collections Score Component Parameter. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Collections Scoring Components business object.
+Business object: Collections Scoring Status. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Collections Scoring Components business object.
+Total Objects Processed: 6
+Total Objects Succeeded: 6
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+
+After-export compared with before:
+ORA_COLLECTIONS_SCORING_COMPONENTS.csv: before 16, after 17, added 1, removed or changed 0
+   +  {'EnabledFlag': 'Y', 'ORA_IEX_SCORE.ScoreName': 'FSCRT_AM_GF_CS1', 'ScoreCompName': 'Delinquency Determination', 'ScoreCompWeight': '1'}
+ORA_COLLECTIONS_SCORING_OBJECT_FILTER.csv: before 10, after 11, added 1, removed or changed 0
+   +  {'ActiveFlag': 'Y', 'EntityName': 'IEX_F_SCORE_INVOICES_QUICK_V', 'ORA_IEX_SCORE.ScoreName': 'FSCRT_AM_GF_CS1', 'ObjectFilterName': 'FSCRT_AM_GF_CS1', 'ObjectFilterType': 'IEXSCORE', 'SelectColumn': 'PAYMENT_SCHEDULE_ID'}
+ORA_IEX_SCORE.csv: before 7, after 8, added 1, removed or changed 0
+   +  {'EnabledFlag': 'N', 'JtfObjectCode': 'IEX_INVOICES', 'OutOfRangeRule': 'CLOSEST', 'ScoreDescription': 'FSCRT_AM_GF test scoring', 'ScoreName': 'FSCRT_AM_GF_CS1', 'ScoreRangeHigh': '100', 'ScoreRangeLow': '1', 'ValidFromDt': '2026/12/03', 'WeightRequired': 'Y'}
+ORA_IEX_SCORE_COMPONENT_DTL.csv: before 58, after 60, added 2, removed or changed 0
+   +  {'NewValue': '1', 'ORA_COLLECTIONS_SCORING_COMPONENTS.ScoreCompName': 'Delinquency Determination', 'ORA_COLLECTIONS_SCORING_COMPONENTS.ScoreCompWeight': '1', 'ORA_IEX_SCORE.ScoreName': 'FSCRT_AM_GF_CS1', 'RangeHigh': '0', 'RangeLow': '-9999999'}
+   +  {'NewValue': '100', 'ORA_COLLECTIONS_SCORING_COMPONENTS.ScoreCompName': 'Delinquency Determination', 'ORA_COLLECTIONS_SCORING_COMPONENTS.ScoreCompWeight': '1', 'ORA_IEX_SCORE.ScoreName': 'FSCRT_AM_GF_CS1', 'RangeHigh': '9999999', 'RangeLow': '1'}
+ORA_IEX_SCORE_COMP_PARAM.csv: before 0, after 0, added 0, removed or changed 0
+ORA_IEX_SCORE_STATUS.csv: before 10, after 12, added 2, removed or changed 0
+   +  {'DelStatus': 'CURRENT', 'ORA_IEX_SCORE.ScoreName': 'FSCRT_AM_GF_CS1', 'ScoreValueHigh': '10.99', 'ScoreValueLow': '1'}
+   +  {'DelStatus': 'DELINQUENT', 'ORA_IEX_SCORE.ScoreName': 'FSCRT_AM_GF_CS1', 'ScoreValueHigh': '100', 'ScoreValueLow': '11'}
+RESULT: only prefix rows added, nothing removed or changed

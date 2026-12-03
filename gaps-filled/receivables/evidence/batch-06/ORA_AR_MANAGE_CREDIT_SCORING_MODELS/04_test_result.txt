@@ -1,0 +1,23 @@
+Own live test, import ProcessId 100004743563413
+Import log (safe lines):
+Business object: Receivables Credit Scoring Model. Status: Completed successfully. Status details:
+\tDetail Object: ScoreModel1. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/3/26 10:00 AM. Ended: 12/3/26 10:00 AM.
+Business object: Receivables Credit Scoring Model Detail. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Receivables Credit Scoring Model business object.
+Business object: Receivables Credit Scoring Model Range. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Receivables Credit Scoring Model business object.
+Business object: Data Point. Status: Completed successfully. Status details: The import process skipped the Data Point business object because all the related CSV files are missing or empty.
+Total Objects Processed: 4
+Total Objects Succeeded: 4
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+
+After-export compared with before:
+ORA_AR_CM_SCORING_MODEL.csv: before 0, after 1, added 1, removed or changed 0
+   +  {'Currency': 'USD', 'Description': 'FSCRT_AM_GF test scoring model', 'EnabledFlag': 'N', 'Name': 'FSCRT_AM_GF_SM1', 'NullZeroFlag': 'N', 'StartDate': '2026/12/03'}
+ORA_DATA_POINT.csv: before 300, after 300, added 0, removed or changed 0
+ORA_DATA_POINT_TRANSLATION.csv: before 300, after 300, added 0, removed or changed 0
+ORA_RECEIVABLES_CREDIT_SCORING_MODEL_DETAIL.csv: before 0, after 1, added 1, removed or changed 0
+   +  {'Category': 'ORA_GUARANTORS', 'DataPointName': 'Guaranteed Amount', 'DataPointSourceCode': 'ORA_CREDIT', 'ORA_AR_CM_SCORING_MODEL.Name': 'FSCRT_AM_GF_SM1', 'Weight': '100'}
+ORA_RECEIVABLES_CREDIT_SCORING_MODEL_RANGE.csv: before 0, after 1, added 1, removed or changed 0
+   +  {'NumCharFlag': 'N', 'NumRangeFrom': '0', 'NumRangeTo': '1000', 'ORA_AR_CM_SCORING_MODEL.Name': 'FSCRT_AM_GF_SM1', 'ORA_RECEIVABLES_CREDIT_SCORING_MODEL_DETAIL.Category': 'ORA_GUARANTORS', 'ORA_RECEIVABLES_CREDIT_SCORING_MODEL_DETAIL.DataPointName': 'Guaranteed Amount', 'ORA_RECEIVABLES_CREDIT_SCORING_MODEL_DETAIL.DataPointSourceCode': 'ORA_CREDIT', 'RangeFrom': '0', 'RangeSequenceNum': '1', 'RangeTo': '1000', 'Scores': '50'}
+RESULT: only prefix rows added, nothing removed or changed

@@ -1,0 +1,7 @@
+Read-only task export (before):
+== AR_CHARGE_SCHEDULES.csv: 0 rows, 23 columns
+   columns: ScheduleName, ScheduleDescription, AttributeCategory, Attribute1, Attribute2, Attribute3, Attribute4, Attribute5, Attribute6, Attribute7, Attribute8, Attribute9, Attribute10, Attribute11, Attribute12, Attribute13, Attribute14, Attribute15, CreatedBy, CreationDate, LastUpdatedBy, LastUpdateDate, LastUpdateLogin
+== AR_CHARGE_SCHEDULE_HEADER.csv: 0 rows, 28 columns
+   columns: AR_CHARGE_SCHEDULES.ScheduleName, StartDate, EndDate, BucketName, SetCode, ScheduleHeaderType, Status, AttributeCategory, Attribute1, Attribute2, Attribute3, Attribute4, Attribute5, Attribute6, Attribute7, Attribute8, Attribute9, Attribute10, Attribute11, Attribute12, Attribute13, Attribute14, Attribute15, CreatedBy, CreationDate, LastUpdatedBy, LastUpdateDate, LastUpdateLogin
+== AR_CHARGE_SCHEDULE_LINE.csv: 0 rows, 31 columns
+   columns: AR_CHARGE_SCHEDULES.ScheduleName, AR_CHARGE_SCHEDULE_HEADER.StartDate, AR_CHARGE_SCHEDULE_HEADER.EndDate, AR_CHARGE_SCHEDULE_HEADER.BucketName, AR_CHARGE_SCHEDULE_HEADER.SetCode, BucketSequenceNum, BucketName, SetCode, Amount, Rate, AttributeCategory, Attribute1, Attribute2, Attribute3, Attribute4, Attribute5, Attribute6, Attribute7, Attribute8, Attribute9, Attribute10, Attribute11, Attribute12, Attribute13, Attribute14, Attribute15, CreatedBy, CreationDate, LastUpdatedBy, LastUpdateDate, LastUpdateLogin

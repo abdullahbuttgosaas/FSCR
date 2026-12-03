@@ -1,0 +1,23 @@
+Read-only task export (before):
+== ORA_IEX_SCORE.csv: 7 rows, 15 columns
+   columns: ScoreName, ScoreDescription, EnabledFlag, ValidFromDt, ValidToDt, CampaignSchedId, LastUpdatedBy, CreatedBy, RequestId, SecurityGroupId, JtfObjectCode, WeightRequired, ScoreRangeLow, ScoreRangeHigh, OutOfRangeRule
+   row: {'ScoreName': 'Customer Scoring', 'ScoreDescription': 'Determines Collections Score of Customers', 'EnabledFlag': 'Y', 'ValidFromDt': '2012/05/25', 'JtfObjectCode': 'PARTY', 'WeightRequired': 'Y', 'ScoreRangeLow': '1', 'ScoreRangeHigh': '100', 'OutOfRangeRule': 'CLOSEST'}
+   row: {'ScoreName': 'Delinquency Status Determination', 'ScoreDescription': 'Scores transactions to determine delinquency status', 'EnabledFlag': 'Y', 'ValidFromDt': '2004/07/15', 'JtfObjectCode': 'IEX_INVOICES', 'WeightRequired': 'Y', 'ScoreRangeLow': '1', 'ScoreRangeHigh': '100', 'OutOfRangeRule': 'CLOSEST'}
+== ORA_COLLECTIONS_SCORING_COMPONENTS.csv: 16 rows, 8 columns
+   columns: ORA_IEX_SCORE.ScoreName, ScoreCompName, ScoreCompWeight, EnabledFlag, LastUpdatedBy, CreatedBy, RequestId, SecurityGroupId
+   row: {'ORA_IEX_SCORE.ScoreName': 'Customer Scoring', 'ScoreCompName': 'Party Delinquency Rate 1-30 Days', 'ScoreCompWeight': '0.1', 'EnabledFlag': 'Y'}
+   row: {'ORA_IEX_SCORE.ScoreName': 'Customer Scoring', 'ScoreCompName': 'Party Delinquency Rate 31-60 Days', 'ScoreCompWeight': '0.2', 'EnabledFlag': 'Y'}
+== ORA_COLLECTIONS_SCORING_OBJECT_FILTER.csv: 10 rows, 9 columns
+   columns: ORA_IEX_SCORE.ScoreName, ObjectFilterType, ObjectFilterName, SelectColumn, EntityName, ActiveFlag, RequestId, CreatedBy, LastUpdatedBy
+   row: {'ORA_IEX_SCORE.ScoreName': 'Customer Scoring', 'ObjectFilterType': 'IEXSCORE', 'ObjectFilterName': 'Customer Scoring', 'SelectColumn': 'PARTY_ID', 'EntityName': 'IEX_F_PARTIES_V', 'ActiveFlag': 'Y'}
+   row: {'ORA_IEX_SCORE.ScoreName': 'Customer Scoring', 'ObjectFilterType': 'IEXSTRAT', 'ObjectFilterName': 'Customer Collections Strategy', 'SelectColumn': 'PARTY_ID', 'EntityName': 'IEX_F_PARTIES_V', 'ActiveFlag': 'Y'}
+== ORA_IEX_SCORE_STATUS.csv: 10 rows, 7 columns
+   columns: ORA_IEX_SCORE.ScoreName, DelStatus, ScoreValueLow, ScoreValueHigh, RequestId, CreatedBy, LastUpdatedBy
+   row: {'ORA_IEX_SCORE.ScoreName': 'Delinquency Status Determination', 'DelStatus': 'CURRENT', 'ScoreValueLow': '1', 'ScoreValueHigh': '10.99'}
+   row: {'ORA_IEX_SCORE.ScoreName': 'Delinquency Status Determination', 'DelStatus': 'DELINQUENT', 'ScoreValueLow': '11', 'ScoreValueHigh': '100'}
+== ORA_IEX_SCORE_COMPONENT_DTL.csv: 58 rows, 10 columns
+   columns: ORA_IEX_SCORE.ScoreName, ORA_COLLECTIONS_SCORING_COMPONENTS.ScoreCompName, ORA_COLLECTIONS_SCORING_COMPONENTS.ScoreCompWeight, RangeLow, RangeHigh, LastUpdatedBy, CreatedBy, Value, SecurityGroupId, NewValue
+   row: {'ORA_IEX_SCORE.ScoreName': 'Customer Scoring', 'ORA_COLLECTIONS_SCORING_COMPONENTS.ScoreCompName': 'Party Delinquency Rate 1-30 Days', 'ORA_COLLECTIONS_SCORING_COMPONENTS.ScoreCompWeight': '0.1', 'RangeLow': '0', 'RangeHigh': '1', 'NewValue': '100'}
+   row: {'ORA_IEX_SCORE.ScoreName': 'Customer Scoring', 'ORA_COLLECTIONS_SCORING_COMPONENTS.ScoreCompName': 'Party Delinquency Rate 1-30 Days', 'ORA_COLLECTIONS_SCORING_COMPONENTS.ScoreCompWeight': '0.1', 'RangeLow': '1.01', 'RangeHigh': '10', 'NewValue': '50'}
+== ORA_IEX_SCORE_COMP_PARAM.csv: 0 rows, 11 columns
+   columns: ORA_IEX_SCORE.ScoreName, ORA_COLLECTIONS_SCORING_COMPONENTS.ScoreCompName, ORA_COLLECTIONS_SCORING_COMPONENTS.ScoreCompWeight, Code, SecurityGroupId, LastUpdatedBy, CreatedBy, RequestId, Value, Description, ActiveFlag

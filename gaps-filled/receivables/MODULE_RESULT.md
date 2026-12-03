@@ -7,12 +7,59 @@ Module: Receivables (ERP). Initials: AM. Prefix: FSCRT_AM_GF_. Route used: FSCR 
 
 | Status | Count |
 |---|---:|
-| tested | 20 |
+| tested | 28 |
 | written (unsafe to test) | 0 |
-| failed | 0 |
+| failed | 2 |
 | screen-only | 0 |
-| left (open) | 54 |
+| left (open) | 44 |
 | **Total missing tasks** | **74** |
+
+## Sitting 3 (03/12/2026, batches 05 and 06)
+
+Counts this sitting: tested 8, written-unsafe 0, failed 2, screen-only 0. Left for the next sitting: 44.
+
+| Task | Status | Working min | Waiting min | Test records |
+|---|---|---:|---:|---|
+| AR_MANAGE_BALANCE_FORWARD_BILLING_CYCLES | tested | 12 | 4 | FSCRT_AM_GF_BF1, _BFF |
+| ORA_IEX_MANAGE_COLLECTIONS_SCORING | tested | 15 | 4 | FSCRT_AM_GF_CS1, _CSF |
+| AR_MANAGE_RECEIVABLES_LOOKUPS | tested | 21 | 8 | FSCRT_AM_GF_RL1, _RLF, _RLR (read back by REST) |
+| IEX_MANAGE_COLLECTORS | failed | 19 | 12 | none created (3 tries refused) |
+| IEX_MANAGE_COLLECTIONS_LOOKUPS | failed | 11 | 4 | none created (1 try refused) |
+| AR_MANAGE_STANDARD_MESSAGES | tested | 11 | 4 | FSCRT_AM_GF_MS1, _MSF |
+| AR_MANAGE_LATE_CHARGE_SCHEDULES | tested | 13 | 4 | FSCRT_AM_GF_LC1, _LCF |
+| ORA_AR_MANAGE_CREDIT_CASE_FOLDER_TEMPLATES | tested | 11 | 4 | FSCRT_AM_GF_CF1, _CFF |
+| ORA_AR_MANAGE_CREDIT_SCORING_MODELS | tested | 12 | 4 | FSCRT_AM_GF_SM1, _SMF |
+| AR_MANAGE_RECEIVABLES_DISTRIBUTION_SETS | tested | 17 | 8 | FSCRT_AM_GF_DS1, _DSR |
+| **Total** | | **142** | **56** | 18 records |
+
+Extra waiting time this sitting, not counted per task: sign-in about 3 minutes.
+Failed tasks:
+- Collectors: every import was refused with EMP_GROUP_REQUIRED ("You must enter an employee name"); the CSV has no
+  employee-name column and PersonNumber is not used. Next: a Collections REST resource or the screen.
+- Collections Lookups: a new lookup type needs a ModuleId, and no Advanced Collections lookup type is visible by REST
+  to read it from. Next: find the module ID from a REST resource that lists modules.
+Written (unsafe): none. Screen-only: none yet.
+Totals over all three sittings: working 366 minutes, waiting 145 minutes per task (plus sign-ins and the first
+sitting's survey export).
+
+### What is left for the next sitting
+44 open tasks in `my_gaps.csv`: Collections Task Standard Lookups (same ModuleId problem as Collections Lookups);
+Receivables and Collections Note Types and their mappings (empty exports of standard lookups; a new code needs its
+parent type in the ZIP); Scoring and Strategy Assignments; Collections Task Template; Receivables Activities; Lockbox;
+Paying Relationship Assignments; Reversal Reasons; Approval Limits; Revenue Contingency Assignment Rules; Funds
+Capture Process Profiles; Internal Payees; PUID sequences; Document Sequences; shared settings to judge for
+test-and-restore (Revenue Policies, Collections Methods and Preferences, Bill Management System Options, profile
+options); flexfields; country tasks (Brazil, China); and the 8 "neither" tasks (REST checks).
+
+### Records created this sitting (all new, nothing existing changed)
+Billing cycles FSCRT_AM_GF_BF1, BFF; scores CS1, CSF (disabled); Receivables lookup types RL1, RLF, RLR (code C1
+each); standard messages MS1, MSF; late charge schedules LC1, LCF; case folder templates CF1, CFF (disabled);
+scoring models SM1, SMF (disabled); distribution sets DS1, DSR (inactive). Refused tries created nothing.
+ProcessIds are in each CHANGELOG.md and in BATCH_05_RESULT.md / BATCH_06_RESULT.md.
+
+### Changes to helpers this sitting
+`rest_read.py` hides the server address before cutting the error text (all copies); the card tool refuses evidence
+with e-mail addresses (collector rows are shown as column names only).
 
 ## Sitting 2 (02/12/2026, batches 03 and 04)
 

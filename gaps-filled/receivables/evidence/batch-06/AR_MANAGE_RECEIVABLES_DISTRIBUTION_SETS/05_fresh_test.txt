@@ -1,0 +1,6 @@
+Fresh test: FSCRT_AM_GF_DSF stopped before import (nothing created). Wrong sentences: the business unit's primary ledger (from REST) has no revenue accounts, and the skill had no fallback. Fixed: the BU and ledger now come from the Receivables activities export.
+Retest: FSCRT_AM_GF_DSR, ProcessId 100004744527778, PASS.
+AR_DISTRIBUTION_SET.csv: before 1, after 2, added 1, removed or changed 0
+AR_DISTRIBUTION_SET_LINE.csv: before 1, after 2, added 1, removed or changed 0
+RESULT: only prefix rows added, nothing removed or changed
+No wrong sentence.

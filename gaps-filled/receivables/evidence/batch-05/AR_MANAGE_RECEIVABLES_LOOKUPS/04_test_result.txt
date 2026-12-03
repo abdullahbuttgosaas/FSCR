@@ -1,0 +1,23 @@
+Own live test, try 1, import ProcessId 100004743560877: refused with JBO-27014 Attribute ModuleId in LookupTypeEO is required (ModuleKey AR did not fill it).
+Try 2, import ProcessId 100004743563157 (ModuleId read live by REST):
+Business object: Financials Generic Lookup. Status: In progress. Status details:
+\tDetail Object: LookupTypeGeneric1. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/3/26 9:46 AM. Ended: 12/3/26 9:46 AM.
+Business object: Financials Generic Lookup. Status: Completed successfully. Status details:
+\tDetail Object: LookupGeneric1. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/3/26 9:46 AM. Ended: 12/3/26 9:46 AM.
+\tDetail Object: LookupTypeGeneric1. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/3/26 9:46 AM. Ended: 12/3/26 9:46 AM.
+Total Objects Processed: 1
+Total Objects Succeeded: 1
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+
+After-export compared with before (this task's export does not list the new type):
+FUN_APP_GENERIC_LOOKUP.csv: before 0, after 0, added 0, removed or changed 0
+FUN_APP_GENERIC_LOOKUP_TRANSLATION.csv: before 0, after 0, added 0, removed or changed 0
+ORA_FINANCIALS_GENERIC_LOOKUP_TYPE.csv: before 0, after 0, added 0, removed or changed 0
+ORA_FINANCIALS_GENERIC_LOOKUP_TYPE_TRANSLATION.csv: before 0, after 0, added 0, removed or changed 0
+no rows were added
+RESULT: CHECK FAILED
+REST read-back (standardLookups):
+{"LookupType": "FSCRT_AM_GF_RL1", "Meaning": "FSCRT_AM_GF_RL1 test type"}
+count=1 hasMore=False

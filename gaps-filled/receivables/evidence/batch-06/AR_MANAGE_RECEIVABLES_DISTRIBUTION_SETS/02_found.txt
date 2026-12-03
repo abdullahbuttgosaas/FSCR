@@ -1,0 +1,5 @@
+Read-only task export (before):
+== AR_DISTRIBUTION_SET.csv: 0 rows, 10 columns
+   columns: BuName, DistributionSetName, Description, Status, LastUpdateDate, LastUpdatedBy, LastUpdateLogin, CreationDate, CreatedBy, TotalPercentDistribution
+== AR_DISTRIBUTION_SET_LINE.csv: 0 rows, 12 columns
+   columns: AR_DISTRIBUTION_SET.BuName, AR_DISTRIBUTION_SET.DistributionSetName, SOBName, BuName, PercentDistribution, DistCcidSegments, Description, LastUpdateDate, LastUpdatedBy, LastUpdateLogin, CreationDate, CreatedBy

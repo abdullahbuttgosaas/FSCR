@@ -8,7 +8,7 @@ AR_MANAGE_AUTOCASH_RULE_SETS,Manage AutoCash Rule Sets,route only,tested,Y,Y,,FS
 AR_MANAGE_AUTOMATCH_RULE_SETS,Manage AutoMatch Rule Sets,route only,tested,Y,Y,,FSCRT_AM_GF_MR1; FSCRT_AM_GF_MRF,9,2026-11-30
 AR_MANAGE_REVENUE_SCHEDULING_RULES,Manage Revenue Scheduling Rules,route only,tested,Y,Y,,FSCRT_AM_GF_RS1; FSCRT_AM_GF_RSF,9,2026-11-30
 AR_MANAGE_APPLICATION_RULE_SETS,Manage Application Rule Sets,route only,tested,Y,Y,,FSCRT_AM_GF_AR1; FSCRT_AM_GF_ARF,9,2026-11-30
-AR_MANAGE_BALANCE_FORWARD_BILLING_CYCLES,Manage Balance Forward Billing Cycles,route only,open,N,N,next: later sitting - only one seeded EVENT cycle to copy; date cycle codes must be found (moved out of batch 02 for the easier Strategy Tasks),,,2026-11-30
+AR_MANAGE_BALANCE_FORWARD_BILLING_CYCLES,Manage Balance Forward Billing Cycles,route only,tested,Y,Y,,FSCRT_AM_GF_BF1; FSCRT_AM_GF_BFF,12,2026-12-03
 AR_MANAGE_RECEIVABLES_CUSTOMER_PROFILE_CLASSES,Manage Receivables Customer Profile Classes,route only,tested,Y,Y,,FSCRT_AM_GF_PC1; FSCRT_AM_GF_PCF,10,2026-12-02
 AR_MANAGE_STANDARD_MEMO_LINES,Manage Standard Memo Lines,route only,tested,Y,Y,,FSCRT_AM_GF_ML1; FSCRT_AM_GF_MLF,10,2026-12-02
 AR_MANAGE_TRANSMISSION_FORMATS_FOR_LOCKBOX,Manage Transmission Formats for Lockbox,route only,tested,Y,Y,,FSCRT_AM_GF_TF1; FSCRT_AM_GF_TFF,11,2026-12-02
@@ -17,40 +17,40 @@ IBY_MANAGE_FUNDS_CAPTURE_PAYMENT_METHODS,Manage Funds Capture Payment Methods,ro
 IBY_MANAGE_FUNDS_CAPTURE_PROCESS_PROFILES,Manage Funds Capture Process Profiles,route only,open,N,N,next: later sitting - profile with system EFT rows,,,
 IBY_MANAGE_LOOKUPS:_FUNDS_CAPTURE,Manage Funds Capture Lookups,route only,tested,Y,Y,,FSCRT_AM_GF_FL2; FSCRT_AM_GF_FLF,10,2026-12-02
 IEX_MANAGE_DUNNING_CONFIGURATIONS,Manage Dunning Configurations,route only,tested,Y,Y,,FSCRT_AM_GF_DN1; FSCRT_AM_GF_DNF,10,2026-12-02
-ORA_AR_MANAGE_CREDIT_CASE_FOLDER_TEMPLATES,Manage Credit Case Folder Templates,route only,open,N,N,next: later sitting - large detail package (2880 detail rows),,,
-ORA_IEX_MANAGE_COLLECTIONS_SCORING,Manage Collections Scoring,route only,open,N,N,next: later sitting - scoring with components and filters,,,
+ORA_AR_MANAGE_CREDIT_CASE_FOLDER_TEMPLATES,Manage Credit Case Folder Templates,route only,tested,Y,Y,,FSCRT_AM_GF_CF1; FSCRT_AM_GF_CFF,11,2026-12-03
+ORA_IEX_MANAGE_COLLECTIONS_SCORING,Manage Collections Scoring,route only,tested,Y,Y,,FSCRT_AM_GF_CS1; FSCRT_AM_GF_CSF,15,2026-12-03
 ORA_IEX_MANAGE_COLLECTIONS_SCORING_DATA_POINTS,Manage Collections Scoring Data Points,route only,tested,Y,Y,,FSCRT_AM_GF_DP1; FSCRT_AM_GF_DPF,10,2026-12-02
 ORA_IEX_MANAGE_COLLECTIONS_STRATEGIES,Manage Collections Strategies,route only,tested,Y,Y,,FSCRT_AM_GF_SG1; FSCRT_AM_GF_SGF,11,2026-12-02
 ORA_IEX_MANAGE_COLLECTIONS_STRATEGY_TASKS,Manage Collections Strategy Tasks,route only,tested,Y,Y,,FSCRT_AM_GF_ST1; FSCRT_AM_GF_STF,9,2026-11-30
 AR_MANAGE_APPROVAL_LIMITS,Manage Approval Limits,route only,open,N,N,next: later sitting - empty export; needs a user (a new PREFIX user may be needed),,,
 AR_MANAGE_CUSTOMER_PAYING_RELATIONSHIP_ASSIGNMENTS,Manage Customer Paying Relationship Assignments,route only,open,N,N,next: later sitting - empty export; needs customers and a relationship type,,,
-AR_MANAGE_LATE_CHARGE_SCHEDULES,Manage Late Charge Schedules,route only,open,N,N,next: later sitting - empty export; needs interest tiers (PREFIX tier exists),,,
+AR_MANAGE_LATE_CHARGE_SCHEDULES,Manage Late Charge Schedules,route only,tested,Y,Y,,FSCRT_AM_GF_LC1; FSCRT_AM_GF_LCF,13,2026-12-03
 AR_MANAGE_LOCKBOX,Manage Lockbox,route only,open,N,N,next: later sitting - empty export; needs a receipt source and bank account,,,
 AR_MANAGE_RECEIPT_APPLICATION_EXCEPTION_RULES,Manage Receipt Application Exception Rules,route only,tested,Y,Y,,FSCRT_AM_GF_EX1; FSCRT_AM_GF_EXF,11,2026-12-02
 AR_MANAGE_RECEIVABLES_ACTIVITIES,Manage Receivables Activities,route only,open,N,N,next: later sitting - activity needs a BU and GL accounts,,,
 AR_MANAGE_RECEIVABLES_DESCRIPTIVE_FLEXFIELDS,Manage Receivables Descriptive Flexfields,route only,open,N,N,next: later sitting - flexfield: a new PREFIX context may be possible,,,
-AR_MANAGE_RECEIVABLES_DISTRIBUTION_SETS,Manage Receivables Distribution Sets,route only,open,N,N,next: later sitting - empty export; needs GL account combinations,,,
-AR_MANAGE_RECEIVABLES_LOOKUPS,Manage Receivables Lookups,route only,open,N,N,next: later sitting - empty export: lookup type + code rows written in full,,,
+AR_MANAGE_RECEIVABLES_DISTRIBUTION_SETS,Manage Receivables Distribution Sets,route only,tested,Y,Y,,FSCRT_AM_GF_DS1; FSCRT_AM_GF_DSF; FSCRT_AM_GF_DSR,17,2026-12-03
+AR_MANAGE_RECEIVABLES_LOOKUPS,Manage Receivables Lookups,route only,tested,Y,Y,read-back by REST (task export does not list new types),FSCRT_AM_GF_RL1; FSCRT_AM_GF_RLF; FSCRT_AM_GF_RLR,21,2026-12-03
 AR_MANAGE_RECEIVABLES_NOTE_DESCRIPTIVE_FLEXFIELDS,Manage Receivables Note Descriptive Flexfields,route only,open,N,N,next: later sitting - flexfield: a new PREFIX context may be possible,,,
 AR_MANAGE_RECEIVABLES_NOTE_TYPE,Manage Receivables Note Type,route only,open,N,N,next: later sitting - empty export: standard lookup rows written in full,,,
 AR_MANAGE_RECEIVABLES_NOTE_TYPE_MAPPING,Manage Receivables Note Type Mapping,route only,open,N,N,next: later sitting - needs a note type first (AR_MANAGE_RECEIVABLES_NOTE_TYPE),,,
 AR_MANAGE_RECEIVABLES_PROFILE_OPTIONS,Manage Receivables Profile Options,route only,open,N,N,next: later sitting - profile values: shared setting; a new PREFIX-level value or test-and-restore to be judged,,,
 AR_MANAGE_REVENUE_CONTINGENCY_ASSIGNMENT_RULES,Manage Revenue Contingency Assignment Rules,route only,open,N,N,next: later sitting - rule package with attributes; needs a contingency,,,
 AR_MANAGE_REVENUE_POLICIES,Manage Revenue Policies,route only,open,N,N,next: later sitting - AR system options rows: changes a shared setting; test-and-restore to be judged,,,
-AR_MANAGE_STANDARD_MESSAGES,Manage Standard Messages,route only,open,N,N,next: later sitting - empty export: rows written in full; TextType/TextUseType codes to read live,,,
+AR_MANAGE_STANDARD_MESSAGES,Manage Standard Messages,route only,tested,Y,Y,,FSCRT_AM_GF_MS1; FSCRT_AM_GF_MSF,11,2026-12-03
 IBY_MANAGE_FLEXFIELDS:_FUNDS_CAPTURE,Manage Funds Capture Flexfields,route only,open,N,N,next: later sitting - flexfield: a new PREFIX context may be possible,,,
 IBY_MANAGE_INTERNAL_PAYEES,Manage Internal Payees,route only,open,N,N,next: later sitting - empty export; needs a legal entity and BU,,,
 IBY_MANAGE_PROFILES:_FUNDS_CAPTURE,Manage Funds Capture Profile Options,route only,open,N,N,next: later sitting - profile value: test-and-restore to be judged,,,
-IEX_MANAGE_COLLECTIONS_LOOKUPS,Manage Collections Lookups,route only,open,N,N,next: later sitting - empty export: lookup rows written in full (same pattern as Receivables Lookups),,,
+IEX_MANAGE_COLLECTIONS_LOOKUPS,Manage Collections Lookups,route only,failed,N,Y,ModuleId required; Collections module ID not readable by REST,,11,2026-12-03
 IEX_MANAGE_COLLECTIONS_NOTE_DESCRIPTIVE_FLEXFIELDS,Manage Collections Note Descriptive Flexfields,route only,open,N,N,next: later sitting - flexfield: a new PREFIX context may be possible,,,
 IEX_MANAGE_COLLECTIONS_NOTE_TYPE,Manage Collections Note Type,route only,open,N,N,next: later sitting - empty export: standard lookup rows written in full,,,
 IEX_MANAGE_COLLECTIONS_NOTE_TYPE_MAPPING,Manage Collections Note Type Mapping,route only,open,N,N,next: later sitting - needs a note type first (IEX_MANAGE_COLLECTIONS_NOTE_TYPE),,,
 IEX_MANAGE_COLLECTIONS_PREFERENCES,Manage Collections Preferences,route only,open,N,N,next: later sitting - IEX_APP_PREFERENCE rows: shared preference; test-and-restore to be judged,,,
 IEX_MANAGE_COLLECTIONS_TASK_DEFAULT_PROFILE_OPTION,Manage Collections Task Default Profile Option,route only,open,N,N,next: later sitting - profile value: test-and-restore to be judged,,,
 IEX_MANAGE_COLLECTIONS_TASK_STANDARD_LOOKUPS,Manage Collections Task Standard Lookups,route only,open,N,N,next: later sitting - empty export: lookup rows written in full,,,
-IEX_MANAGE_COLLECTORS,Manage Collectors,route only,open,N,N,next: later sitting - collector needs an employee/resource; 4 rows to copy,,,
+IEX_MANAGE_COLLECTORS,Manage Collectors,route only,failed,N,Y,EMP_GROUP_REQUIRED on 3 tries; CSV cannot name the employee; try REST or screen,,19,2026-12-03
 ORA_ARB_SETUP_BILL_MANAGEMENT_SYSTEM_OPTIONS,Manage Bill Management System Options,route only,open,N,N,next: later sitting - one system parameter row: shared setting; test-and-restore to be judged,,,
-ORA_AR_MANAGE_CREDIT_SCORING_MODELS,Manage Credit Scoring Models,route only,open,N,N,next: later sitting - empty export: model rows written in full; needs data points,,,
+ORA_AR_MANAGE_CREDIT_SCORING_MODELS,Manage Credit Scoring Models,route only,tested,Y,Y,,FSCRT_AM_GF_SM1; FSCRT_AM_GF_SMF,12,2026-12-03
 ORA_AR_MANAGE_RECEIVABLES_DOCUMENT_SEQUENCES,Manage Receivables Document Sequences,route only,open,N,N,next: later sitting - empty export; document sequence written in full,,,
 ORA_AR_MANAGE_RECEIVABLES_REVERSAL_REASON_TO_CATEGORY_MAPPING,Manage Receivables Reversal Reason to Category Mappings,route only,open,N,N,next: later sitting - empty export; needs reversal reason lookup codes,,,
 ORA_IEX_MANAGE_COLLECTIONS_DESCRIPTIVE_FLEXFIELDS,Manage Collections Descriptive Flexfields,route only,open,N,N,next: later sitting - flexfield: a new PREFIX context may be possible,,,

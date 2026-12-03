@@ -1,0 +1,17 @@
+Own live test, import ProcessId 100004743560957
+Import log (safe lines):
+Business object: Receivables Distribution Set. Status: Completed successfully. Status details:
+\tDetail Object: DistributionSet. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/3/26 10:01 AM. Ended: 12/3/26 10:01 AM.
+Business object: Receivables Distribution Set Line. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Receivables Distribution Set business object.
+Total Objects Processed: 2
+Total Objects Succeeded: 2
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+
+After-export compared with before:
+AR_DISTRIBUTION_SET.csv: before 0, after 1, added 1, removed or changed 0
+   +  {'BuName': 'USA Business Unit1', 'Description': 'FSCRT_AM_GF test distribution set', 'DistributionSetName': 'FSCRT_AM_GF_DS1', 'Status': 'I', 'TotalPercentDistribution': '100'}
+AR_DISTRIBUTION_SET_LINE.csv: before 0, after 1, added 1, removed or changed 0
+   +  {'AR_DISTRIBUTION_SET.BuName': 'USA Business Unit1', 'AR_DISTRIBUTION_SET.DistributionSetName': 'FSCRT_AM_GF_DS1', 'BuName': 'USA Business Unit1', 'Description': 'FSCRT_AM_GF test line', 'DistCcidSegments': '3251\n10\n40110\n000\n0000\n3251\n10\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n', 'PercentDistribution': '100', 'SOBName': 'TM Ledger US'}
+RESULT: only prefix rows added, nothing removed or changed

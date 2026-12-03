@@ -1,0 +1,21 @@
+Own live test, import ProcessId 100004743561924
+Import log (safe lines):
+Business object: Receivables Late Charge Schedule. Status: Completed successfully. Status details:
+\tDetail Object: ChargeSchedule. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/3/26 10:00 AM. Ended: 12/3/26 10:00 AM.
+Business object: Receivables Charge Schedule. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Receivables Late Charge Schedule business object.
+Business object: Receivables Charge Schedule Interest Tiers. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Receivables Late Charge Schedule business object.
+Total Objects Processed: 3
+Total Objects Succeeded: 3
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+
+After-export compared with before:
+AR_CHARGE_SCHEDULES.csv: before 0, after 1, added 1, removed or changed 0
+   +  {'ScheduleDescription': 'FSCRT_AM_GF test late charge schedule', 'ScheduleName': 'FSCRT_AM_GF_LC1'}
+AR_CHARGE_SCHEDULE_HEADER.csv: before 0, after 1, added 1, removed or changed 0
+   +  {'AR_CHARGE_SCHEDULES.ScheduleName': 'FSCRT_AM_GF_LC1', 'BucketName': 'FSCRT_AM_GF_IT1', 'ScheduleHeaderType': 'PERCENTAGE', 'SetCode': 'COMMON', 'StartDate': '2026/12/03', 'Status': 'A'}
+AR_CHARGE_SCHEDULE_LINE.csv: before 0, after 2, added 2, removed or changed 0
+   +  {'AR_CHARGE_SCHEDULES.ScheduleName': 'FSCRT_AM_GF_LC1', 'AR_CHARGE_SCHEDULE_HEADER.BucketName': 'FSCRT_AM_GF_IT1', 'AR_CHARGE_SCHEDULE_HEADER.SetCode': 'COMMON', 'AR_CHARGE_SCHEDULE_HEADER.StartDate': '2026/12/03', 'BucketName': 'FSCRT_AM_GF_IT1', 'BucketSequenceNum': '1', 'Rate': '1', 'SetCode': 'COMMON'}
+   +  {'AR_CHARGE_SCHEDULES.ScheduleName': 'FSCRT_AM_GF_LC1', 'AR_CHARGE_SCHEDULE_HEADER.BucketName': 'FSCRT_AM_GF_IT1', 'AR_CHARGE_SCHEDULE_HEADER.SetCode': 'COMMON', 'AR_CHARGE_SCHEDULE_HEADER.StartDate': '2026/12/03', 'BucketName': 'FSCRT_AM_GF_IT1', 'BucketSequenceNum': '2', 'Rate': '2', 'SetCode': 'COMMON'}
+RESULT: only prefix rows added, nothing removed or changed

@@ -1,0 +1,5 @@
+Try 1, ProcessId 100004743561557: row like the seeded collector without a person. Refused: EMP_GROUP_REQUIRED (You must enter an employee name when creating a collector).
+Try 2, ProcessId 100004743562245: PersonNumber read live by REST, Status I. Same error.
+Try 3, ProcessId 100004744527719: Status A and EffectiveStartDate added. Same error.
+After-export each time: IEX_COLLECTOR.csv before 4, after 4, added 0, removed or changed 0.
+Result: FAILED, nothing created.

@@ -1,0 +1,4 @@
+Try 1, ProcessId 100004743563080: new type with ModuleKey IEX, no ModuleId. Refused: JBO-27014 Attribute ModuleId in LookupTypeEO is required. The code row was processed but nothing was created.
+After-export: all 4 CSVs before 0, after 0, added 0, removed or changed 0.
+REST standardLookups searched for IEX, ORA_IEX, DUNNING and COLLECT types: none for Advanced Collections, so no module ID can be read live.
+Result: FAILED, nothing created.
