@@ -1,0 +1,4 @@
+Own test: GAPFILL_AB_CM3_QS1 (SHIPMENT, Asset Item = Yes), ProcessId 100004744521791.
+After-export compare: RESULT: PASS (only prefix rows added, existing changed 0); own: qualifiers 4 -> 5, rule lines 4 -> 5; fresh: 5 -> 6, 5 -> 6.
+REST financialOrchestrationQualifiers count 1 (own and fresh), FlowCount 0.
+Notes: No retries.

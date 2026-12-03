@@ -1,0 +1,3 @@
+Fresh sub-agent (no context; task name + SKILL.md path only): F v1.0.0 GAPFILL_AB_CM6_DS2F, ProcessId 100004744526822, PASS (duplicate <TODAY> line); R v1.0.1 GAPFILL_AB_CM6_DS3R, ProcessId 100004743560774, PASS, no wrong sentence.
+Records read back by AB in the compares above.
+Tester suggestions (not applied): copy a route that has both business units filled; priority = highest used DROP_SHIP priority + 1; existing flows may show AutoActiveFlag Y in DRAFT.

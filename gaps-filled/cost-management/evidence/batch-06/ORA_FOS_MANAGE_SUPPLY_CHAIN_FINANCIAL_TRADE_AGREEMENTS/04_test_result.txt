@@ -1,0 +1,5 @@
+Try 1 ProcessId 100004744525947: refused FOS_FOSTP_PTR_SHPBU_EQ_SELBU.
+Try 2 ProcessId 100004743561188: refused FOS-3465111 (needs a financial route).
+Try 3 ProcessId 100004744527570: refused FOS_FOSTP_FTR_BSR_INVALID_11 (needs Receivables invoice type).
+Compares: no SHIPMENT row added, existing changed 0.
+Result: FAILED (3 tries).

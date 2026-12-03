@@ -1,0 +1,4 @@
+Own test: GAPFILL_AB_CM3_TP1 (item cost + 15), ProcessId 100004744526306.
+After-export compare: RESULT: PASS (only prefix rows added, existing changed 0); own: rules 2 -> 3; fresh: 3 -> 4.
+no REST resource (transferPricingRules HTTP 404).
+Notes: No retries.

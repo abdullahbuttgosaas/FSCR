@@ -1,0 +1,3 @@
+Read-only task-level export of ORA_RCS_MANAGE_PROJECT_TYPE_COST_EXCLUSIONS on 2026-12-03: ZIP written.
+Route: FSM CSV task-level import of only new rows. no REST read-back for the exclusion row (projectTypesLOV reads the prerequisite project type).
+Depends on: an own project type (PJF_MANAGE_PROJECT_TYPES, FSM CSV; commands in the skill).

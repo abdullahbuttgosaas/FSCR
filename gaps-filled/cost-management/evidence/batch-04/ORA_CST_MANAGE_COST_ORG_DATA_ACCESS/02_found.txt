@@ -1,0 +1,3 @@
+Read-only task-level export of ORA_CST_MANAGE_COST_ORG_DATA_ACCESS on 2026-12-03: refused by FSCR (CSVExportImportSupportedFlag N, no ZIP).
+Route: REST dataSecurities, security context 'Cost organization' (16 grants, roles mostly Cost Accountant).
+Depends on: own test user with Cost Accountant; own cost organization.

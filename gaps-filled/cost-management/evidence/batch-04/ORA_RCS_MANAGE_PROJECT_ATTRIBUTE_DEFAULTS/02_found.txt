@@ -1,0 +1,3 @@
+Read-only task-level export of ORA_RCS_MANAGE_PROJECT_ATTRIBUTE_DEFAULTS on 2026-12-03: ZIP written.
+Route: FSM CSV task-level import of only new rows. no REST resource (projectAttributeDefaults HTTP 404); organizations read back by REST inventoryOrganizations.
+Depends on: an own project-tracked inventory organization (INV_MANAGE_INVENTORY_ORGANIZATIONS CSV, helper scripts/project_plant_row.py); an active project (read live).

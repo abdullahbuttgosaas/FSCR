@@ -1,0 +1,3 @@
+Fresh sub-agent (no context; task name + SKILL.md path only): F v1.0.0 GAPFILL_AB_CM4_PT2F (type 100004743560430, row 100004744526571) PASS but prerequisite too thin; R v1.0.1 GAPFILL_AB_CM4_PT3R (type 100004743560489, row 100004744525600) PASS with one broken command; R2 v1.0.2 GAPFILL_AB_CM4_PT4R (type 100004744527347, row 100004744526625) PASS, no wrong sentence.
+Records read back by AB in the compares above.
+Tester suggestions (not applied): quote 'count 0 hasMore False'; never paste the build's 'wrote' path into reports; list every <NAME>/<TODAY> to replace; REST shows dates as YYYY-MM-DD.

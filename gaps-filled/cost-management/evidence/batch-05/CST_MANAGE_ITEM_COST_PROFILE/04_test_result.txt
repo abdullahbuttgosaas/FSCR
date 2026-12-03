@@ -1,0 +1,4 @@
+Own test: own item GAPFILL_AB_CM5_IT1 (REST itemsV2 HTTP 201 in master and inventory organization); try 1 refused (no CreationSourceCode, ProcessId 100004743560658, nothing created); try 2 ProcessId 100004744526714.
+After-export compare: RESULT: PASS (only prefix rows added, existing changed 0); own: rows 194 -> 195; F: 195 -> 196; R: 196 -> 197.
+no REST resource for the row (itemCostProfiles, costProfiles HTTP 404); own items read back by REST itemsV2 count 2.
+Notes: Own try 1 without CreationSourceCode refused JBO-27014 (CreationSourceCode required), nothing created (compare); try 2 with MANUAL passed. Safe because the row is for an own item with no stock.

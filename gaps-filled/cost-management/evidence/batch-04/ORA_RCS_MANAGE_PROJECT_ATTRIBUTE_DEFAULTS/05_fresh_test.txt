@@ -1,0 +1,3 @@
+Fresh sub-agent (no context; task name + SKILL.md path only): F v1.0.0 organization GAPFILL_AB_CM4_O2F (100004744525588) + row (100004743560516) PASS, undefined <NAME> and template choice found; R v1.0.1 GAPFILL_AB_CM4_O3R (100004744527397) + row (100004743560563) PASS, no wrong sentence.
+Records read back by AB in the compares above.
+Tester suggestions (not applied): repeat the 're-run the export into a new folder when there is no ZIP (also after a dropped connection)' rule in Step 4; helpers could print 'no zip' instead of a traceback; mention the ORA_INV_ORG_PARENT_FOR_INVORG.csv file name.

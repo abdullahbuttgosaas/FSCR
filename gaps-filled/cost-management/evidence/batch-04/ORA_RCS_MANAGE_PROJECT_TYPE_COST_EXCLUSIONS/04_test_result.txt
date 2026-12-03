@@ -1,0 +1,5 @@
+Own test: own project type GAPFILL_AB_CM4_PT1 (PJF_MANAGE_PROJECT_TYPES CSV, ProcessId 100004743560358, project types 9 -> 10), exclusion row ProcessId 100004744527009.
+After-export compare: RESULT: PASS (only prefix rows added, existing changed 0); own: exclusions 0 -> 1; F: 1 -> 2; R: 2 -> 3; R2: 3 -> 4.
+no REST read-back for the exclusion row (projectTypesLOV reads the prerequisite project type).
+Notes: Prerequisite made with PREFIX names by CSV (FSCR's own manage-project-types task). F PASS but had to work out the project type commands: v1.0.1 gives them. R found literal 
+ in two commands (broken line breaks): v1.0.2 fixed; R2 PASS pasting the commands as written.

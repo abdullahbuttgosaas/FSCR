@@ -1,0 +1,4 @@
+Own test: GAPFILL_AB_CM5_VU1 under own structure GAPFILL_AB_CM2_VS1 (MANUAL, AGCOST-AGINVORG on the cost organization the account has a grant on), ProcessId 100004744525877.
+After-export compare: RESULT: PASS (only prefix rows added, existing changed 0); own: units 6 -> 7, details 6 -> 7; F: 7 -> 8; R: 8 -> 9.
+no REST resource (costValuationUnits, valuationUnits HTTP 404).
+Notes: No own retries. Safe because the unit is under an own structure that no real cost profile uses. A structure takes one unit per segment combination; with one inventory organization each new test needs a new own structure (all four AUTO/BOTH x ASSET/EXPENSE structures in set COMMON are now taken for this instance).

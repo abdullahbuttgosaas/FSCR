@@ -1,0 +1,4 @@
+Own test: test user GAPFILL_AB_CM4_U1 (created with no roles, then Cost Accountant; SCIM read shows only ORA_CST_COST_ACCOUNTANT_JOB).
+REST dataSecurities POST user + Cost Accountant + Cost organization GAPFILL_AB_CM4_CO1: HTTP 201.
+Read back by Userrf: count 1, ORA_CST_COST_ACCOUNTANT_JOB, Cost organization, GAPFILL_AB_CM4_CO1, ActiveFlag True.
+No FSM CSV route (export refused, flag N).

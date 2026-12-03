@@ -1,0 +1,4 @@
+Own test: GAPFILL_AB_CM3_MP2 (FREIGHT to own element GAPFILL_AB_CM1_CE1), ProcessId 100004743559884.
+After-export compare: RESULT: PASS (only prefix rows added, existing changed 0); own: groups 4 -> 5, component rows 18 -> 19; fresh: 5 -> 6, 19 -> 20; R: 6 -> 7, 20 -> 21.
+no REST resource (costComponentMappings, costComponentGroups HTTP 404).
+Notes: Own try 1 GAPFILL_AB_CM3_MP1 without ObjectVersionNumber (ProcessId 100004743559852) refused 'Insufficient data received from the service' for all 3 objects, nothing created (compare); try 2 with ObjectVersionNumber 1 on every row passed. Fresh F PASS but had to read component codes by own means (--grep hides them): v1.0.1 adds the --rows 40 command; R PASS.

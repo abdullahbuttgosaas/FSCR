@@ -1,0 +1,3 @@
+Fresh sub-agent (no context; task name + SKILL.md path only): F v1.0.0 GAPFILL_AB_CM5_CT2F, ProcessId 100004744526839, PASS with wording defects (grant check before the export it reads, <TODAY> twice, <NAME> undefined); R v1.0.1 GAPFILL_AB_CM5_CT3R, ProcessId 100004743560815, PASS, no wrong sentence.
+Records read back by AB in the compares above.
+Tester suggestions (not applied): say to take the catalog from a non-prefix row; the relationships export is optional when the existing rows already show cost organization, book and profile; catalog code can equal a category code.

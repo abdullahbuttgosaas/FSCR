@@ -1,0 +1,3 @@
+task_code,task_name,reason
+ORA_FOS_IMPORT_CUSTOMER,Import Customers,"no FSM CSV (export flag N, no ZIP, 2026-12-03) and no REST resource (importCustomers, customerImports, financialOrchestrationCustomers, fosCustomers HTTP 404); a process run from the task page; proof on import-customers-fos/STATUS.md"
+ORA_CST_QUICK_SETUP,Quick Setup,"no FSM CSV (export flag N, no ZIP, 2026-12-03) and no REST resource (costQuickSetups, quickSetups, costingQuickSetup HTTP 404); a guided page; each object it makes has its own tested CSV skill; proof on cost-management-quick-setup/STATUS.md"

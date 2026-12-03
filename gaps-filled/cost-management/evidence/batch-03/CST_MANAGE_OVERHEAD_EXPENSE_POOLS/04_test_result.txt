@@ -1,0 +1,4 @@
+Own test: GAPFILL_AB_CM3_EP1 (COMMON, EXPENSE), ProcessId 100004744525262.
+After-export compare: RESULT: PASS (only prefix rows added, existing changed 0); own: pools 10 -> 11; fresh: 11 -> 12.
+no REST resource (expensePools, overheadExpensePools HTTP 404).
+Notes: No retries.

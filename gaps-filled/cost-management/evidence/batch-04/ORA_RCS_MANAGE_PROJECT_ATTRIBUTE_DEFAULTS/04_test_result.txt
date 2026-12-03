@@ -1,0 +1,4 @@
+Own test: row for own project-tracked plant GAPFILL_AB_MF_O3F + an active project, ProcessId 100004744526554 (try 1 on a plant without project tracking, 100004744527038, refused); helper check: own organization GAPFILL_AB_CM4_O1 (100004743560476) and its row (100004744525524).
+After-export compare: RESULT: PASS (only prefix rows added, existing changed 0); own: defaults 0 -> 1, then 1 -> 2 (helper check); F: 2 -> 3; R: 3 -> 4.
+no REST resource (projectAttributeDefaults HTTP 404); organizations read back by REST inventoryOrganizations.
+Notes: Own try 1 on own plant GAPFILL_AB_MF1_O1 (no project tracking) refused FND_CMN_INVALID_ATTRB_API_SERV 'The value of the attribute Organization isn't valid', nothing created; try 2 on own project-tracked plant passed. New helper project_plant_row.py (verified live). F PASS but Step 1 used an undefined <NAME> and the helper picked a non-prefix template: v1.0.1 defines <NAME>, helper --prefix; R PASS.

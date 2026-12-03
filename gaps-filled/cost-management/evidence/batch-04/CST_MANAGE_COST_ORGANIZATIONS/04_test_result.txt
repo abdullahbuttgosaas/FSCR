@@ -1,0 +1,4 @@
+Own test: GAPFILL_AB_CM4_CO1 on own test legal entity GAPFILL_AB_B14_LE1, ProcessId 100004744527018.
+After-export compare: RESULT: PASS (only prefix rows added, existing changed 0); own: cost organizations 14 -> 15; F: 15 -> 16; R: 16 -> 17.
+REST costOrganizations count 1 (own, F and R).
+Notes: Fresh F found a wrong limit: the cost organization code (OrgInformation2) takes at most 18 characters; a 19-character code is refused with FND_CMN_REQ_ATTRIB_API_SERV 'You must provide a value for the Cost Organization Code attribute'. Fixed in v1.0.1 (limit 18, --max-len OrgInformation2=18, rule for the error); R PASS.

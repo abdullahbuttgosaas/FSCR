@@ -1,0 +1,3 @@
+Fresh sub-agent (no context; task name + SKILL.md path only): F v1.0.0 GAPFILL_AB_CM4_CO2F: FAIL as written (19-character code refused twice, ProcessIds 100004744525432 and 100004743560456, nothing created; passed only with an 18-character code GAPFILL_AB_CM4_C2F, ProcessId 100004744526580); R v1.0.1 GAPFILL_AB_CM4_C3R, ProcessId 100004743560499, PASS, no wrong sentence.
+Records read back by AB in the compares above.
+Tester suggestions (not applied): say which own legal entity to pick when several exist; say 'rows added 1' with two names is expected; say the 18 includes the prefix.

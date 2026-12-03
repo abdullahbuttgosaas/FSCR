@@ -1,0 +1,4 @@
+Own test: GAPFILL_AB_CM6_DS1 (DROP_SHIP, DRAFT, auto-activate N, priority 990), ProcessId 100004744527559.
+After-export compare: RESULT: PASS (only prefix rows added, existing changed 0); own: headers, translations, routes 2 -> 3; F: 3 -> 4; R: 4 -> 5; financial routes 0.
+no REST resource (financialOrchestrationFlows, supplyChainFinancialFlows HTTP 404).
+Notes: No retries. The flow stays DRAFT and never activates itself.

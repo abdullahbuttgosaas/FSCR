@@ -1,0 +1,3 @@
+Fresh sub-agent (no context; task name + SKILL.md path only): F v1.0.0 GAPFILL_AB_CM5_VU2F: try under VS1 refused CST_VUNIT_DUP_SEGMENT_E (100004743560732, nothing created), under own GAPFILL_AB_CM2_VS2F PASS (100004744526849); skill missed the one-unit-per-combination rule; R v1.0.1 GAPFILL_AB_CM5_VU3R with new own structure GAPFILL_AB_CM5_VS3R (100004743561513), unit ProcessId 100004743562128, PASS, no wrong sentence.
+Records read back by AB in the compares above.
+Tester suggestions (not applied): cost_org_access.py should show rest_call's last error line (hidden addresses) or check the FSCR path; say which structure combinations are left; the compare prints two codes for one row.

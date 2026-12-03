@@ -1,0 +1,4 @@
+Own test: GAPFILL_AB_CM3_TA1 (12 document lines copied from an existing rule set), ProcessId 100004743560289.
+After-export compare: RESULT: PASS (only prefix rows added, existing changed 0); own: rule sets 3 -> 4, document lines 36 -> 48, translations 3 -> 4; F: 4 -> 5, 48 -> 60; R: 5 -> 6, 60 -> 72; R2: 6 -> 7, 72 -> 84.
+no REST read-back used (no resource name tried).
+Notes: New helper scripts/ta_rule_set_rows.py. Fresh F PASS but had to list source rule sets with own code: v1.0.1 adds --list. R PASS but found a wrong sentence (log objects are the rule set and its Document object, not the translation): fixed v1.0.2; R2 PASS, no wrong sentence.
