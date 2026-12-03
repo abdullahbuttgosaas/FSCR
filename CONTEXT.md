@@ -244,6 +244,10 @@ All **22** gaps judged: **18 tested, 2 failed, 1 written (unsafe), 1 screen-only
 Newer folder from Drive (`order-management (1)`, renamed; old copy deleted by AB on purpose): 47 new files, 9 changed, 0 removed; scan clean. By cards: 18 tested, 7 written, 1 failed, 9 screen-only (rows in `screen-only.csv`, no cards), 0 open (before: 17 / 2 / 1 / 9 / 6 open). Committed `5e6c780`. Index now 404 tested, 48 written, 101 screen-only. Dashboard not updated.
 
 
+### Project Financial Management colleague sync 7 (2026-12-03, PC)
+
+Newer folder from Drive (`project-financial-mgmt`, renamed to `project-financial-management`; old copy deleted on the PC): 266 new files, 4 changed, 0 removed; scan clean except real names in `MODULE_RESULT.md` line 3 (owner note, left as is). By cards: 60 tested (30 AB, 30 AA), 139 open (before 30 / 169). Committed `321df68`. Index now 434 tested, 48 written, 101 screen-only, 352 open. Dashboard not updated.
+
 ### Runs (dates = file dates in each run folder)
 
 | Run | Folder | Date | What (from its report title / verdict) |
@@ -464,6 +468,8 @@ Newer folder from Drive (`order-management (1)`, renamed; old copy deleted by AB
 - **Manufacturing:** finished: 5 tested, 0 open. AB to upload `gaps-filled\manufacturing` to Drive (FSCR > gaps-filled, Replace) and message: done; tell the owner (Hassan Ashfaq) it is done. Test plants `GAPFILL_AB_MF1_O1`/`O2`, `GAPFILL_AB_MF_O3F`/`O4R` (O2, O4R are contract plants), suppliers 12341 to 12344 and test users `GAPFILL_AB_MF1_U1`..`U5R` stay (no delete). Optional: a procurement-agent grant on an own test business unit would allow own supplier sites.
 - **Cost Management (AB, owner Hamna Ahsan):** 23 tested, 2 written, 2 failed, 2 screen-only, 1 open of 30. AB to upload `gaps-filled\cost-management` to Drive (FSCR > gaps-filled, Replace). Next sitting (paste the prompt again) or hand over to Hamna: profit center BU party relationship (open, 2 tries left: needs an own BU that Oracle lists as profit center BU), then the 2 failed (cost org relationships, shipment flows) once that BU exists. Testers' Step 3 timeout wording suggestion still not applied.
 - **Revenue Management (AB, owner Ahsan Rehman):** finished: 18 tested, 2 failed, 1 written, 1 screen-only, 0 open. AB to upload `gaps-filledevenue-management` to Drive (FSCR > gaps-filled, Replace) and message: done; tell the owner. The 2 failed need one record made on the page each (performance obligation template, standalone selling price profile); the written one (system options) needs an environment we own.
+- **Project Financial Management (owner AA):** synced (sync 7): 60 tested, 139 open of 199. `MODULE_RESULT.md` line 3 holds two real names: ask AA / AB whether to remove (colleague files are not edited). The dashboard still shows the numbers from before colleague syncs 4 to 7 (AB's hold): ask before `update.py`.
+
 - **Order Management (AK):** synced (sync 6): 18 tested, 7 written, 1 failed, 9 screen-only. 9 screen-only tasks are in `screen-only.csv` with no cards: tell AK. `GL_MISSING_CARDS_CHECK.md` (untracked until End session) is a read-only note about the 10 General Ledger tasks with no card.
 - **Order Management / Receivables / General Ledger trackers:** 5 GL tracker rows say written with no card (still open); Receivables tracker shows AB's alternate name mapping as open (card tested); GL journal categories has 2 cards. Tell the owners.
 - **Dashboard held back (2026-12-03):** on Abdullah's ask the live dashboard shows the numbers from before colleague syncs 4 and 5 (384 filled, 551 remaining, 58%; data from commit ee72897). The index has the newer counts, so the next `update.py` run brings them back: ask Abdullah before updating the dashboard.
