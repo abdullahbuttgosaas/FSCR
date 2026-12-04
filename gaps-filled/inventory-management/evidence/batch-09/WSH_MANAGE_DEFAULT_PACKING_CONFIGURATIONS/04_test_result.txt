@@ -1,0 +1,27 @@
+Own live test, record container FSCRT_HF_GF_CNT1 for load item FSCRT_HF_GF_ITM2. Tries and diagnoses: see CHANGELOG.md.
+
+--- Own import try 1 (ProcessId 100004743575386) ---
+Business object: Packing Unit Item Assignment. Status: Completed with errors. Status details: JBO-26041: Failed to post data to database during \"Insert\": SQL Statement \"INSERT INTO WSH_CONTAINER_ITEMS(CONTAINER_ITEM_ASSIGNMENT_ID,MASTER_ORGANIZATION_ID,CONTAINER_ITEM_ID,LOAD_ITEM_ID,CONTAINER_LOAD_CODE,MAX_LOAD_QUANTITY,CREATION_DATE,CREATED_BY,LAST_UPDATE_DATE,LAST_UPDATED_BY,LAST_UPDATE_LOGIN [...]
+Detail Object: ContainerItemLoadRelationship. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/4/26 7:36 PM. Ended: 12/4/26 7:36 PM.
+Total Objects Processed: 1
+Total Objects Succeeded: 0
+Total Objects Failed: 1
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+Request ID: 4,513,471. Status: Completed with errors. Submitted By: <hidden>. Process Date: 12/4/26 7:36 PM.
+IMPORT RESULT: NOT OK (see the lines above)
+--- Own import try 2 (ProcessId 100004743575403) ---
+Business object: Packing Unit Item Assignment. Status: Completed successfully. Status details:
+Detail Object: ContainerItemLoadRelationship. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/4/26 7:37 PM. Ended: 12/4/26 7:37 PM.
+Total Objects Processed: 1
+Total Objects Succeeded: 1
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+Request ID: 4,513,473. Status: Completed successfully. Submitted By: <hidden>. Process Date: 12/4/26 7:37 PM.
+IMPORT RESULT: OK (0 failed objects)
+--- Read-back: export compare (before the first try / after the last) ---
+WSH_CONTAINER_ITEM.csv: before 0, after 1, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_CNT1', 'FSCRT_HF_GF_ITM2'], existing changed or missing 0
+RESULT: PASS (only prefix rows added, existing changed 0)
+
+REST: the test items were created and read back with itemsV2 (HTTP 201 on each POST; count 2 afterwards); no REST resource is used for the setup row itself.

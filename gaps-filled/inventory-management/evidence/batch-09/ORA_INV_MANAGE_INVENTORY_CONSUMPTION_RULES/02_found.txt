@@ -1,0 +1,6 @@
+Read-only task-level export (--data) before the test: files, columns and row counts.
+
+[file] ASM_SETUP_CSV_METADATA.xml
+
+== ORA_INV_CONSUMPTION_RULE.csv: 12 row(s)
+   columns: FromOrganizationCode, FromSubinventoryCode, FromLocator, ToSubinventoryCode, ToLocator, ItemNumber, TransactionTypeName, FromStructureInstanceCode, ToStructureInstanceCode, VendorSiteCode, ToOrganizationCode, Segment1, BusinessUnitName, EnterpriseName, EnterpriseEffectiveStartDate

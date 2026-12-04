@@ -1,0 +1,15 @@
+Read-only task-level export (--data) before the test: files, columns and row counts.
+
+[file] ASM_SETUP_CSV_METADATA.xml
+
+== ORA_SCHEDULE_EXCEPTION_ASSOCIATION.csv: 6 row(s)
+   columns: ZMM_SR_SCHEDULE.ScheduleName, AvlExcpName, AvlExcpAvailabilityTransient, AvlExcpCategoryTransient
+
+== ORA_SCHEDULE_WORKDAY_PATTERNS.csv: 31 row(s)
+   columns: ZMM_SR_SCHEDULE.ScheduleName, PatternName, PatternSeqNum, PatternTypeCodeTransient
+
+== ZMM_SR_SCHEDULE.csv: 31 row(s)
+   columns: ScheduleName, ScheduleDesc, EffectiveFromDate, EffectiveToDate, CategoryCode, QtrlyTypeCode, ScheduleTypeCode, DeletedFlag, WeekStartCode, TrUpdateCheckFlag, HcmSchedGenProfileId, HcmScheduleMappedFlag, HcmScheduleProfileName
+
+== ZMM_SR_SCHEDULE_TRANSLATION.csv: 31 row(s)
+   columns: ZMM_SR_SCHEDULE.ScheduleName, Language, ScheduleDesc, ScheduleName, SourceLang

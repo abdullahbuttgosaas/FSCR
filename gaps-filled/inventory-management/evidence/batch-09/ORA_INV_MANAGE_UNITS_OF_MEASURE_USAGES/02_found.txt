@@ -1,0 +1,6 @@
+Read-only task-level export (--data) before the test: files, columns and row counts.
+
+[file] ASM_SETUP_CSV_METADATA.xml
+
+== ORA_UNIT_OF_MEASURE_USAGE.csv: 3 row(s)
+   columns: OrganizationCode, ItemNumber, SubinventoryCode, UomUsageType, UomCode, DefaultFlag

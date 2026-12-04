@@ -4,7 +4,43 @@
 
 | tested | written-unsafe | failed | screen-only | left |
 |---:|---:|---:|---:|---:|
-| 35 | 0 | 0 | 0 | 38 |
+| 45 | 0 | 0 | 4 | 24 |
+
+## Sitting 5 (04/12/2026 19:17 to 19:56): batches 08 and 09
+
+Sign-in in Chrome (the Oracle session had expired; the user signed in again). Sign-in time is waiting time.
+Sitting limit reached: 10 tasks tested. Screen-only checks done for 4 tasks (not counted in the limit).
+
+### Counts this sitting
+
+| tested | written-unsafe | failed | screen-only | left |
+|---:|---:|---:|---:|---:|
+| 10 | 0 | 0 | 4 | 24 |
+
+| Task | Batch | Status | Working min | Waiting min | Test records |
+|---|---|---|---|---:|---|
+| INV_MANAGE_INVENTORY_PROFILE_OPTIONS | 08 | tested | 14 | 7 | profile options FSCRT_HF_GF_IPO1, IPO1F, IPO1R |
+| RCV_MANAGE_RECEIVING_PROFILE_OPTIONS | 08 | tested | 12 | 7 | FSCRT_HF_GF_RPO1, RPO1F, RPO1R |
+| ORA_MANAGE_SHIPPING_PROFILE_OPTIONS | 08 | tested | 12 | 7 | FSCRT_HF_GF_SPO1, SPO1F, SPO1R |
+| ORA_RCS_SEARCH_FACILITY_SCHEDULES | 08 | tested | 15 | 7 | schedules FSCRT_HF_GF_SCH1, SCH1F, SCH1R |
+| ORA_INV_DEFAULT_CLASSIFICATION_GROUP | 08 | tested | 13 | 7 | classification groups FSCRT_HF_GF_CG1, CG1F, CG1R |
+| ORA_INV_MANAGE_UNITS_OF_MEASURE_USAGES | 09 | tested | 20 | 9 | usages of items FSCRT_HF_GF_ITM1, UU1F, UU1R, UU1R2 |
+| ORA_MANAGE_ITEM_SPECIFIC_UOM_CONVERSIONS | 09 | tested | 19 | 9 | conversions of items ITM1, UC1F, UC1R, UC1R2 |
+| INV_MANAGE_ITEM_TRANSACTION_DEFAULTS | 09 | tested | 21 | 11 | defaults of items ITM2, ITD1F, ITD1R, ITD1R2 |
+| ORA_INV_MANAGE_INVENTORY_CONSUMPTION_RULES | 09 | tested | 19 | 9 | rules of items ITM1, CR1F, CR1R, CR1R2 |
+| WSH_MANAGE_DEFAULT_PACKING_CONFIGURATIONS | 09 | tested | 22 | 10 | containers CNT1, CNT1F, CNT1R, CNT1R2 with load items |
+| **Total** | | | **167** | **83** | plus test items created by REST itemsV2 (all FSCRT_HF_GF_ names) |
+
+Screen-only (see screen-only.csv): ORA_MANAGE_MOVEMENT_REQUEST_APPROVAL, ORA_MANAGE_REGISTRATION_TO_RECEIVE_RECALL_ALERTS,
+ORA_MANAGE_SHIPPING_DOCUMENT_JOB_SET_RULES, ORA_SHIPPING_DOCUMENT_JOB_SET_RULES (export refused, REST names 404).
+ORA_FUN_MANAGE_INVENTORY_ORGANIZATION_DATA_ACCESS_FOR_USERS is not screen-only (REST dataSecurities answers); open with that next step.
+
+Failed: none. No retest pending; no known wrong sentence left (tester notes kept as suggestions are listed in each CHANGELOG).
+Left: 24 tasks. Notes for the next sitting: flexfield tasks (new PREFIX context or unsafe), organization associations
+and parameters (need a new PREFIX organization or test-and-restore), document output preferences, business event and
+attribute configurations, e-signature preferences, lot/serial attribute mapping, interorganization and intersubinventory
+parameters, data access for users (REST), subinventories (naming decision), copy inventory organization (heavy).
+Cumulative working minutes: 692; waiting minutes: 380.
 
 ## Sitting 4 (01/12/2026 19:13 to 20:27): batches 06 and 07
 

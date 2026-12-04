@@ -226,8 +226,7 @@ footer p{margin:4px 0}
     $("summary").innerHTML = "Overall completion: <b>" + s.completion_pct + "%</b><small>Oracle-delivered skills plus gaps filled, out of " + fmt(s.total) + " tasks</small>";
     $("fUi").innerHTML = "Of the " + fmt(s.remaining) + " remaining gaps, <b>" + fmt(s.ui_only) + '</b> have been identified so far as UI only (<a href="#ui">see below</a>).';
     $("fRest").innerHTML = "The other <b>" + fmt(s.still_to_work) + "</b> are still to be worked on.";
-    $("proj").innerHTML = pj ? "Projection: about <b>" + pj.expected_text + "</b> gaps filled by " + nice(pj.by) + " (" + pj.pct_expected_text + " overall completion). " +
-      "Expected finish: <b>" + (pj.eta ? nice(pj.eta) : "no date yet") + '</b>.<span class="as">' + pj.assumption + "</span>" : "Projection: no trend yet.";
+    $("proj").textContent = pj ? pj.bullet : "Projection: no trend yet.";
     requestAnimationFrame(function(){ requestAnimationFrame(function(){
       $("bOD").style.height = H(s.oracle_delivered); $("bF").style.height = H(s.filled); $("bR").style.height = H(s.remaining);
     });});
@@ -256,9 +255,7 @@ footer p{margin:4px 0}
 
     // UI only: overall share of the remaining gaps and count per module (most first)
     $("uiN").textContent = fmt(s.ui_only);
-    var est = s.ui_only_estimate;
-    $("uiEst").innerHTML = "<b>Current count.</b> More tasks will move into this group as the remaining gaps are checked" +
-      (est ? "; the final number is expected to be around <b>" + fmt(est.low) + " to " + fmt(est.high) + "</b>." : ".");
+    $("uiEst").innerHTML = "<b>Current count.</b> More tasks will move into this group as the remaining gaps are checked.";
     var um = s.ui_only_modules || [], umax = um.length ? um[0].ui_only : 1, ur = $("urows");
     ur.innerHTML = um.map(function(x, i){
       return '<div class="urow" role="img" aria-label="' + x.name + ": " + x.ui_only + ' UI only tasks"><span class="name">' + x.name +
@@ -318,8 +315,8 @@ footer p{margin:4px 0}
     var W = Math.max(300, box.clientWidth || 600), small = W < 520, Hh = small ? 230 : 260;
     var L = small ? 38 : 46, R = small ? 54 : 70, T = 18, B = 30;
     var x0 = dparse(h[0].date), x1 = pj ? dparse(pj.by) : dparse(h[h.length-1].date);
-    var sm = d.summary, cap = sm.fillable_max_high || 0;
-    var ymax = Math.max(pj ? pj.expected_high : 0, h[h.length-1].filled, cap);
+    var sm = d.summary;
+    var ymax = Math.max(pj ? pj.expected_high : 0, h[h.length-1].filled);
     var step = ymax > 600 ? 200 : ymax > 300 ? 100 : 50; ymax = Math.ceil(ymax / step) * step || step;
     var X = function(t){ return L + (W - L - R) * (x1 === x0 ? 0 : (t - x0) / (x1 - x0)); };
     var Y = function(v){ return T + (Hh - T - B) * (1 - v / ymax); };
@@ -332,10 +329,6 @@ footer p{margin:4px 0}
     for (var k = 0; k <= nd; k += every){
       var t = x0 + k * day, dt = new Date(t), s2 = dt.toISOString().slice(0,10);
       g += '<text class="tk" x="' + X(t) + '" y="' + (Hh - 8) + '" text-anchor="middle">' + nice(s2, true) + "</text>";
-    }
-    if (cap){  // the most Claude can fill if 150 to 200 gaps end up UI only
-      g += '<rect x="' + L + '" y="' + Y(sm.fillable_max_high) + '" width="' + (W - L - R) + '" height="' + Math.max(2, Y(sm.fillable_max_low) - Y(sm.fillable_max_high)) + '" fill="var(--c-ui)" opacity=".16"/>';
-      g += '<text class="tlab" x="' + (L + 8) + '" y="' + (Y(sm.fillable_max_high) - 6) + '">' + (small ? "Most Claude can fill" : "Most Claude can fill (" + fmt(sm.fillable_max_low) + " to " + fmt(sm.fillable_max_high) + ")") + "</text>";
     }
     var pts = h.map(function(p){ return [X(dparse(p.date)), Y(p.filled), p]; });
     var line = pts.map(function(p, i){ return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
@@ -357,8 +350,7 @@ footer p{margin:4px 0}
     g += '<text class="tlab num" x="' + (lp[0] - 8) + '" y="' + (lp[1] - 10) + '" text-anchor="end">' + fmt(lp[2].filled) + "</text>";
     box.innerHTML = '<svg viewBox="0 0 ' + W + " " + Hh + '" role="img" aria-label="Gaps filled per day">' + g + "</svg>";
     var rebuiltN = h.filter(function(p){ return p.source && p.source !== "update.py"; }).length;
-    $("trendSub").textContent = "One point per day" + (pj ? "; the dashed line is the projection to " + nice(pj.by) + ". The violet band is the most Claude can fill if " +
-      sm.ui_only_estimate.low + " to " + sm.ui_only_estimate.high + " gaps end up as UI only." : ".");
+    $("trendSub").textContent = "One point per day" + (pj ? "; the dashed line is the projection to " + nice(pj.by) + "." : ".");
     $("trendNote").textContent = (pj ? pj.history_note + " " : "Limited history. ") +
       (rebuiltN ? "Hollow points were rebuilt from the change log. " : "") +
       (pj ? pj.eta_line + ". " + D.summary.ui_only_line + "." : "");

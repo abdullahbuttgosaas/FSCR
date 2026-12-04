@@ -1,0 +1,3 @@
+Fresh test (tested): yes (3 rounds F, R, R2; R2 on v1.0.2 found no wrong sentence)
+Records / ProcessIds: F v1.0.0 100004744547297/100004743576355; R v1.0.1 100004743576639/100004743576708; R2 v1.0.2 100004743576881/100004744543933
+Tester notes: paths with spaces (use quotes and a shell function, never a variable holding the python command); copyable per-call preamble; set the tool timeout to 480000 ms or more for exports and imports; ProcessIds do not increase in order; one combined Step 4+5 block; ready command for the unit-of-measure check; Step 1 row-count listing prints only unzipped CSV names (safe)

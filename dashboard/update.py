@@ -53,9 +53,20 @@ WINDOW_DAYS = 7          # projection window and horizon
 # Expected final number of UI only tasks once every gap has been checked (team estimate, 2026-12-02).
 # Shown next to the current count; change it here when the estimate changes.
 UI_ONLY_ESTIMATE = {"low": 150, "high": 200}
-# Projection set by hand (team decision, 2026-12-03): gaps filled expected by the "by" date.
-# Used instead of the computed number until that date has passed; set to None to use the computed number.
-PROJECTION_OVERRIDE = {"by": "2026-12-10", "low": 520, "high": 550}
+# Projection set by hand: dashboard/projection_override.json (public file, never overwritten by this script).
+# Fields: gaps_low, gaps_high, gaps_by_date, finish_date, set_on. When the file exists it is used for the
+# projection bullet and the chart; delete or edit it to go back to the computed projection.
+PROJECTION_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "projection_override.json")
+
+
+def load_projection_override():
+    if not os.path.exists(PROJECTION_FILE):
+        return None
+    with open(PROJECTION_FILE, encoding="utf-8") as f:
+        o = json.load(f)
+    need = ("gaps_low", "gaps_high", "gaps_by_date", "finish_date")
+    return o if all(k in o for k in need) else None
+
 
 LABELS = {
     "oracle_delivered": "Oracle-delivered skills",
@@ -358,17 +369,15 @@ def main():
         pj["pace_expected_per_day"] = round(pace, 2)
         pj["expected"] = min(s["filled"] + left, s["filled"] + rnd(pace * WINDOW_DAYS))
         pj["computed_expected"] = pj["expected"]
-        ov = PROJECTION_OVERRIDE
-        pj["override"] = bool(ov and today <= dget(ov["by"]) and ov["low"] >= s["filled"])
-        if pj["override"]:
-            pj["by"] = ov["by"]
-            pj["expected_low"], pj["expected_high"] = ov["low"], ov["high"]
-            pj["expected"] = rnd((ov["low"] + ov["high"]) / 2)
-            # pace that matches the hand-set range, so the finish date agrees with it
-            span_days = max(1, (dget(ov["by"]) - dget(pj["to"])).days)
-            pace = (pj["expected"] - s["filled"]) / span_days
-            pj["pace_expected_per_day"] = round(pace, 2)
-            pj["expected_text"] = f"{ov['low']:,} to {ov['high']:,}"
+        ov = load_projection_override()
+        pj["override"] = bool(ov)
+        if ov:
+            pj["by"] = ov["gaps_by_date"]
+            pj["expected_low"], pj["expected_high"] = ov["gaps_low"], ov["gaps_high"]
+            pj["expected"] = rnd((ov["gaps_low"] + ov["gaps_high"]) / 2)
+            pj["pace_expected_per_day"] = round(
+                (pj["expected"] - s["filled"]) / max(1, (dget(ov["gaps_by_date"]) - dget(pj["to"])).days), 2)
+            pj["expected_text"] = f"{ov['gaps_low']:,} to {ov['gaps_high']:,}"
             pj["pct_expected_text"] = f"about {pct(od + pj['expected'], total)}%"
         else:
             pj["expected_low"] = pj["expected_high"] = pj["expected"]
@@ -381,11 +390,13 @@ def main():
             pj["eta"] = (dget(pj["to"]) + datetime.timedelta(days=days)).isoformat()
         else:
             pj["eta"] = None
+        if ov:
+            pj["eta"] = ov["finish_date"]
         pj["all_filled_estimate"] = pj["eta"]  # old name, same value
-        est = UI_ONLY_ESTIMATE
-        pj["assumption"] = f"Assumes {est['low']} to {est['high']} gaps end up as UI only."
         pj["eta_line"] = ("Expected finish for the gaps Claude can fill: "
-                          + (nice(pj["eta"]) if pj["eta"] else "no date yet") + ". " + pj["assumption"][:-1])
+                          + (nice(pj["eta"]) if pj["eta"] else "no date yet"))
+        pj["bullet"] = (f"Projection: About {pj['expected_text']} gaps filled by {nice(pj['by'])}. "
+                        f"Expected finish: {nice(pj['eta']) if pj['eta'] else 'no date yet'}, not counting UI-only tasks.")
         limited = pj["days"] < WINDOW_DAYS
         gaps_txt = ", ".join(nice(x)[:-5] for x in pj["days_without_snapshot"])
         pj["history_note"] = (

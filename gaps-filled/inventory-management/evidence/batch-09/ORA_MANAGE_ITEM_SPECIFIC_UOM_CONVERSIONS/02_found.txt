@@ -1,0 +1,9 @@
+Read-only task-level export (--data) before the test: files, columns and row counts.
+
+[file] ASM_SETUP_CSV_METADATA.xml
+
+== INV_UNIT_OF_MEASURE_INTERCLASS_CONVERSION.csv: 11 row(s)
+   columns: FromUomClassTl, FromUnitOfMeasure, ItemNumber, ToUnitOfMeasure, ConversionRate, DisableDate, FromUomCode, ToUomCode, ToUomClassTl, TransientOrganizationId, FromUomPluralDesc, FromUomReciprocalDesc, ToUomReciprocalDesc, ToUomPluralDesc, FromUomClassCode, ToUomClassCode, HasGeneratedToClassCode, HasGeneratedFromClassCode
+
+== INV_UNIT_OF_MEASURE_INTRACLASS_CONVERSION.csv: 134 row(s)
+   columns: UnitOfMeasure, UomClassTl, ItemNumber, UomCode, ConversionRate, DefaultConversionFlag, DisableDate, TransientOrganizationId, UomPluralDesc, UomReciprocalDesc, HasGeneratedUomCode, HasGeneratedClassCode, UomClassCode

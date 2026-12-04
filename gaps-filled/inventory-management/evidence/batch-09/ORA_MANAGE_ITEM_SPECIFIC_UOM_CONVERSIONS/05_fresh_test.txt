@@ -1,0 +1,21 @@
+Fresh sub-agent tests (given only the task name, the SKILL.md path, FSCR root, prefix, record name, run folder and approval).
+
+Fresh test F: item FSCRT_HF_GF_UC1F + conversion, import ProcessId 100004743575449
+  IMPORT RESULT: OK (0 failed objects)
+  INV_UNIT_OF_MEASURE_INTERCLASS_CONVERSION.csv: before 12, after 13, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_UC1F'], existing changed or missing 0
+  RESULT: PASS (only prefix rows added, existing changed 0)
+  Read back by Claude (export compare re-run on the tester's exports). Result: PASS
+
+Fresh test R: item FSCRT_HF_GF_UC1R + conversion, import ProcessId 100004743573472
+  IMPORT RESULT: OK (0 failed objects)
+  INV_UNIT_OF_MEASURE_INTERCLASS_CONVERSION.csv: before 13, after 14, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_UC1R'], existing changed or missing 0
+  RESULT: PASS (only prefix rows added, existing changed 0)
+  Read back by Claude (export compare re-run on the tester's exports). Result: PASS
+
+Fresh test R2: item FSCRT_HF_GF_UC1R2 + conversion, import ProcessId 100004744542662
+  IMPORT RESULT: OK (0 failed objects)
+  INV_UNIT_OF_MEASURE_INTERCLASS_CONVERSION.csv: before 14, after 15, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_UC1R2'], existing changed or missing 0
+  RESULT: PASS (only prefix rows added, existing changed 0)
+  Read back by Claude (export compare re-run on the tester's exports). Result: PASS
+
+Wording fixes between runs: see CHANGELOG.md. The last run reported no wrong sentence.

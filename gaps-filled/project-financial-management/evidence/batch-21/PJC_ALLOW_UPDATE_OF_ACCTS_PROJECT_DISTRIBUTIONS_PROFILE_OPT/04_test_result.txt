@@ -1,0 +1,21 @@
+Own test, USER level (own test: USER value Y for GAPFILL_AB_B11_U1, ProcessId 100004744549325).
+
+hasMore False user values n = 0
+USER has no value: OK
+SITE ['N']
+ZIP written
+parent row of PJC_ALLOW_ACCOUNT_OVERRIDE taken from --option-json (REST read)
+FND_APP_PROFILE_OPTION.csv: 1 row (parent)
+ORA_FND_APP_PROFILE_OPTION_LEVEL.csv: 0 row(s)
+FND_APP_PROFILE_VALUE.csv: 1 row(s) USER <USERID> = Y
+=== import
+Started setup task CSV import process: 100004744549325
+Business object: Application Profile Value. Status: Completed successfully
+A total of 2 rows were processed. 0 rows of them failed
+Total Objects Processed: 1
+Total Objects Succeeded: 1
+Total Objects Failed: 0
+IMPORT: PASS
+USER [('GAPFILL_AB_B11_U1', 'Y')]
+user values before 0 after 1
+SITE ['N']

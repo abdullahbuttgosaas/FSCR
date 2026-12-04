@@ -1,0 +1,12 @@
+Read-only task-level export (--data) before the test: files, columns and row counts.
+
+[file] ASM_SETUP_CSV_METADATA.xml
+
+== FND_APP_PROFILE_OPTION.csv: 46 row(s)
+   columns: ProfileOptionName, ApplicationId, ModuleId, Description, SqlValidation, StartDateActive, EndDateActive, UserProfileOptionName, CreationDate, CreatedBy, LastUpdateDate, LastUpdatedBy, LastUpdateLogin
+
+== FND_APP_PROFILE_VALUE.csv: 45 row(s)
+   columns: FND_APP_PROFILE_OPTION.ProfileOptionName, FND_APP_PROFILE_OPTION.ApplicationId, LevelName, LevelValue, ProfileOptionValue, CreationDate, CreatedBy, LastUpdateDate, LastUpdatedBy, LastUpdateLogin
+
+== ORA_FND_APP_PROFILE_OPTION_LEVEL.csv: 138 row(s)
+   columns: FND_APP_PROFILE_OPTION.ProfileOptionName, FND_APP_PROFILE_OPTION.ApplicationId, LevelName, UpdateableFlag, EnabledFlag, CreationDate, CreatedBy, LastUpdateDate, LastUpdatedBy, LastUpdateLogin

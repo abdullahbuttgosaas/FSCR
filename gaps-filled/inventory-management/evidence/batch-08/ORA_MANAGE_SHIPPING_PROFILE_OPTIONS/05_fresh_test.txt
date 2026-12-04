@@ -1,0 +1,17 @@
+Fresh sub-agent tests (given only the task name, the SKILL.md path, FSCR root, prefix, record name, run folder and approval).
+
+Fresh test F: FSCRT_HF_GF_SPO1F, import ProcessId 100004743574132
+  IMPORT RESULT: OK (0 failed objects)
+  FND_APP_PROFILE_OPTION.csv: before 5, after 6, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_SPO1F'], existing changed or missing 0
+  FND_APP_PROFILE_VALUE.csv: before 5, after 6, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_SPO1F'], existing changed or missing 0
+  RESULT: PASS (only prefix rows added, existing changed 0)
+  Read back by Claude (export compare re-run on the tester's exports). Result: PASS
+
+Fresh test R: FSCRT_HF_GF_SPO1R, import ProcessId 100004743573220
+  IMPORT RESULT: OK (0 failed objects)
+  FND_APP_PROFILE_OPTION.csv: before 6, after 7, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_SPO1R'], existing changed or missing 0
+  FND_APP_PROFILE_VALUE.csv: before 6, after 7, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_SPO1R'], existing changed or missing 0
+  RESULT: PASS (only prefix rows added, existing changed 0)
+  Read back by Claude (export compare re-run on the tester's exports). Result: PASS
+
+Wording fixes between runs: see CHANGELOG.md. The last run reported no wrong sentence.

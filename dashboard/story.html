@@ -525,7 +525,7 @@ h2{font-size:clamp(30px,4.6vw,60px)}
     var pj = d.projection;
     $("projText").textContent = "Overall completion: " + S.completion_pct + "%. Of the " + F.fmt(S.remaining) + " remaining gaps, " + F.fmt(S.ui_only) +
       " have been identified so far as UI only; the other " + F.fmt(S.still_to_work) + " are still to be worked on." +
-      (pj ? " Projection: about " + pj.expected_text + " gaps filled by " + nice(pj.by) + "." : "");
+      (pj ? " " + pj.bullet : "");
     start();
   }).catch(function(){ start(); F.fail(); });
 })();

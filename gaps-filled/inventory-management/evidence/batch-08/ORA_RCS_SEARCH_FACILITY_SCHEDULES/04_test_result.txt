@@ -1,0 +1,20 @@
+Own live test, record FSCRT_HF_GF_SCH1. Tries and diagnoses: see CHANGELOG.md.
+
+--- Own import try 1 (ProcessId 100004743574005) ---
+Business object: Schedule. Status: Completed successfully. Status details:
+Detail Object: Schedule. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/4/26 7:23 PM. Ended: 12/4/26 7:23 PM.
+Total Objects Processed: 1
+Total Objects Succeeded: 1
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+Request ID: 4,513,380. Status: Completed successfully. Submitted By: <hidden>. Process Date: 12/4/26 7:23 PM.
+IMPORT RESULT: OK (0 failed objects)
+--- Read-back: export compare (before the first try / after the last) ---
+ORA_SCHEDULE_EXCEPTION_ASSOCIATION.csv: before 6, after 6, FSCRT_HF_GF_ rows added 0 [], existing changed or missing 0
+ORA_SCHEDULE_WORKDAY_PATTERNS.csv: before 31, after 32, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_SCH1'], existing changed or missing 0
+ZMM_SR_SCHEDULE.csv: before 31, after 32, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_SCH1'], existing changed or missing 0
+ZMM_SR_SCHEDULE_TRANSLATION.csv: before 31, after 32, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_SCH1'], existing changed or missing 0
+RESULT: PASS (only prefix rows added, existing changed 0)
+
+REST read-back: schedules?q=Name='FSCRT_HF_GF_SCH1' returned count 1 (Name FSCRT_HF_GF_SCH1, ScheduleTypeCode TIME).

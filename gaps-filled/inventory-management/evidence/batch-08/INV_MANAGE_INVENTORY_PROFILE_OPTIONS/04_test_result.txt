@@ -1,0 +1,19 @@
+Own live test, record FSCRT_HF_GF_IPO1. Tries and diagnoses: see CHANGELOG.md.
+
+--- Own import try 1 (ProcessId 100004743573072) ---
+Business object: Application Profile Value. Status: Completed successfully. Status details:
+Detail Object: ProfileOptionSD.xml. Status: Completed successfully. Status Details: A total of 5 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/4/26 7:23 PM. Ended: 12/4/26 7:23 PM.
+Total Objects Processed: 1
+Total Objects Succeeded: 1
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+Request ID: 4,513,383. Status: Completed successfully. Submitted By: <hidden>. Process Date: 12/4/26 7:23 PM.
+IMPORT RESULT: OK (0 failed objects)
+--- Read-back: export compare (before the first try / after the last) ---
+FND_APP_PROFILE_OPTION.csv: before 46, after 47, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_IPO1'], existing changed or missing 0
+FND_APP_PROFILE_VALUE.csv: before 45, after 46, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_IPO1'], existing changed or missing 0
+ORA_FND_APP_PROFILE_OPTION_LEVEL.csv: before 138, after 141, FSCRT_HF_GF_ rows added 3 ['FSCRT_HF_GF_IPO1'], existing changed or missing 0
+RESULT: PASS (only prefix rows added, existing changed 0)
+
+REST read-back: none (no REST resource is used for this object).

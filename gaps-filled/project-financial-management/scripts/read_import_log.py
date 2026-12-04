@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 PAT = (r"Business object: [^.]+\. Status: [^.]+|A total of [0-9]+ rows were processed\. [0-9]+ rows of them failed"
-       r"|Total Objects \w+: [0-9]+|Message Code: [A-Z_0-9]*\.? ?Message Text: [^.]{0,200}"
+       r"|Total Objects \w+: [0-9]+|Message Code: [A-Z_0-9]+\. Message Text: [^.]{0,200}"
        r"|JBO-[0-9]+: [^.]{0,200}|ORA-[0-9]+: [^.]{0,160}")
 
 

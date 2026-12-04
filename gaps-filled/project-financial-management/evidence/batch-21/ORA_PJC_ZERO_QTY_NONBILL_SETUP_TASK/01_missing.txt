@@ -1,0 +1,5 @@
+task_code: ORA_PJC_ZERO_QTY_NONBILL_SETUP_TASK
+task_name: Allow Cost Transactions with Zero Quantity as Nonbillable
+module: Project Financial Management
+level: route only
+state before sitting 9: open (no skill, no STATUS card)

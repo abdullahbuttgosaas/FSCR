@@ -1,0 +1,2 @@
+Fresh F: FSCRT_AB_GF_GMF (ProcessId 100004744548419, fresh F). PASS, no outside help, no wording change.
+Fresh F passed first run. Suggestions not applied (no failure, no wrong sentence): state the expected row counts of the Case B before-export; say plainly that two contexts may use the same column; grep -c exits 1 when it prints 0 (expected); the builder prints a mixed-slash path (cosmetic); give a ready variable block per step.

@@ -1,0 +1,5 @@
+task_code: PJF_NUMBER_DAYS_AFTER_TERMINATION_DISP_EMP_PJTS_PROFILE_OPT
+task_name: Specify Number of Days to Display People with Terminated Assignments
+module: Project Financial Management
+level: route only
+state before sitting 9: open (no skill, no STATUS card)

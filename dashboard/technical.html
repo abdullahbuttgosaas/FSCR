@@ -308,8 +308,8 @@ document.documentElement.className = "js";
     var pj = d.projection;
     if (pj){
       $("pjMethod").textContent = pj.method;
-      $("pjLine").textContent = pj.line + ".";
-      $("pjSub").textContent = (pj.override ? "The range is set by the team. The expected finish uses the pace that matches its middle (" + pj.pace_expected_per_day + " a day). "
+      $("pjLine").textContent = pj.bullet;
+      $("pjSub").textContent = (pj.override ? "The range and the finish date are set by hand. "
           : "The average daily pace (" + pj.pace_avg_per_day + " a day) times " + Math.round(pj.fill_share * 100) +
         "%, the share of the gaps still to be worked on that is expected to be fillable (" + pj.pace_expected_per_day + " a day), times 7. ") + pj.eta_line + ". " +
         d.summary.ui_only_line + " (" + F.fmt(d.summary.ui_only) + " so far).";

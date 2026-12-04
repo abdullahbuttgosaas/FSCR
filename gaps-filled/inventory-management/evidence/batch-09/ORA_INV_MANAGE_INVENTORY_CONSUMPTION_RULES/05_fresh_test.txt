@@ -1,0 +1,21 @@
+Fresh sub-agent tests (given only the task name, the SKILL.md path, FSCR root, prefix, record name, run folder and approval).
+
+Fresh test F: item FSCRT_HF_GF_CR1F + rule, import ProcessId 100004743574298
+  IMPORT RESULT: OK (0 failed objects)
+  ORA_INV_CONSUMPTION_RULE.csv: before 13, after 14, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_CR1F'], existing changed or missing 0
+  RESULT: PASS (only prefix rows added, existing changed 0)
+  Read back by Claude (export compare re-run on the tester's exports). Result: PASS
+
+Fresh test R: item FSCRT_HF_GF_CR1R + rule, import ProcessId 100004744542519
+  IMPORT RESULT: OK (0 failed objects)
+  ORA_INV_CONSUMPTION_RULE.csv: before 14, after 15, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_CR1R'], existing changed or missing 0
+  RESULT: PASS (only prefix rows added, existing changed 0)
+  Read back by Claude (export compare re-run on the tester's exports). Result: PASS
+
+Fresh test R2: item FSCRT_HF_GF_CR1R2 + rule, import ProcessId 100004744543045
+  IMPORT RESULT: OK (0 failed objects)
+  ORA_INV_CONSUMPTION_RULE.csv: before 15, after 16, FSCRT_HF_GF_ rows added 1 ['FSCRT_HF_GF_CR1R2'], existing changed or missing 0
+  RESULT: PASS (only prefix rows added, existing changed 0)
+  Read back by Claude (export compare re-run on the tester's exports). Result: PASS
+
+Wording fixes between runs: see CHANGELOG.md. The last run reported no wrong sentence.

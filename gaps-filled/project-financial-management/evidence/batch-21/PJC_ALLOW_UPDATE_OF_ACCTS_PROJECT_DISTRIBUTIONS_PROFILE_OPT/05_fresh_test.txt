@@ -1,0 +1,3 @@
+Fresh test (tested): yes (3 rounds F, R, R2; R2 on v1.0.2 found no wrong sentence)
+Records / ProcessIds: USER GAPFILL_AB_B11_U2F = Y (F, v1.0.0, ProcessId 100004744546766); U3R = N (R, v1.0.1, 100004744547361); U4R = Y (R2, v1.0.2, 100004743577027)
+Tester notes: paths with spaces (use quotes and a shell function, never a variable holding the python command); copyable per-call preamble; set the tool timeout to 480000 ms or more for exports and imports; ProcessIds do not increase in order; one combined Step 4+5 block; ready command for the unit-of-measure check; Step 1 row-count listing prints only unzipped CSV names (safe)

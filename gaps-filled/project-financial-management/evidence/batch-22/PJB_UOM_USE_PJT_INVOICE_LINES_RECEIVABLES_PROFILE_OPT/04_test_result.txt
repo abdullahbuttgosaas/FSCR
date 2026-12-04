@@ -1,0 +1,31 @@
+Own test, SITE level (own test-and-restore: change EA -> BX ProcessId 100004744549495, restore ProcessId 100004744547224, REST proves both).
+
+=== before reads
+SITE [('SITE', 'EA')]
+ZIP written
+=== build (change to BX; restore value is the one just read)
+FND_APP_PROFILE_VALUE.csv: 1 row(s) SITE SITE = BX
+FND_APP_PROFILE_VALUE.csv: 1 row(s) SITE SITE = EA
+=== import CHANGE (01:49:24)
+Started setup task CSV import process: 100004744549495
+Business object: Application Profile Value. Status: Completed successfully
+A total of 2 rows were processed. 0 rows of them failed
+Total Objects Processed: 1
+Total Objects Succeeded: 1
+Total Objects Failed: 0
+IMPORT: PASS
+SITE [('SITE', 'BX')]
+=== import RESTORE (01:49:47)
+Started setup task CSV import process: 100004744547224
+Business object: Application Profile Value. Status: Completed successfully
+A total of 2 rows were processed. 0 rows of them failed
+Total Objects Processed: 1
+Total Objects Succeeded: 1
+Total Objects Failed: 0
+IMPORT: PASS
+SITE [('SITE', 'EA')]
+before ['EA'] changed ['BX'] after ['EA']
+option row, levels and values identical (audit columns ignored): True
+TEST-AND-RESTORE: PASS
+=== export after
+ZIP written

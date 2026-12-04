@@ -1,0 +1,31 @@
+Own test, SITE level (own test-and-restore: change Y -> N ProcessId 100004744546544, restore ProcessId 100004744546559, REST proves both).
+
+=== before reads
+SITE [('SITE', 'Y')]
+ZIP written
+=== build (change to N; restore value is the one just read)
+FND_APP_PROFILE_VALUE.csv: 1 row(s) SITE SITE = N
+FND_APP_PROFILE_VALUE.csv: 1 row(s) SITE SITE = Y
+=== import CHANGE (01:46:57)
+Started setup task CSV import process: 100004744546544
+Business object: Application Profile Value. Status: Completed successfully
+A total of 2 rows were processed. 0 rows of them failed
+Total Objects Processed: 1
+Total Objects Succeeded: 1
+Total Objects Failed: 0
+IMPORT: PASS
+SITE [('SITE', 'N')]
+=== import RESTORE (01:47:18)
+Started setup task CSV import process: 100004744546559
+Business object: Application Profile Value. Status: Completed successfully
+A total of 2 rows were processed. 0 rows of them failed
+Total Objects Processed: 1
+Total Objects Succeeded: 1
+Total Objects Failed: 0
+IMPORT: PASS
+SITE [('SITE', 'Y')]
+before ['Y'] changed ['N'] after ['Y']
+option row, levels and values identical (audit columns ignored): True
+TEST-AND-RESTORE: PASS
+=== export after
+ZIP written

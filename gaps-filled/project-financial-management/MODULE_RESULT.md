@@ -2,20 +2,149 @@
 
 Owner: Ahsan Ahmed (AA). First part (sittings 1 to 3) filled by AB (Abdullah Butt) on 2026-12-01 as a handover; sittings 4 to 6 by the owner with the people prompt.
 
+## Sitting 10 (AB, 2026-12-05, batch 23)
+
+**3 tested, 0 written, 4 failed, 0 screen-only; 3 of the planned 10 not started** (sign-in window; see `BATCH_23_RESULT.md`). Tested: Requirement Statuses (lookup `PJT_REQMT_STATUS`, F and R PASS), Resource Management Implementation Options and Program Options (test-and-restore, F PASS). Failed with proven cause: the 3 Configure Project Accounting Business Function tasks and Project Numbering (own business units are refused: no valid legal entity / not a project unit). New helpers `scripts/run_lookup_std.sh`, `scripts/run_tr_csv.sh`, generators `scripts/gen/gen_lookup_skill_s10.py`, `gen_s10_tr_skills.py` (+ `tr_skill_template.md`), `gen_s10_failed.py`. Working about 55 minutes, waiting about 40. Test records: `GAPFILL_AB_PF23_RS1`, `RS2F`, `RS3R`; option values restored.
+
+### Cumulative counts (all sittings)
+| Status | Count |
+|---|---|
+| Missing tasks (gap_index.csv) | 199 |
+| tested | 108 |
+| written (unsafe to test) | 0 |
+| failed | 9 |
+| screen-only | 0 |
+| open | 82 |
+
+`MODULE_TRACKER.csv` matches (199 rows: 108 tested, 9 failed, 82 open).
+
+### Next sitting
+First the 3 planned tasks left (Project Management Implementation Options, Grants Management BU Options, Billing RBS Intercompany Indicator), then the Customer Contract Management BF tasks and Project Unit reporting options. First fix the blocker of the 4 failed tasks: give one own test business unit a legal entity and the Project Accounting function on the screen, then retry them.
+
+---
+
+## Sitting 9 (AB, 2026-12-05, batches 21 and 22)
+
+**10 tested, 0 written, 0 failed, 0 screen-only.** Reports: `BATCH_21_RESULT.md`, `BATCH_22_RESULT.md`. Evidence: `evidence/batch-21/`, `evidence/batch-22/` (txt; scanned with `scripts/scan_evidence.py`: PASS).
+
+- Ten profile option tasks, one package. One has a USER level (Allow Account Updates on Project-Related Distributions: one USER value for an own test user); nine are SITE-only and were tested by test-and-restore (SITE value changed, proved by REST, put back, whole option row proved unchanged).
+- New helper `scripts/profile_value_package.py`, drivers `scripts/run_profile_user.sh` and `scripts/run_profile_site_tr.sh`, generators `scripts/gen/gen_s9_skills.py` and `gen_s9_cards.py`. `rest_call.py` and `read_import_log.py` copied into `scripts/`.
+- Three fresh rounds each (F, R, R2); R2 found no wrong sentence. No retest is pending.
+- Working about 80 minutes (estimate), waiting about 90; sign-in not counted.
+- Limit slip to report: before choosing the 10, a read-only export and REST read were also taken for `PJC_SPECIFY_NUMBER_OF_PARALLEL_IMP_AND_PROCESS_CST_PGMS` (option `PJC_IMPORT_PARALLEL_WORKERS`: SITE level enabled but NOT updatable, SITE value 1). Nothing was loaded and no card or status was changed; that task stays open for the next sitting (likely hard: not updatable).
+- Test records: no new records. USER values on existing own test users `GAPFILL_AB_B11_U1`, `U2F`, `U3R`, `U4R` for option `PJC_ALLOW_ACCOUNT_OVERRIDE` (stay; no delete by CSV). The 9 SITE values were restored (originals: PJC_ZERO_QTY_NONBILL N, PJF_ALLOW_FDE_AS_PM Y, PJF_TM_PROJ_MEMBER N, PJC_ALLOC_METH_BASIS_ZERO ERROR, PJC_DEFAULT_EI_DATE POTRNSDT, PJF_TERMINATED_EMPLOYEE_DAYS 0, PJB_AR_INVOICE_UOM EA, PJC_DERIVE_BILL_WORK_TYPE N, PJC_DERIVE_WORK_TYPE N); each differed for about a minute, four times per option (own test + 3 fresh rounds). The skills write the option row from REST/export unchanged; the proof is the REST compare of the whole option.
+
+### Cumulative counts (all sittings)
+
+| Status | Count |
+|---|---|
+| Missing tasks (gap_index.csv) | 199 |
+| tested | 105 (earlier 95, sitting 9: 10) |
+| written (unsafe to test) | 0 |
+| failed | 5 (Invoice Formats, Capitalized Interest Rate Schedules, 3 standard cost collection tasks) |
+| screen-only | 0 |
+| open | 89 |
+
+`MODULE_TRACKER.csv` matches (199 rows: 105 tested, 5 failed, 89 open).
+
+| Batch | Task | Skill folder | Status |
+|---|---|---|---|
+| 21 | Allow Account Updates on Project-Related Distributions | `allow-account-updates-project-distributions` | tested |
+| 21 | Allow Cost Transactions with Zero Quantity as Nonbillable | `allow-zero-quantity-nonbillable-costs` | tested |
+| 21 | Allow People with Future Effective Start Dates as Project Members | `allow-future-dated-people-project-members` | tested |
+| 21 | Require Task Managers to be Project Team Members | `require-task-managers-project-members` | tested |
+| 21 | Specify Allocation Method for Zero-Basis Amounts | `allocation-method-zero-basis-amounts` | tested |
+| 22 | Specify Default Expenditure Item Date for Supplier Cost Transactions | `default-expenditure-item-date-supplier-costs` | tested |
+| 22 | Specify Number of Days to Display People with Terminated Assignments | `days-to-display-terminated-people` | tested |
+| 22 | Specify Unit of Measure for Invoice Lines Sent to Oracle Fusion Receivables | `uom-invoice-lines-receivables` | tested |
+| 22 | Derive Billable Status of Expenditure Items from Work Type | `derive-billable-status-from-work-type` | tested |
+| 22 | Derive Work Type for Project Expenditure Items | `derive-work-type-expenditure-items` | tested |
+
+### Next sitting (ease order)
+- Ease 2 left: Specify Number of Parallel Import and Process Cost Programs (option not updatable), the Inventory, Payables and Purchasing standard cost collection tasks (same blocker as the 3 failed: column unknown), and the business unit option tasks (Configure Project Accounting Business Function x3, Project Numbering, Billing Resource Breakdown Structure intercompany indicator, Grants Management BU options, Program Options, Project Management and Resource Management implementation options, Requirement Statuses, Project Unit performance reporting options, Customer Contract Management business function properties x3): each needs an own test business unit (`GAPFILL_AB_B15_BU*` exist) and a check that the row is per unit.
+- Then the ease 3 tasks (messages tasks are blocked as in other modules).
+
+---
+
+(Earlier cumulative table, as written then:)
+
 ## Cumulative counts (all sittings)
 
 | Status | Count |
 |---|---|
 | Missing tasks (gap_index.csv) | 199 (171 route only, 28 neither) |
-| tested | 60 (sittings 1 to 6: 10 each) |
+| tested | 95 (earlier sittings 88, sitting 8: 7) |
 | written (unsafe to test) | 0 |
-| failed | 0 |
+| failed | 5 (Invoice Formats, Capitalized Interest Rate Schedules, 3 standard cost collection tasks; causes and next steps on their cards) |
 | screen-only | 0 |
-| open (not started or in progress) | 139 (two of them tried with the cause and next step in my_gaps.csv: Key Performance Indicators, Manage Project Types: Burdening Options) |
+| open (not started or in progress) | 99 |
 
-`MODULE_TRACKER.csv` matches these counts (199 rows: 60 tested, 139 open). It is built from the cards by `scripts/build_module_tracker.py` (`python -I scripts/build_module_tracker.py`); never edit it by hand.
+`MODULE_TRACKER.csv` matches these counts (199 rows: 95 tested, 5 failed, 99 open). It is built from the cards by `scripts/build_module_tracker.py`; never edit it by hand.
 
-Time over six sittings: working 79 + 64 + 87 + 131 + 135 + 119 = 615 min, waiting 56 + 40 + 45 + 68 + 66 + 56 = 331 min (task minutes from the cards; sign-in time is not task time).
+---|---|
+| Missing tasks (gap_index.csv) | 199 (171 route only, 28 neither) |
+| tested | 88 (sittings 1 to 6: 10 each, sync 10: 20 more, sitting 7: 8) |
+| written (unsafe to test) | 0 |
+| failed | 2 (Manage Invoice Formats, Manage Capitalized Interest Rate Schedules; cause and next step on their cards) |
+| screen-only | 0 |
+| open (not started or in progress) | 109 |
+
+`MODULE_TRACKER.csv` matches these counts (199 rows: 88 tested, 2 failed, 109 open). It is built from the cards by `scripts/build_module_tracker.py`; never edit it by hand.
+
+---
+
+## Sitting 8 (AB, 2026-12-05, batches 19 and 20)
+
+**7 tested, 0 written, 3 failed, 0 screen-only.** Reports: `BATCH_19_RESULT.md`, `BATCH_20_RESULT.md`. Evidence: `evidence/batch-19/`, `evidence/batch-20/` (txt; scanned with `scripts/scan_evidence.py`: PASS).
+
+- Seven descriptive flexfield tasks tested, each fresh F PASS with no wording change: Grants Management, Project Billing, Project Control, Project Costing (ATTRIBUTE15 refused for that flexfield, ATTRIBUTE10 accepted), Project Notes, Project Task, Project Resource Management (uses ATTRIBUTE_CHAR columns).
+- Three failed after 3 tries each, cause proven: the standard cost collection flexfield tasks (generic, Expenses, Grants Management) all load into `PROJECTS_STD_COST_COLLECTION`, and Oracle says every column tried is not registered (FND-2637; nothing created). Next step: one context with one segment made on the screen, exported, its `ColumnName` copied.
+- New helper `scripts/run_dff_own.sh` (parent by REST, build, import, read back) and generator `scripts/gen/gen_s8_skills.py`. Git Bash needs `MSYS_NO_PATHCONV=1` for `rest_call.py`.
+- No retest is pending and no known wrong sentence is left. Testers' suggestions (Case B counts, column reuse, grep exit code) are listed in each CHANGELOG, not applied.
+- Working about 115 minutes (estimate), waiting about 65; sign-in not counted. Test records: contexts `GAPFILL_AB_PF19_GM`, `BL`, `PC`, `CS2`, `NT`, `GAPFILL_AB_PF20_TK`, `RM` and fresh `FSCRT_AB_GF_<XX>F`, all disabled.
+
+| Batch | Task | Skill folder | Status |
+|---|---|---|---|
+| 19 | Grants Management descriptive flexfields | `manage-grants-management-descriptive-flexfields` | tested |
+| 19 | Project Billing descriptive flexfields | `manage-project-billing-descriptive-flexfields` | tested |
+| 19 | Project Control descriptive flexfields | `manage-project-control-descriptive-flexfields` | tested |
+| 19 | Project Costing descriptive flexfields | `manage-project-costing-descriptive-flexfields` | tested |
+| 19 | Project Note descriptive flexfields | `manage-project-note-descriptive-flexfields` | tested |
+| 20 | Project Task descriptive flexfields | `manage-project-task-descriptive-flexfields` | tested |
+| 20 | Project Resource Management descriptive flexfields | `manage-project-resource-management-descriptive-flexfields` | tested |
+| 20 | Standard Cost Collection Flexfield | `manage-project-standard-cost-collection-flexfield` | failed |
+| 20 | Standard Cost Collection Flexfield: Expenses | `manage-project-standard-cost-collection-flexfield-expenses` | failed |
+| 20 | Standard Cost Collection Flexfield: Grants Management | `manage-project-standard-cost-collection-flexfield-grants-management` | failed |
+
+Next sitting (ease order): the Inventory, Payables and Purchasing standard cost collection tasks share the blocker (do them after the column is known); then profile option and business unit option tasks (ease 2), then the ease 3 tasks. 99 open.
+
+---
+
+## Sitting 7 (AB, 2026-12-05, batches 17 and 18)
+
+**8 tested, 0 written, 2 failed, 0 screen-only.** Reports: `BATCH_17_RESULT.md`, `BATCH_18_RESULT.md`. Evidence: `evidence/batch-17/`, `evidence/batch-18/` (txt; scanned with `scripts/scan_evidence.py`: PASS; no env file was available, so only the export user name was checked as a private value, and a text search for addresses and environment names found nothing).
+
+- The four project account-rule tasks (Payables, Purchasing, Receiving, Inventory) share one export of 25 rules. Each skill copies a simple working rule of its application as a new disabled rule. A ZIP built from a sister task's export is refused with HTTP 400, so each is built from its own export.
+- Manage Milestones is the lookup type PJT_REQMT_MILESTONE.
+- Labor costing rules need LookupType, LookupCode and Meaning filled as well as CostingMethod.
+- Two descriptive flexfield tasks (project, and project foundation / task structure) add a new disabled context with one text segment.
+- Wording faults found by fresh testers were fixed and re-tested (Payables, Milestones, Labor costing, Project DFF). No re-test is pending and no known wrong sentence is left.
+- Failed: Manage Invoice Formats (4 tries; grouping option and detail row cannot be read, no REST, empty export). Manage Capitalized Interest Rate Schedules (3 tries; no ACTIVE organization hierarchy, error PJC_IRS_INVALID_ORG_HIERARCHY).
+
+| Batch | Task | Skill folder | Status |
+|---|---|---|---|
+| 17 | Payables account rules | `update-payables-account-rules` | tested |
+| 17 | Purchasing account rules | `manage-purchasing-account-rules` | tested |
+| 17 | Receiving account rules | `update-receiving-account-rules` | tested |
+| 17 | Inventory account rules | `update-inventory-account-rules` | tested |
+| 17 | Manage Milestones | `manage-milestones` | tested |
+| 18 | Manage Labor Costing Rules | `manage-labor-costing-rules` | tested |
+| 18 | Project descriptive flexfields | `manage-project-descriptive-flexfields` | tested |
+| 18 | Project foundation descriptive flexfields | `manage-project-foundation-descriptive-flexfields` | tested |
+| 18 | Manage Invoice Formats | `manage-invoice-formats` | failed |
+| 18 | Manage Capitalized Interest Rate Schedules | `manage-capitalized-interest-rate-schedules` | failed |
+
+Time: see the time logs in `BATCH_17_RESULT.md` and `BATCH_18_RESULT.md` (estimates; sign-in not counted).
 
 ---
 
