@@ -1,0 +1,2 @@
+Fresh test F (sub-agent on Sonnet, no context): PASS, GAPFILL_AB_IN8_C1F from O3, ProcessId 100004744559822; compare 38 -> 39 PASS. Unclear points reported: compare code list (<NEW>- entries, rows added 2), no retry advice for the after-export. Fixed in 1.0.1 together with the sentence on what plant_row.py changes.
+Re-test R (Sonnet): PASS, GAPFILL_AB_IN8_C1R from O5, ProcessId 100004743590840; compare 39 -> 40 PASS; no wrong sentence. Claude read back C1F and C1R by REST (count 1, own master).

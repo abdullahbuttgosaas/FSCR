@@ -1,0 +1,33 @@
+Own live test: new DISABLED context GAPFILL_AB_IN6_CTX1 with segment GAPFILL_AB_IN6_SEG1 (ATTRIBUTE1, value set GAPFILL_AB_IN6_VS1) on flexfield INV_TRANSACTION_REASONS. Parent flexfield row copied unchanged; deployment status unchanged (DEPLOYED).
+
+Prerequisite record (vs1):
+--- import (ProcessId 100004743579371) ---
+Business object: Application Flexfield Value Set. Status: Completed successfully. Status details:
+Detail Object: ValueSetSD.xml. Status: Completed successfully. Status Details: A total of 2 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/6/26 1:23 PM. Ended: 12/6/26 1:23 PM.
+Total Objects Processed: 1
+Total Objects Succeeded: 1
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+Request ID: 4,517,951. Status: Completed successfully. Submitted By: <hidden>. Process Date: 12/6/26 1:23 PM.
+IMPORT RESULT: OK (0 failed objects)
+
+--- import (ProcessId 100004743579388) ---
+Business object: Application Descriptive Flexfield. Status: Completed successfully. Status details:
+Detail Object: DescriptiveFlexfieldSD.xml. Status: Completed successfully. Status Details: A total of 3 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/6/26 1:24 PM. Ended: 12/6/26 1:24 PM.
+Total Objects Processed: 1
+Total Objects Succeeded: 1
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+Request ID: 4,517,955. Status: Completed successfully. Submitted By: <hidden>. Process Date: 12/6/26 1:25 PM.
+IMPORT RESULT: OK (0 failed objects)
+
+--- Read back: export compare + REST ---
+ORA_FND_APP_DESCRIPTIVE_FLEXFIELD_PAGE.csv: before 0, after 0, GAPFILL_AB_ rows added 0 [], existing changed or missing 0
+ORA_FND_APP_DESCRIPTIVE_FLEXFIELD_PAGE_TASK_FLOW.csv: before 0, after 0, GAPFILL_AB_ rows added 0 [], existing changed or missing 0
+ORA_FND_APP_DESCRIPTIVE_FLEXFIELD_SEGMENT.csv: before 9, after 11, GAPFILL_AB_ rows added 2 ['GAPFILL_AB_IN6_CTX1', 'GAPFILL_AB_IN6_CTX2', 'GAPFILL_AB_IN6_SEG1', 'GAPFILL_AB_IN6_SEG2', 'GAPFILL_AB_IN6_VS1'], existing changed or missing 0
+ORA_FND_APP_DESCRIPTIVE_FLEXFIELD_SEGMENT_LABEL.csv: before 0, after 0, GAPFILL_AB_ rows added 0 [], existing changed or missing 0
+ORA_FND_APP_DESCRIPTIVE_FLEXFIELD_USAGE.csv: before 0, after 0, GAPFILL_AB_ rows added 0 [], existing changed or missing 0
+RESULT: PASS (only prefix rows added, existing changed 0)
+DEPLOYED [('GAPFILL_AB_IN6_CTX1', 'N', [('GAPFILL_AB_IN6_SEG1', 'ATTRIBUTE1', 'GAPFILL_AB_IN6_VS1')])]

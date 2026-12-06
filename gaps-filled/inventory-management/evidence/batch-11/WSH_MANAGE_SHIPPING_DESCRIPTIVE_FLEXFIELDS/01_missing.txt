@@ -1,0 +1,5 @@
+Task: Manage Shipping Descriptive Flexfields (WSH_MANAGE_SHIPPING_DESCRIPTIVE_FLEXFIELDS)
+Module: Inventory Management
+Scope map level: route only. Oracle's catalog flags an FSM CSV route; FSCR has no skill or guide for this task.
+Sitting 6 plan (AB): ease medium; depends on: ORA_INV_MANAGE_INVENTORY_VALUE_SETS (own value set); same as other DFF tasks: new disabled own context
+Source: evidence/Inventory Management/data/scope_tasks.csv, knowledge/setup-task-catalog and my_gaps.csv.

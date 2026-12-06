@@ -1,0 +1,55 @@
+Own live test: shipping parameters row for own organization GAPFILL_AB_IN6_O1. Tries 1-3 refused, each naming one more required column (WeightUomClass, PickSequenceRuleId, GroupByFobFlag). Then a column-by-column compare with the working row of organization M000; all its filled columns copied (organization code replaced); try 4 OK.
+
+--- import_try1 (ProcessId 100004744550877) ---
+Business object: Shipping Organization Parameter. Status: Completed with errors. Status details: Review and report the errors for this object to product Shipping.
+Detail Object: ShippingParameter. Status: Completed with errors. Status Details: A total of 1 rows were processed. 1 rows of them failed and 0 rows completed with warnings.. Started: 12/6/26 1:34 PM. Ended: 12/6/26 1:34 PM.
+Row Identifier: 300000395691285. Status: Error. Message Code: . Message Text:
+JBO-25026: Row oracle.jbo.Key[300000395691285 null null null ] with XML tag ShippingParameterVORow cannot be loaded.JBO-27014: Attribute WeightUomClass in ShippingParameterEO__DefCustomizer__ is required.
+Total Objects Processed: 1
+Total Objects Succeeded: 0
+Total Objects Failed: 1
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+Request ID: 4,518,002. Status: Completed with errors. Submitted By: <hidden>. Process Date: 12/6/26 1:34 PM.
+IMPORT RESULT: NOT OK (see the lines above)
+
+--- import_try2 (ProcessId 100004743578549) ---
+Business object: Shipping Organization Parameter. Status: Completed with errors. Status details: Review and report the errors for this object to product Shipping.
+Detail Object: ShippingParameter. Status: Completed with errors. Status Details: A total of 1 rows were processed. 1 rows of them failed and 0 rows completed with warnings.. Started: 12/6/26 1:35 PM. Ended: 12/6/26 1:35 PM.
+Row Identifier: 300000395691285. Status: Error. Message Code: . Message Text:
+JBO-25026: Row oracle.jbo.Key[300000395691285 null null null ] with XML tag ShippingParameterVORow cannot be loaded.JBO-27014: Attribute PickSequenceRuleId in ShippingParameterEO__DefCustomizer__ is required.
+Total Objects Processed: 1
+Total Objects Succeeded: 0
+Total Objects Failed: 1
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+Request ID: 4,518,011. Status: Completed with errors. Submitted By: <hidden>. Process Date: 12/6/26 1:35 PM.
+IMPORT RESULT: NOT OK (see the lines above)
+
+--- import_try3 (ProcessId 100004743589150) ---
+Business object: Shipping Organization Parameter. Status: Completed with errors. Status details: Review and report the errors for this object to product Shipping.
+Detail Object: ShippingParameter. Status: Completed with errors. Status Details: A total of 1 rows were processed. 1 rows of them failed and 0 rows completed with warnings.. Started: 12/6/26 1:36 PM. Ended: 12/6/26 1:36 PM.
+Row Identifier: 300000395691285. Status: Error. Message Code: . Message Text:
+JBO-25026: Row oracle.jbo.Key[300000395691285 null null null ] with XML tag ShippingParameterVORow cannot be loaded.JBO-27014: Attribute GroupByFobFlag in ShippingParameterEO__DefCustomizer__ is required.
+Total Objects Processed: 1
+Total Objects Succeeded: 0
+Total Objects Failed: 1
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+Request ID: 4,518,020. Status: Completed with errors. Submitted By: <hidden>. Process Date: 12/6/26 1:36 PM.
+IMPORT RESULT: NOT OK (see the lines above)
+
+--- import (ProcessId 100004744556253) ---
+Business object: Shipping Organization Parameter. Status: Completed successfully. Status details:
+Detail Object: ShippingParameter. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/6/26 1:37 PM. Ended: 12/6/26 1:37 PM.
+Total Objects Processed: 1
+Total Objects Succeeded: 1
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+Request ID: 4,518,024. Status: Completed successfully. Submitted By: <hidden>. Process Date: 12/6/26 1:37 PM.
+IMPORT RESULT: OK (0 failed objects)
+
+--- Read back: export compare ---
+WSH_SHIPPING_PARAMETER.csv: before 10, after 11, GAPFILL_AB_ rows added 1 ['GAPFILL_AB_IN6_O1'], existing changed or missing 0
+RESULT: PASS (only prefix rows added, existing changed 0)

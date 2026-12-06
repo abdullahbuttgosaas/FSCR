@@ -1,0 +1,11 @@
+Fresh sub-agent tests (each given only the SKILL.md path, the FSCR root, the prefix, its own organization/subinventory codes, a run folder and approval).
+Every tester: IMPORT RESULT: OK (0 failed objects); compare RESULT: PASS (only prefix rows added, existing changed 0).
+
+Fresh test F O1 GFAB2 -> GFAB1 (100004744559017)
+Fresh test R O2 GFAB5 -> GFAB3F (100004744557086)
+Fresh test R2 O1 GFAB1 -> GFAB7 (100004744556884)
+Fresh test R3 O1 GFAB2 -> GFAB7 (100004744560830)
+Fresh test R4 O1 GFAB7 -> GFAB1 (100004743591026)
+
+Result per round: yes (F v1.0.0 PASS (100004744559017); R v1.0.1 PASS (100004744557086); R2 v1.0.2 PASS (100004744556884); R3 v1.0.3 PASS (100004744560830); R4 v1.0.4 PASS (100004743591026); last tester R4 on v1.0.4: no wrong sentence)
+Wording gaps reported in earlier rounds were fixed and re-tested (see CHANGELOG.md). Read back by Claude: offline export compare of every tester's before/after exports (only prefix rows added, existing changed 0).

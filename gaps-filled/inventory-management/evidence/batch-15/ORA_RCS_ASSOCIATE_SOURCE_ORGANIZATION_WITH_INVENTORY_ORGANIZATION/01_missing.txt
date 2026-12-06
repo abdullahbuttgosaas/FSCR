@@ -1,0 +1,4 @@
+Task: Associate Source Organization with Inventory Organization (ORA_RCS_ASSOCIATE_SOURCE_ORGANIZATION_WITH_INVENTORY_ORGANIZATION)
+Module: Inventory Management
+Scope map level: route only. Oracle's catalog flags an FSM CSV route; FSCR has no skill or guide for this task (gaps-filled/gap_index.csv).
+Retry of the failed card (sitting 6: SourceOrganizationId refused 3 times; next step was a shipping network O1 -> O2, created in sitting 7). Asked for by AB in this sitting.

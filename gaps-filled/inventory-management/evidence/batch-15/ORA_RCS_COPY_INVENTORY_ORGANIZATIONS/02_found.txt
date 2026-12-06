@@ -1,0 +1,1 @@
+Read-only export (2026-12-07): 4 CSVs: INV_ORGANIZATION_PARAMETER.csv (99 rows), ORA_INV_ITEM_ORG_CHILD_FOR_INVORG.csv (12), ORA_INV_ITEM_ORG_PARENT_FOR_INVORG.csv (25), ORA_INV_ORG_PARENT_FOR_INVORG.csv (37; holds own GAPFILL_AB_IN6_O1, the template). REST inventoryOrganizations q=OrganizationCode=GAPFILL_AB_IN8_C1: count 0 before.

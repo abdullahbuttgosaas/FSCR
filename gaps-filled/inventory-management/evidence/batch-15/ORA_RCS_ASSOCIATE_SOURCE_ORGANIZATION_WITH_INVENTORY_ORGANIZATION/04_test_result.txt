@@ -1,0 +1,1 @@
+Own test (Claude, AB): GAPFILL_AB_IN6_O2 <- GAPFILL_AB_IN6_O1 (network O1 -> O2 present), ProcessId 100004744563078, 1 row, IMPORT RESULT OK. REST invOrgParameters of O2: SourceType 1, SourceOrganizationCode GAPFILL_AB_IN6_O1. Export compare 5 -> 6, existing changed 0, PASS. Same row was refused in sitting 6 without the network: the network is the cause.

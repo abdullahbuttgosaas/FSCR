@@ -1,10 +1,110 @@
-# Gap fill: Inventory Management (tester HF, prefix FSCRT_HF_GF_)
+# Gap fill: Inventory Management (testers HF, prefix FSCRT_HF_GF_, and AB, prefix GAPFILL_AB_)
 
 ## Cumulative counts (all sittings)
 
 | tested | written-unsafe | failed | screen-only | left |
 |---:|---:|---:|---:|---:|
-| 45 | 0 | 0 | 4 | 24 |
+| 68 | 1 | 0 | 4 | 0 |
+
+## Sitting 8 (07/12/2026 20:01 to 20:35 UTC, AB, prefix GAPFILL_AB_): batch 15
+
+Filled by AB; nothing of HF or of earlier sittings was changed except AB's own failed card (Source Organization), which AB asked to retry. Own test organizations of sitting 6 were reused; new own organizations GAPFILL_AB_IN8_C1, C1F, C1R (copy task).
+Sign-in 20:01-20:08 (waiting). 5 tasks (the 4 open ones + the retry). Fresh tests on Sonnet, at most 2 at a time; Claude read back every tester record.
+
+### Counts this sitting
+
+| tested | written-unsafe | failed | screen-only | left |
+|---:|---:|---:|---:|---:|
+| 4 | 1 | 0 (1 failed card now tested) | 0 | 0 |
+
+| Task | Batch | Status | Working min | Waiting min | Test records (ProcessIds in STATUS.md) |
+|---|---|---|---|---:|---|
+| ORA_RCS_ASSOCIATE_SOURCE_ORGANIZATION_WITH_INVENTORY_ORGANIZATION | 15 | tested (was failed) | 10 | 11 | own O2 <- O1; F O4 <- O3 |
+| INV_MANAGE_INVENTORY_ACCOUNT_ALIAS_KEY_FLEXFIELD | 15 | tested | 11 | 8 | own GAPFILL_AB_IN8_AKS1; F AKS1F |
+| INV_MANAGE_INVENTORY_LOCATOR_KEY_FLEXFIELD | 15 | tested | 11 | 8 | own GAPFILL_AB_IN8_LKS1; F LKS1F |
+| ORA_RCS_COPY_INVENTORY_ORGANIZATIONS | 15 | tested | 14 | 9 | own GAPFILL_AB_IN8_C1; F C1F; R C1R |
+| ORA_RCS_ASSOCIATE_FABOOK_WITH_INVENTORY_ORGANIZATION | 15 | written (unsafe to test) | 5 | 4 | none (proof try refused) |
+| **Total** | | | **51** | **40** (+7 sign-in) | |
+
+Failed: none. No retest pending; no known wrong sentence left (tester suggestions kept unapplied are listed in each CHANGELOG.md).
+Written (unsafe to test): Associate Fixed Asset Books: uses up a permanent slot. No asset book exists, and a book needs Fixed Assets System Controls (one per environment, cannot be removed). It becomes safe in an environment that already has a corporate book, or with the owner's written OK.
+New helper: scripts/log_messages.py (prints the FND/JBO message hidden in flexfield load logs).
+
+### Lessons learned (sitting 8)
+- Source organization needs a shipping network from the source to the destination (INV_MANAGE_INTERORGANIZATION_PARAMETERS); without it: "SourceOrganizationId isn't valid".
+- Key flexfields: a new DISABLED structure + segment, no structure instance, no deployment, is a safe new record. Segment identifiers: letters and digits only (FND-2567). The whole package rolls back on one bad row.
+- Copy Inventory Organizations = the inventory organization package; plant_row.py with an own template. Subinventories are not copied.
+- Re-run an export after a network time-out (WinError 10060); never re-import.
+
+### What is left
+Nothing: every CSV/REST gap of Inventory Management is tested, written (unsafe, with reason) or screen-only. The written task needs an environment with a corporate asset book.
+
+## Sitting 7 (07/12/2026 19:20 to 20:10 UTC, AB, prefix GAPFILL_AB_): batches 13 and 14
+
+Filled by AB; nothing of HF or of earlier sittings was changed. Own test organizations GAPFILL_AB_IN6_O1 to O4 (made in sitting 6) were reused; no new organization.
+Sign-in at 19:20 (waiting). Sitting limit reached: 8 tasks, all tested. Fresh tests on Sonnet, at most 2 at a time; Claude read back every tester record.
+
+### Counts this sitting
+
+| tested | written-unsafe | failed | screen-only | left |
+|---:|---:|---:|---:|---:|
+| 8 | 0 | 0 | 0 | 4 |
+
+| Task | Batch | Status | Working min | Waiting min | Test records (ProcessIds in STATUS.md) |
+|---|---|---|---|---:|---|
+| ORA_MANAGE_INVENTORY_BUSINESS_EVENT_CONFIGURATIONS | 13 | tested | 6 | 3 | own O1; F O3 |
+| ORA_EDR_ELECTRONIC_SIGN_PREF | 13 | tested | 8 | 4 | own O1 (3rd try); F O3 |
+| INV_MANAGE_INTERORGANIZATION_PARAMETERS | 13 | tested | 6 | 3 | own O1 -> O2; F O3 -> O4 |
+| ORA_RCS_ASSOCIATE_CUSTOMER_WITH_INVENTORY_ORGANIZATION | 13 | tested | 9 | 4 | own O1 + test account; F O3; R O4 |
+| INV_MANAGE_LOT_AND_SERIAL_ATTRIBUTES_MAPPING | 14 | tested | 6 | 3 | own O1; F O3 |
+| ORA_MANAGE_INVENTORY_DOCUMENT_OUTPUT_PREFERENCES | 14 | tested | 6 | 6 | own O1/GFAB1; F O3 |
+| ORA_MANAGE_SHIPPING_DOCUMENT_OUTPUT_PREFERENCES | 14 | tested | 5 | 3 | own O1; F O3 |
+| ORA_INVENTORY_ATTRIBUTE_CONFIGURATION | 14 | tested | 8 | 4 | own O1; F O3 |
+| **Total** | | | **54** | **30** (+7 sign-in) | |
+
+Failed this sitting: none. No retest pending; no known wrong sentence left (tester suggestions kept unapplied are listed in each CHANGELOG.md).
+New helpers: scripts/esign_rows.py, scripts/doc_pref_rows.py.
+
+### Lessons learned (sitting 7)
+- 5 tasks the tracker had guessed as "shared: test-and-restore only" are per organization (electronic signature, business events, both document output preferences) or per organization under a header (attribute configuration): a new row for an own organization is safe.
+- Electronic signature transaction rows need ObjectVersionNumber 1 (else ORA-01400).
+- Child rows under an existing header: copy the header unchanged with `--keep-parent`; when the child names its header by a code shared by several headers (attribute ApplicabilityCode), send only one header.
+- Customer link: no REST create for customer accounts; reuse a company-type test account linked to no organization and prove it unchanged. Person-type accounts are refused (`Valid PartyId is not available`). The FSCRT_ company test accounts are now all linked.
+- Git Bash: set MSYS_NO_PATHCONV=1 and pass Windows paths to FSCR, or REST paths break.
+
+### What is left for the next sitting (4 tasks, batch 15)
+ORA_RCS_ASSOCIATE_FABOOK_WITH_INVENTORY_ORGANIZATION (Fixed Assets books: the environment may have none, see Fixed Assets notes), INV_MANAGE_INVENTORY_ACCOUNT_ALIAS_KEY_FLEXFIELD and INV_MANAGE_INVENTORY_LOCATOR_KEY_FLEXFIELD (key flexfield structures used by everyone: check for a safe new structure or write unsafe), ORA_RCS_COPY_INVENTORY_ORGANIZATIONS (makes a whole new organization). Also: the failed source organization association can now be retried, since the shipping network O1 -> O2 exists (its card's next step).
+
+## Sitting 6 (06/12/2026 13:13 to 18:21 UTC, AB, prefix GAPFILL_AB_): batches 10, 11 and 12
+
+Filled by AB (initials AB; the 45 tasks of HF were not touched). Own test organizations GAPFILL_AB_IN6_O1 to O7 (O3-O7 made by testers through the subinventory skill).
+Waiting 14:40-18:02: usage limit; 4 testers stopped without importing and were relaunched in clean folders after a new sign-in.
+
+### Counts this sitting
+
+| tested | written-unsafe | failed | screen-only | left |
+|---:|---:|---:|---:|---:|
+| 11 | 0 | 1 | 0 | 12 |
+
+| Task | Batch | Status | Working min | Waiting min | Test records (first; full list in STATUS.md) |
+|---|---|---|---|---:|---|
+| ORA_FUN_MANAGE_INVENTORY_ORGANIZATION_DATA_ACCESS_FOR_USERS | 10 | tested | 11 | 3 | user GAPFILL_AB_IN6_U1 + Warehouse Operator + TESTN01 (own, assignment id 300000395762828 |
+| INV_MANAGE_INVENTORY_DESCRIPTIVE_FLEXFIELDS | 10 | tested | 18 | 30 | GAPFILL_AB_IN6_CTX1/SEG1 (own, 100004743579388) |
+| ORA_RCS_MANAGE_INV_ORG_FLEXFIELDS | 10 | tested | 18 | 30 | GAPFILL_AB_IN6_CTX2/SEG2 (own, 100004744550316) |
+| ORA_RCS_MANAGE_ITEM_ORG_FLEXFIELDS | 10 | tested | 18 | 30 | GAPFILL_AB_IN6_CTX3/SEG3 (own, 100004744550335) |
+| RCV_MANAGE_RECEIVING_DESCRIPTIVE_FLEXFIELDS | 10 | tested | 18 | 30 | GAPFILL_AB_IN6_CTX4/SEG4 (own, 100004743578340) |
+| WSH_MANAGE_SHIPPING_DESCRIPTIVE_FLEXFIELDS | 11 | tested | 18 | 30 | GAPFILL_AB_IN6_CTX5/SEG5 (own, 100004743578362) |
+| INV_MANAGE_SUBINVENTORIES_AND_LOCATORS | 11 | tested | 20 | 30 | own: GFAB1 + GFAB2 in GAPFILL_AB_IN6_O1 (100004743578466) |
+| ORA_INV_MANAGE_INTERSUBINVENTORY_PARAMETERS | 11 | tested | 20 | 30 | own: GAPFILL_AB_IN6_O1 GFAB1 -> GFAB2 (100004743589048 |
+| RCV_MANAGE_RECEIVING_PARAMETERS | 11 | tested | 20 | 30 | own: GAPFILL_AB_IN6_O1 (100004743579794) |
+| WSH_MANAGE_SHIPPING_PARAMETERS | 11 | tested | 20 | 30 | own: GAPFILL_AB_IN6_O1 (100004744556253 |
+| ORA_RCS_ASSOCIATE_EXPIRED_LOT_SUBINVLOC_WITH_INVENTORY_ORGANIZATIONS | 12 | tested | 20 | 30 | own: GAPFILL_AB_IN6_O1 -> GFAB2 (100004743589389 |
+| ORA_RCS_ASSOCIATE_SOURCE_ORGANIZATION_WITH_INVENTORY_ORGANIZATION | 12 | failed | 14 | 5 | none created (3 refusals |
+| **Total** | | | **215** | **308** | |
+
+Failed: ORA_RCS_ASSOCIATE_SOURCE_ORGANIZATION_WITH_INVENTORY_ORGANIZATION (proven cause: SourceOrganizationId refused 3 times; next step in its STATUS.md).
+No retest pending; no known wrong sentence left (tester points kept as suggestions are in each STATUS.md and CHANGELOG.md).
+Left: 12 tasks.
 
 ## Sitting 5 (04/12/2026 19:17 to 19:56): batches 08 and 09
 

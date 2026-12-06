@@ -1,0 +1,5 @@
+Task: Manage Subinventories and Locators (INV_MANAGE_SUBINVENTORIES_AND_LOCATORS)
+Module: Inventory Management
+Scope map level: route only. Oracle's catalog flags an FSM CSV route; FSCR has no skill or guide for this task.
+Sitting 6 plan (AB): ease medium; depends on: an own GAPFILL_AB_ inventory organization (INV_MANAGE_INVENTORY_ORGANIZATIONS); naming decision (AB): code max 10 characters, so a short code GFAB<n> with the GAPFILL_AB_ name in the description, in an own new organization
+Source: evidence/Inventory Management/data/scope_tasks.csv, knowledge/setup-task-catalog and my_gaps.csv.

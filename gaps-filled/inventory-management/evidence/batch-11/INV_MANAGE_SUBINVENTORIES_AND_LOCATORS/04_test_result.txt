@@ -1,0 +1,66 @@
+Own live test: own test organization GAPFILL_AB_IN6_O1 (plant_row.py + inventory organization CSV), then subinventories GFAB1 and GFAB2 (descriptions GAPFILL_AB_IN6_SUB1/SUB2 test subinventory; codes are at most 10 characters, so the prefix is in the description).
+
+Prerequisite record (org1):
+--- import (ProcessId 100004743578429) ---
+Business object: Inventory Organization. Status: Completed successfully. Status details:
+Detail Object: ItemOrganizationChild. Status: Completed successfully. Status Details: A total of 0 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/6/26 1:30 PM. Ended: 12/6/26 1:30 PM.
+Detail Object: InventoryOrganizationChild. Status: Completed successfully. Status Details: A total of 0 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/6/26 1:30 PM. Ended: 12/6/26 1:30 PM.
+Detail Object: ItemOrganizationMaster. Status: Completed successfully. Status Details: A total of 0 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/6/26 1:30 PM. Ended: 12/6/26 1:30 PM.
+Detail Object: InventoryOrganizationMaster. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/6/26 1:30 PM. Ended: 12/6/26 1:30 PM.
+Business object: Item Organization Child for Inventory Organization. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Inventory Organization business object.
+Business object: Item Organization Parent for Inventory Organization. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Inventory Organization business object.
+Business object: Inventory Organization Parent for Inventory Organization. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Inventory Organization business object.
+Total Objects Processed: 4
+Total Objects Succeeded: 4
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+Request ID: 4,517,980. Status: Completed successfully. Submitted By: <hidden>. Process Date: 12/6/26 1:30 PM.
+IMPORT RESULT: OK (0 failed objects)
+
+--- import (ProcessId 100004743578466) ---
+Business object: Inventory Locator. Status: Completed successfully. Status details: The import process skipped the Inventory Locator business object because all the related CSV files are missing or empty.
+Business object: Subinventory. Status: In progress. Status details:
+Detail Object: InventorySubinventoryIE. Status: Completed successfully. Status Details: A total of 2 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/6/26 1:31 PM. Ended: 12/6/26 1:31 PM.
+Business object: Subinventory. Status: In progress. Status details:
+Detail Object: InventorySubinvSourcingDetails. Status: Completed successfully. Status Details: A total of 0 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/6/26 1:31 PM. Ended: 12/6/26 1:31 PM.
+Detail Object: InventorySubinventoryIE. Status: Completed successfully. Status Details: A total of 2 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/6/26 1:31 PM. Ended: 12/6/26 1:31 PM.
+Business object: Subinventory. Status: In progress. Status details:
+Detail Object: ItemSubinventoryIE. Status: Completed successfully. Status Details: A total of 0 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/6/26 1:31 PM. Ended: 12/6/26 1:31 PM.
+Detail Object: InventorySubinvSourcingDetails. Status: Completed successfully. Status Details: A total of 0 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/6/26 1:31 PM. Ended: 12/6/26 1:31 PM.
+Detail Object: InventorySubinventoryIE. Status: Completed successfully. Status Details: A total of 2 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/6/26 1:31 PM. Ended: 12/6/26 1:31 PM.
+Business object: Subinventory. Status: In progress. Status details:
+Detail Object: InventoryLocator. Status: Completed successfully. Status Details: A total of 0 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/6/26 1:31 PM. Ended: 12/6/26 1:31 PM.
+Detail Object: InventorySubinvSourcingDetails. Status: Completed successfully. Status Details: A total of 0 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/6/26 1:31 PM. Ended: 12/6/26 1:31 PM.
+Detail Object: InventorySubinventoryIE. Status: Completed successfully. Status Details: A total of 2 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/6/26 1:31 PM. Ended: 12/6/26 1:31 PM.
+Detail Object: ItemSubinventoryIE. Status: Completed successfully. Status Details: A total of 0 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/6/26 1:31 PM. Ended: 12/6/26 1:31 PM.
+Business object: Subinventory. Status: Completed successfully. Status details:
+Detail Object: ItemLocatorIE. Status: Completed successfully. Status Details: A total of 0 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/6/26 1:31 PM. Ended: 12/6/26 1:31 PM.
+Detail Object: InventoryLocator. Status: Completed successfully. Status Details: A total of 0 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/6/26 1:31 PM. Ended: 12/6/26 1:31 PM.
+Detail Object: InventorySubinvSourcingDetails. Status: Completed successfully. Status Details: A total of 0 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/6/26 1:31 PM. Ended: 12/6/26 1:31 PM.
+Detail Object: InventorySubinventoryIE. Status: Completed successfully. Status Details: A total of 2 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/6/26 1:31 PM. Ended: 12/6/26 1:31 PM.
+Detail Object: ItemSubinventoryIE. Status: Completed successfully. Status Details: A total of 0 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/6/26 1:31 PM. Ended: 12/6/26 1:31 PM.
+Business object: Item Locator. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Subinventory business object.
+Business object: Item Subinventory. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Subinventory business object.
+Business object: Subinventory Locator. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Subinventory business object.
+Business object: Subinventory Source. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Subinventory business object.
+Total Objects Processed: 6
+Total Objects Succeeded: 6
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+Request ID: 4,517,985. Status: Completed successfully. Submitted By: <hidden>. Process Date: 12/6/26 1:31 PM.
+IMPORT RESULT: OK (0 failed objects)
+
+--- Read back: export compare ---
+INV_INVENTORY_LOCATOR.csv: before 0, after 0, GAPFILL_AB_ rows added 0 [], existing changed or missing 0
+INV_INVENTORY_SUBINVENTORY.csv: before 324, after 326, GAPFILL_AB_ rows added 2 ['GAPFILL_AB_IN6_O1'], existing changed or missing 0
+INV_INVENTORY_SUBINVENTORY_TRANSLATION.csv: before 324, after 326, GAPFILL_AB_ rows added 2 ['GAPFILL_AB_IN6_O1'], existing changed or missing 0
+INV_ITEM_LOCATOR.csv: before 5, after 5, GAPFILL_AB_ rows added 0 [], existing changed or missing 0
+INV_ITEM_SUBINVENTORY.csv: before 58, after 58, GAPFILL_AB_ rows added 0 [], existing changed or missing 0
+ORA_INV_SUBINVENTORY_LOCATOR.csv: before 104, after 104, GAPFILL_AB_ rows added 0 [], existing changed or missing 0
+ORA_INV_SUBINV_SOURCE.csv: before 9, after 9, GAPFILL_AB_ rows added 0 [], existing changed or missing 0
+RESULT: PASS (only prefix rows added, existing changed 0)
+
+REST read-back: subinventories of GAPFILL_AB_IN6_O1: count 2 (GFAB1, GFAB2).
+Extra subinventory for testers: GFAB5 in own organization GAPFILL_AB_IN6_O2 (same route, OK; REST count 1).

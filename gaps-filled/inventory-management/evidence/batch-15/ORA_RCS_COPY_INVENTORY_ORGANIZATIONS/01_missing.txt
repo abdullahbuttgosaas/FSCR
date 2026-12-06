@@ -1,0 +1,4 @@
+Task: Copy Inventory Organizations (ORA_RCS_COPY_INVENTORY_ORGANIZATIONS)
+Module: Inventory Management
+Scope map level: route only. Oracle's catalog flags an FSM CSV route; FSCR has no skill or guide for this task (gaps-filled/gap_index.csv).
+Open since sitting 1 (my_gaps guess: creates a whole new organization; heavy). Judged again: a new organization with a GAPFILL_AB_ code copied from an own organization is a new record nobody uses (own organizations O1-O7 were made the same way in sitting 6).

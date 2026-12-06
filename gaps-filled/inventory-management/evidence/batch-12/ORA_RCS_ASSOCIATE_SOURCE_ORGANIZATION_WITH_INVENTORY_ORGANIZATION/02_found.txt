@@ -1,0 +1,9 @@
+Read-only task-level export (--data) before the test: files, columns and row counts.
+
+[file] ASM_SETUP_CSV_METADATA.xml
+
+== ORA_RCS_SOURCE_ORGANIZATION.csv: 5 row(s)
+   columns: OrganizationCode, SourceType, SourceSubinventory, SourceOrganizationName, ClassificationCode, EffectiveStartDate
+   row: {'OrganizationCode': 'BLR_IND_ORG_C1', 'SourceType': '1', 'SourceSubinventory': 'BLR_SI_100', 'SourceOrganizationName': 'BLR_IND_CHILD_ORG_01', 'ClassificationCode': 'INV', 'EffectiveStartDate': '0001/01/01'}
+   row: {'OrganizationCode': 'GST', 'SourceType': '1', 'SourceOrganizationName': 'Imtenan INV', 'ClassificationCode': 'INV', 'EffectiveStartDate': '0001/01/01'}
+   row: {'OrganizationCode': 'INV_ORG3', 'SourceType': '1', 'SourceOrganizationName': 'INV_ORG2', 'ClassificationCode': 'INV', 'EffectiveStartDate': '0001/01/01'}

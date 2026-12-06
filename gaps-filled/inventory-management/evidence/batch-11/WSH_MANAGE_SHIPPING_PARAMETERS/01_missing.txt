@@ -1,0 +1,5 @@
+Task: Manage Shipping Parameters (WSH_MANAGE_SHIPPING_PARAMETERS)
+Module: Inventory Management
+Scope map level: route only. Oracle's catalog flags an FSM CSV route; FSCR has no skill or guide for this task.
+Sitting 6 plan (AB): ease medium-prereq; depends on: an own GAPFILL_AB_ inventory organization; new shipping parameters row for an own new organization (no existing org changed)
+Source: evidence/Inventory Management/data/scope_tasks.csv, knowledge/setup-task-catalog and my_gaps.csv.

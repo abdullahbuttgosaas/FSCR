@@ -1,0 +1,55 @@
+Own live test: FAILED after 3 tries (failure protocol: 3 tries, prerequisites checked, REST round trip tried, column compare with the working rows).
+Try 1 (import_try1): GAPFILL_AB_IN6_O1 <- Test Inv Org N01 (other item master and business unit).
+Try 2 (import): GAPFILL_AB_IN6_O2 <- GAPFILL_AB_IN6_O1 (same business unit, both self-mastered).
+
+Prerequisite record (org2):
+--- import (ProcessId 100004743589467) ---
+Business object: Inventory Organization. Status: Completed successfully. Status details:
+Detail Object: ItemOrganizationChild. Status: Completed successfully. Status Details: A total of 0 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/6/26 1:50 PM. Ended: 12/6/26 1:50 PM.
+Detail Object: InventoryOrganizationChild. Status: Completed successfully. Status Details: A total of 0 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/6/26 1:50 PM. Ended: 12/6/26 1:50 PM.
+Detail Object: ItemOrganizationMaster. Status: Completed successfully. Status Details: A total of 0 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/6/26 1:50 PM. Ended: 12/6/26 1:50 PM.
+Detail Object: InventoryOrganizationMaster. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/6/26 1:50 PM. Ended: 12/6/26 1:50 PM.
+Business object: Item Organization Child for Inventory Organization. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Inventory Organization business object.
+Business object: Item Organization Parent for Inventory Organization. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Inventory Organization business object.
+Business object: Inventory Organization Parent for Inventory Organization. Status: Completed successfully. Status details: This object was already processed. The import or export details were listed under the Inventory Organization business object.
+Total Objects Processed: 4
+Total Objects Succeeded: 4
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+Request ID: 4,518,049. Status: Completed successfully. Submitted By: <hidden>. Process Date: 12/6/26 1:50 PM.
+IMPORT RESULT: OK (0 failed objects)
+
+--- import_try1 (ProcessId 100004743578600) ---
+Business object: Source Organization. Status: Completed with errors. Status details: Review and report the errors for this object to product Supply Chain Management Common Components.
+Detail Object: SourceOrganization. Status: Completed with errors. Status Details: A total of 1 rows were processed. 1 rows of them failed and 0 rows completed with warnings.. Started: 12/6/26 1:38 PM. Ended: 12/6/26 1:38 PM.
+Row Identifier: GAPFILL_AB_IN6_O1. Status: Error. Message Code: FND_CMN_INVALID_ATTRB_API_SERV. Message Text: The value of the attribute SourceOrganizationId isn't valid.
+Total Objects Processed: 1
+Total Objects Succeeded: 0
+Total Objects Failed: 1
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+Request ID: 4,518,031. Status: Completed with errors. Submitted By: <hidden>. Process Date: 12/6/26 1:38 PM.
+IMPORT RESULT: NOT OK (see the lines above)
+
+--- import (ProcessId 100004744556262) ---
+Business object: Source Organization. Status: Completed with errors. Status details: Review and report the errors for this object to product Supply Chain Management Common Components.
+Detail Object: SourceOrganization. Status: Completed with errors. Status Details: A total of 1 rows were processed. 1 rows of them failed and 0 rows completed with warnings.. Started: 12/6/26 1:51 PM. Ended: 12/6/26 1:51 PM.
+Row Identifier: GAPFILL_AB_IN6_O2. Status: Error. Message Code: FND_CMN_INVALID_ATTRB_API_SERV. Message Text: The value of the attribute SourceOrganizationId isn't valid.
+Total Objects Processed: 1
+Total Objects Succeeded: 0
+Total Objects Failed: 1
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+Request ID: 4,518,053. Status: Completed with errors. Submitted By: <hidden>. Process Date: 12/6/26 1:51 PM.
+IMPORT RESULT: NOT OK (see the lines above)
+
+--- Read back: export compare ---
+ORA_RCS_SOURCE_ORGANIZATION.csv: before 5, after 5, GAPFILL_AB_ rows added 0 [], existing changed or missing 0
+RESULT: PASS (only prefix rows added, existing changed 0)
+
+Try 3: REST PATCH invOrgParameters of GAPFILL_AB_IN6_O2 (SourceType 1, SourceOrganizationId of O1): HTTP 400: The value of the attribute SourceOrganizationId isn't valid.
+Column compare: every working row has source and destination with the same item master organization and business unit (INV_ORG3 <- INV_ORG2: master MASTER_ITEM_ORG1, unit BUU1). Own organizations are self-mastered (the organization CSV ignored MasterOrgCode).
+Proven cause: Oracle refuses SourceOrganizationId for our own organizations; probable missing prerequisite: an inter-organization shipping network (task INV_MANAGE_INTERORGANIZATION_PARAMETERS, outside this sitting's 12) and/or a shared item master.
+Next step: create an own shipping network O1 -> O2 (own organizations only), then repeat try 2.
+Read back: export unchanged (compare PASS, 0 rows added); invOrgParameters of O2 SourceType None.

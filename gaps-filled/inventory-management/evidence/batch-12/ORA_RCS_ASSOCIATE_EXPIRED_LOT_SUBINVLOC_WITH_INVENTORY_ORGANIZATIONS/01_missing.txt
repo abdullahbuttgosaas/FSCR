@@ -1,0 +1,5 @@
+Task: Associate Expired Lot Subinventories and Locators with Inventory Organizations (ORA_RCS_ASSOCIATE_EXPIRED_LOT_SUBINVLOC_WITH_INVENTORY_ORGANIZATIONS)
+Module: Inventory Management
+Scope map level: route only. Oracle's catalog flags an FSM CSV route; FSCR has no skill or guide for this task.
+Sitting 6 plan (AB): ease medium-prereq; depends on: own organization and own subinventory; association on own organization and subinventory only
+Source: evidence/Inventory Management/data/scope_tasks.csv, knowledge/setup-task-catalog and my_gaps.csv.

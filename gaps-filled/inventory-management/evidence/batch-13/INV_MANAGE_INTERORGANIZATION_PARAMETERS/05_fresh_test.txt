@@ -1,0 +1,2 @@
+Fresh test (sub-agent on Sonnet, no context, only the task name and the SKILL.md): yes (F v1.0.0 PASS (100004743591676)); v1.0.1 adds only a check command suggested by the tester (note, no re-test needed)
+Tester notes: count line plus record line; row count 21 not 20 (counts grow); add a command to check 'Each' (applied in 1.0.1 as a note); python wording.

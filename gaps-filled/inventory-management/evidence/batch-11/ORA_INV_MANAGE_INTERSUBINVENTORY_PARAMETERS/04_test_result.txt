@@ -1,0 +1,29 @@
+Own live test: organization GAPFILL_AB_IN6_O1, GFAB1 -> GFAB2, TransferType 1, DestinationType INVENTORY. Try 1 refused (StartDate required); StartDate 2026/12/06 added; try 2 OK.
+
+--- import_try1 (ProcessId 100004743578508) ---
+Business object: Intersubinventory Parameter. Status: Completed with errors. Status details: Review and report the errors for this object to product Inventory Management.
+Detail Object: InterSubinventoryParameter. Status: Completed with errors. Status Details: A total of 1 rows were processed. 1 rows of them failed and 0 rows completed with warnings.. Started: 12/6/26 1:34 PM. Ended: 12/6/26 1:34 PM.
+Row Identifier: 300000395741533 null. Status: Error. Message Code: . Message Text:
+JBO-25026: Row oracle.jbo.Key[300000395741533 null ] with XML tag InterSubinventoryParameterVORow cannot be loaded.JBO-27024: Failed to validate a row with key oracle.jbo.Key[300000395741534 ] in InterSubinventoryParametersEO__DefCustomizer__JBO-27014: Attribute StartDate in InterSubinventoryParametersEO__DefCustomizer__ is required.
+Total Objects Processed: 1
+Total Objects Succeeded: 0
+Total Objects Failed: 1
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+Request ID: 4,518,001. Status: Completed with errors. Submitted By: <hidden>. Process Date: 12/6/26 1:34 PM.
+IMPORT RESULT: NOT OK (see the lines above)
+
+--- import (ProcessId 100004743589048) ---
+Business object: Intersubinventory Parameter. Status: Completed successfully. Status details:
+Detail Object: InterSubinventoryParameter. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/6/26 1:35 PM. Ended: 12/6/26 1:35 PM.
+Total Objects Processed: 1
+Total Objects Succeeded: 1
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+Request ID: 4,518,012. Status: Completed successfully. Submitted By: <hidden>. Process Date: 12/6/26 1:35 PM.
+IMPORT RESULT: OK (0 failed objects)
+
+--- Read back: export compare ---
+ORA_INV_INTERSUB_PARAMETER.csv: before 9, after 10, GAPFILL_AB_ rows added 1 ['GAPFILL_AB_IN6_O1'], existing changed or missing 0
+RESULT: PASS (only prefix rows added, existing changed 0)

@@ -1,0 +1,1 @@
+Own test (Claude, AB): GAPFILL_AB_IN6_O1: try 1 (100004744559718) and try 2 with --audit-from-metadata (100004743591527) refused, ORA-01400 cannot insert NULL; try 3 with ObjectVersionNumber 1 (100004744557705) OK. Export compare: organizations 5 -> 6, transactions 225 -> 270, existing changed 0, PASS. REST count 1.

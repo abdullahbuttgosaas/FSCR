@@ -1,0 +1,81 @@
+# Associate Source Organization with Inventory Organization (ORA_RCS_ASSOCIATE_SOURCE_ORGANIZATION_WITH_INVENTORY_ORGANIZATION): set the replenishment source of an own organization by FSM CSV
+
+Added by GoSaaS, not part of official FSCR. Gap fill, Inventory Management batch 12 (sitting 6, AB), 2026-12-06. Version 1.0.0.
+**Status: FAILED on the tested environment** (see "Known blocker"). The steps below are complete; Step 3 was refused 3 times with the same message.
+
+## What it is and when to use
+An inventory organization can name a default replenishment source: another organization (`SourceType` 1) or one of its own subinventories (`SourceType` 2, GUESS from Oracle's organization parameters page). It is a field of the organization parameters (REST `inventoryOrganizations/<id>/child/invOrgParameters`: `SourceType`, `SourceOrganizationId`, `SourceOrganizationCode`, `SourceOrganizationName`, `SourceSubinventory`, VERIFIED). The task's CSV sets it per organization. Use this skill only for YOUR OWN test organization.
+Route: FSM CSV (VERIFIED: export works; import reaches the row). Alternative tried: REST PATCH of `invOrgParameters` (same refusal).
+
+## Placeholders
+| Placeholder | Meaning |
+|---|---|
+| `<FSCR>` | the FSCR copy whose `core/auth/fusionEnv.properties` is filled in |
+| `<GF_SCRIPTS>` | the folder `gaps-filled/inventory-management/scripts` (absolute path) |
+| `<RUN>` | a new, empty run folder OUTSIDE any git repository |
+| `<PREFIX>` | your test prefix, e.g. `GAPFILL_AB_` |
+| `<ORG>` | YOUR OWN test inventory organization (destination), containing `<PREFIX>` |
+| `<SRC_NAME>` | the source organization's NAME (the CSV column is `SourceOrganizationName`) |
+
+Windows (Git Bash): `export PYTHONUTF8=1 MSYS_NO_PATHCONV=1`, paths `E:/...`, `python` for `python3`.
+
+## Sign-in
+`cd "<FSCR>"; python3 core/auth/fusion-oauth-authentication/scripts/fusion_login.py --token-cache auto` (a person completes the browser page; skip if a sign-in is cached). Never print user names, tokens or server addresses.
+
+## Prerequisites
+1. Your own test organization `<ORG>` (check and, if needed, create it with Prerequisite 1 of `../subinventories-and-locators/SKILL.md`).
+2. `<ORG>` has no source yet. Read its id and parameters:
+```bash
+python3 -B "<GF_SCRIPTS>/rest_read.py" "<FSCR>" inventoryOrganizations "q=OrganizationCode='<ORG>'" --fields OrganizationId
+python3 -B "<GF_SCRIPTS>/rest_read.py" "<FSCR>" "inventoryOrganizations/<OrganizationId>/child/invOrgParameters" --fields SourceType,SourceOrganizationCode,SourceSubinventory
+```
+Want all None (VERIFIED for a new organization).
+3. **A source organization Oracle accepts for `<ORG>` (the blocker).** In every working row of the export, source and destination have the same item master organization and business unit (VERIFIED for `INV_ORG3` <- `INV_ORG2`: both master `MASTER_ITEM_ORG1`, unit `BUU1`). A source with the same business unit but a different master was refused, and so was an unrelated organization. GUESS (Oracle Inventory behaviour, not proven here): the source must also be connected to `<ORG>` by an inter-organization shipping network (task `INV_MANAGE_INTERORGANIZATION_PARAMETERS`). Do that first, then use that source.
+
+## Step 1: Read-only export (before)
+```bash
+cd "<FSCR>"
+python3 shared/setup-export/task-level-export/scripts/export_setup_task_csv.py --task-code ORA_RCS_ASSOCIATE_SOURCE_ORGANIZATION_WITH_INVENTORY_ORGANIZATION --data \
+  --wait-seconds 700 --poll-interval 15 --output-dir "<RUN>/export_before" --token-cache auto --no-open-browser > "<RUN>/export_before.out" 2>&1
+ls "<RUN>/export_before/"*.zip
+python3 "<GF_SCRIPTS>/inspect_export.py" "<RUN>/export_before/"*.zip --grep <ORG>
+```
+Expected (VERIFIED): one file `ORA_RCS_SOURCE_ORGANIZATION.csv` (columns `OrganizationCode`, `SourceType`, `SourceSubinventory`, `SourceOrganizationName`, `ClassificationCode`, `EffectiveStartDate`; 5 rows on the tested environment, only organizations that have a source). No `row:` line may show `<ORG>`.
+
+## Step 2: Build the row
+`<RUN>/rows.json`:
+```json
+{"ORA_RCS_SOURCE_ORGANIZATION.csv": [{"OrganizationCode": "<ORG>", "SourceType": "1", "SourceOrganizationName": "<SRC_NAME>",
+  "ClassificationCode": "INV", "EffectiveStartDate": "0001/01/01"}]}
+```
+(`ClassificationCode` INV and `EffectiveStartDate` 0001/01/01 as in every working row, VERIFIED.)
+```bash
+python3 -I "<GF_SCRIPTS>/build_fsm_package_ab.py" --export "<RUN>/export_before/"*.zip --rows "<RUN>/rows.json" --prefix <PREFIX> --out "<RUN>/load.zip"
+```
+Expected: `ORA_RCS_SOURCE_ORGANIZATION.csv: 1 row(s) | other CSVs header only` (VERIFIED).
+
+## Step 3: Import
+```bash
+cd "<FSCR>"
+python3 shared/setup-import/task-level-import/scripts/import_setup_task_csv.py --task-code ORA_RCS_ASSOCIATE_SOURCE_ORGANIZATION_WITH_INVENTORY_ORGANIZATION \
+  --zip-file "<RUN>/load.zip" --wait-seconds 900 --poll-interval 15 --output-dir "<RUN>/import" --token-cache auto --no-open-browser > "<RUN>/import.out" 2>&1
+grep -o "process: [0-9]*" "<RUN>/import.out" | head -1
+python3 "<GF_SCRIPTS>/check_import_log.py" "<RUN>/import/"*process_log.txt
+```
+Success would be `IMPORT RESULT: OK (0 failed objects)` (GUESS: never seen). Seen (VERIFIED): `Completed with errors`, message `FND_CMN_INVALID_ATTRB_API_SERV: The value of the attribute SourceOrganizationId isn't valid.`; nothing is created.
+
+## Step 4: Read back
+Export again into `<RUN>/export_after` and compare (`compare_fsm_exports.py --before ... --after ... --prefix <PREFIX>`): want your `<ORG>` row added and `RESULT: PASS`. Also Prerequisite 2's read: `SourceOrganizationCode` = the source code. (VERIFIED only for the refused case: export unchanged, PASS with 0 rows added.)
+
+## Rules and limits
+- Only your own organization; a source on a real organization changes its replenishment.
+- New records only; never edit or delete an existing record. Never import the full export.
+- Never print or save sign-in values, tokens, server addresses or user names.
+
+## Known blocker (2026-12-06)
+| Try | Route | Destination / source | Result |
+|---|---|---|---|
+| 1 | CSV | `GAPFILL_AB_IN6_O1` <- `Test Inv Org N01` (other master and unit) | refused SourceOrganizationId isn't valid (ProcessId 100004743578600) |
+| 2 | CSV | `GAPFILL_AB_IN6_O2` <- `GAPFILL_AB_IN6_O1` (same unit, both self-mastered) | refused, same message (ProcessId 100004744556262) |
+| 3 | REST PATCH `invOrgParameters` of O2 | `SourceType` 1, `SourceOrganizationId` = id of O1 | HTTP 400, same message |
+Next step: create a shipping network O1 -> O2 with the task `INV_MANAGE_INTERORGANIZATION_PARAMETERS` (own organizations only), and/or an own child organization whose item master is O1 (the inventory organization CSV ignored `MasterOrgCode` = O1 on 2026-12-06: O2 became its own master), then repeat try 2.

@@ -1,0 +1,5 @@
+Task: Manage Inventory Organization Data Access for Users (ORA_FUN_MANAGE_INVENTORY_ORGANIZATION_DATA_ACCESS_FOR_USERS)
+Module: Inventory Management
+Scope map level: neither. Oracle's catalog flags an FSM CSV route; FSCR has no skill or guide for this task.
+Sitting 6 plan (AB): ease easy; depends on: FND_CREATE_IMPLEMENTATION_USERS (own test user with an inventory role); REST dataSecurities on an own GAPFILL_AB_ test user nobody signs in with (pattern of the tested manufacturing plant skill)
+Source: evidence/Inventory Management/data/scope_tasks.csv, knowledge/setup-task-catalog and my_gaps.csv.

@@ -1,0 +1,4 @@
+Task: Manage Inventory Account Alias Key Flexfield (INV_MANAGE_INVENTORY_ACCOUNT_ALIAS_KEY_FLEXFIELD)
+Module: Inventory Management
+Scope map level: route only. Oracle's catalog flags an FSM CSV route; FSCR has no skill or guide for this task (gaps-filled/gap_index.csv).
+Open since sitting 1 (my_gaps guess: key flexfield structure used by everyone: likely unsafe). Judged again: a NEW disabled structure with no instance is a new record nobody uses (same as the disabled DFF contexts of sitting 6).

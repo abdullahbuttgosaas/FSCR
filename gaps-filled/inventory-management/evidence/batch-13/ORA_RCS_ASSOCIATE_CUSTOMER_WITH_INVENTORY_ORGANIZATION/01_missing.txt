@@ -1,0 +1,4 @@
+Task: Associate Customer with Inventory Organization (ORA_RCS_ASSOCIATE_CUSTOMER_WITH_INVENTORY_ORGANIZATION)
+Module: Inventory Management
+Scope map level: route only. Oracle's catalog flags an FSM CSV route; FSCR has no skill or guide for this task (gaps-filled/gap_index.csv, status open before sitting 7).
+Sitting 7 plan (AB): medium: link on an own organization; prerequisite a test customer account (no create route: reuse a team test account, proven unchanged)

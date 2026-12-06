@@ -1,0 +1,5 @@
+Own live test (REST dataSecurities; the task has no usable CSV row for a new user).
+Prerequisite: own test user GAPFILL_AB_IN6_U1 created through FSCR user provisioning (plan, preflight, execute: OK).
+Try 1: POST with the organization NAME in SecurityContextValue: HTTP 400 LOV_SecurityContextValue (the context 'Inventory organization' takes codes only).
+Try 2: POST user GAPFILL_AB_IN6_U1, role Warehouse Operator, context Inventory organization, value TESTN01 (organization code): HTTP 201, id 300000395762828.
+Read back: REST dataSecurities filtered on the user: count 1, role, context and value as sent. Nothing else changed (new row for a new user only).

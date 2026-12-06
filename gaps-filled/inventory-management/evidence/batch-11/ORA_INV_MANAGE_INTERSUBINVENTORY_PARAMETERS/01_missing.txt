@@ -1,0 +1,5 @@
+Task: Manage Intersubinventory Parameters (ORA_INV_MANAGE_INTERSUBINVENTORY_PARAMETERS)
+Module: Inventory Management
+Scope map level: route only. Oracle's catalog flags an FSM CSV route; FSCR has no skill or guide for this task.
+Sitting 6 plan (AB): ease medium-prereq; depends on: INV_MANAGE_SUBINVENTORIES_AND_LOCATORS (two own subinventories); new parameter row between own subinventories
+Source: evidence/Inventory Management/data/scope_tasks.csv, knowledge/setup-task-catalog and my_gaps.csv.

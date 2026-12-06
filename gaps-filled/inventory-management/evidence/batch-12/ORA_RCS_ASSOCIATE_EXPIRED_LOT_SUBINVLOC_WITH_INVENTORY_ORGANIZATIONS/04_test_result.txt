@@ -1,0 +1,18 @@
+Own live test: organization GAPFILL_AB_IN6_O1, quarantine subinventory GFAB2. The import outlived FSCR's 900-second wait (ProcessCompletedFlag False); the result was fetched by ProcessId with get_setup_task_csv_import_result.py (no second import).
+
+--- import (ProcessId 100004743589389) ---
+Business object: Expired Lot Subinventories and Locators for Inventory Organizations. Status: Completed successfully. Status details:
+Detail Object: ExpiredLotOrganization. Status: Completed successfully. Status Details: A total of 1 rows were processed. 0 rows of them failed and 0 rows completed with warnings.. Started: 12/6/26 1:38 PM. Ended: 12/6/26 1:38 PM.
+Total Objects Processed: 1
+Total Objects Succeeded: 1
+Total Objects Failed: 0
+Total Objects with Warnings: 0
+Total Objects for External Loading: 0
+Request ID: 4,518,030. Status: Completed successfully. Submitted By: <hidden>. Process Date: 12/6/26 1:38 PM.
+IMPORT RESULT: OK (0 failed objects)
+
+--- Read back: export compare ---
+ORA_RCS_EXPIRED_LOT_SUBINVLOC_FOR_INVENTORY_ORGANIZATIONS.csv: before 0, after 1, GAPFILL_AB_ rows added 1 ['GAPFILL_AB_IN6_O1'], existing changed or missing 0
+RESULT: PASS (only prefix rows added, existing changed 0)
+
+REST read-back: invOrgParameters of GAPFILL_AB_IN6_O1: ExpiredLotQuarantineSubinventory GFAB2.

@@ -1,0 +1,5 @@
+Task: Manage Inventory Descriptive Flexfields (INV_MANAGE_INVENTORY_DESCRIPTIVE_FLEXFIELDS)
+Module: Inventory Management
+Scope map level: route only. Oracle's catalog flags an FSM CSV route; FSCR has no skill or guide for this task.
+Sitting 6 plan (AB): ease medium; depends on: ORA_INV_MANAGE_INVENTORY_VALUE_SETS (own value set); new DISABLED GAPFILL_AB_ context, flexfield not redeployed: a new record nobody uses (pattern of the tested Maintenance DFF skill)
+Source: evidence/Inventory Management/data/scope_tasks.csv, knowledge/setup-task-catalog and my_gaps.csv.

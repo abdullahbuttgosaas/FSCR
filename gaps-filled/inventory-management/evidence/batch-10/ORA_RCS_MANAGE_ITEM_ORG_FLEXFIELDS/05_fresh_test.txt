@@ -1,0 +1,11 @@
+Fresh sub-agent tests (each given only the SKILL.md path, the FSCR root, the prefix, its own context/segment codes, a run folder and approval).
+Every tester: IMPORT RESULT: OK (0 failed objects); REST line DEPLOYED [(<its context>, 'N', [(<its segment>, <column>, 'GAPFILL_AB_IN6_VS1')])]; compare RESULT: PASS (only prefix rows added, existing changed 0).
+
+Fresh test C3F/S3F (100004743578579)
+Fresh test C3R/S3R (100004744556378)
+Fresh test C3R2/S3R2 (100004744560499)
+Fresh test C3R3/S3R3 (100004744561372)
+Fresh test C3R4/S3R4 (100004744557514)
+
+Result per round: yes (F v1.0.1 PASS (100004743578579); R v1.0.3 PASS (100004744556378); R2 v1.0.4 PASS (100004744560499); R3 v1.0.5 PASS (100004744561372); R4 v1.0.6 PASS (100004744557514); last tester R4 on v1.0.6: no wrong sentence)
+Wording gaps reported in rounds 1.0.0-1.0.5 were fixed and re-tested (see CHANGELOG.md). Read back by Claude at the end: REST descriptiveFlexfields expand=contexts: every tester context present, EnabledFlag N, flexfield DEPLOYED.

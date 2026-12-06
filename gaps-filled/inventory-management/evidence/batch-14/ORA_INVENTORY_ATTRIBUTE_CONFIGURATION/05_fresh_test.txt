@@ -1,0 +1,2 @@
+Fresh test (sub-agent on Sonnet, no context, only the task name and the SKILL.md): yes (F v1.0.0 PASS (100004744557861)); v1.0.1 changes only labels and notes after the pass (GUESS -> VERIFIED, count note, REST reading tip; no re-test needed)
+Tester notes: outdated count sentence; GUESS can be VERIFIED; REST output is long (tip added). Applied as notes in 1.0.1.

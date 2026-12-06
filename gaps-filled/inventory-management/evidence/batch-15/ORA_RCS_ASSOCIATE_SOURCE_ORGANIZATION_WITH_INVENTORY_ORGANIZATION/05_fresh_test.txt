@@ -1,0 +1,2 @@
+Fresh test (sub-agent on Sonnet, no context, only the task name and the SKILL.md): PASS, GAPFILL_AB_IN6_O4 <- GAPFILL_AB_IN6_O3, ProcessId 100004743590807, first try, all prerequisite checks passed; tester compare 6 -> 7 PASS. Claude read back by REST: SourceType 1, SourceOrganizationCode GAPFILL_AB_IN6_O3.
+Tester notes: row count 6 not 5 (counts grow), name equals code: applied as notes in 1.1.1 (no re-test needed).

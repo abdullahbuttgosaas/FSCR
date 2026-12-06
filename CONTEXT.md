@@ -1,6 +1,6 @@
 # CONTEXT: full memory of the FSCR work
 
-Read this first in every session. Plain words. "unconfirmed" = not confirmed from files. "per Abdullah" = stated by Abdullah, not found in a file. Last full rewrite: 2026-11-23 on the PC (DESKTOP-TJ1S90V). Sections 8, 9, 11, 12 updated 2026-12-02 (after the General Ledger colleague sync) on the PC, again 2026-12-02 evening on the PC (Fixed Assets sitting 1, colleague sync 3), and again 2026-12-02 on the Linux laptop (Maintenance sitting 1); sections 8, 9, 11, 12 again 2026-12-03 on the PC (Manufacturing sitting 1, then Cost Management sitting 1), and again 2026-12-03 on the PC (Cost Management sittings 2 and 3); sections 8, 9, 12 again 2026-12-03 on the PC (colleague sync 4, General Ledger), and again (colleague sync 5, Receivables).
+Read this first in every session. Sections 9, 11, 12 updated 2026-12-07 on the PC (Inventory Management sittings 6 to 8). Plain words. "unconfirmed" = not confirmed from files. "per Abdullah" = stated by Abdullah, not found in a file. Last full rewrite: 2026-11-23 on the PC (DESKTOP-TJ1S90V). Sections 8, 9, 11, 12 updated 2026-12-02 (after the General Ledger colleague sync) on the PC, again 2026-12-02 evening on the PC (Fixed Assets sitting 1, colleague sync 3), and again 2026-12-02 on the Linux laptop (Maintenance sitting 1); sections 8, 9, 11, 12 again 2026-12-03 on the PC (Manufacturing sitting 1, then Cost Management sitting 1), and again 2026-12-03 on the PC (Cost Management sittings 2 and 3); sections 8, 9, 12 again 2026-12-03 on the PC (colleague sync 4, General Ledger), and again (colleague sync 5, Receivables).
 
 ---
 
@@ -257,6 +257,10 @@ Payables (AK) updated in place (batches 03-04: 10 new skill folders, 2 batch res
 
 General Ledger (SS, batch 10) copied in place: new skill folders, evidence batch-08 to 10, BATCH_10_RESULT.md; MODULE_RESULT, MODULE_TRACKER and screen-only.csv changed; 0 removed. Scan clean (the `token` hits are only the `--token-cache` flag). By cards: 41 tested, 13 written, 35 screen-only, 66 open (was 28, 7, 34, 86). Index rebuilt: 456 tested, 55 written, 102 screen-only, 322 open of 935. Left as is (colleague files): `cross-validation-rules` card has no `depends_on`; `GL_MANAGE_JOURNAL_CATEGORIES` has 2 cards. Commit `16b8e56`. Dashboard updated the same evening (see section 12).
 
+### Inventory Management (AB, sittings 6 to 8, 2026-12-06 and 2026-12-07, PC; owner Hussain Faiz did 45 tasks first)
+
+Prefix `GAPFILL_AB_`, own test organizations `GAPFILL_AB_IN6_O1` to `O7` (made by `plant_row.py`), batches 10 to 15. Sitting 6: 11 tested, 1 failed (flexfields x5 as new disabled contexts, subinventories, intersubinventory, receiving and shipping parameters, expired lot association, inventory org data access). Sitting 7: 8 tested (business events, electronic signature, interorganization network O1 -> O2, customer association, lot/serial mapping, two document output preferences, attribute configuration). Sitting 8: 4 tested, 1 written: the failed Source Organization retried and tested (cause: a shipping network source -> destination is needed), Account Alias and Locator key flexfields (new disabled structure + segment, no deployment), Copy Inventory Organizations (copy of an own organization; subinventories not copied); Fixed Asset Books written unsafe (uses up a permanent slot: no book, needs FA System Controls). **Module finished: 68 tested, 1 written, 4 screen-only, 0 failed, 0 open of 73.** Index after sitting 8: 935 rows, 537 tested, 56 written, 106 screen-only, 236 open.
+
 ### Runs (dates = file dates in each run folder)
 
 | Run | Folder | Date | What (from its report title / verdict) |
@@ -449,6 +453,8 @@ Judged 7 of the planned 10: **3 tested** (Requirement Statuses = lookup `PJT_REQ
 
 - **Revenue Management (2026-12-03):** rule and template parent files with an id column (contract rule, PO identification rule, implied PO template, additional satisfaction rule) refuse an EMPTY id (`For input string: ""`): send any whole number, Oracle stores its own. Item groups, plans and pricing dimension assignments load with minimal rows (an assignment accepted a seeded structure name as `StructureInstanceCode`). Empty exports with coded columns whose lookups REST cannot show (`ORA_VRM_SATISFACTION_METHOD`, `_ALLOC_BASIS`, `_OBLIG_CLASSIF_CODE`) need one screen-made example. Export polling can time out: re-run into a new folder or fetch with `get_setup_task_csv_export_result.py --output <file.zip>`. Log reader `sdetails.py` style: print only `Business object` / `Status details` / `Message` lines (the raw log holds the environment and user names).
 
+- **Inventory Management (2026-12-07):** key flexfields: a new DISABLED structure + segment with no structure instance and no deployment is a safe new record; segment identifiers letters and digits only (FND-2567; the message is hidden in the SDF log line, read it with `inventory-management\scripts\log_messages.py`). Source organization needs a shipping network source -> destination. Copy Inventory Organizations = the organization package, `plant_row.py --template <own org>`. On Git Bash set `MSYS_NO_PATHCONV=1`. Re-run an export after WinError 10060; never re-import.
+
 ## 12. Pending
 
 - Drive upload of `gaps-filled\_drive_ready\gaps-filled`.
@@ -494,6 +500,7 @@ evenue-management` to Drive (FSCR > gaps-filled, Replace) and message: done; tel
 - **Dashboard:** after 10 Dec 2026 `PROJECTION_OVERRIDE` in `dashboard\update.py` stops applying and the computed projection comes back: set a new range or `None`. Update `UI_ONLY_ESTIMATE` when the team has a better figure. Rebuild `reports\FSCR_Dashboard_Slides.pptx` if the slides are needed again (no PowerPoint or LibreOffice on the PC to preview it).
 - **Project Financial Management (AB, after sitting 10):** 108 tested, 9 failed, 82 open. Next: the 3 planned tasks not started, then fix the blocker of the 4 new failed tasks (one own test business unit with a legal entity and the Project Accounting function made on the Manage Business Units page; then retry). Upload `gaps-filled\project-financial-management` to Drive (Replace).
 - Commit is done; **AB to run `git push`**.
+- **Inventory Management:** finished (68 tested, 1 written, 4 screen-only, 0 open of 73). AB to upload `gaps-filled\inventory-management` to Drive (FSCR > gaps-filled, Replace) and message: done. The written task (Associate Fixed Asset Books) needs an environment with a corporate asset book or the owner's OK for FA System Controls.
 
 ## 13. Session commands (Claude: follow exactly when Abdullah types these words)
 

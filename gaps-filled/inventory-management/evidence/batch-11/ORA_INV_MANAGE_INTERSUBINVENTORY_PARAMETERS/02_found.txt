@@ -1,0 +1,9 @@
+Read-only task-level export (--data) before the test: files, columns and row counts.
+
+[file] ASM_SETUP_CSV_METADATA.xml
+
+== ORA_INV_INTERSUB_PARAMETER.csv: 9 row(s)
+   columns: OrganizationCode, DestinationType, FromSubinventory, ToSubinventory, EndDate, ReceiptRouting, StartDate, TransferOrderRequired, TransferType, ManualReceiptExpense, AttributeCategory, AttributeChar1, AttributeChar10, AttributeChar11, AttributeChar12, AttributeChar13, AttributeChar14, AttributeChar15, AttributeChar16, AttributeChar17, AttributeChar18, AttributeChar19, AttributeChar2, AttributeChar20, AttributeChar3, AttributeChar4, AttributeChar5, AttributeChar6, AttributeChar7, AttributeChar8, AttributeChar9, AttributeDate1, AttributeDate2, AttributeDate3, AttributeDate4, AttributeDate5, AttributeNumber1, AttributeNumber10, AttributeNumber2, AttributeNumber3, AttributeNumber4, AttributeNumber5, AttributeNumber6, AttributeNumber7, AttributeNumber8, AttributeNumber9, AttributeTimestamp1, AttributeTimestamp2, AttributeTimestamp3, AttributeTimestamp4, AttributeTimestamp5
+   row: {'OrganizationCode': '001', 'DestinationType': 'INVENTORY', 'FromSubinventory': 'Raw M', 'ToSubinventory': 'Fin G', 'EndDate': '2024/12/03', 'StartDate': '2024/12/03', 'TransferType': '1', 'ManualReceiptExpense': 'N'}
+   row: {'OrganizationCode': '001', 'DestinationType': 'INVENTORY', 'FromSubinventory': 'Fin G', 'ToSubinventory': '3007', 'ReceiptRouting': '3', 'StartDate': '2025/08/05', 'TransferType': '2', 'ManualReceiptExpense': 'N'}
+   row: {'OrganizationCode': '001', 'DestinationType': 'INVENTORY', 'FromSubinventory': 'SP-SUb09S', 'ToSubinventory': 'SP-SUb08D', 'ReceiptRouting': '1', 'StartDate': '2024/10/20', 'TransferType': '2', 'ManualReceiptExpense': 'N'}

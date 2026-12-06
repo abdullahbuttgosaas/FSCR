@@ -1,0 +1,3 @@
+Fresh test (sub-agent on Sonnet, no context, only the task name and the SKILL.md): yes (F v1.0.0 PASS on its 2nd import try (100004743591799; try 1 100004744562533 refused, a person-type account); R v1.0.1 PASS first try (100004744557872); v1.0.2 adds only a data note after R (where to look when the listed accounts are used up), no re-test needed)
+Tester notes: F: person account refused, empty Message Text, example account already used (fixed 1.0.1); R: FSCRT_ company accounts used up, used a ZZ_TEST_ test account (note in 1.0.2); server date.
+Re-test R (Sonnet) on version 1.0.1: PASS, ProcessId 100004744557872, own organization GAPFILL_AB_IN6_O4; export compare PASS; customer unchanged.

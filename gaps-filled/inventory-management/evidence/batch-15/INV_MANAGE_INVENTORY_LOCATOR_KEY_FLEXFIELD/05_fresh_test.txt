@@ -1,0 +1,2 @@
+Fresh test (sub-agent on Sonnet, no context, only the task name and the SKILL.md): PASS, structure GAPFILL_AB_IN8_LKS1F, ProcessId 100004743590794, first try; tester compare PASS (15 -> 16). Claude read back by REST: DEPLOYED 16, GAPFILL_AB_IN8_LKS1F disabled.
+Tester notes: structure count differs from the example (counts grow); compare list includes the value set code; wait-seconds vs tool limit. Applied as notes in 1.0.1 (no re-test needed).
