@@ -14,7 +14,7 @@ AR_MANAGE_STANDARD_MEMO_LINES,Manage Standard Memo Lines,route only,easy,,batch 
 AR_MANAGE_TRANSMISSION_FORMATS_FOR_LOCKBOX,Manage Transmission Formats for Lockbox,route only,easy,,batch 04 (tested),format with record and field rows (large)
 IBY_MANAGE_ACCEPTED_CREDIT_CARD_BRANDS,Manage Accepted Credit Card Brands,route only,easy,,batch 04 (tested),brand + issuer ranges
 IBY_MANAGE_FUNDS_CAPTURE_PAYMENT_METHODS,Manage Funds Capture Payment Methods,route only,easy,,batch 04 (tested),method with attribute rows
-IBY_MANAGE_FUNDS_CAPTURE_PROCESS_PROFILES,Manage Funds Capture Process Profiles,route only,easy,,later sitting,profile with system EFT rows
+IBY_MANAGE_FUNDS_CAPTURE_PROCESS_PROFILES,Manage Funds Capture Process Profiles,route only,easy,,batch 11 (failed),profile with system EFT rows
 IBY_MANAGE_LOOKUPS:_FUNDS_CAPTURE,Manage Funds Capture Lookups,route only,easy,,batch 03 (tested),generic lookups; 5 rows to copy
 IEX_MANAGE_DUNNING_CONFIGURATIONS,Manage Dunning Configurations,route only,easy,,batch 03 (tested),dunning plan + details; 2 plans to copy
 ORA_AR_MANAGE_CREDIT_CASE_FOLDER_TEMPLATES,Manage Credit Case Folder Templates,route only,easy,,batch 06 (tested),large detail package (2880 detail rows)
@@ -22,54 +22,54 @@ ORA_IEX_MANAGE_COLLECTIONS_SCORING,Manage Collections Scoring,route only,easy,,b
 ORA_IEX_MANAGE_COLLECTIONS_SCORING_DATA_POINTS,Manage Collections Scoring Data Points,route only,easy,,batch 03 (tested),data point rows; 51 to copy
 ORA_IEX_MANAGE_COLLECTIONS_STRATEGIES,Manage Collections Strategies,route only,easy,,batch 04 (tested),strategy templates; need strategy tasks
 ORA_IEX_MANAGE_COLLECTIONS_STRATEGY_TASKS,Manage Collections Strategy Tasks,route only,easy,,batch 02 (tested),stand-alone strategy task; 12 rows to copy
-AR_MANAGE_APPROVAL_LIMITS,Manage Approval Limits,route only,medium,a user (a new PREFIX user may be needed),later sitting,empty export; needs a user (a new PREFIX user may be needed)
-AR_MANAGE_CUSTOMER_PAYING_RELATIONSHIP_ASSIGNMENTS,Manage Customer Paying Relationship Assignments,route only,medium,customers and a relationship type,later sitting,empty export; needs customers and a relationship type
+AR_MANAGE_APPROVAL_LIMITS,Manage Approval Limits,route only,medium,a user (a new PREFIX user may be needed),batch 12 (failed),empty export; needs a user (a new PREFIX user may be needed)
+AR_MANAGE_CUSTOMER_PAYING_RELATIONSHIP_ASSIGNMENTS,Manage Customer Paying Relationship Assignments,route only,medium,customers and a relationship type,"batch 12 (written, unsafe)",empty export; needs customers and a relationship type
 AR_MANAGE_LATE_CHARGE_SCHEDULES,Manage Late Charge Schedules,route only,medium,interest tiers (PREFIX tier exists),batch 06 (tested),empty export; needs interest tiers (PREFIX tier exists)
-AR_MANAGE_LOCKBOX,Manage Lockbox,route only,medium,a receipt source and bank account,later sitting,empty export; needs a receipt source and bank account
+AR_MANAGE_LOCKBOX,Manage Lockbox,route only,medium,a receipt source and bank account,batch 11 (tested),empty export; needs a receipt source and bank account
 AR_MANAGE_RECEIPT_APPLICATION_EXCEPTION_RULES,Manage Receipt Application Exception Rules,route only,medium,receivables activities,batch 04 (tested),rule + detail; needs receivables activities
-AR_MANAGE_RECEIVABLES_ACTIVITIES,Manage Receivables Activities,route only,medium,a BU and GL accounts,later sitting,activity needs a BU and GL accounts
-AR_MANAGE_RECEIVABLES_DESCRIPTIVE_FLEXFIELDS,Manage Receivables Descriptive Flexfields,route only,medium,,later sitting,flexfield: a new PREFIX context may be possible
+AR_MANAGE_RECEIVABLES_ACTIVITIES,Manage Receivables Activities,route only,medium,a BU and GL accounts,batch 09 (tested),new inactive non-accounting ADJUST activity; no GL account needed
+AR_MANAGE_RECEIVABLES_DESCRIPTIVE_FLEXFIELDS,Manage Receivables Descriptive Flexfields,route only,easy,,"batch 08 (AB sitting 4, tested)",new DISABLED own context + segment on a Receivables flexfield
 AR_MANAGE_RECEIVABLES_DISTRIBUTION_SETS,Manage Receivables Distribution Sets,route only,medium,GL account combinations,batch 06 (tested),empty export; needs GL account combinations
 AR_MANAGE_RECEIVABLES_LOOKUPS,Manage Receivables Lookups,route only,medium,,batch 05 (tested),empty export: lookup type + code rows written in full
-AR_MANAGE_RECEIVABLES_NOTE_DESCRIPTIVE_FLEXFIELDS,Manage Receivables Note Descriptive Flexfields,route only,medium,,later sitting,flexfield: a new PREFIX context may be possible
-AR_MANAGE_RECEIVABLES_NOTE_TYPE,Manage Receivables Note Type,route only,medium,,later sitting,empty export: standard lookup rows written in full
-AR_MANAGE_RECEIVABLES_NOTE_TYPE_MAPPING,Manage Receivables Note Type Mapping,route only,medium,a note type first (AR_MANAGE_RECEIVABLES_NOTE_TYPE),later sitting,needs a note type first (AR_MANAGE_RECEIVABLES_NOTE_TYPE)
-AR_MANAGE_RECEIVABLES_PROFILE_OPTIONS,Manage Receivables Profile Options,route only,medium,,later sitting,profile values: shared setting; a new PREFIX-level value or test-and-restore to be judged
-AR_MANAGE_REVENUE_CONTINGENCY_ASSIGNMENT_RULES,Manage Revenue Contingency Assignment Rules,route only,medium,a contingency,later sitting,rule package with attributes; needs a contingency
-AR_MANAGE_REVENUE_POLICIES,Manage Revenue Policies,route only,medium,,later sitting,AR system options rows: changes a shared setting; test-and-restore to be judged
+AR_MANAGE_RECEIVABLES_NOTE_DESCRIPTIVE_FLEXFIELDS,Manage Receivables Note Descriptive Flexfields,route only,easy,,"batch 08 (AB sitting 4, tested)",new DISABLED own context + segment; tested recipe from Revenue Management note DFFs
+AR_MANAGE_RECEIVABLES_NOTE_TYPE,Manage Receivables Note Type,route only,easy,,"batch 07 (AB sitting 4, tested)",new code in seeded type ZMM_NOTE_TYPE (export scope verified 2026-12-07); same recipe as the tested Revenue Management note types skill
+AR_MANAGE_RECEIVABLES_NOTE_TYPE_MAPPING,Manage Receivables Note Type Mapping,route only,easy,a note type (AR_MANAGE_RECEIVABLES_NOTE_TYPE),"batch 07 (AB sitting 4, tested)",mapping of an own note type to an own new PREFIX object row in the same package (an own object was seen in the export)
+AR_MANAGE_RECEIVABLES_PROFILE_OPTIONS,Manage Receivables Profile Options,route only,medium,,batch 12 (tested),profile values: shared setting; a new PREFIX-level value or test-and-restore to be judged
+AR_MANAGE_REVENUE_CONTINGENCY_ASSIGNMENT_RULES,Manage Revenue Contingency Assignment Rules,route only,medium,a contingency,batch 10 (tested),new rule set + disabled rule; seeded context unchanged
+AR_MANAGE_REVENUE_POLICIES,Manage Revenue Policies,route only,medium,,"batch 14 (written, unsafe)",AR system options rows: changes a shared setting; test-and-restore to be judged
 AR_MANAGE_STANDARD_MESSAGES,Manage Standard Messages,route only,medium,,batch 06 (tested),empty export: rows written in full; TextType/TextUseType codes to read live
-IBY_MANAGE_FLEXFIELDS:_FUNDS_CAPTURE,Manage Funds Capture Flexfields,route only,medium,,later sitting,flexfield: a new PREFIX context may be possible
-IBY_MANAGE_INTERNAL_PAYEES,Manage Internal Payees,route only,medium,a legal entity and BU,later sitting,empty export; needs a legal entity and BU
-IBY_MANAGE_PROFILES:_FUNDS_CAPTURE,Manage Funds Capture Profile Options,route only,medium,,later sitting,profile value: test-and-restore to be judged
+IBY_MANAGE_FLEXFIELDS:_FUNDS_CAPTURE,Manage Funds Capture Flexfields,route only,medium,,batch 09 (tested),new disabled context + segment on IBY_PAYMENT_METHODS
+IBY_MANAGE_INTERNAL_PAYEES,Manage Internal Payees,route only,medium,a legal entity and BU,batch 11 (tested),empty export; needs a legal entity and BU
+IBY_MANAGE_PROFILES:_FUNDS_CAPTURE,Manage Funds Capture Profile Options,route only,medium,,batch 12 (tested),profile value: test-and-restore to be judged
 IEX_MANAGE_COLLECTIONS_LOOKUPS,Manage Collections Lookups,route only,medium,,batch 05 (failed),empty export: lookup rows written in full (same pattern as Receivables Lookups)
-IEX_MANAGE_COLLECTIONS_NOTE_DESCRIPTIVE_FLEXFIELDS,Manage Collections Note Descriptive Flexfields,route only,medium,,later sitting,flexfield: a new PREFIX context may be possible
-IEX_MANAGE_COLLECTIONS_NOTE_TYPE,Manage Collections Note Type,route only,medium,,later sitting,empty export: standard lookup rows written in full
-IEX_MANAGE_COLLECTIONS_NOTE_TYPE_MAPPING,Manage Collections Note Type Mapping,route only,medium,a note type first (IEX_MANAGE_COLLECTIONS_NOTE_TYPE),later sitting,needs a note type first (IEX_MANAGE_COLLECTIONS_NOTE_TYPE)
-IEX_MANAGE_COLLECTIONS_PREFERENCES,Manage Collections Preferences,route only,medium,,later sitting,IEX_APP_PREFERENCE rows: shared preference; test-and-restore to be judged
-IEX_MANAGE_COLLECTIONS_TASK_DEFAULT_PROFILE_OPTION,Manage Collections Task Default Profile Option,route only,medium,,later sitting,profile value: test-and-restore to be judged
-IEX_MANAGE_COLLECTIONS_TASK_STANDARD_LOOKUPS,Manage Collections Task Standard Lookups,route only,medium,,later sitting,empty export: lookup rows written in full
+IEX_MANAGE_COLLECTIONS_NOTE_DESCRIPTIVE_FLEXFIELDS,Manage Collections Note Descriptive Flexfields,route only,easy,,"batch 08 (AB sitting 4, tested)",new DISABLED own context + segment; tested recipe from Revenue Management note DFFs
+IEX_MANAGE_COLLECTIONS_NOTE_TYPE,Manage Collections Note Type,route only,easy,,"batch 07 (AB sitting 4, tested)",new code in seeded type ZMM_NOTE_TYPE (export scope verified 2026-12-07); same recipe as the tested Revenue Management note types skill
+IEX_MANAGE_COLLECTIONS_NOTE_TYPE_MAPPING,Manage Collections Note Type Mapping,route only,easy,a note type (IEX_MANAGE_COLLECTIONS_NOTE_TYPE),"batch 07 (AB sitting 4, tested)",mapping of an own note type to an own new PREFIX object row in the same package
+IEX_MANAGE_COLLECTIONS_PREFERENCES,Manage Collections Preferences,route only,medium,,"batch 13 (written, unsafe)",IEX_APP_PREFERENCE rows: shared preference; test-and-restore to be judged
+IEX_MANAGE_COLLECTIONS_TASK_DEFAULT_PROFILE_OPTION,Manage Collections Task Default Profile Option,route only,medium,,batch 13 (tested),profile value: test-and-restore to be judged
+IEX_MANAGE_COLLECTIONS_TASK_STANDARD_LOOKUPS,Manage Collections Task Standard Lookups,route only,medium,,batch 10 (tested),new type + disabled code; module id from IEX_BANKRUPTCIES_FLEX; REST read-back
 IEX_MANAGE_COLLECTORS,Manage Collectors,route only,medium,an employee/resource; 4 rows to copy,batch 05 (failed),collector needs an employee/resource; 4 rows to copy
-ORA_ARB_SETUP_BILL_MANAGEMENT_SYSTEM_OPTIONS,Manage Bill Management System Options,route only,medium,,later sitting,one system parameter row: shared setting; test-and-restore to be judged
+ORA_ARB_SETUP_BILL_MANAGEMENT_SYSTEM_OPTIONS,Manage Bill Management System Options,route only,medium,,"batch 13 (written, unsafe)",one system parameter row: shared setting; test-and-restore to be judged
 ORA_AR_MANAGE_CREDIT_SCORING_MODELS,Manage Credit Scoring Models,route only,medium,data points,batch 06 (tested),empty export: model rows written in full; needs data points
-ORA_AR_MANAGE_RECEIVABLES_DOCUMENT_SEQUENCES,Manage Receivables Document Sequences,route only,medium,,later sitting,empty export; document sequence written in full
-ORA_AR_MANAGE_RECEIVABLES_REVERSAL_REASON_TO_CATEGORY_MAPPING,Manage Receivables Reversal Reason to Category Mappings,route only,medium,reversal reason lookup codes,later sitting,empty export; needs reversal reason lookup codes
-ORA_IEX_MANAGE_COLLECTIONS_DESCRIPTIVE_FLEXFIELDS,Manage Collections Descriptive Flexfields,route only,medium,,later sitting,flexfield: a new PREFIX context may be possible
-ORA_IEX_MANAGE_COLLECTIONS_METHODS,Manage Collections Methods,route only,medium,,later sitting,IEX_APP_PREFERENCE rows: shared preference; test-and-restore to be judged
-ORA_IEX_MANAGE_COLLECTIONS_SCORING_AND_STRATEGIES_ASSIGNMENTS,Manage Collections Scoring and Strategy Assignments,route only,medium,a scoring and a strategy,later sitting,needs a scoring and a strategy
-ORA_IEX_MANAGE_COLLECTIONS_TASK_TEMPLATE,Manage Collections Task Template,route only,medium,,later sitting,empty export: written in full
-ORA_ZCA_MANAGE_PUID_SEQ,Manage Public Unique Identifier Sequence Generation,route only,medium,,later sitting,empty export; sequence written in full
-AR_CREATE_CUSTOMER,Create Customer,neither,hard,,later sitting,catalog CSV N; REST customer resources exist; data not setup
-AR_MANAGE_CUSTOMERS,Manage Customers,neither,hard,,later sitting,catalog CSV N; REST customer resources exist; data not setup
-AR_MANAGE_RECEIVABLES_SPECIALIST_ASSIGNMENT_RULES,Manage Receivables Specialist Assignment Rules,neither,hard,,later sitting,catalog CSV N; REST check pending
-AR_MANAGE_SALESPERSON_ACCOUNT_REFERENCES,Manage Salesperson Account References,neither,hard,a PREFIX salesperson,later sitting,catalog CSV N; REST salespersonReferenceAccounts POST exists; needs a PREFIX salesperson
-HZ_IMPORT_PARTNERS,Import Person and Organization,neither,hard,,later sitting,"catalog CSV N; import process task, REST check pending"
-JA_CN_MANAGE_GOLDEN_TAX_SYSTEM_OPTIONS,Manage Golden Tax System Options for China,route only,hard,,later sitting,country-only (China); export returned no CSV files
-JA_CN_MANAGE_GOLDEN_TAX_TRANSFER_RULES,Manage Golden Tax Transfer Rules for China,route only,hard,,later sitting,country-only (China); export returned no CSV files
-ORA_ARB_SETUP_BILL_MANAGEMENT_REGISTRATION,Manage Bill Management Registration,neither,hard,,later sitting,catalog CSV N; REST check pending
-ORA_JL_MANAGE_BANK_COLLECTION_DOCUMENT_UPDATE_CODES_FOR_BRAZIL,Manage Bank Update Codes for Brazil,route only,hard,,later sitting,"country-only (Brazil/China); empty export, rows written in full"
-ORA_JL_MANAGE_BANK_INSTRUCTIONS_FOR_BRAZIL,Manage Bank Instructions for Brazil,route only,hard,,later sitting,"country-only (Brazil/China); empty export, rows written in full"
-ORA_JL_MANAGE_COLLECTIONS_REMITTANCE_BATCH_TEMPLATES_FOR_BRAZIL,Manage Collections Remittance Batch Templates for Brazil,route only,hard,,later sitting,"country-only (Brazil/China); empty export, rows written in full"
-ORA_JL_MANAGE_GLOBAL_RECEIPT_MEHOTDS_FOR_BRAZIL,Manage Global Receipt Methods for Brazil,route only,hard,,later sitting,"country-only (Brazil/China); empty export, rows written in full"
-ORA_JL_MANAGE_LOCAL_HOLIDAYS_FOR_BRAZIL,Manage Local Holidays for Brazil,route only,hard,,later sitting,"country-only (Brazil/China); empty export, rows written in full"
+ORA_AR_MANAGE_RECEIVABLES_DOCUMENT_SEQUENCES,Manage Receivables Document Sequences,route only,medium,,batch 11 (tested),empty export; document sequence written in full
+ORA_AR_MANAGE_RECEIVABLES_REVERSAL_REASON_TO_CATEGORY_MAPPING,Manage Receivables Reversal Reason to Category Mappings,route only,medium,reversal reason lookup codes,batch 09 (tested),new disabled mapping with an own reason code
+ORA_IEX_MANAGE_COLLECTIONS_DESCRIPTIVE_FLEXFIELDS,Manage Collections Descriptive Flexfields,route only,easy,,"batch 08 (AB sitting 4, tested)",new DISABLED own context + segment on a Collections flexfield
+ORA_IEX_MANAGE_COLLECTIONS_METHODS,Manage Collections Methods,route only,medium,,"batch 13 (written, unsafe)",IEX_APP_PREFERENCE rows: shared preference; test-and-restore to be judged
+ORA_IEX_MANAGE_COLLECTIONS_SCORING_AND_STRATEGIES_ASSIGNMENTS,Manage Collections Scoring and Strategy Assignments,route only,medium,a scoring and a strategy,batch 09 (tested),"new disabled assignment; Name = business unit, Name1 = profile class"
+ORA_IEX_MANAGE_COLLECTIONS_TASK_TEMPLATE,Manage Collections Task Template,route only,medium,,batch 10 (tested),new inactive template header; task rows dropped by Oracle (limit on card)
+ORA_ZCA_MANAGE_PUID_SEQ,Manage Public Unique Identifier Sequence Generation,route only,medium,,"batch 10 (written, unsafe to test)","changes public ID format of every new record of a shared object; no old value in export, no delete"
+AR_CREATE_CUSTOMER,Create Customer,neither,hard,,batch 14 (tested),catalog CSV N; REST customer resources exist; data not setup
+AR_MANAGE_CUSTOMERS,Manage Customers,neither,hard,,batch 14 (tested),catalog CSV N; REST customer resources exist; data not setup
+AR_MANAGE_RECEIVABLES_SPECIALIST_ASSIGNMENT_RULES,Manage Receivables Specialist Assignment Rules,neither,hard,,batch 14 (screen-only),catalog CSV N; REST check pending
+AR_MANAGE_SALESPERSON_ACCOUNT_REFERENCES,Manage Salesperson Account References,neither,hard,a PREFIX salesperson,"batch 14 (written, unsafe)",catalog CSV N; REST salespersonReferenceAccounts POST exists; needs a PREFIX salesperson
+HZ_IMPORT_PARTNERS,Import Person and Organization,neither,hard,,batch 15 (written),"catalog CSV N; import process task, REST check pending"
+JA_CN_MANAGE_GOLDEN_TAX_SYSTEM_OPTIONS,Manage Golden Tax System Options for China,route only,hard,,batch 15 (failed),country-only (China); export returned no CSV files
+JA_CN_MANAGE_GOLDEN_TAX_TRANSFER_RULES,Manage Golden Tax Transfer Rules for China,route only,hard,,batch 15 (failed),country-only (China); export returned no CSV files
+ORA_ARB_SETUP_BILL_MANAGEMENT_REGISTRATION,Manage Bill Management Registration,neither,hard,,"batch 15 (written, unsafe)",catalog CSV N; REST check pending
+ORA_JL_MANAGE_BANK_COLLECTION_DOCUMENT_UPDATE_CODES_FOR_BRAZIL,Manage Bank Update Codes for Brazil,route only,hard,,batch 16 (tested),"country-only (Brazil/China); empty export, rows written in full"
+ORA_JL_MANAGE_BANK_INSTRUCTIONS_FOR_BRAZIL,Manage Bank Instructions for Brazil,route only,hard,,batch 16 (failed),"country-only (Brazil/China); empty export, rows written in full"
+ORA_JL_MANAGE_COLLECTIONS_REMITTANCE_BATCH_TEMPLATES_FOR_BRAZIL,Manage Collections Remittance Batch Templates for Brazil,route only,hard,,batch 16 (written),"country-only (Brazil/China); empty export, rows written in full"
+ORA_JL_MANAGE_GLOBAL_RECEIPT_MEHOTDS_FOR_BRAZIL,Manage Global Receipt Methods for Brazil,route only,hard,,batch 16 (written),"country-only (Brazil/China); empty export, rows written in full"
+ORA_JL_MANAGE_LOCAL_HOLIDAYS_FOR_BRAZIL,Manage Local Holidays for Brazil,route only,hard,,batch 16 (tested),"country-only (Brazil/China); empty export, rows written in full"
 ORA_MANAGE_ALTERNATE_NAME_MAPPING_RULES,Manage Alternate Name Mapping Rules,neither,hard,a PREFIX customer,later sitting,catalog CSV N; REST alternateNameMappingRules POST exists; needs a PREFIX customer
-ORA_MANAGE_USER_DEFINED_RULES_FOR_RECEIVABLES,Manage User-Defined Rules for Receivables,neither,hard,,later sitting,catalog CSV N; REST check pending
+ORA_MANAGE_USER_DEFINED_RULES_FOR_RECEIVABLES,Manage User-Defined Rules for Receivables,neither,hard,,batch 15 (screen-only),catalog CSV N; REST check pending

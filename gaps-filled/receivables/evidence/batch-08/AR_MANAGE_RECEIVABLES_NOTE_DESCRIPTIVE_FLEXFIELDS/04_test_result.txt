@@ -1,0 +1,2 @@
+Own live test 2026-12-07: disabled context GAPFILL_AB_AR8_NCX1 + segment GAPFILL_AB_AR8_NSG1 on ZMM_NOTE_DFF. ProcessId 100004743592273.
+Log: 3 rows processed, 0 failed. Export compare RESULT PASS: contexts 7 -> 8, segments 7 -> 8, removed 0, changed 0; EnabledFlag N; DEPLOYED before and after.

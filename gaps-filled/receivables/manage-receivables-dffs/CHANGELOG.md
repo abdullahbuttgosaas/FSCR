@@ -1,0 +1,7 @@
+# CHANGELOG: Manage Receivables Descriptive Flexfields (AR_MANAGE_RECEIVABLES_DESCRIPTIVE_FLEXFIELDS)
+
+## 1.0.0 (2026-12-07, AB, batch 08)
+- Skill written (GoSaaS gap fill, not official FSCR).
+- Own live test: disabled context GAPFILL_AB_AR8_CX1 + segment GAPFILL_AB_AR8_SG1 on AR_STATEMENT_CYCLES, ProcessId 100004743592223. Log: 3 rows processed, 0 failed. Case A check RESULT PASS: on the load day only the new context and segment were created; the flexfield row and the context segment row were untouched; EnabledFlag N; DEPLOYED before and after.
+- Fresh test (Sonnet, no context): disabled context GAPFILL_AB_AR8_CX2F + segment GAPFILL_AB_AR8_SG2F, ProcessId 100004744562782 (F, refused, nothing created); R GAPFILL_AB_AR8_CX3R + GAPFILL_AB_AR8_SG3R, ProcessId 100004744562823. F (Sonnet): FAIL, Oracle refused ATTRIBUTE11 with FND-2637 (not a registered column of AR_STATEMENT_CYCLES); nothing created (after-export showed only the own CX1). The skill wrongly said ATTRIBUTE1 to ATTRIBUTE15. Fixed in 1.0.1 (ATTRIBUTE10 verified, ATTRIBUTE11 not registered, a command to read the FND message code). R (Sonnet, once): PASS, Case B, compare RESULT PASS (only CX3R and SG3R added, removed 0, changed 0), EnabledFlag N, DEPLOYED.
+- Wrong sentence found by the F tester (COL range) fixed and re-tested once (R PASS). R tester note: run one step per call, in order (added as a note, no re-test needed).

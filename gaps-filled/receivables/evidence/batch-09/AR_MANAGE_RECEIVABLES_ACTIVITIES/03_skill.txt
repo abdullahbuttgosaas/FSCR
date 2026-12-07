@@ -1,0 +1,1 @@
+SKILL.md written: export, choose BU + ledger from rows that have a non-accounting ADJUST activity, build one new ADJUST row with AccountingAffectFlag N and Status I, import once, read back by compare_fsm_exports.py.

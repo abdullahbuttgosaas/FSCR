@@ -1,0 +1,2 @@
+Own live test 2026-12-07: disabled context GAPFILL_AB_AR8_CX1 + segment GAPFILL_AB_AR8_SG1 on AR_STATEMENT_CYCLES. ProcessId 100004743592223.
+Log: 3 rows processed, 0 failed. Case A check RESULT PASS: on the load day only the new context and segment were created; the flexfield row and the context segment row were untouched; EnabledFlag N; DEPLOYED before and after.

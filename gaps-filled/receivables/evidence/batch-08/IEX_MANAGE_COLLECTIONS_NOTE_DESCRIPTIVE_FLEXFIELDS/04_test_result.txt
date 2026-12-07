@@ -1,0 +1,2 @@
+Own live test 2026-12-07: disabled context GAPFILL_AB_AR8_CNCX1 + segment GAPFILL_AB_AR8_CNSG1 on ZMM_NOTE_DFF. ProcessId 100004743594181.
+Log: 3 rows processed, 0 failed. The sign-in expired before the after-export (no ZIP; it waited for a browser sign-in); after a new sign-in the export was run again: contexts 8 -> 9, segments 8 -> 9, removed 0, changed 0, RESULT PASS; EnabledFlag N; DEPLOYED.

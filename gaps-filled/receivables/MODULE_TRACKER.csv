@@ -14,7 +14,7 @@ AR_MANAGE_STANDARD_MEMO_LINES,Manage Standard Memo Lines,route only,tested,Y,Y,,
 AR_MANAGE_TRANSMISSION_FORMATS_FOR_LOCKBOX,Manage Transmission Formats for Lockbox,route only,tested,Y,Y,,FSCRT_AM_GF_TF1; FSCRT_AM_GF_TFF,11,2026-12-02
 IBY_MANAGE_ACCEPTED_CREDIT_CARD_BRANDS,Manage Accepted Credit Card Brands,route only,tested,Y,Y,,FSCRT_AM_GF_CB1; FSCRT_AM_GF_CBF,11,2026-12-02
 IBY_MANAGE_FUNDS_CAPTURE_PAYMENT_METHODS,Manage Funds Capture Payment Methods,route only,tested,Y,Y,,FSCRT_AM_GF_PM1; FSCRT_AM_GF_PMF,11,2026-12-02
-IBY_MANAGE_FUNDS_CAPTURE_PROCESS_PROFILES,Manage Funds Capture Process Profiles,route only,open,N,N,next: later sitting - profile with system EFT rows,,,
+IBY_MANAGE_FUNDS_CAPTURE_PROCESS_PROFILES,Manage Funds Capture Process Profiles,route only,failed,N,Y,"BepAccountId, then IBY_FCPP_TRANS_INCOMPLETE on 3 tries; export one screen-made user EFT profile to map the transmission configuration columns",,24,2026-12-07
 IBY_MANAGE_LOOKUPS:_FUNDS_CAPTURE,Manage Funds Capture Lookups,route only,tested,Y,Y,,FSCRT_AM_GF_FL2; FSCRT_AM_GF_FLF,10,2026-12-02
 IEX_MANAGE_DUNNING_CONFIGURATIONS,Manage Dunning Configurations,route only,tested,Y,Y,,FSCRT_AM_GF_DN1; FSCRT_AM_GF_DNF,10,2026-12-02
 ORA_AR_MANAGE_CREDIT_CASE_FOLDER_TEMPLATES,Manage Credit Case Folder Templates,route only,tested,Y,Y,,FSCRT_AM_GF_CF1; FSCRT_AM_GF_CFF,11,2026-12-03
@@ -22,54 +22,54 @@ ORA_IEX_MANAGE_COLLECTIONS_SCORING,Manage Collections Scoring,route only,tested,
 ORA_IEX_MANAGE_COLLECTIONS_SCORING_DATA_POINTS,Manage Collections Scoring Data Points,route only,tested,Y,Y,,FSCRT_AM_GF_DP1; FSCRT_AM_GF_DPF,10,2026-12-02
 ORA_IEX_MANAGE_COLLECTIONS_STRATEGIES,Manage Collections Strategies,route only,tested,Y,Y,,FSCRT_AM_GF_SG1; FSCRT_AM_GF_SGF,11,2026-12-02
 ORA_IEX_MANAGE_COLLECTIONS_STRATEGY_TASKS,Manage Collections Strategy Tasks,route only,tested,Y,Y,,FSCRT_AM_GF_ST1; FSCRT_AM_GF_STF,9,2026-11-30
-AR_MANAGE_APPROVAL_LIMITS,Manage Approval Limits,route only,open,N,N,next: later sitting - empty export; needs a user (a new PREFIX user may be needed),,,
-AR_MANAGE_CUSTOMER_PAYING_RELATIONSHIP_ASSIGNMENTS,Manage Customer Paying Relationship Assignments,route only,open,N,N,next: later sitting - empty export; needs customers and a relationship type,,,
+AR_MANAGE_APPROVAL_LIMITS,Manage Approval Limits,route only,failed,N,Y,"JBO-26041 generic SQL error on 2 tries (also with audit filled); export one screen-made limit, then the last try",,14,2026-12-07
+AR_MANAGE_CUSTOMER_PAYING_RELATIONSHIP_ASSIGNMENTS,Manage Customer Paying Relationship Assignments,route only,skipped-unsafe,Y,N,written (unsafe to test): an assignment switches paying relationships on for a whole customer hierarchy type; no own-record key and no delete by CSV,,6,2026-12-07
 AR_MANAGE_LATE_CHARGE_SCHEDULES,Manage Late Charge Schedules,route only,tested,Y,Y,,FSCRT_AM_GF_LC1; FSCRT_AM_GF_LCF,13,2026-12-03
-AR_MANAGE_LOCKBOX,Manage Lockbox,route only,open,N,N,next: later sitting - empty export; needs a receipt source and bank account,,,
+AR_MANAGE_LOCKBOX,Manage Lockbox,route only,tested,Y,Y,,GAPFILL_AB_AR11_LB2; LB3F,20,2026-12-07
 AR_MANAGE_RECEIPT_APPLICATION_EXCEPTION_RULES,Manage Receipt Application Exception Rules,route only,tested,Y,Y,,FSCRT_AM_GF_EX1; FSCRT_AM_GF_EXF,11,2026-12-02
-AR_MANAGE_RECEIVABLES_ACTIVITIES,Manage Receivables Activities,route only,open,N,N,next: later sitting - activity needs a BU and GL accounts,,,
-AR_MANAGE_RECEIVABLES_DESCRIPTIVE_FLEXFIELDS,Manage Receivables Descriptive Flexfields,route only,open,N,N,next: later sitting - flexfield: a new PREFIX context may be possible,,,
+AR_MANAGE_RECEIVABLES_ACTIVITIES,Manage Receivables Activities,route only,tested,Y,Y,,GAPFILL_AB_AR9_RA1; GAPFILL_AB_AR9_RA2F,14,2026-12-07
+AR_MANAGE_RECEIVABLES_DESCRIPTIVE_FLEXFIELDS,Manage Receivables Descriptive Flexfields,route only,tested,Y,Y,,disabled context GAPFILL_AB_AR8_CX1 + segment GAPFILL_AB_AR8_SG1 on AR_STATEMENT_CYCLES; disabled context GAPFILL_AB_AR8_CX2F + segment GAPFILL_AB_AR8_SG2F,17,2026-12-07
 AR_MANAGE_RECEIVABLES_DISTRIBUTION_SETS,Manage Receivables Distribution Sets,route only,tested,Y,Y,,FSCRT_AM_GF_DS1; FSCRT_AM_GF_DSF; FSCRT_AM_GF_DSR,17,2026-12-03
 AR_MANAGE_RECEIVABLES_LOOKUPS,Manage Receivables Lookups,route only,tested,Y,Y,read-back by REST (task export does not list new types),FSCRT_AM_GF_RL1; FSCRT_AM_GF_RLF; FSCRT_AM_GF_RLR,21,2026-12-03
-AR_MANAGE_RECEIVABLES_NOTE_DESCRIPTIVE_FLEXFIELDS,Manage Receivables Note Descriptive Flexfields,route only,open,N,N,next: later sitting - flexfield: a new PREFIX context may be possible,,,
-AR_MANAGE_RECEIVABLES_NOTE_TYPE,Manage Receivables Note Type,route only,open,N,N,next: later sitting - empty export: standard lookup rows written in full,,,
-AR_MANAGE_RECEIVABLES_NOTE_TYPE_MAPPING,Manage Receivables Note Type Mapping,route only,open,N,N,next: later sitting - needs a note type first (AR_MANAGE_RECEIVABLES_NOTE_TYPE),,,
-AR_MANAGE_RECEIVABLES_PROFILE_OPTIONS,Manage Receivables Profile Options,route only,open,N,N,next: later sitting - profile values: shared setting; a new PREFIX-level value or test-and-restore to be judged,,,
-AR_MANAGE_REVENUE_CONTINGENCY_ASSIGNMENT_RULES,Manage Revenue Contingency Assignment Rules,route only,open,N,N,next: later sitting - rule package with attributes; needs a contingency,,,
-AR_MANAGE_REVENUE_POLICIES,Manage Revenue Policies,route only,open,N,N,next: later sitting - AR system options rows: changes a shared setting; test-and-restore to be judged,,,
+AR_MANAGE_RECEIVABLES_NOTE_DESCRIPTIVE_FLEXFIELDS,Manage Receivables Note Descriptive Flexfields,route only,tested,Y,Y,,disabled context GAPFILL_AB_AR8_NCX1 + segment GAPFILL_AB_AR8_NSG1 on ZMM_NOTE_DFF; disabled context GAPFILL_AB_AR8_NCX2F + segment GAPFILL_AB_AR8_NSG2F,8,2026-12-07
+AR_MANAGE_RECEIVABLES_NOTE_TYPE,Manage Receivables Note Type,route only,tested,Y,Y,,GAPFILL_AB_AR7_NT1; GAPFILL_AB_AR7_NT2F,9,2026-12-07
+AR_MANAGE_RECEIVABLES_NOTE_TYPE_MAPPING,Manage Receivables Note Type Mapping,route only,tested,Y,Y,,object GAPFILL_AB_AR7_OB1 + mapping to note type GAPFILL_AB_AR7_NT1; object GAPFILL_AB_AR7_OB2F + mapping to GAPFILL_AB_AR7_NT1,15,2026-12-07
+AR_MANAGE_RECEIVABLES_PROFILE_OPTIONS,Manage Receivables Profile Options,route only,tested,Y,Y,,GAPFILL_AB_AR12_PO1; PO4F; PO7R,10,2026-12-07
+AR_MANAGE_REVENUE_CONTINGENCY_ASSIGNMENT_RULES,Manage Revenue Contingency Assignment Rules,route only,tested,Y,Y,,GAPFILL_AB_AR10_QG1/Q1; QG2F/Q2F,16,2026-12-07
+AR_MANAGE_REVENUE_POLICIES,Manage Revenue Policies,route only,skipped-unsafe,Y,N,"written (unsafe to test): policies are AR_SYSTEM_OPTIONS columns, one row per live business unit; a test overwrites a live BU",,6,2026-12-07
 AR_MANAGE_STANDARD_MESSAGES,Manage Standard Messages,route only,tested,Y,Y,,FSCRT_AM_GF_MS1; FSCRT_AM_GF_MSF,11,2026-12-03
-IBY_MANAGE_FLEXFIELDS:_FUNDS_CAPTURE,Manage Funds Capture Flexfields,route only,open,N,N,next: later sitting - flexfield: a new PREFIX context may be possible,,,
-IBY_MANAGE_INTERNAL_PAYEES,Manage Internal Payees,route only,open,N,N,next: later sitting - empty export; needs a legal entity and BU,,,
-IBY_MANAGE_PROFILES:_FUNDS_CAPTURE,Manage Funds Capture Profile Options,route only,open,N,N,next: later sitting - profile value: test-and-restore to be judged,,,
+IBY_MANAGE_FLEXFIELDS:_FUNDS_CAPTURE,Manage Funds Capture Flexfields,route only,tested,Y,Y,,GAPFILL_AB_AR9_FCX1; GAPFILL_AB_AR9_FCX2F,14,2026-12-07
+IBY_MANAGE_INTERNAL_PAYEES,Manage Internal Payees,route only,tested,Y,Y,,GAPFILL_AB_AR11_IP2; IP3F; IP4R,18,2026-12-07
+IBY_MANAGE_PROFILES:_FUNDS_CAPTURE,Manage Funds Capture Profile Options,route only,tested,Y,Y,,GAPFILL_AB_AR12_PO2; PO5F,10,2026-12-07
 IEX_MANAGE_COLLECTIONS_LOOKUPS,Manage Collections Lookups,route only,failed,N,Y,ModuleId required; Collections module ID not readable by REST,,11,2026-12-03
-IEX_MANAGE_COLLECTIONS_NOTE_DESCRIPTIVE_FLEXFIELDS,Manage Collections Note Descriptive Flexfields,route only,open,N,N,next: later sitting - flexfield: a new PREFIX context may be possible,,,
-IEX_MANAGE_COLLECTIONS_NOTE_TYPE,Manage Collections Note Type,route only,open,N,N,next: later sitting - empty export: standard lookup rows written in full,,,
-IEX_MANAGE_COLLECTIONS_NOTE_TYPE_MAPPING,Manage Collections Note Type Mapping,route only,open,N,N,next: later sitting - needs a note type first (IEX_MANAGE_COLLECTIONS_NOTE_TYPE),,,
-IEX_MANAGE_COLLECTIONS_PREFERENCES,Manage Collections Preferences,route only,open,N,N,next: later sitting - IEX_APP_PREFERENCE rows: shared preference; test-and-restore to be judged,,,
-IEX_MANAGE_COLLECTIONS_TASK_DEFAULT_PROFILE_OPTION,Manage Collections Task Default Profile Option,route only,open,N,N,next: later sitting - profile value: test-and-restore to be judged,,,
-IEX_MANAGE_COLLECTIONS_TASK_STANDARD_LOOKUPS,Manage Collections Task Standard Lookups,route only,open,N,N,next: later sitting - empty export: lookup rows written in full,,,
+IEX_MANAGE_COLLECTIONS_NOTE_DESCRIPTIVE_FLEXFIELDS,Manage Collections Note Descriptive Flexfields,route only,tested,Y,Y,,disabled context GAPFILL_AB_AR8_CNCX1 + segment GAPFILL_AB_AR8_CNSG1 on ZMM_NOTE_DFF; disabled context GAPFILL_AB_AR8_CNCX2F + segment GAPFILL_AB_AR8_CNSG2F,7,2026-12-07
+IEX_MANAGE_COLLECTIONS_NOTE_TYPE,Manage Collections Note Type,route only,tested,Y,Y,,GAPFILL_AB_AR7_CNT1; GAPFILL_AB_AR7_CNT2F,7,2026-12-07
+IEX_MANAGE_COLLECTIONS_NOTE_TYPE_MAPPING,Manage Collections Note Type Mapping,route only,tested,Y,Y,,object GAPFILL_AB_AR7_COB1 + mapping to note type GAPFILL_AB_AR7_CNT1; object GAPFILL_AB_AR7_COB2F + mapping to GAPFILL_AB_AR7_CNT1,8,2026-12-07
+IEX_MANAGE_COLLECTIONS_PREFERENCES,Manage Collections Preferences,route only,skipped-unsafe,Y,N,written (unsafe to test): 37 fixed global preference rows of set COMMON; no own record possible,,5,2026-12-07
+IEX_MANAGE_COLLECTIONS_TASK_DEFAULT_PROFILE_OPTION,Manage Collections Task Default Profile Option,route only,tested,Y,Y,,GAPFILL_AB_AR13_PO3; PO6F,10,2026-12-07
+IEX_MANAGE_COLLECTIONS_TASK_STANDARD_LOOKUPS,Manage Collections Task Standard Lookups,route only,tested,Y,Y,,GAPFILL_AB_AR10_TL3; TL4F; TL5R,22,2026-12-07
 IEX_MANAGE_COLLECTORS,Manage Collectors,route only,failed,N,Y,EMP_GROUP_REQUIRED on 3 tries; CSV cannot name the employee; try REST or screen,,19,2026-12-03
-ORA_ARB_SETUP_BILL_MANAGEMENT_SYSTEM_OPTIONS,Manage Bill Management System Options,route only,open,N,N,next: later sitting - one system parameter row: shared setting; test-and-restore to be judged,,,
+ORA_ARB_SETUP_BILL_MANAGEMENT_SYSTEM_OPTIONS,Manage Bill Management System Options,route only,skipped-unsafe,Y,N,written (unsafe to test): one GLOBAL options row; preference items per real BU; provisionable roles,,5,2026-12-07
 ORA_AR_MANAGE_CREDIT_SCORING_MODELS,Manage Credit Scoring Models,route only,tested,Y,Y,,FSCRT_AM_GF_SM1; FSCRT_AM_GF_SMF,12,2026-12-03
-ORA_AR_MANAGE_RECEIVABLES_DOCUMENT_SEQUENCES,Manage Receivables Document Sequences,route only,open,N,N,next: later sitting - empty export; document sequence written in full,,,
-ORA_AR_MANAGE_RECEIVABLES_REVERSAL_REASON_TO_CATEGORY_MAPPING,Manage Receivables Reversal Reason to Category Mappings,route only,open,N,N,next: later sitting - empty export; needs reversal reason lookup codes,,,
-ORA_IEX_MANAGE_COLLECTIONS_DESCRIPTIVE_FLEXFIELDS,Manage Collections Descriptive Flexfields,route only,open,N,N,next: later sitting - flexfield: a new PREFIX context may be possible,,,
-ORA_IEX_MANAGE_COLLECTIONS_METHODS,Manage Collections Methods,route only,open,N,N,next: later sitting - IEX_APP_PREFERENCE rows: shared preference; test-and-restore to be judged,,,
-ORA_IEX_MANAGE_COLLECTIONS_SCORING_AND_STRATEGIES_ASSIGNMENTS,Manage Collections Scoring and Strategy Assignments,route only,open,N,N,next: later sitting - needs a scoring and a strategy,,,
-ORA_IEX_MANAGE_COLLECTIONS_TASK_TEMPLATE,Manage Collections Task Template,route only,open,N,N,next: later sitting - empty export: written in full,,,
-ORA_ZCA_MANAGE_PUID_SEQ,Manage Public Unique Identifier Sequence Generation,route only,open,N,N,next: later sitting - empty export; sequence written in full,,,
-AR_CREATE_CUSTOMER,Create Customer,neither,open,N,N,next: later sitting - catalog CSV N; REST customer resources exist; data not setup,,,
-AR_MANAGE_CUSTOMERS,Manage Customers,neither,open,N,N,next: later sitting - catalog CSV N; REST customer resources exist; data not setup,,,
-AR_MANAGE_RECEIVABLES_SPECIALIST_ASSIGNMENT_RULES,Manage Receivables Specialist Assignment Rules,neither,open,N,N,next: later sitting - catalog CSV N; REST check pending,,,
-AR_MANAGE_SALESPERSON_ACCOUNT_REFERENCES,Manage Salesperson Account References,neither,open,N,N,next: later sitting - catalog CSV N; REST salespersonReferenceAccounts POST exists; needs a PREFIX salesperson,,,
-HZ_IMPORT_PARTNERS,Import Person and Organization,neither,open,N,N,"next: later sitting - catalog CSV N; import process task, REST check pending",,,
-JA_CN_MANAGE_GOLDEN_TAX_SYSTEM_OPTIONS,Manage Golden Tax System Options for China,route only,open,N,N,next: later sitting - country-only (China); export returned no CSV files,,,
-JA_CN_MANAGE_GOLDEN_TAX_TRANSFER_RULES,Manage Golden Tax Transfer Rules for China,route only,open,N,N,next: later sitting - country-only (China); export returned no CSV files,,,
-ORA_ARB_SETUP_BILL_MANAGEMENT_REGISTRATION,Manage Bill Management Registration,neither,open,N,N,next: later sitting - catalog CSV N; REST check pending,,,
-ORA_JL_MANAGE_BANK_COLLECTION_DOCUMENT_UPDATE_CODES_FOR_BRAZIL,Manage Bank Update Codes for Brazil,route only,open,N,N,"next: later sitting - country-only (Brazil/China); empty export, rows written in full",,,
-ORA_JL_MANAGE_BANK_INSTRUCTIONS_FOR_BRAZIL,Manage Bank Instructions for Brazil,route only,open,N,N,"next: later sitting - country-only (Brazil/China); empty export, rows written in full",,,
-ORA_JL_MANAGE_COLLECTIONS_REMITTANCE_BATCH_TEMPLATES_FOR_BRAZIL,Manage Collections Remittance Batch Templates for Brazil,route only,open,N,N,"next: later sitting - country-only (Brazil/China); empty export, rows written in full",,,
-ORA_JL_MANAGE_GLOBAL_RECEIPT_MEHOTDS_FOR_BRAZIL,Manage Global Receipt Methods for Brazil,route only,open,N,N,"next: later sitting - country-only (Brazil/China); empty export, rows written in full",,,
-ORA_JL_MANAGE_LOCAL_HOLIDAYS_FOR_BRAZIL,Manage Local Holidays for Brazil,route only,open,N,N,"next: later sitting - country-only (Brazil/China); empty export, rows written in full",,,
-ORA_MANAGE_ALTERNATE_NAME_MAPPING_RULES,Manage Alternate Name Mapping Rules,neither,open,N,N,next: later sitting - catalog CSV N; REST alternateNameMappingRules POST exists; needs a PREFIX customer,,,
-ORA_MANAGE_USER_DEFINED_RULES_FOR_RECEIVABLES,Manage User-Defined Rules for Receivables,neither,open,N,N,next: later sitting - catalog CSV N; REST check pending,,,
+ORA_AR_MANAGE_RECEIVABLES_DOCUMENT_SEQUENCES,Manage Receivables Document Sequences,route only,tested,Y,Y,,GAPFILL_AB_AR11_DS1; DS2F; DS3R,18,2026-12-07
+ORA_AR_MANAGE_RECEIVABLES_REVERSAL_REASON_TO_CATEGORY_MAPPING,Manage Receivables Reversal Reason to Category Mappings,route only,tested,Y,Y,,GAPFILL_AB_AR9_RR1; GAPFILL_AB_AR9_RR2F,15,2026-12-07
+ORA_IEX_MANAGE_COLLECTIONS_DESCRIPTIVE_FLEXFIELDS,Manage Collections Descriptive Flexfields,route only,tested,Y,Y,,disabled context GAPFILL_AB_AR8_CCX1 + segment GAPFILL_AB_AR8_CSG1 on IEX_PROMISE_DETAILS; disabled context GAPFILL_AB_AR8_CCX2F + segment GAPFILL_AB_AR8_CSG2F,8,2026-12-07
+ORA_IEX_MANAGE_COLLECTIONS_METHODS,Manage Collections Methods,route only,skipped-unsafe,Y,N,written (unsafe to test): one global preference row (set COMMON); a test can only overwrite it,,5,2026-12-07
+ORA_IEX_MANAGE_COLLECTIONS_SCORING_AND_STRATEGIES_ASSIGNMENTS,Manage Collections Scoring and Strategy Assignments,route only,tested,Y,Y,,GAPFILL_AB_AR9_SA3; GAPFILL_AB_AR9_SA4F,19,2026-12-07
+ORA_IEX_MANAGE_COLLECTIONS_TASK_TEMPLATE,Manage Collections Task Template,route only,tested,Y,Y,,GAPFILL_AB_AR10_TT2; TT3; TT5F,24,2026-12-07
+ORA_ZCA_MANAGE_PUID_SEQ,Manage Public Unique Identifier Sequence Generation,route only,skipped-unsafe,Y,N,"written (unsafe to test): a row sets the public ID format of every new record of a shared object; export shows no old value and CSV cannot delete, so it cannot be put back; safe only on an owned environment with written approval",,9,2026-12-07
+AR_CREATE_CUSTOMER,Create Customer,neither,tested,Y,Y,party and address by REST crm accounts; customer account and sites stay on the page (no REST),GAPFILL_AB_AR14_CUST1; GAPFILL_AB_AR14_CUST2F,14,2026-12-07
+AR_MANAGE_CUSTOMERS,Manage Customers,neither,tested,Y,Y,PATCH Comments on own PREFIX customer by REST; account and site changes stay on the page,GAPFILL_AB_AR14_CUST1; GAPFILL_AB_AR14_CUST2F (Comments),12,2026-12-07
+AR_MANAGE_RECEIVABLES_SPECIALIST_ASSIGNMENT_RULES,Manage Receivables Specialist Assignment Rules,neither,screen-only,N,N,screen-only: export flag N no ZIP; 6 REST names 404,,3,2026-12-07
+AR_MANAGE_SALESPERSON_ACCOUNT_REFERENCES,Manage Salesperson Account References,neither,skipped-unsafe,Y,N,written (unsafe to test): needs an existing salesperson (no salesperson REST); adding accounts changes a real person's accounting,,6,2026-12-07
+HZ_IMPORT_PARTNERS,Import Person and Organization,neither,written-untested,Y,N,"written: catalog CSV N; REST importActivities needs a content id of an uploaded file (same open point failed 3 times in common-features load-geography-interface-data). Next: solve the file id step, then one PREFIX organization",,8,2026-12-07
+JA_CN_MANAGE_GOLDEN_TAX_SYSTEM_OPTIONS,Manage Golden Tax System Options for China,route only,failed,N,Y,"2 read-only exports COMPLETED_ERRORS, metadata only, no CSV; 5 REST names 404. Next: set up China Golden Tax localization, export again, then one PREFIX row",,7,2026-12-07
+JA_CN_MANAGE_GOLDEN_TAX_TRANSFER_RULES,Manage Golden Tax Transfer Rules for China,route only,failed,N,Y,"2 read-only exports COMPLETED_ERRORS, metadata only, no CSV; 5 REST names 404. Next: set up China Golden Tax localization, export again, then one PREFIX row",,7,2026-12-07
+ORA_ARB_SETUP_BILL_MANAGEMENT_REGISTRATION,Manage Bill Management Registration,neither,skipped-unsafe,Y,N,written (unsafe to test): a registration creates a sign-in identity and emails an invitation; needs a customer account number,,6,2026-12-07
+ORA_JL_MANAGE_BANK_COLLECTION_DOCUMENT_UPDATE_CODES_FOR_BRAZIL,Manage Bank Update Codes for Brazil,route only,tested,Y,Y,occurrence code on own Brazil test bank (made by REST cashBanks),GAPFILL_AB_AR16_BRBK1 (bank); GAPFILL_AB_AR16_OC1; GAPFILL_AB_AR16_OC2F,15,2026-12-07
+ORA_JL_MANAGE_BANK_INSTRUCTIONS_FOR_BRAZIL,Manage Bank Instructions for Brazil,route only,failed,N,Y,"3 tries on own test bank: EnableBoolean JBO-27020, then JBO-26041 twice (also with PartyId); after-export 0 rows. Next: make one instruction on the page, export it for the real type value, then one last import",,20,2026-12-07
+ORA_JL_MANAGE_COLLECTIONS_REMITTANCE_BATCH_TEMPLATES_FOR_BRAZIL,Manage Collections Remittance Batch Templates for Brazil,route only,written-untested,Y,N,"written: a template needs a Brazilian receipt method and bank account; none exists. Next: build that chain, then one PREFIX template",,7,2026-12-07
+ORA_JL_MANAGE_GLOBAL_RECEIPT_MEHOTDS_FOR_BRAZIL,Manage Global Receipt Methods for Brazil,route only,written-untested,Y,N,"written: extends a receipt method on a Brazilian bank account; none exists. Next: own Brazil branch, account, receipt class and method, then one row",,7,2026-12-07
+ORA_JL_MANAGE_LOCAL_HOLIDAYS_FOR_BRAZIL,Manage Local Holidays for Brazil,route only,tested,Y,Y,city calendar row by FSM CSV; holiday dates not in export,GAPFILL_AB_AR16_HOL1; GAPFILL_AB_AR16_HOL2F,13,2026-12-07
+ORA_MANAGE_ALTERNATE_NAME_MAPPING_RULES,Manage Alternate Name Mapping Rules,neither,tested,Y,Y,,GAPFILL_AB_RT_ANM; GAPFILL_AB_RT_ANM2,12,2026-11-16
+ORA_MANAGE_USER_DEFINED_RULES_FOR_RECEIVABLES,Manage User-Defined Rules for Receivables,neither,screen-only,N,N,screen-only: export flag N no ZIP; 4 REST names 404,,3,2026-12-07

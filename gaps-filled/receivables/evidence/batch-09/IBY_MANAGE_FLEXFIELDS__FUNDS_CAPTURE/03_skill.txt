@@ -1,0 +1,1 @@
+SKILL.md written: choose IBY flexfield, export, build with dff_context_package.py (parent unchanged, new disabled context + one segment on ATTRIBUTE1), import once, read back by compare_fsm_exports_cf.py with --expect, check EnabledFlag N and DeploymentStatus.

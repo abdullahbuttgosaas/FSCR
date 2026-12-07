@@ -1,0 +1,2 @@
+Read-only task export, 2026-12-07.
+Export: ORA_OBJECT_LOOKUP.csv 20 rows (custom objects, one ModuleId), ZMM_OBJECT_LOOKUP_MAPPING.csv 7 rows; scope web application Receivables + mapping type ZMM_NOTE_TYPE. Another team had already added own object rows, so a new own object is possible: no existing object is mapped in the test.

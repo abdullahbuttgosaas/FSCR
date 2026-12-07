@@ -1,0 +1,1 @@
+Read-only export 2026-12-07: CSVExportImportSupportedFlag N, no package. REST GET: crmRestApi accounts HTTP 200 (8 customers of type ZCA_CUSTOMER visible), hubOrganizations 200; customerAccounts (crm, fscm) and receivablesCustomerAccounts HTTP 404. accounts describe: child PrimaryAddress (AddressLine1, City, State, County, PostalCode, Country).
