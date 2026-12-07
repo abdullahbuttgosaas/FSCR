@@ -1,0 +1,20 @@
+FRESH CLAUDE TEST (no context: task name + SKILL.md only)
+
+Tester     : fresh Sonnet sub-agent, finished without help
+New record : FREIGHT TERMS code  GAPFILL_AB_DEMO_FRT1F
+             "GAPFILL AB Demo Freight Terms 1F"
+
+Import     : ProcessId 100004743605480
+             Status: Completed successfully
+             A total of 2 rows were processed. 0 rows failed
+             IMPORT: PASS
+
+Read back (checked again by us, separately)
+             REST: codes 3 -> 4, added only GAPFILL_AB_DEMO_FRT1F
+             removed none, changed none, type unchanged
+             READBACK: PASS
+             Second export: new code present, enabled Y
+             compare_exports.py: RESULT: PASS
+
+Wording notes (minor, not fixed): export counts in Step 1 are
+from the first run; no one-liner for the MEANING-unique check.

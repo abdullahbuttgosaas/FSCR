@@ -1,0 +1,16 @@
+HOW IT WAS FOUND (read only, nothing changed)
+
+1) FSCR read-only export of PO_MANAGE_FREIGHT_TERM_LOOKUP
+   Files in the ZIP:
+     ASM_SETUP_CSV_METADATA.xml            scope: type FREIGHT TERMS
+     FND_APP_STANDARD_LOOKUP.csv           type row
+     ORA_FND_APP_STANDARD_LOOKUP_CODE.csv  codes of the type
+
+2) REST read: standardLookups/FREIGHT TERMS
+     Meaning             Valid Freight Terms
+     CustomizationLevel  E   (extensible: new codes allowed)
+     Codes               2   (NONE, TEST)
+
+Finding: a load must carry the seeded type row UNCHANGED
+(taken from the REST read) plus the new code.
+Same pattern as Manage FOB Lookup. Prerequisites: none.

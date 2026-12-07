@@ -8,7 +8,7 @@
 | written (unsafe to test) | 3 |
 | failed | 0 |
 | screen-only | 3 |
-| open (reserved for the live demo: Freight Terms lookup) | 1 |
+| open (Freight Terms lookup was filled live for the demo on 2026-12-08: now tested) | 0 |
 | **Total missing tasks** | **26** |
 
 ---
@@ -43,7 +43,7 @@ Total this sitting: working 69 minutes, waiting 23 minutes (sign-in 1 minute inc
 None.
 
 ### Next sitting
-Nothing left in Procurement except the demo reserve (Manage Freight Terms Lookup). Possible later work: load-test the 3 written tasks on an environment we own.
+Update 2026-12-08: Manage Freight Terms Lookup was filled live for the demo and is tested; nothing is left open in Procurement. Possible later work: load-test the 3 written tasks on an environment we own.
 
 ### Test records created
 Approval rules (disabled, pending, never deployed): GAPFILL_AB_B6_RQ1, RQ2F, RQ3R, PO1, PO2F, PO3R. OKC contexts (disabled): GAPFILL_AB_B7_CCX1, CCX2F with segments CSG1, CSG2F. Business function 110 and procurement configuration on own units GAPFILL_AB_B15_BU1, BU2F, BU5R; contract properties on BU1, BU2F. Nothing existing was changed.

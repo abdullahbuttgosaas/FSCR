@@ -1,16 +1,16 @@
 {
  "about": "FSCR task index: one entry per task. can_work true = use the skill (read the note first). Paths are relative to the FSCR main folder. Built by gaps-filled/rebuild_index.py; do not edit.",
  "total": 1326,
- "can_work": 1020,
- "cannot_work_yet": 306,
+ "can_work": 1039,
+ "cannot_work_yet": 287,
  "screen_only_waiting_for_consultant": 108,
  "screen_only_done_on_screen": 0,
  "detail_counts": {
-  "failed": 43,
-  "open": 155,
+  "failed": 42,
+  "open": 137,
   "oracle-delivered": 391,
   "screen-only": 108,
-  "tested": 562,
+  "tested": 581,
   "written": 67
  },
  "tasks": [
@@ -7705,6 +7705,17 @@
   },
   {
    "module": "Project Financial Management",
+   "task": "Manage Burden Schedules",
+   "task_code": "PJF_MANAGE_BURDEN_SCHEDULES",
+   "can_work": true,
+   "detail": "tested",
+   "skill": "gaps-filled/project-financial-management/manage-burden-schedules/SKILL.md",
+   "card": "gaps-filled/project-financial-management/manage-burden-schedules/STATUS.md",
+   "evidence": null,
+   "note": ""
+  },
+  {
+   "module": "Project Financial Management",
    "task": "Manage Burden Structures",
    "task_code": "PJF_MANAGE_BURDEN_STRUCTURES",
    "can_work": true,
@@ -7712,6 +7723,17 @@
    "skill": "gaps-filled/project-financial-management/manage-burden-structures/SKILL.md",
    "card": "gaps-filled/project-financial-management/manage-burden-structures/STATUS.md",
    "evidence": null,
+   "note": ""
+  },
+  {
+   "module": "Project Financial Management",
+   "task": "Manage Capitalized Interest Rate Schedules",
+   "task_code": "PJC_MANAGE_CAPITALIZED_INTEREST_RATE_SCHEDULES",
+   "can_work": true,
+   "detail": "tested",
+   "skill": "gaps-filled/project-financial-management/manage-capitalized-interest-rate-schedules/SKILL.md",
+   "card": "gaps-filled/project-financial-management/manage-capitalized-interest-rate-schedules/STATUS.md",
+   "evidence": "gaps-filled/project-financial-management/evidence/batch-18/PJC_MANAGE_CAPITALIZED_INTEREST_RATE_SCHEDULES",
    "note": ""
   },
   {
@@ -7771,6 +7793,17 @@
   },
   {
    "module": "Project Financial Management",
+   "task": "Manage Contract Interaction Standard Lookups",
+   "task_code": "OKC_MANAGE_CONTRACTS_INTERACTION_STANDARD_LOOKUPS",
+   "can_work": true,
+   "detail": "tested",
+   "skill": "gaps-filled/project-financial-management/manage-contract-interaction-lookups/SKILL.md",
+   "card": "gaps-filled/project-financial-management/manage-contract-interaction-lookups/STATUS.md",
+   "evidence": null,
+   "note": ""
+  },
+  {
+   "module": "Project Financial Management",
    "task": "Manage Contract Note Types",
    "task_code": "OKC_MANAGE_CONTRACTS_NOTE_TYPES",
    "can_work": true,
@@ -7811,6 +7844,17 @@
    "skill": "gaps-filled/project-financial-management/manage-contract-risks/SKILL.md",
    "card": "gaps-filled/project-financial-management/manage-contract-risks/STATUS.md",
    "evidence": "gaps-filled/project-financial-management/evidence/batch-03/OKC_MANAGE_CONTRACTS_RISKS",
+   "note": ""
+  },
+  {
+   "module": "Project Financial Management",
+   "task": "Manage Contract Role Sources",
+   "task_code": "OKC_MANAGE_CONTRACTS_PARTY_ROLE_AND_CONTACT_SOURCES",
+   "can_work": true,
+   "detail": "tested",
+   "skill": "gaps-filled/project-financial-management/manage-contract-party-role-sources/SKILL.md",
+   "card": "gaps-filled/project-financial-management/manage-contract-party-role-sources/STATUS.md",
+   "evidence": null,
    "note": ""
   },
   {
@@ -8094,8 +8138,8 @@
    "task_code": "PJT_MANAGE_MILESTONES",
    "can_work": true,
    "detail": "tested",
-   "skill": "gaps-filled/project-financial-management/manage-milestones/SKILL.md",
-   "card": "gaps-filled/project-financial-management/manage-milestones/STATUS.md",
+   "skill": "gaps-filled/project-financial-management/manage-project-milestones/SKILL.md",
+   "card": "gaps-filled/project-financial-management/manage-project-milestones/STATUS.md",
    "evidence": "gaps-filled/project-financial-management/evidence/batch-17/PJT_MANAGE_MILESTONES",
    "note": ""
   },
@@ -8376,6 +8420,17 @@
   },
   {
    "module": "Project Financial Management",
+   "task": "Manage Project Note Type Mapping",
+   "task_code": "PJF_MANAGE_PROJECT_NOTE_TYPE_MAPPING",
+   "can_work": true,
+   "detail": "tested",
+   "skill": "gaps-filled/project-financial-management/manage-project-note-type-mapping/SKILL.md",
+   "card": "gaps-filled/project-financial-management/manage-project-note-type-mapping/STATUS.md",
+   "evidence": null,
+   "note": ""
+  },
+  {
+   "module": "Project Financial Management",
    "task": "Manage Project Organization Classifications",
    "task_code": "PJF_MANAGE_PROJECT_ORGANIZATION_CLASSIFICATIONS",
    "can_work": true,
@@ -8486,6 +8541,17 @@
   },
   {
    "module": "Project Financial Management",
+   "task": "Manage Project Schedule Exceptions",
+   "task_code": "PJT_MANAGE_PROJECT_SCHEDULE_EXCEPTIONS",
+   "can_work": true,
+   "detail": "tested",
+   "skill": "gaps-filled/project-financial-management/manage-project-schedule-exceptions/SKILL.md",
+   "card": "gaps-filled/project-financial-management/manage-project-schedule-exceptions/STATUS.md",
+   "evidence": null,
+   "note": ""
+  },
+  {
+   "module": "Project Financial Management",
    "task": "Manage Project Schedules",
    "task_code": "PJT_MANAGE_PROJECT_SCHEDULES",
    "can_work": true,
@@ -8519,6 +8585,39 @@
   },
   {
    "module": "Project Financial Management",
+   "task": "Manage Project Statuses: Asset Capitalization Status Control",
+   "task_code": "PJF_MANAGE_ASSET_CAPITALIZATION_PROJECT_STATUS_CONTROLS",
+   "can_work": true,
+   "detail": "tested",
+   "skill": "gaps-filled/project-financial-management/manage-asset-capitalization-project-status-controls/SKILL.md",
+   "card": "gaps-filled/project-financial-management/manage-asset-capitalization-project-status-controls/STATUS.md",
+   "evidence": null,
+   "note": ""
+  },
+  {
+   "module": "Project Financial Management",
+   "task": "Manage Project Statuses: Burden Transaction Creation Status Control",
+   "task_code": "PJF_MANAGE_BURDEN_TRANSACTION_PROJECT_STATUS_CONTROLS",
+   "can_work": true,
+   "detail": "tested",
+   "skill": "gaps-filled/project-financial-management/manage-burden-transaction-project-status-controls/SKILL.md",
+   "card": "gaps-filled/project-financial-management/manage-burden-transaction-project-status-controls/STATUS.md",
+   "evidence": null,
+   "note": ""
+  },
+  {
+   "module": "Project Financial Management",
+   "task": "Manage Project Statuses: Capitalized Interest Generation Status Control",
+   "task_code": "PJF_MANAGE_CAPITALIZED_INTEREST_PROJECT_STATUS_CONTROLS",
+   "can_work": true,
+   "detail": "tested",
+   "skill": "gaps-filled/project-financial-management/manage-capitalized-interest-project-status-controls/SKILL.md",
+   "card": "gaps-filled/project-financial-management/manage-capitalized-interest-project-status-controls/STATUS.md",
+   "evidence": null,
+   "note": ""
+  },
+  {
+   "module": "Project Financial Management",
    "task": "Manage Project Task Descriptive Flexfields",
    "task_code": "ORA_PJT_MANAGE_TASK_DESCR_FLEX",
    "can_work": true,
@@ -8541,6 +8640,17 @@
   },
   {
    "module": "Project Financial Management",
+   "task": "Manage Project Transaction Sources",
+   "task_code": "PJF_MANAGE_PREDEFINED_SOURCES_AND_DOCUMENTS",
+   "can_work": true,
+   "detail": "tested",
+   "skill": "gaps-filled/project-financial-management/manage-project-transaction-sources/SKILL.md",
+   "card": "gaps-filled/project-financial-management/manage-project-transaction-sources/STATUS.md",
+   "evidence": null,
+   "note": ""
+  },
+  {
+   "module": "Project Financial Management",
    "task": "Manage Project Transaction Sources: Cross-Charge Indicator",
    "task_code": "PJF_CROSS_CHARGE_INDICATOR_ON_TRANSACTION_DOCUMENT_ENTRIES",
    "can_work": true,
@@ -8548,6 +8658,61 @@
    "skill": "gaps-filled/project-financial-management/manage-transaction-sources-cross-charge/SKILL.md",
    "card": "gaps-filled/project-financial-management/manage-transaction-sources-cross-charge/STATUS.md",
    "evidence": "gaps-filled/project-financial-management/evidence/batch-12/PJF_CROSS_CHARGE_INDICATOR_ON_TRANSACTION_DOCUMENT_ENTRIES",
+   "note": ""
+  },
+  {
+   "module": "Project Financial Management",
+   "task": "Manage Project Transaction Sources: Expenses Documents",
+   "task_code": "PJF_MANAGE_EXPENSES_SOURCE_DOCUMENTS",
+   "can_work": true,
+   "detail": "tested",
+   "skill": "gaps-filled/project-financial-management/manage-transaction-sources-expenses-documents/SKILL.md",
+   "card": "gaps-filled/project-financial-management/manage-transaction-sources-expenses-documents/STATUS.md",
+   "evidence": null,
+   "note": ""
+  },
+  {
+   "module": "Project Financial Management",
+   "task": "Manage Project Transaction Sources: Inventory Documents",
+   "task_code": "PJF_MANAGE_INVENTORY_SOURCE_DOCUMENTS",
+   "can_work": true,
+   "detail": "tested",
+   "skill": "gaps-filled/project-financial-management/manage-transaction-sources-inventory-documents/SKILL.md",
+   "card": "gaps-filled/project-financial-management/manage-transaction-sources-inventory-documents/STATUS.md",
+   "evidence": null,
+   "note": ""
+  },
+  {
+   "module": "Project Financial Management",
+   "task": "Manage Project Transaction Sources: Payables Documents",
+   "task_code": "PJF_MANAGE_PAYABLES_SOURCE_DOCUMENTS",
+   "can_work": true,
+   "detail": "tested",
+   "skill": "gaps-filled/project-financial-management/manage-transaction-sources-payables-documents/SKILL.md",
+   "card": "gaps-filled/project-financial-management/manage-transaction-sources-payables-documents/STATUS.md",
+   "evidence": null,
+   "note": ""
+  },
+  {
+   "module": "Project Financial Management",
+   "task": "Manage Project Transaction Sources: Receiving Documents",
+   "task_code": "PJF_MANAGE_RECEIVING_SOURCE_DOCUMENTS",
+   "can_work": true,
+   "detail": "tested",
+   "skill": "gaps-filled/project-financial-management/manage-transaction-sources-receiving-documents/SKILL.md",
+   "card": "gaps-filled/project-financial-management/manage-transaction-sources-receiving-documents/STATUS.md",
+   "evidence": null,
+   "note": ""
+  },
+  {
+   "module": "Project Financial Management",
+   "task": "Manage Project Transaction Sources: Third-Party Sources and Documents",
+   "task_code": "PJF_MANAGE_TRANSACTION_SOURCES_AND_DOCUMENTS",
+   "can_work": true,
+   "detail": "tested",
+   "skill": "gaps-filled/project-financial-management/manage-transaction-sources-third-party/SKILL.md",
+   "card": "gaps-filled/project-financial-management/manage-transaction-sources-third-party/STATUS.md",
+   "evidence": null,
    "note": ""
   },
   {
@@ -8574,6 +8739,17 @@
   },
   {
    "module": "Project Financial Management",
+   "task": "Manage Project Types: Burdening Options",
+   "task_code": "PJF_MANAGE_BURDEN_OPTIONS_ON_PROJECT_TYPES",
+   "can_work": true,
+   "detail": "tested",
+   "skill": "gaps-filled/project-financial-management/manage-project-types-burdening-options/SKILL.md",
+   "card": "gaps-filled/project-financial-management/manage-project-types-burdening-options/STATUS.md",
+   "evidence": null,
+   "note": ""
+  },
+  {
+   "module": "Project Financial Management",
    "task": "Manage Project Types: Capitalization Options",
    "task_code": "PJF_MANAGE_CAPITALIZATION_OPTIONS_ON_PROJECT_TYPES",
    "can_work": true,
@@ -8581,6 +8757,17 @@
    "skill": "gaps-filled/project-financial-management/manage-project-types-capitalization-options/SKILL.md",
    "card": "gaps-filled/project-financial-management/manage-project-types-capitalization-options/STATUS.md",
    "evidence": "gaps-filled/project-financial-management/evidence/batch-11/PJF_MANAGE_CAPITALIZATION_OPTIONS_ON_PROJECT_TYPES",
+   "note": ""
+  },
+  {
+   "module": "Project Financial Management",
+   "task": "Manage Project Types: Default Interest Rate Schedule",
+   "task_code": "PJF_MANAGE_DEFAULT_INTEREST_RATE_SCHEDULE_ON_PROJECT_TYPES",
+   "can_work": true,
+   "detail": "tested",
+   "skill": "gaps-filled/project-financial-management/manage-default-interest-rate-schedule-on-project-types/SKILL.md",
+   "card": "gaps-filled/project-financial-management/manage-default-interest-rate-schedule-on-project-types/STATUS.md",
+   "evidence": null,
    "note": ""
   },
   {
@@ -8691,6 +8878,17 @@
    "skill": "gaps-filled/project-financial-management/manage-service-types/SKILL.md",
    "card": "gaps-filled/project-financial-management/manage-service-types/STATUS.md",
    "evidence": "gaps-filled/project-financial-management/evidence/batch-04/PJF_MANAGE_SERVICE_TYPES",
+   "note": ""
+  },
+  {
+   "module": "Project Financial Management",
+   "task": "Manage Source Applications",
+   "task_code": "PJF_MANAGE_SOURCE_PRODUCTS",
+   "can_work": true,
+   "detail": "tested",
+   "skill": "gaps-filled/project-financial-management/manage-source-applications/SKILL.md",
+   "card": "gaps-filled/project-financial-management/manage-source-applications/STATUS.md",
+   "evidence": null,
    "note": ""
   },
   {
@@ -8992,28 +9190,6 @@
   },
   {
    "module": "Project Financial Management",
-   "task": "Manage Burden Schedules",
-   "task_code": "PJF_MANAGE_BURDEN_SCHEDULES",
-   "can_work": false,
-   "detail": "open",
-   "skill": null,
-   "card": null,
-   "evidence": null,
-   "note": "not filled yet"
-  },
-  {
-   "module": "Project Financial Management",
-   "task": "Manage Capitalized Interest Rate Schedules",
-   "task_code": "PJC_MANAGE_CAPITALIZED_INTEREST_RATE_SCHEDULES",
-   "can_work": false,
-   "detail": "failed",
-   "skill": null,
-   "card": "gaps-filled/project-financial-management/manage-capitalized-interest-rate-schedules/STATUS.md",
-   "evidence": "gaps-filled/project-financial-management/evidence/batch-18/PJC_MANAGE_CAPITALIZED_INTEREST_RATE_SCHEDULES",
-   "note": "failed: JBO-PJC PJC_IRS_INVALID_ORG_HIERARCHY (PJC-2220866) 'The organization hierarchy is invalid for the interest rate schedule because it either doesn't exist or..."
-  },
-  {
-   "module": "Project Financial Management",
    "task": "Manage Capitalized Interest Rates",
    "task_code": "PJC_MANAGE_CAPITALIZED_INTEREST_RATES",
    "can_work": false,
@@ -9025,30 +9201,8 @@
   },
   {
    "module": "Project Financial Management",
-   "task": "Manage Contract Interaction Standard Lookups",
-   "task_code": "OKC_MANAGE_CONTRACTS_INTERACTION_STANDARD_LOOKUPS",
-   "can_work": false,
-   "detail": "open",
-   "skill": null,
-   "card": null,
-   "evidence": null,
-   "note": "not filled yet"
-  },
-  {
-   "module": "Project Financial Management",
    "task": "Manage Contract Note Type Mappings",
    "task_code": "OKC_MANAGE_CONTRACTS_NOTE_TYPE_MAPPINGS",
-   "can_work": false,
-   "detail": "open",
-   "skill": null,
-   "card": null,
-   "evidence": null,
-   "note": "not filled yet"
-  },
-  {
-   "module": "Project Financial Management",
-   "task": "Manage Contract Role Sources",
-   "task_code": "OKC_MANAGE_CONTRACTS_PARTY_ROLE_AND_CONTACT_SOURCES",
    "can_work": false,
    "detail": "open",
    "skill": null,
@@ -9333,17 +9487,6 @@
   },
   {
    "module": "Project Financial Management",
-   "task": "Manage Project Note Type Mapping",
-   "task_code": "PJF_MANAGE_PROJECT_NOTE_TYPE_MAPPING",
-   "can_work": false,
-   "detail": "open",
-   "skill": null,
-   "card": null,
-   "evidence": null,
-   "note": "not filled yet"
-  },
-  {
-   "module": "Project Financial Management",
    "task": "Manage Project Organization Classifications Data Access for Users",
    "task_code": "ORA_PJF_MANAGE_ORGANIZATION_DATA_ACCESS_FOR_USERS",
    "can_work": false,
@@ -9368,17 +9511,6 @@
    "module": "Project Financial Management",
    "task": "Manage Project Resource Management Messages",
    "task_code": "ORA_PJR_MANAGE_APPLCORE_MESSAGES",
-   "can_work": false,
-   "detail": "open",
-   "skill": null,
-   "card": null,
-   "evidence": null,
-   "note": "not filled yet"
-  },
-  {
-   "module": "Project Financial Management",
-   "task": "Manage Project Schedule Exceptions",
-   "task_code": "PJT_MANAGE_PROJECT_SCHEDULE_EXCEPTIONS",
    "can_work": false,
    "detail": "open",
    "skill": null,
@@ -9445,127 +9577,6 @@
    "module": "Project Financial Management",
    "task": "Manage Project Standard Cost Collection Flexfield: Purchasing",
    "task_code": "PJC_PROJECT_STD_CST_COLLECTION_DESC_FLEXFIELD_PO",
-   "can_work": false,
-   "detail": "open",
-   "skill": null,
-   "card": null,
-   "evidence": null,
-   "note": "not filled yet"
-  },
-  {
-   "module": "Project Financial Management",
-   "task": "Manage Project Statuses: Asset Capitalization Status Control",
-   "task_code": "PJF_MANAGE_ASSET_CAPITALIZATION_PROJECT_STATUS_CONTROLS",
-   "can_work": false,
-   "detail": "open",
-   "skill": null,
-   "card": null,
-   "evidence": null,
-   "note": "not filled yet"
-  },
-  {
-   "module": "Project Financial Management",
-   "task": "Manage Project Statuses: Burden Transaction Creation Status Control",
-   "task_code": "PJF_MANAGE_BURDEN_TRANSACTION_PROJECT_STATUS_CONTROLS",
-   "can_work": false,
-   "detail": "open",
-   "skill": null,
-   "card": null,
-   "evidence": null,
-   "note": "not filled yet"
-  },
-  {
-   "module": "Project Financial Management",
-   "task": "Manage Project Statuses: Capitalized Interest Generation Status Control",
-   "task_code": "PJF_MANAGE_CAPITALIZED_INTEREST_PROJECT_STATUS_CONTROLS",
-   "can_work": false,
-   "detail": "open",
-   "skill": null,
-   "card": null,
-   "evidence": null,
-   "note": "not filled yet"
-  },
-  {
-   "module": "Project Financial Management",
-   "task": "Manage Project Transaction Sources",
-   "task_code": "PJF_MANAGE_PREDEFINED_SOURCES_AND_DOCUMENTS",
-   "can_work": false,
-   "detail": "open",
-   "skill": null,
-   "card": null,
-   "evidence": null,
-   "note": "not filled yet"
-  },
-  {
-   "module": "Project Financial Management",
-   "task": "Manage Project Transaction Sources: Expenses Documents",
-   "task_code": "PJF_MANAGE_EXPENSES_SOURCE_DOCUMENTS",
-   "can_work": false,
-   "detail": "open",
-   "skill": null,
-   "card": null,
-   "evidence": null,
-   "note": "not filled yet"
-  },
-  {
-   "module": "Project Financial Management",
-   "task": "Manage Project Transaction Sources: Inventory Documents",
-   "task_code": "PJF_MANAGE_INVENTORY_SOURCE_DOCUMENTS",
-   "can_work": false,
-   "detail": "open",
-   "skill": null,
-   "card": null,
-   "evidence": null,
-   "note": "not filled yet"
-  },
-  {
-   "module": "Project Financial Management",
-   "task": "Manage Project Transaction Sources: Payables Documents",
-   "task_code": "PJF_MANAGE_PAYABLES_SOURCE_DOCUMENTS",
-   "can_work": false,
-   "detail": "open",
-   "skill": null,
-   "card": null,
-   "evidence": null,
-   "note": "not filled yet"
-  },
-  {
-   "module": "Project Financial Management",
-   "task": "Manage Project Transaction Sources: Receiving Documents",
-   "task_code": "PJF_MANAGE_RECEIVING_SOURCE_DOCUMENTS",
-   "can_work": false,
-   "detail": "open",
-   "skill": null,
-   "card": null,
-   "evidence": null,
-   "note": "not filled yet"
-  },
-  {
-   "module": "Project Financial Management",
-   "task": "Manage Project Transaction Sources: Third-Party Sources and Documents",
-   "task_code": "PJF_MANAGE_TRANSACTION_SOURCES_AND_DOCUMENTS",
-   "can_work": false,
-   "detail": "open",
-   "skill": null,
-   "card": null,
-   "evidence": null,
-   "note": "not filled yet"
-  },
-  {
-   "module": "Project Financial Management",
-   "task": "Manage Project Types: Burdening Options",
-   "task_code": "PJF_MANAGE_BURDEN_OPTIONS_ON_PROJECT_TYPES",
-   "can_work": false,
-   "detail": "open",
-   "skill": null,
-   "card": null,
-   "evidence": null,
-   "note": "not filled yet"
-  },
-  {
-   "module": "Project Financial Management",
-   "task": "Manage Project Types: Default Interest Rate Schedule",
-   "task_code": "PJF_MANAGE_DEFAULT_INTEREST_RATE_SCHEDULE_ON_PROJECT_TYPES",
    "can_work": false,
    "detail": "open",
    "skill": null,
@@ -9654,17 +9665,6 @@
    "module": "Project Financial Management",
    "task": "Manage Resource Pools",
    "task_code": "PJR_MANAGE_RESOURCE_POOLS",
-   "can_work": false,
-   "detail": "open",
-   "skill": null,
-   "card": null,
-   "evidence": null,
-   "note": "not filled yet"
-  },
-  {
-   "module": "Project Financial Management",
-   "task": "Manage Source Applications",
-   "task_code": "PJF_MANAGE_SOURCE_PRODUCTS",
    "can_work": false,
    "detail": "open",
    "skill": null,
@@ -10213,6 +10213,17 @@
   },
   {
    "module": "Procurement",
+   "task": "Manage Freight Terms Lookup",
+   "task_code": "PO_MANAGE_FREIGHT_TERM_LOOKUP",
+   "can_work": true,
+   "detail": "tested",
+   "skill": "gaps-filled/procurement/manage-freight-terms-lookup/SKILL.md",
+   "card": "gaps-filled/procurement/manage-freight-terms-lookup/STATUS.md",
+   "evidence": "gaps-filled/procurement/evidence/batch-08/PO_MANAGE_FREIGHT_TERM_LOOKUP",
+   "note": ""
+  },
+  {
+   "module": "Procurement",
    "task": "Manage Information Template Descriptive Flexfields",
    "task_code": "POR_MANAGE_INFORMATION_TEMPLATE_DESCRIPTIVE_FLEXFIELDS",
    "can_work": true,
@@ -10430,17 +10441,6 @@
    "card": null,
    "evidence": null,
    "note": "do this on the Oracle screen; steps are on the card (no FSM CSV (catalog flag N))"
-  },
-  {
-   "module": "Procurement",
-   "task": "Manage Freight Terms Lookup",
-   "task_code": "PO_MANAGE_FREIGHT_TERM_LOOKUP",
-   "can_work": false,
-   "detail": "open",
-   "skill": null,
-   "card": null,
-   "evidence": null,
-   "note": "not filled yet"
   },
   {
    "module": "Procurement",

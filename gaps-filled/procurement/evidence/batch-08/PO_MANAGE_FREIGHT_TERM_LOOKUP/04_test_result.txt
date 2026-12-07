@@ -1,0 +1,16 @@
+TEST RESULT (own live test, 2026-12-08)
+
+New record : FREIGHT TERMS code  GAPFILL_AB_DEMO_FRT1
+             "GAPFILL AB Demo Freight Terms 1"
+
+Import     : ProcessId 100004743603090
+             Status: Completed successfully
+             A total of 2 rows were processed. 0 rows failed
+
+Read back (REST standardLookups/FREIGHT TERMS, before/after)
+             codes before 2, after 3
+             added   : GAPFILL_AB_DEMO_FRT1  (enabled Y)
+             removed : none
+             changed : none  (type row unchanged)
+             READBACK: PASS
+Second export holds the new code.

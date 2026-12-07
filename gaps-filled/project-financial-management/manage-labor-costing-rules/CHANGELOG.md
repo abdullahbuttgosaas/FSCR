@@ -1,8 +1,10 @@
-# Changelog: Manage Labor Costing Rules
+# CHANGELOG: Manage Labor Costing Rules
 
-## v1.0.0 (2026-12-05, AB, sitting 7)
-- Skill written and tested live: tested.
-- Own record: GAPFILL_AB_PF18_LC2 (ProcessId 100004743574260).
-- Batch 18. Try 1 (CostingMethod only) was refused: 'You must provide a value for the CostingMethod attribute' (ProcessId 100004744542397); try 2 passed with the lookup columns LookupType, LookupCode, Meaning also filled.
-- Earlier tries: try 1 refused (nothing created).
-- Fresh test: yes (fresh F PASS, wording fixed, fresh R PASS) Records: GAPFILL_AB_PF18_LC1 (refused, 100004744542397); GAPFILL_AB_PF18_LCF (100004743574632, fresh F); GAPFILL_AB_PF18_LCR (100004744543156, fresh R). F found a confusing code-name sentence and a counts sentence: fixed, R passed. Suggestions not applied: '0 or more rule rows'; rest_call can run from any folder.
+## 1.0.0 (2026-12-07, AA)
+- First version (template of sitting 7 (`scripts/gen/gen_s9_skills.py` + `s9_tasks.py`)). Own test `FSCRT_AA_GF_LCR1`, ProcessId 100004744567837: PASS.
+- Fresh F: `FSCRT_AA_GF_LCRF`, ProcessId 100004744569052: PASS, no wrong sentence. No re-test needed.
+
+## Tester suggestions (not applied)
+- Say that only LABOR_RATES is covered although LABOR_COST_EXTN (Extension) is also enabled.
+- List the business object names exactly as the log prints them (Project Overtime Processing Default Information).
+- Note in Step 1 that the overtime files may be empty.

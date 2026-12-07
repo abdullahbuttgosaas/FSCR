@@ -1,14 +1,14 @@
 task_code: PJC_MANAGE_CAPITALIZED_INTEREST_RATE_SCHEDULES
 task_name: Manage Capitalized Interest Rate Schedules
 module: Project Financial Management
-status: failed
-filled_by: AB
-date: 2026-12-05
-minutes_to_write: 5
+status: tested
+filled_by: AA
+date: 2026-12-07
+minutes_to_write: 3
 minutes_to_test: 8
-waiting_minutes: 6
-fresh_claude_pass: not run (task failed)
-route: FSM CSV (PJC_CAPINT_RATE_SCHEDULE + VERSION + MULTIPLIER), rows written in full; no REST resource found
-depends_on: an ACTIVE organization hierarchy tree (tree structure, tree code, tree version name)
-test_records: (none: all 3 tries refused) (ProcessId 100004743571915; 100004743574384; 100004743574410)
-notes: Batch 18. FAILED after 3 tries (all refused, nothing created). Cause (proven by the same error three times): JBO-PJC PJC_IRS_INVALID_ORG_HIERARCHY (PJC-2220866) 'The organization hierarchy is invalid for the interest rate schedule because it either doesn't exist or isn't available for use.' Tries: (1) no tree columns (100004743571915); (2) the only ACTIVE tree of the environment, a department tree (PER_DEPT_TREE_STRUCTURE) (100004743574384); (3) the organization tree structure PER_ORG_TREE_STRUCTURE with its only tree, whose only version is in status DRAFT (100004743574410). The tree export (FND_MANAGE_TREES_AND_TREE_VERSIONS) shows no ACTIVE organization hierarchy. Next step: have an organization hierarchy tree with an ACTIVE version created or activated by the owner (skill manage-trees-and-tree-versions in common-features; activating the existing draft tree changes shared data, so it needs the owner's OK), then retry with its tree structure code, tree code and version name in the schedule row.
+waiting_minutes: 5
+fresh_claude_pass: yes (fresh F PASS on v1.0.0, no wrong sentence)
+route: FSM CSV (PJC_CAPINT_RATE_SCHEDULE + _VERSION + _MULTIPLIER), rows written in full, organization hierarchy read from the read-only business-unit options export; read-back by second export
+depends_on: project organization hierarchy of the BU options (read only)
+test_records: FSCRT_AA_GF_CIS1 (100004744568913, own test); FSCRT_AA_GF_CISF (100004743603003, fresh F (v1.0.0))
+notes: PFM batch 20 (sitting 10, AA). Own test IMPORT PASS; second export: only the new rows added, removed 0, changed 0 (RESULT PASS); version _V1 not compiled, no hierarchy (All Organizations), no multipliers. Fresh F PASS, no wrong sentence. Tester suggestions only in CHANGELOG. Own read-back of all records in a new export at the end of the sitting: all present.

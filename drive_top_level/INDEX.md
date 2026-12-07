@@ -2,8 +2,8 @@
 
 Generated from the tracker by `gaps-filled/rebuild_index.py`. Do not edit by hand.
 
-- **Can work: 1,020** (use the skill)
-- **Cannot work yet: 306**
+- **Can work: 1,039** (use the skill)
+- **Cannot work yet: 287**
 
 Total tasks: 1,326. Screen-only waiting for a consultant: 108. Screen-only done on the Oracle screen: 0.
 
@@ -765,7 +765,7 @@ Oracle skills are inside `Pack/fscr-module-test-pack_v3.zip`: unzip it inside th
 |---|---|---|
 | Manage E-Business Suite Receivables System Options for Coexistence | No | do this on the Oracle screen; steps are on the card (no CSV package or REST route) ([card](gaps-filled/revenue-management/manage-ebs-receivables-system-options-coexistence/STATUS.md)) |
 
-## Project Financial Management (123 of 214 can work)
+## Project Financial Management (141 of 214 can work)
 
 | Task | Can work | Skill or reason |
 |---|---|---|
@@ -787,16 +787,20 @@ Oracle skills are inside `Pack/fscr-module-test-pack_v3.zip`: unzip it inside th
 | Manage Burden Cost Base Types | Yes | [skill](gaps-filled/project-financial-management/manage-burden-cost-base-types/SKILL.md) |
 | Manage Burden Cost Bases | Yes | [skill](gaps-filled/project-financial-management/manage-burden-cost-bases/SKILL.md) |
 | Manage Burden Cost Codes | Yes | [skill](gaps-filled/project-financial-management/manage-burden-cost-codes/SKILL.md) |
+| Manage Burden Schedules | Yes | [skill](gaps-filled/project-financial-management/manage-burden-schedules/SKILL.md) |
 | Manage Burden Structures | Yes | [skill](gaps-filled/project-financial-management/manage-burden-structures/SKILL.md) |
+| Manage Capitalized Interest Rate Schedules | Yes | [skill](gaps-filled/project-financial-management/manage-capitalized-interest-rate-schedules/SKILL.md) |
 | Manage Certifications | Yes | [skill](gaps-filled/project-financial-management/manage-certifications/SKILL.md) |
 | Manage Contract Cancellation Reasons | Yes | [skill](gaps-filled/project-financial-management/manage-contract-cancellation-reasons/SKILL.md) |
 | Manage Contract Close Reasons | Yes | [skill](gaps-filled/project-financial-management/manage-contract-close-reasons/SKILL.md) |
 | Manage Contract Contact Roles | Yes | [skill](gaps-filled/project-financial-management/manage-contract-contact-roles/SKILL.md) |
 | Manage Contract Hold Reasons | Yes | [skill](gaps-filled/project-financial-management/manage-contract-hold-reasons/SKILL.md) |
+| Manage Contract Interaction Standard Lookups | Yes | [skill](gaps-filled/project-financial-management/manage-contract-interaction-lookups/SKILL.md) |
 | Manage Contract Note Types | Yes | [skill](gaps-filled/project-financial-management/manage-contract-note-types/SKILL.md) |
 | Manage Contract Party Roles | Yes | [skill](gaps-filled/project-financial-management/manage-contract-party-roles/SKILL.md) |
 | Manage Contract Relationship Types | Yes | [skill](gaps-filled/project-financial-management/manage-contract-relationship-types/SKILL.md) |
 | Manage Contract Risks | Yes | [skill](gaps-filled/project-financial-management/manage-contract-risks/SKILL.md) |
+| Manage Contract Role Sources | Yes | [skill](gaps-filled/project-financial-management/manage-contract-party-role-sources/SKILL.md) |
 | Manage Contract Types | Yes | [skill](gaps-filled/project-financial-management/manage-contract-types/SKILL.md) |
 | Manage Contract Types: Intercompany Billing Indicator | Yes | [skill](gaps-filled/project-financial-management/manage-contract-types-intercompany-billing/SKILL.md) |
 | Manage Contract Types: Interproject Billing Indicator | Yes | [skill](gaps-filled/project-financial-management/manage-contract-types-interproject-billing/SKILL.md) |
@@ -822,7 +826,7 @@ Oracle skills are inside `Pack/fscr-module-test-pack_v3.zip`: unzip it inside th
 | Manage KPI Categories | Yes | [skill](gaps-filled/project-financial-management/manage-kpi-categories/SKILL.md) |
 | Manage Labor Costing Multipliers | Yes | [skill](gaps-filled/project-financial-management/manage-labor-costing-multipliers/SKILL.md) |
 | Manage Labor Costing Rules | Yes | [skill](gaps-filled/project-financial-management/manage-labor-costing-rules/SKILL.md) |
-| Manage Milestones | Yes | [skill](gaps-filled/project-financial-management/manage-milestones/SKILL.md) |
+| Manage Milestones | Yes | [skill](gaps-filled/project-financial-management/manage-project-milestones/SKILL.md) |
 | Manage Nonlabor Resources | Yes | [skill](gaps-filled/project-financial-management/manage-nonlabor-resources/SKILL.md) |
 | Manage Organization Hierarchies and Classifications | Yes | [skill](Pack/fscr-module-test-pack/pillars/erp/project-financial-management/project-organizations/manage-organization-hierarchies-and-classifications/SKILL.md) |
 | Manage Period Profiles | Yes | [skill](gaps-filled/project-financial-management/manage-period-profiles/SKILL.md) |
@@ -848,6 +852,7 @@ Oracle skills are inside `Pack/fscr-module-test-pack_v3.zip`: unzip it inside th
 | Manage Project Management Value Sets | Yes | [skill](gaps-filled/project-financial-management/manage-project-management-value-sets/SKILL.md) |
 | Manage Project Note Descriptive Flexfields | Yes | [skill](gaps-filled/project-financial-management/manage-project-note-descriptive-flexfields/SKILL.md) |
 | Manage Project Note Type | Yes | [skill](gaps-filled/project-financial-management/manage-project-note-type/SKILL.md) |
+| Manage Project Note Type Mapping | Yes | [skill](gaps-filled/project-financial-management/manage-project-note-type-mapping/SKILL.md) |
 | Manage Project Organization Classifications | Yes | [skill](Pack/fscr-module-test-pack/pillars/erp/project-financial-management/project-organizations/manage-project-organization-classifications/SKILL.md) |
 | Manage Project Plan Types | Yes | [skill](Pack/fscr-module-test-pack/pillars/erp/project-financial-management/project-control/manage-project-plan-types/SKILL.md) |
 | Manage Project Priority Values | Yes | [skill](gaps-filled/project-financial-management/manage-project-priority-values/SKILL.md) |
@@ -858,15 +863,27 @@ Oracle skills are inside `Pack/fscr-module-test-pack_v3.zip`: unzip it inside th
 | Manage Project Resource Management Value Sets | Yes | [skill](gaps-filled/project-financial-management/manage-project-resource-management-value-sets/SKILL.md) |
 | Manage Project Resource Staffing Statuses | Yes | [skill](gaps-filled/project-financial-management/manage-project-resource-staffing-statuses/SKILL.md) |
 | Manage Project Roles | Yes | [skill](Pack/fscr-module-test-pack/pillars/erp/project-financial-management/project-foundation/manage-project-roles/SKILL.md) |
+| Manage Project Schedule Exceptions | Yes | [skill](gaps-filled/project-financial-management/manage-project-schedule-exceptions/SKILL.md) |
 | Manage Project Schedules | Yes | [skill](gaps-filled/project-financial-management/manage-project-schedules/SKILL.md) |
 | Manage Project Shifts | Yes | [skill](gaps-filled/project-financial-management/manage-project-shifts/SKILL.md) |
 | Manage Project Statuses | Yes | [skill](Pack/fscr-module-test-pack/pillars/erp/project-financial-management/project-foundation/manage-project-statuses/SKILL.md) |
+| Manage Project Statuses: Asset Capitalization Status Control | Yes | [skill](gaps-filled/project-financial-management/manage-asset-capitalization-project-status-controls/SKILL.md) |
+| Manage Project Statuses: Burden Transaction Creation Status Control | Yes | [skill](gaps-filled/project-financial-management/manage-burden-transaction-project-status-controls/SKILL.md) |
+| Manage Project Statuses: Capitalized Interest Generation Status Control | Yes | [skill](gaps-filled/project-financial-management/manage-capitalized-interest-project-status-controls/SKILL.md) |
 | Manage Project Task Descriptive Flexfields | Yes | [skill](gaps-filled/project-financial-management/manage-project-task-descriptive-flexfields/SKILL.md) |
 | Manage Project Templates | Yes | [skill](Pack/fscr-module-test-pack/pillars/erp/project-financial-management/project-foundation/manage-project-templates/SKILL.md) |
+| Manage Project Transaction Sources | Yes | [skill](gaps-filled/project-financial-management/manage-project-transaction-sources/SKILL.md) |
 | Manage Project Transaction Sources: Cross-Charge Indicator | Yes | [skill](gaps-filled/project-financial-management/manage-transaction-sources-cross-charge/SKILL.md) |
+| Manage Project Transaction Sources: Expenses Documents | Yes | [skill](gaps-filled/project-financial-management/manage-transaction-sources-expenses-documents/SKILL.md) |
+| Manage Project Transaction Sources: Inventory Documents | Yes | [skill](gaps-filled/project-financial-management/manage-transaction-sources-inventory-documents/SKILL.md) |
+| Manage Project Transaction Sources: Payables Documents | Yes | [skill](gaps-filled/project-financial-management/manage-transaction-sources-payables-documents/SKILL.md) |
+| Manage Project Transaction Sources: Receiving Documents | Yes | [skill](gaps-filled/project-financial-management/manage-transaction-sources-receiving-documents/SKILL.md) |
+| Manage Project Transaction Sources: Third-Party Sources and Documents | Yes | [skill](gaps-filled/project-financial-management/manage-transaction-sources-third-party/SKILL.md) |
 | Manage Project Types | Yes | [skill](Pack/fscr-module-test-pack/pillars/erp/project-financial-management/project-foundation/manage-project-types/SKILL.md) |
 | Manage Project Types: Billing Indicator | Yes | [skill](gaps-filled/project-financial-management/manage-project-types-billing-indicator/SKILL.md) |
+| Manage Project Types: Burdening Options | Yes | [skill](gaps-filled/project-financial-management/manage-project-types-burdening-options/SKILL.md) |
 | Manage Project Types: Capitalization Options | Yes | [skill](gaps-filled/project-financial-management/manage-project-types-capitalization-options/SKILL.md) |
+| Manage Project Types: Default Interest Rate Schedule | Yes | [skill](gaps-filled/project-financial-management/manage-default-interest-rate-schedule-on-project-types/SKILL.md) |
 | Manage Project Unit Options | Yes | [skill](Pack/fscr-module-test-pack/pillars/erp/project-financial-management/project-organizations/manage-project-unit-options/SKILL.md) |
 | Manage Project Unit Organizations | Yes | [skill](Pack/fscr-module-test-pack/pillars/erp/project-financial-management/project-organizations/manage-project-unit-organizations/SKILL.md) |
 | Manage Project Workday Patterns | Yes | [skill](gaps-filled/project-financial-management/manage-project-workday-patterns/SKILL.md) |
@@ -877,6 +894,7 @@ Oracle skills are inside `Pack/fscr-module-test-pack_v3.zip`: unzip it inside th
 | Manage Revenue Methods | Yes | [skill](gaps-filled/project-financial-management/manage-revenue-methods/SKILL.md) |
 | Manage Revenue Methods: Intercompany Billing Indicator | Yes | [skill](gaps-filled/project-financial-management/manage-revenue-methods-intercompany-billing/SKILL.md) |
 | Manage Service Types | Yes | [skill](gaps-filled/project-financial-management/manage-service-types/SKILL.md) |
+| Manage Source Applications | Yes | [skill](gaps-filled/project-financial-management/manage-source-applications/SKILL.md) |
 | Manage Spread Curves | Yes | [skill](gaps-filled/project-financial-management/manage-spread-curves/SKILL.md) |
 | Manage Sprints | Yes | [skill](gaps-filled/project-financial-management/manage-sprints/SKILL.md) |
 | Manage Status Indicators | Yes | [skill](gaps-filled/project-financial-management/manage-status-indicators/SKILL.md) |
@@ -904,12 +922,8 @@ Oracle skills are inside `Pack/fscr-module-test-pack_v3.zip`: unzip it inside th
 | Manage Attributes for Requirements | No | not filled yet |
 | Manage Award Templates | No | not filled yet |
 | Manage Billing Resource Breakdown Structures: Intercompany Indicator | No | not filled yet |
-| Manage Burden Schedules | No | not filled yet |
-| Manage Capitalized Interest Rate Schedules | No | failed: JBO-PJC PJC_IRS_INVALID_ORG_HIERARCHY (PJC-2220866) 'The organization hierarchy is invalid for the interest rate schedule because it either doesn't exist or... ([card](gaps-filled/project-financial-management/manage-capitalized-interest-rate-schedules/STATUS.md)) |
 | Manage Capitalized Interest Rates | No | not filled yet |
-| Manage Contract Interaction Standard Lookups | No | not filled yet |
 | Manage Contract Note Type Mappings | No | not filled yet |
-| Manage Contract Role Sources | No | not filled yet |
 | Manage Employees and Contingent Workers for Project Resource Management | No | not filled yet |
 | Manage Enterprise Project Structure: to Be Deprecated | No | not filled yet |
 | Manage Grants Management Business Unit Implementation Options | No | not filled yet |
@@ -935,28 +949,15 @@ Oracle skills are inside `Pack/fscr-module-test-pack_v3.zip`: unzip it inside th
 | Manage Project Implementation Administrator | No | not filled yet |
 | Manage Project Management Implementation Options | No | not filled yet |
 | Manage Project Management Messages | No | not filled yet |
-| Manage Project Note Type Mapping | No | not filled yet |
 | Manage Project Organization Classifications Data Access for Users | No | not filled yet |
 | Manage Project Performance Reporting Messages | No | not filled yet |
 | Manage Project Resource Management Messages | No | not filled yet |
-| Manage Project Schedule Exceptions | No | not filled yet |
 | Manage Project Standard Cost Collection Flexfield | No | failed: FND-2637 for every column tried ([card](gaps-filled/project-financial-management/manage-project-standard-cost-collection-flexfield/STATUS.md)) |
 | Manage Project Standard Cost Collection Flexfield: Expenses | No | failed: FND-2637 for every column tried ([card](gaps-filled/project-financial-management/manage-project-standard-cost-collection-flexfield-expenses/STATUS.md)) |
 | Manage Project Standard Cost Collection Flexfield: Grants Management | No | failed: FND-2637 for every column tried ([card](gaps-filled/project-financial-management/manage-project-standard-cost-collection-flexfield-grants-management/STATUS.md)) |
 | Manage Project Standard Cost Collection Flexfield: Inventory | No | not filled yet |
 | Manage Project Standard Cost Collection Flexfield: Payables | No | not filled yet |
 | Manage Project Standard Cost Collection Flexfield: Purchasing | No | not filled yet |
-| Manage Project Statuses: Asset Capitalization Status Control | No | not filled yet |
-| Manage Project Statuses: Burden Transaction Creation Status Control | No | not filled yet |
-| Manage Project Statuses: Capitalized Interest Generation Status Control | No | not filled yet |
-| Manage Project Transaction Sources | No | not filled yet |
-| Manage Project Transaction Sources: Expenses Documents | No | not filled yet |
-| Manage Project Transaction Sources: Inventory Documents | No | not filled yet |
-| Manage Project Transaction Sources: Payables Documents | No | not filled yet |
-| Manage Project Transaction Sources: Receiving Documents | No | not filled yet |
-| Manage Project Transaction Sources: Third-Party Sources and Documents | No | not filled yet |
-| Manage Project Types: Burdening Options | No | not filled yet |
-| Manage Project Types: Default Interest Rate Schedule | No | not filled yet |
 | Manage Project Unit Options: Performance Reporting Options | No | not filled yet |
 | Manage Project Unit Set Assignments | No | not filled yet |
 | Manage Project User Provisioning | No | not filled yet |
@@ -965,7 +966,6 @@ Oracle skills are inside `Pack/fscr-module-test-pack_v3.zip`: unzip it inside th
 | Manage Resource Classes | No | not filled yet |
 | Manage Resource Classes: Spread Curves | No | not filled yet |
 | Manage Resource Pools | No | not filled yet |
-| Manage Source Applications | No | not filled yet |
 | Manage Sponsors | No | not filled yet |
 | Manage Standard Unit Costs | No | not filled yet |
 | Manage Target Utilization Percentages | No | not filled yet |
@@ -1008,7 +1008,7 @@ Oracle skills are inside `Pack/fscr-module-test-pack_v3.zip`: unzip it inside th
 | Manage External Purchase Price Approvals | No | do this on the Oracle screen; steps are on the card (no CSV package or REST route) |
 | Manage Purchasing Messages | No | do this on the Oracle screen; steps are on the card (no CSV package or REST route) |
 
-## Procurement (37 of 41 can work)
+## Procurement (38 of 41 can work)
 
 | Task | Can work | Skill or reason |
 |---|---|---|
@@ -1030,6 +1030,7 @@ Oracle skills are inside `Pack/fscr-module-test-pack_v3.zip`: unzip it inside th
 | Manage Contract Terms Value Sets | Yes | [skill](gaps-filled/procurement/manage-contract-terms-value-sets/SKILL.md) |
 | Manage Document Styles | Yes | [skill](Pack/fscr-module-test-pack/pillars/scm/procurement/procurement-foundation/manage-document-styles/SKILL.md) |
 | Manage FOB Lookup | Yes | [skill](gaps-filled/procurement/manage-fob-lookup/SKILL.md) |
+| Manage Freight Terms Lookup | Yes | [skill](gaps-filled/procurement/manage-freight-terms-lookup/SKILL.md) |
 | Manage Information Template Descriptive Flexfields | Yes | [skill](Pack/fscr-module-test-pack/pillars/scm/procurement/self-service-procurement/manage-information-template-descriptive-flexfields/SKILL.md) |
 | Manage Information Template Value Sets | Yes | [skill](Pack/fscr-module-test-pack/pillars/scm/procurement/self-service-procurement/manage-information-template-value-sets.md) (Oracle task guide) |
 | Manage Intake Request Approvals | Yes | [skill](gaps-filled/procurement/manage-intake-request-approvals/SKILL.md) (not tested, check the card first) |
@@ -1049,7 +1050,6 @@ Oracle skills are inside `Pack/fscr-module-test-pack_v3.zip`: unzip it inside th
 | Manage Work Confirmation Approvals | Yes | [skill](gaps-filled/procurement/manage-work-confirmation-approvals/SKILL.md) (not tested, check the card first) |
 | Specify Contract Clause Import XML File Location | Yes | [skill](gaps-filled/procurement/specify-clause-import-xml-location/SKILL.md) |
 | Specify Supplier Contract Management Business Function Properties | Yes | [skill](gaps-filled/procurement/specify-supplier-contract-business-function/SKILL.md) |
-| Manage Freight Terms Lookup | No | not filled yet |
 
 **Screen-only: to be done by a consultant** (3)
 
