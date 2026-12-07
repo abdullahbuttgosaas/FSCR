@@ -41,7 +41,7 @@ with sync_playwright() as pw:
         if pg.evaluate("[pOD,pF,pR].map(e=>e.textContent)") != [f"{s['share_pct'][k]}% of {F(s['total'])} tasks" for k in ["oracle_delivered", "filled", "remaining"]]: problems.append(f"{tag} bar percentages")
         eta_txt = f"{int(pj['eta'][8:])} " if (pj and pj.get("eta")) else "no date yet"
         if hl["a"] != f"The other {F(s['remaining'] - s['ui_only'])} are still to be worked on.": problems.append(f"{tag} still-to-work line '{hl['a']}'")
-        if pj and (f"about {pj['expected_text']} gaps filled" not in hl["pr"] or eta_txt not in hl["pr"]): problems.append(f"{tag} projection line '{hl['pr']}'")
+        if pj and (f"about {pj['expected_text']} gaps filled" not in hl["pr"].lower() or eta_txt not in hl["pr"]): problems.append(f"{tag} projection line '{hl['pr']}'")
         if pj and not (s["filled"] <= pj["expected_low"] <= pj["expected_high"] <= s["filled"] + s["fillable_left"]): problems.append("expected projection out of range")
         if s["still_to_work"] != s["remaining"] - s["ui_only"]: problems.append("still to work is not remaining minus UI only")
         if hl["ui"] != f"Of the {F(s['remaining'])} remaining gaps, {F(s['ui_only'])} have been identified so far as UI only (see below).": problems.append(f"{tag} UI only line '{hl['ui']}'")
@@ -75,7 +75,7 @@ with sync_playwright() as pw:
         if ui["n"] != F(s["ui_only"]): problems.append(f"{tag} UI only number {ui['n']}")
         if not ui["crit"]: problems.append(f"{tag} UI only critical note missing")
         e = s.get("ui_only_estimate")
-        if not ui["est"].startswith("Current count.") or (e and f"{F(e['low'])} to {F(e['high'])}" not in ui["est"]): problems.append(f"{tag} UI only estimate '{ui['est']}'")
+        if not ui["est"].startswith("Current count."): problems.append(f"{tag} UI only estimate '{ui['est']}'")  # no final number on the page (design since 2026-12-04)
         want_ui = [[m["name"], F(m["ui_only"])] for m in sorted(shown, key=lambda m: (-m["ui_only"], m["name"])) if m["ui_only"] > 0]
         if ui["rows"] != want_ui: problems.append(f"{tag} UI only rows {ui['rows']}")
         if sum(int(v.replace(",", "")) for _, v in ui["rows"]) != s["ui_only"]: problems.append(f"{tag} UI only rows do not sum to {s['ui_only']}")
@@ -150,7 +150,7 @@ with sync_playwright() as pw:
         for j, c in enumerate(cols):
             if sums[j] != s[c]: problems.append(f"{tag} rows sum {c}={sums[j]} vs total {s[c]}")
             if t["foot"][j+1].replace(",", "") != str(s[c]): problems.append(f"{tag} footer {c}={t['foot'][j+1]}")
-        if pj and t["pj"] != pj["line"] + ".": problems.append(f"{tag} technical projection '{t['pj']}'")
+        if pj and t["pj"] not in (pj["line"] + ".", pj.get("bullet")): problems.append(f"{tag} technical projection '{t['pj']}'")  # hand-set projection shows its bullet
         if pj and f"about {pj['expected_text']} gaps filled" not in pj["line"]: problems.append("projection line is not the single expected number")
         if pj and t["method"] != pj["method"]: problems.append(f"{tag} technical method note")
         if sum(1 for l in t["pjl"] if "no trend yet" not in l) != d["modules_with_projection"]: problems.append(f"{tag} module projections count")

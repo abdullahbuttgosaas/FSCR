@@ -278,5 +278,33 @@
    "Maintenance": 13
   },
   "modules_source": "gap_index.csv"
+ },
+ {
+  "date": "2026-12-07",
+  "filled": 629,
+  "tested": 562,
+  "written": 67,
+  "source": "update.py",
+  "modules": {
+   "Common Features": 110,
+   "General Ledger": 54,
+   "Payables": 19,
+   "Receivables": 65,
+   "Cash Management": 16,
+   "Fixed Assets": 18,
+   "Expenses": 28,
+   "Revenue Management": 19,
+   "Project Financial Management": 108,
+   "Purchasing": 9,
+   "Procurement": 22,
+   "Sourcing and Supplier Management": 21,
+   "Inventory Management": 69,
+   "Order Management": 25,
+   "Manufacturing": 5,
+   "Cost Management": 25,
+   "Supply Planning": 3,
+   "Maintenance": 13
+  },
+  "modules_source": "gap_index.csv"
  }
 ]
