@@ -1,0 +1,8 @@
+Model: Sonnet (counting and reporting from existing files, no Oracle work; Sonnet is enough and cheapest).
+
+In the same chat or a new one in my work folder (E:\GoSaaS\Configuration Automation v2.1): 
+
+1. From the current gap index and the module trackers and cards, give me one tab-separated table for all 19 owned modules in this order: Common Features, General Ledger, Payables, Receivables, Cash Management, Fixed Assets, Expenses, Revenue Management, Project Financial Management, Purchasing, Procurement, Sourcing and Supplier Management, Inventory Management, Order Management, Manufacturing, Cost Management, Supply Planning, Maintenance. Columns: module, total missing, tested, written, failed, screen-only, open (not started, failed counted separately), newest file date. Add a total row. The cards win over the trackers; list any mismatch in one line each. Two of my own earlier tasks (one in General Ledger, one in Receivables) are counted in the index; show the module rows as the index has them and add one note line saying so.
+2. Then give me, in 6 lines or fewer: the headline numbers (total, skills before, skills available now, tested, written, failed, screen-only, open), and for each of Inventory Management, Receivables, Payables, General Ledger and Project Financial Management: how many tasks are open (not started) and which task folders or cards changed most recently (newest file date).
+
+Never print tokens, secrets, server addresses, environment names or user names. Do not call Oracle. Do NOT run update.py, do NOT update or deploy the dashboard, and do not change any file (read-only). Do not commit or push. Stop and delete every server and process you started (no Python left, port 8765 free).

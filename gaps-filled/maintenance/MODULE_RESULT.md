@@ -40,7 +40,7 @@ Sign-in (twice) is not counted.
 Nothing is open. Only these need a decision from AB or the environment owner:
 1. **Organization relationships (written)**: safe only with two test inventory organizations made on the Manage Inventory Organizations page by someone with legal entity access (REST create was refused 5 times), or the owner's written OK to link two named test organizations.
 2. **Asset maintenance parameters (written)**: one environment-wide row with no delete; needs an environment we own or the owner's OK with the values.
-3. **Asset FBDI (screen-only)**: if someone gets the asset import job name, template and interface details number, re-judge Download Template and Load Interface File with the `importBulkData` pattern (gaps-filled/sourcing/load-supplier-interface).
+3. **Asset FBDI (screen-only)**: if someone gets the asset import job name, template and interface details number, re-judge Download Template and Load Interface File with the `importBulkData` pattern (gaps-filled/sourcing-supplier-mgmt/load-supplier-interface).
 
 ### Lessons learned
 
