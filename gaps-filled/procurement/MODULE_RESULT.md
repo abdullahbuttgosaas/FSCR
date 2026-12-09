@@ -3,7 +3,7 @@
 ## Cumulative counts (all sittings, after sitting 4)
 | Status | Count |
 |---|---|
-| tested | 19 |
+| tested | 20 |
 | written (fresh test pending) | 0 |
 | written (unsafe to test) | 3 |
 | failed | 0 |
