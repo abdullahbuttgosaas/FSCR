@@ -1,7 +1,7 @@
 {
  "title": "FSCR Gap Filling: ERP and SCM",
- "updated": "2026-12-09",
- "updated_text": "9 Dec 2026",
+ "updated": "2026-12-10",
+ "updated_text": "10 Dec 2026",
  "labels": {
   "oracle_delivered": "Oracle-delivered skills",
   "filled": "Gaps filled",
@@ -19,32 +19,32 @@
   "total": 1326,
   "oracle_delivered": 391,
   "gaps": 935,
-  "filled": 648,
-  "remaining": 287,
-  "tested": 581,
+  "filled": 657,
+  "remaining": 278,
+  "tested": 590,
   "written": 67,
-  "blocked": 42,
+  "blocked": 41,
   "ui_only": 108,
-  "not_worked": 137,
-  "completion_pct": 78,
+  "not_worked": 129,
+  "completion_pct": 79,
   "share_pct": {
    "oracle_delivered": 29,
-   "filled": 49,
-   "remaining": 22
+   "filled": 50,
+   "remaining": 21
   },
   "index_rows": 935,
-  "eta_remaining": 179,
+  "eta_remaining": 170,
   "ui_only_line": "UI only tasks need a consultant on the Oracle screen and have no date; the count will grow as more tasks are checked",
   "ui_only_estimate": {
    "low": 150,
    "high": 200
   },
-  "still_to_work": 179,
+  "still_to_work": 170,
   "ui_only_final_mid": 175,
-  "fillable_left": 112,
+  "fillable_left": 103,
   "fillable_max_low": 735,
   "fillable_max_high": 785,
-  "ui_only_share_pct": 38,
+  "ui_only_share_pct": 39,
   "ui_only_modules": [
    {
     "name": "General Ledger",
@@ -109,9 +109,9 @@
   ]
  },
  "projection": {
-  "from": "2026-12-02",
-  "to": "2026-12-09",
-  "by": "2026-12-10",
+  "from": "2026-12-03",
+  "to": "2026-12-10",
+  "by": "2026-12-17",
   "snapshots": 5,
   "days": 7,
   "days_without_snapshot": [
@@ -120,32 +120,32 @@
    "2026-12-08"
   ],
   "pace_low_per_day": 0.0,
-  "pace_avg_per_day": 37.71,
-  "low": 648,
-  "high": 912,
-  "pct_low": 78,
-  "pct_high": 98,
-  "fill_share": 0.626,
-  "pace_expected_per_day": 17.0,
-  "expected": 665,
-  "computed_expected": 760,
-  "override": true,
-  "expected_low": 650,
-  "expected_high": 680,
-  "expected_text": "650 to 680",
-  "pct_expected_text": "about 80%",
-  "pct_expected": 80,
-  "eta_tasks": 112,
-  "eta": "2026-12-21",
-  "all_filled_estimate": "2026-12-21",
-  "eta_line": "Expected finish for the gaps Claude can fill: 21 Dec 2026",
-  "bullet": "Projection: About 650 to 680 gaps filled by 10 Dec 2026. Expected finish: 21 Dec 2026, not counting UI-only tasks.",
+  "pace_avg_per_day": 20.86,
+  "low": 657,
+  "high": 803,
+  "pct_low": 79,
+  "pct_high": 90,
+  "fill_share": 0.606,
+  "pace_expected_per_day": 12.64,
+  "expected": 745,
+  "computed_expected": 745,
+  "override": false,
+  "expected_low": 745,
+  "expected_high": 745,
+  "expected_text": "745",
+  "pct_expected_text": "86%",
+  "pct_expected": 86,
+  "eta_tasks": 103,
+  "eta": "2026-12-19",
+  "all_filled_estimate": "2026-12-19",
+  "eta_line": "Expected finish for the gaps Claude can fill: 19 Dec 2026",
+  "bullet": "Projection: About 745 gaps filled by 17 Dec 2026. Expected finish: 19 Dec 2026, not counting UI-only tasks.",
   "history_note": "Based on 5 daily snapshots over the last 7 days (no snapshot for 5 Dec, 6 Dec, 8 Dec).",
   "limited_history": false,
-  "line": "Projected by 10 Dec 2026: about 650 to 680 gaps filled (about 80% overall completion)",
+  "line": "Projected by 17 Dec 2026: about 745 gaps filled (86% overall completion)",
   "method": "Based on the average daily pace of the last 7 days, reduced for the gaps expected to turn out UI only; actual progress depends on owners' availability and environment access."
  },
- "modules_with_projection": 10,
+ "modules_with_projection": 4,
  "modules": [
   {
    "name": "Common Features",
@@ -199,15 +199,7 @@
    "oracle_delivered": 3,
    "check": "ok",
    "in_charts": true,
-   "projection": {
-    "by": "2026-12-16",
-    "low": 54,
-    "high": 78,
-    "expected": 66,
-    "pct_low": 35,
-    "pct_high": 50,
-    "pace_avg_per_day": 3.43
-   }
+   "projection": null
   },
   {
    "name": "Payables",
@@ -225,15 +217,7 @@
    "oracle_delivered": 6,
    "check": "ok",
    "in_charts": true,
-   "projection": {
-    "by": "2026-12-16",
-    "low": 19,
-    "high": 29,
-    "expected": 24,
-    "pct_low": 48,
-    "pct_high": 73,
-    "pace_avg_per_day": 1.43
-   }
+   "projection": null
   },
   {
    "name": "Receivables",
@@ -252,13 +236,13 @@
    "check": "ok",
    "in_charts": true,
    "projection": {
-    "by": "2026-12-16",
+    "by": "2026-12-17",
     "low": 65,
     "high": 74,
     "expected": 70,
     "pct_low": 88,
     "pct_high": 100,
-    "pace_avg_per_day": 6.29
+    "pace_avg_per_day": 5.14
    }
   },
   {
@@ -331,40 +315,32 @@
    "oracle_delivered": 0,
    "check": "ok",
    "in_charts": true,
-   "projection": {
-    "by": "2026-12-16",
-    "low": 19,
-    "high": 22,
-    "expected": 21,
-    "pct_low": 86,
-    "pct_high": 100,
-    "pace_avg_per_day": 2.71
-   }
+   "projection": null
   },
   {
    "name": "Project Financial Management",
    "pillar": "ERP",
    "gaps": 199,
-   "tested": 126,
+   "tested": 135,
    "written": 0,
-   "blocked": 8,
+   "blocked": 7,
    "ui_only": 0,
-   "not_worked": 65,
-   "filled": 126,
-   "remaining": 73,
-   "completion_pct": 63,
+   "not_worked": 57,
+   "filled": 135,
+   "remaining": 64,
+   "completion_pct": 68,
    "total": 214,
    "oracle_delivered": 15,
    "check": "ok",
    "in_charts": true,
    "projection": {
-    "by": "2026-12-16",
-    "low": 126,
+    "by": "2026-12-17",
+    "low": 135,
     "high": 199,
-    "expected": 163,
-    "pct_low": 63,
+    "expected": 167,
+    "pct_low": 68,
     "pct_high": 100,
-    "pace_avg_per_day": 13.71
+    "pace_avg_per_day": 10.71
    }
   },
   {
@@ -402,7 +378,7 @@
    "check": "ok",
    "in_charts": true,
    "projection": {
-    "by": "2026-12-16",
+    "by": "2026-12-17",
     "low": 23,
     "high": 24,
     "expected": 24,
@@ -446,7 +422,7 @@
    "check": "ok",
    "in_charts": true,
    "projection": {
-    "by": "2026-12-16",
+    "by": "2026-12-17",
     "low": 69,
     "high": 73,
     "expected": 71,
@@ -471,15 +447,7 @@
    "oracle_delivered": 33,
    "check": "ok",
    "in_charts": true,
-   "projection": {
-    "by": "2026-12-16",
-    "low": 25,
-    "high": 31,
-    "expected": 28,
-    "pct_low": 71,
-    "pct_high": 89,
-    "pace_avg_per_day": 0.86
-   }
+   "projection": null
   },
   {
    "name": "Manufacturing",
@@ -497,15 +465,7 @@
    "oracle_delivered": 13,
    "check": "ok",
    "in_charts": true,
-   "projection": {
-    "by": "2026-12-16",
-    "low": 5,
-    "high": 5,
-    "expected": 5,
-    "pct_low": 100,
-    "pct_high": 100,
-    "pace_avg_per_day": 0.71
-   }
+   "projection": null
   },
   {
    "name": "Cost Management",
@@ -523,15 +483,7 @@
    "oracle_delivered": 32,
    "check": "ok",
    "in_charts": true,
-   "projection": {
-    "by": "2026-12-16",
-    "low": 25,
-    "high": 30,
-    "expected": 28,
-    "pct_low": 83,
-    "pct_high": 100,
-    "pace_avg_per_day": 3.57
-   }
+   "projection": null
   },
   {
    "name": "Supply Planning",
