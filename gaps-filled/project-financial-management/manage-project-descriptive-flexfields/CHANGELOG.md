@@ -1,7 +1,9 @@
-# Changelog: Manage Project Descriptive Flexfields
+# CHANGELOG: Manage Project Descriptive Flexfields
 
-## v1.0.0 (2026-12-05, AB, sitting 7)
-- Skill written and tested live: tested.
-- Own record: GAPFILL_AB_PF18_CTX1 (ProcessId 100004743575505).
-- Batch 18. Passed first try. A context uses a column only inside itself; the helper refuses a column used by a global segment.
-- Fresh test: yes (fresh F PASS, wording fixed, fresh R PASS) Records: GAPFILL_AB_PF18_CTX1F (100004744543095, fresh F); GAPFILL_AB_PF18_CTX1R (100004743574853, fresh R). F: file names and a grep example added; R passed. Suggestions not applied: echo labels on the grep; run Step 5 only after the import returned.
+## 1.0.0 (2026-12-10, AA)
+- First version (template `scripts/gen/gen_s12_skills.py`, builder `scripts/dff_context_package.py`). Own test context `FSCRT_AA_GF_DPJ1`, ProcessId 100004744596130: PASS.
+- Fresh F: `FSCRT_AA_GF_DPJ2F`, ProcessId 100004744592138: PASS, no wrong sentence. No re-test needed.
+
+## Tester suggestions (not applied)
+- Mention ORA_FND_APP_DESCRIPTIVE_FLEXFIELD_CONTEXT_SEGMENT.csv (1 row, the flexfield's context segment; sent header only, unchanged).
+- The worked example's before count is now higher (the skill already says any count is normal).

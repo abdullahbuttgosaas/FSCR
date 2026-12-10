@@ -1,14 +1,14 @@
 task_code: PJB_MANAGE_INVOICE_FORMATS
 task_name: Manage Invoice Formats
 module: Project Financial Management
-status: failed
-filled_by: AB
-date: 2026-12-05
-minutes_to_write: 5
-minutes_to_test: 8
-waiting_minutes: 6
-fresh_claude_pass: not run (task failed)
-route: FSM CSV (PJB_INVOICE_FORMAT + PJB_INVOICE_FORMAT_DETAIL), rows written in full; no REST resource found
-depends_on: a valid grouping option (InvoiceGroupName) and the column names of the detail rows (unreadable: no REST, empty export)
-test_records: (none: all 4 tries refused) (ProcessId 100004743571887; 100004743573292; 100004744542303; 100004743573322)
-notes: Batch 18. FAILED after 4 tries (all refused, nothing created). Cause: Oracle needs a valid InvoiceGroupName and a valid detail row, and neither can be read: the export is empty, there is no REST resource, no lookup holds the group names (search of lookups PJB_*GROUP*/GRP* found none). Tries: (1) LABOR without a group: PJB_INV_FMT_GRP_MND 'A valid grouping option is required' (100004743571887); (2) type INVOICES without a group: same error (100004743573292); (3) LABOR with InvoiceGroupName 'Contract Line Project/Task, Person' (name from an Oracle community post): the group was ACCEPTED, new error 'You must enter a valid detail record for the selected invoice format' (100004744542303); (4) same plus one detail row (StartPosition 1, EndPosition 30, Text): JBO-29000 / JBO-25009 Java exception (100004743573322), most likely because the detail row names no InvoiceGroupColumnName. Next step: make ONE invoice format on the Oracle page (Manage Invoice Formats), export the task, and copy its group and detail row values into a new PREFIX row (round trip).
+status: tested
+filled_by: AA
+date: 2026-12-08
+minutes_to_write: 4
+minutes_to_test: 11
+waiting_minutes: 8
+fresh_claude_pass: yes (fresh F PASS on v1.0.0; wrong sentence fixed, fresh R PASS on v1.0.1)
+route: FSM CSV (PJB_INVOICE_FORMAT + PJB_INVOICE_FORMAT_DETAIL), rows written in full; read-back by second export
+depends_on: none
+test_records: FSCRT_AA_GF_IF1 (100004744569895, refused PJB_INV_FMT_GRP_MND: grouping option missing, nothing created); FSCRT_AA_GF_IF2 (100004743603550, refused: valid detail record required, nothing created); FSCRT_AA_GF_IF3 (100004743604121, own test); FSCRT_AA_GF_IFF (100004743604198) (stopped tester, not counted); FSCRT_AA_GF_IF4F (100004744582144, fresh F (v1.0.0)); FSCRT_AA_GF_IF4R (100004744582398, fresh R (v1.0.1))
+notes: PFM batch 22 (sitting 11, AA). Earlier tries refused (see test_records); each cause proven by the Oracle message, fixed one thing at a time. Own test IMPORT PASS; second export: only the new rows added, removed 0, changed 0 (RESULT PASS); type LABOR, grouping Expenditure Type, one detail line (positions 1 to 30). The first fresh test of the stopped session did not finish and is not counted; fresh test run again. Fresh F PASS; tester reported: Step 4 said a refused row creates nothing 'VERIFIED in other tasks of this module', while this task's own tries 1 and 2 proved it (the Prerequisites line said VERIFIED); the worked example's ProcessIds looked out of order with no explanation; fixed and re-tested (R PASS). Tester suggestions only in CHANGELOG. Own read-back of all records in a new export at the end of the sitting: all present.

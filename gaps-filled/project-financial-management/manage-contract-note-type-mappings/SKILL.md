@@ -8,7 +8,7 @@ task_name: "Manage Contract Note Type Mappings"
 offering: "Project Financial Management"
 dataloader_import_mode: "FSM"
 owner_team: "GoSaaS"
-version: "1.0.0"
+version: "1.0.1"
 depends_on:
   - "core.auth.fusion-oauth-authentication"
   - "shared.setup-export.task-level-export"
@@ -37,7 +37,7 @@ PREFIX   = your test prefix, e.g. FSCRT_<INITIALS>_GF_
 OBJNAME  = a readable object name, e.g. NAME with spaces for _
 NAME     = the new object code: PREFIX + short name, upper case letters, digits and _ ; at most 30 characters (GUESS; names of 15 to 17 characters VERIFIED)
 DESC     = a short neutral description, e.g. "GoSaaS gap fill test contract note object"
-NOTETYPE = a note type code of the lookup used by the mappings (task Manage Project Note Types / contract note types), your own test code; the gap skill `manage-project-note-type` makes one
+NOTETYPE = a note type code of the lookup used by the mappings (task Manage Project Note Types / contract note types), a PREFIX note type code that already exists (reuse one from an earlier run, e.g. the code of Prerequisite 1, if your environment has it); make one with the gap skill `manage-project-note-type` only when none exists. Mapping to an existing code changes nothing on that code
 MODULEID = the ModuleId of the export's object rows, read in Step 2 (never typed by hand)
 ```
 Pick a NAME that does not exist yet (Step 1 says whether it is free). Do not reuse the names of the worked example.

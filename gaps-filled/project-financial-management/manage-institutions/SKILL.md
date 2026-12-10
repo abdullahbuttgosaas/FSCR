@@ -8,7 +8,7 @@ task_name: "Manage Institutions"
 offering: "Project Financial Management"
 dataloader_import_mode: "FSM"
 owner_team: "GoSaaS"
-version: "1.0.0"
+version: "1.0.1"
 depends_on:
   - "core.auth.fusion-oauth-authentication"
   - "shared.setup-export.task-level-export"
@@ -109,7 +109,7 @@ cd "<FSCR>"
 grep -o "Started setup task CSV import process: [0-9]*" "<RUN>/import.out"
 <PY> -I "<GAPS>/project-financial-management/scripts/read_import_log.py" "<RUN>/import_result"
 ```
-Keep the ProcessId. Success (VERIFIED): `Business object: Grants Institution. Status: Completed successfully`, `A total of 1 rows were processed. 0 rows of them failed`, then the same status for the 8 child objects (Audit, Audit Finding, Audit Type, Certification, Contact, Contact Type, Location, Reference), `Total Objects Processed: 9`, `Total Objects Succeeded: 9`, `Total Objects Failed: 0`, `IMPORT: PASS`. The import took under a minute. A refused row shows `Completed with errors`, `1 rows of them failed` and the Oracle message; a refused row creates nothing (VERIFIED in other tasks of this module), so fix the cause and try again with a NEW name.
+Keep the ProcessId. Success (VERIFIED): `Business object: Grants Institution. Status: Completed successfully`, `A total of 1 rows were processed. 0 rows of them failed`, then the same status for the 8 child objects (Audit, Audit Finding, Audit Type, Certification, Contact, Contact Type, Location, Reference), `Total Objects Processed: 9`, `Total Objects Succeeded: 9`, `Total Objects Failed: 0`, `IMPORT: PASS`. The import took under a minute. A refused row shows `Completed with errors`, `1 rows of them failed` and the Oracle message; a refused row creates nothing (VERIFIED: try 1 of the worked example created nothing; the after-export showed only the final record), so fix the cause and try again with a NEW name.
 
 ## Step 5. Read back (second export compared with the first)
 Run this step also when the import failed: it proves whether anything changed.

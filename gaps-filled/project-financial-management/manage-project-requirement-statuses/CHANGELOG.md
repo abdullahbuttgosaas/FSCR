@@ -1,3 +1,11 @@
-# Changelog
+# CHANGELOG: Manage Project Requirement Statuses
 
-- 2026-12-05 (AB, sitting 10): v1.0.0 written from manage-award-purpose-codes (generator scripts/gen/gen_lookup_skill_s10.py, driver scripts/run_lookup_std.sh). Own test GAPFILL_AB_PF23_RS1 PASS (100004744550036). Fresh F PASS (100004743577161); 3 unclear sentences fixed -> v1.0.1; R PASS (100004743578291), no wrong sentence.
+## 1.0.0 (2026-12-08, AA)
+- First version (tested lookup skill `manage-project-milestones` by exact text replacement (`scripts/gen/gen_s11_skills.py`)). Own test `FSCRT_AA_GF_RQS1`, ProcessId 100004743604015: PASS.
+- First fresh test (stopped session, did not finish, not counted): FSCRT_AA_GF_RQSF (100004743602825).
+- Fresh F: `FSCRT_AA_GF_RQS2F`, ProcessId 100004744583003: PASS, no wrong sentence. No re-test needed.
+
+## Tester suggestions (not applied)
+- State MEANING and DESC as shell variables with quotes.
+- Add a final clean-up check (no FSCR script or listener left running).
+- Step 1 says 3 files but the count command lists only the 2 CSVs; say the XML is not counted.

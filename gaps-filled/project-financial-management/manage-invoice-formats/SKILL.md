@@ -1,98 +1,148 @@
 ---
 skill_id: "gosaas.gap-fills.project-financial-management.manage-invoice-formats"
 name: "Manage Invoice Formats (GoSaaS gap fill)"
-description: "Add ONE new invoice format through FSCR's setup-task CSV export and import (rows written in full). NOT WORKING YET: needs one screen-made example (see Next step). New records only. Added by GoSaaS, not part of official FSCR."
-origin: "GoSaaS gap fill, Project Financial Management sitting 7 (AB), 2026-12-05. Written and tested live on one test environment. NOT official FSCR."
+description: "Add ONE new invoice format through FSCR's setup-task CSV export and import (rows written in full), then prove it with a second export. New records only. Added by GoSaaS, not part of official FSCR."
+origin: "GoSaaS gap fill, Project Financial Management sitting 11 (batch 22), 2026-12-08. Written and tested live on one test environment. NOT official FSCR."
 task_code: "PJB_MANAGE_INVOICE_FORMATS"
 task_name: "Manage Invoice Formats"
 offering: "Project Financial Management"
 dataloader_import_mode: "FSM"
 owner_team: "GoSaaS"
-version: "1.0.0"
+version: "1.0.1"
 depends_on:
   - "core.auth.fusion-oauth-authentication"
   - "shared.setup-export.task-level-export"
   - "shared.setup-import.task-level-import"
 side_effects:
-  - "Read-only CSV exports (and REST GETs); one CSV import that adds one new record. Plan as if it stays (this skill never deletes)."
+  - "Read-only CSV exports (and REST GETs of lookups); one CSV import that adds one new invoice format. Plan as if it stays (this skill never deletes)."
 ---
 
 # Manage Invoice Formats (GoSaaS gap fill)
 
 > **Added by GoSaaS, not part of official FSCR.** FSCR has a CSV route for this task but no task skill. This skill runs FSCR's scripts in place and never edits an FSCR file.
-> Labels: **VERIFIED** = seen in our live test (2026-12-05) · **GUESS** = judgment, not tested.
+> Labels: **VERIFIED** = seen in our live test (2026-12-08) · **GUESS** = judgment, not tested.
 
 ## What it is and when to use
-An invoice format says how invoice lines are grouped and printed (types EVENTS, INVOICES, LABOR, NON LABOR). The export is empty on a clean environment, so the rows must be written in full. **This skill does not complete yet**: four tries were refused, the cause is written below.
-Do not use it to change, end-date or delete an existing record: a row with an existing key would update it.
+Invoice formats say how the lines of a project invoice are grouped and what each line shows (for example one line per expenditure type). This skill adds a **new** customer invoice format with one grouping option and one detail line, written in full.
+The export lists every invoice format. The tasks Manage Invoice Formats and Manage Invoice Formats: Interproject Billing Formats export the **same** files and rows (VERIFIED): run their tests one after the other.
+Use this skill to add a **new** invoice format. Do not use it to change, end-date or delete an existing one: a row with an existing key would update it.
 
 ## Placeholders
 ```text
 FSCR     = the FSCR root folder (holds core/, shared/ and core/auth/fusionEnv.properties). Read only.
 GAPS     = the gaps-filled folder that holds project-financial-management/scripts/ and common-features/scripts/rest_call.py (in this pack: <FSCR>/gaps-filled)
-RUN      = a NEW empty work folder OUTSIDE FSCR and outside any git repo; no folder in its path named exactly "project" (a name like "gwproject-x" is fine)
+RUN      = a NEW empty work folder OUTSIDE FSCR and outside any git repo; no folder in its path named exactly "project" (FSCR treats a folder named "project" as its own project workspace; a name like "gwproject-x" is fine)
 PY       = your Python 3.10+ command (python on Windows, python3 on Mac/Linux)
 PREFIX   = your test prefix, e.g. FSCRT_<INITIALS>_GF_
-NAME     = the new format name: PREFIX + short name, at most 30 characters
-START    = a start date, e.g. 2026/01/01
+NAME     = the new invoice format name: PREFIX + short name, upper case letters, digits and _ ; at most 30 characters (GUESS; names of 15 to 17 characters VERIFIED)
+START    = a start date in the export's format (YYYY/MM/DD), e.g. 2026/01/01
+FTYPE    = the invoice format type, a code of the lookup `PJB_INVOICE_FORMAT_TYPE` (Step 2); VERIFIED: LABOR
+GROUP    = the grouping option; VERIFIED for FTYPE LABOR: Expenditure Type
+COLUMN   = the grouping column shown on the detail line; VERIFIED for GROUP Expenditure Type: Expenditure Type
 ```
-Pick a NAME that does not exist yet. Do not reuse the names of the worked example. Replace every `<...>` before you run a block.
+Pick a NAME that does not exist yet (Step 1 says whether it is free). Do not reuse the names of the worked example.
+Replace every `<...>` before you run a block (or set shell variables at the top of the same block).
 
 ## Shell, logs and counts (read first)
-- Start every shell call with `export PYTHONUTF8=1 MSYS_NO_PATHCONV=1` (Windows Git Bash; write paths as `E:/...`, never `/e/...`). Shell variables do not survive between tool calls. Use bash.
-- **Never print the import log, the export metadata XML or FSCR's `*.out` files whole** (they hold the environment name and the submitting user name). Read the import log only with `read_import_log.py` (Step 4). FSCR's output file names start with the environment name: never copy them into a report.
-- `compare_exports.py` prints whole rows on its "added:" lines (they may hold an audit user name); the steps filter them out with `grep -v "^   added:"`.
+- Start every shell call with `export PYTHONUTF8=1` (Windows Git Bash also `MSYS_NO_PATHCONV=1`; write paths as `E:/...`). Shell variables do not survive between tool calls. Use bash (in zsh an unquoted variable holding two words stays one argument).
+- **Never read the import log or the export metadata XML with cat, sed or grep**, and never list `import_result` with `ls`: the log holds the environment name and the submitting user name, and FSCR's output file names start with the environment name. Read the log only with `<PY> -I "<GAPS>/project-financial-management/scripts/read_import_log.py" "<RUN>/import_result"`.
+- `import.out` (FSCR's console output) is not the import log: the one `grep -o` in Step 4 prints only the ProcessId and is allowed.
+- `compare_exports.py` prints, on its "added:" lines, the key of each added row for a file compared with `--key`, and the whole row (cut at 120 characters) for a file compared without one (VERIFIED); a whole row may hold an audit user name, so Step 5 filters these lines out. Never paste them into reports.
 - If an export makes no ZIP, run it again into a NEW folder (read only; up to 3 times, a few minutes apart).
-- A call "hangs" when it has not returned after 10 minutes; exports and imports wait up to 400 seconds by design.
 - Counts grow: on a shared environment the before-export already lists records made by earlier runs of this skill. That is normal.
-- Network drop during the import: if `import.out` has no ProcessId line, wait 10 minutes, run the read-back step, and only if NAME is absent try once more with a NEW name. If the ProcessId line was printed, never import again.
-- Build the ZIP from the export of THIS task. A ZIP built from the export of a sister task is refused with HTTP 400 (VERIFIED), because the metadata inside names the task.
+- A call "hangs" when it has not returned after 10 minutes (output goes to a file; exports and imports wait up to 500 seconds by design).
+- Network drop during the import: if `import.out` has no ProcessId line, wait 10 minutes, run Step 5's export, and only if NAME is absent try once more with a NEW name. If the ProcessId line was printed, never import again; fetch the log with FSCR's `shared/setup-import/task-level-import/scripts/get_setup_task_csv_import_result.py --task-code PJB_MANAGE_INVOICE_FORMATS --process-id <n> --token-cache auto --no-open-browser --output "<RUN>/import_result/recovered_process_log.txt"`.
 
 ## Sign-in
-- Run FSCR scripts from `<FSCR>` with `<PY> -B`; run `rest_call.py` with `<PY> -B` (never `-I`: it must import FSCR's REST client from its own folder). The GoSaaS helpers run with `<PY> -I`.
-- On HTTP 401/403, or a call that hangs, stop it and sign in with FSCR `core/auth/fusion-oauth-authentication`: `cd "<FSCR>"; <PY> -B core/auth/fusion-oauth-authentication/scripts/fusion_login.py --token-cache auto --open-browser > "<RUN>/login.log" 2>&1`. Port 8765 must be free. The person finishes the browser page. Never print `login.log` (it holds the sign-in address).
+- Run FSCR scripts from `<FSCR>` with `<PY> -B` (the blocks `cd "<FSCR>"` first and use paths relative to it); run `rest_call.py` with `<PY> -B` (never `-I`: it must import FSCR's REST client from its own folder). The GoSaaS helpers run with `<PY> -I`.
+- On HTTP 401/403, or a call that hangs, stop it and sign in with FSCR `core/auth/fusion-oauth-authentication`: `cd "<FSCR>"; <PY> -B core/auth/fusion-oauth-authentication/scripts/fusion_login.py --token-cache auto --open-browser --callback-timeout 600 > "<RUN>/login.log" 2>&1` (a person signs in on the browser tab; do not print the log). A sign-in lasts about an hour.
 - Never print tokens, the server address or user names.
 
 ## Prerequisites
-1. **A valid grouping option** (`InvoiceGroupName`). Not readable by REST or lookup (VERIFIED: no REST resource, no lookup). One value was ACCEPTED by Oracle: `Contract Line Project/Task, Person` for type `LABOR` (VERIFIED, try 3); it comes from an Oracle community post, so other environments may use other names (GUESS).
-2. **A valid detail row** and its column names (`InvoiceGroupColumnName`): unknown (see Next step).
+None to create. Oracle needs, besides the format row (VERIFIED, one cause per refused try):
+1. a **grouping option** in InvoiceGroupName: without it the row is refused with `PJB_INV_FMT_GRP_MND` "A valid grouping option is required";
+2. at least one **detail row** (a column of the grouping, with start and end position): without it the row is refused with "You must enter a valid detail record for the selected invoice format".
+`Expenditure Type` / `Expenditure Type` are VERIFIED for a LABOR format. Other grouping options and columns exist (GUESS: they are seeded grouping options per format type; not read: no REST resource or lookup was found for them). A refused row creates nothing (VERIFIED).
 
 ## Step 1. Read-only export
 ```bash
-export PYTHONUTF8=1 MSYS_NO_PATHCONV=1
+export PYTHONUTF8=1
 mkdir -p "<RUN>"
 cd "<FSCR>"
 <PY> -B shared/setup-export/task-level-export/scripts/export_setup_task_csv.py \
   --task-code PJB_MANAGE_INVOICE_FORMATS --data \
-  --token-cache auto --wait-seconds 400 --poll-interval 15 --no-open-browser \
+  --token-cache auto --wait-seconds 500 --poll-interval 15 --no-open-browser \
   --output-dir "<RUN>/export_before" > "<RUN>/export_before.out" 2>&1; echo "rc=$?"
 <PY> -I -c "import sys,zipfile,glob; z=glob.glob(sys.argv[1]+'/*.zip'); print('ZIP written' if z else 'NO ZIP: run again into a new folder'); z and zipfile.ZipFile(z[0]).extractall(sys.argv[1]+'/unz')" "<RUN>/export_before"
 <PY> -I -c "import sys,glob,csv,os; [print(os.path.basename(f), len(list(csv.reader(open(f,encoding='utf-8-sig'))))-1, 'rows') for f in sorted(glob.glob(sys.argv[1]+'/*.csv'))]" "<RUN>/export_before/unz"
+<PY> -I -c "import sys,csv; c=[r[sys.argv[2]] for r in csv.DictReader(open(sys.argv[1],encoding='utf-8-sig'))]; print('NAME is', 'TAKEN: pick another' if sys.argv[3] in c else 'free')" "<RUN>/export_before/unz/PJB_INVOICE_FORMAT.csv" Name "<NAME>"
 ```
-VERIFIED files: `PJB_INVOICE_FORMAT.csv` (Name, InvoiceFormatType, StartDateActive, EndDateActive, CustomerInvoiceFlag, InternalInvoiceFlag, FixedFormatFlag, InvoiceGroupName) and `PJB_INVOICE_FORMAT_DETAIL.csv` (StartPosition, EndPosition, InvoiceGroupColumnName, Text, RightJustifyFlag, ExcludeFlag); 0 rows on a clean environment. Type codes (lookup `PJB_INVOICE_FORMAT_TYPE`, VERIFIED): EVENTS, INVOICES, LABOR, NON LABOR.
+Expect `ZIP written` and these CSV files (VERIFIED): `PJB_INVOICE_FORMAT.csv` (Name, InvoiceFormatType, StartDateActive, EndDateActive, CustomerInvoiceFlag, InternalInvoiceFlag, FixedFormatFlag, InvoiceGroupName) and `PJB_INVOICE_FORMAT_DETAIL.csv` (PJB_INVOICE_FORMAT.Name, StartPosition, EndPosition, InvoiceGroupColumnName, Text, RightJustifyFlag, ExcludeFlag). If NAME is TAKEN, pick a new one (the Step 3 builder also refuses a duplicate).
 
-## Step 2. Build the package (this is where the tries stopped)
+## Step 2. Read the format types (read only)
 ```bash
-export PYTHONUTF8=1 MSYS_NO_PATHCONV=1
-<PY> -I "<GAPS>/project-financial-management/scripts/build_csv_package.py" \
-  --export-dir "<RUN>/export_before/unz" --out "<RUN>/payload/new.zip" --prefix "<PREFIX>" \
-  --key PJB_INVOICE_FORMAT.csv=Name \
-  --row "PJB_INVOICE_FORMAT.csv|Name=<NAME>|InvoiceFormatType=LABOR|StartDateActive=<START>|CustomerInvoiceFlag=Y|InternalInvoiceFlag=N|FixedFormatFlag=N|InvoiceGroupName=<GROUP>" \
-  --row "PJB_INVOICE_FORMAT_DETAIL.csv|PJB_INVOICE_FORMAT.Name=<NAME>|StartPosition=1|EndPosition=30|Text=<TEXT>|RightJustifyFlag=N|ExcludeFlag=N"
+export PYTHONUTF8=1
+<PY> -B "<GAPS>/common-features/scripts/rest_call.py" "<FSCR>" /fscmRestApi/resources/11.13.18.05/standardLookups/PJB_INVOICE_FORMAT_TYPE/child/lookupCodes --query onlyData=true --query limit=500 --query fields=LookupCode,Meaning,EnabledFlag --no-open-browser --output "<RUN>/lookup_PJB_INVOICE_FORMAT_TYPE.json"
+<PY> -I -c "import json,sys; [print(i['LookupCode'], '=', i['Meaning'], i['EnabledFlag']) for i in json.load(open(sys.argv[1]))['items']]" "<RUN>/lookup_PJB_INVOICE_FORMAT_TYPE.json"
 ```
-Then import (Step 3) and read back by a second export (Step 4), exactly as in the sister skills of this module (`manage-billing-cycles` shows the pattern). **VERIFIED outcomes of the tries**, all refused with nothing created:
-| Try | Row | Oracle answer | ProcessId |
-|---|---|---|---|
-| 1 | LABOR, no group | `PJB_INV_FMT_GRP_MND: A valid grouping option is required` | 100004743571887 |
-| 2 | INVOICES, no group | same | 100004743573292 |
-| 3 | LABOR + group `Contract Line Project/Task, Person` | group accepted; `You must enter a valid detail record for the selected invoice format` | 100004744542303 |
-| 4 | try 3 + one detail row (positions 1 to 30, Text) | `JBO-29000` / `JBO-25009` Java exception (GUESS: the detail row lacks a valid `InvoiceGroupColumnName`) | 100004743573322 |
+The first command saves the codes of `PJB_INVOICE_FORMAT_TYPE` to a JSON file; the second prints them (code = meaning, enabled flag). VERIFIED: EVENTS, INVOICES, LABOR and NON LABOR were listed. Use `LABOR` with GROUP and COLUMN `Expenditure Type` (the tested combination).
 
-## Step 3 and 4. Import and read back
-Use the import block of `manage-billing-cycles` with `--task-code PJB_MANAGE_INVOICE_FORMATS --task-name "Manage Invoice Formats"`, then a second export, `compare_exports.py --key PJB_INVOICE_FORMAT.csv=Name` and `row_check.py` (not tested: no try passed).
+## Step 3. Build the package
+```bash
+export PYTHONUTF8=1
+<PY> -I "<GAPS>/project-financial-management/scripts/build_csv_package.py" \
+  --export-dir "<RUN>/export_before/unz" --out "<RUN>/payload/new.zip" \
+  --prefix "<PREFIX>" --key PJB_INVOICE_FORMAT.csv=Name \
+  --row "PJB_INVOICE_FORMAT.csv|Name=<NAME>|InvoiceFormatType=<FTYPE>|StartDateActive=<START>|CustomerInvoiceFlag=Y|InternalInvoiceFlag=N|FixedFormatFlag=N|InvoiceGroupName=<GROUP>" \
+  --row "PJB_INVOICE_FORMAT_DETAIL.csv|PJB_INVOICE_FORMAT.Name=<NAME>|StartPosition=1|EndPosition=30|InvoiceGroupColumnName=<COLUMN>|RightJustifyFlag=N|ExcludeFlag=N"
+```
+Expect `PJB_INVOICE_FORMAT.csv: 1 row(s)` and `PJB_INVOICE_FORMAT_DETAIL.csv: 1 row(s)` and the ZIP path (VERIFIED). The package holds only the new rows, never the records already in the export; the metadata XML is copied unchanged. CustomerInvoiceFlag Y, InternalInvoiceFlag N, FixedFormatFlag N; the detail line prints the grouping column in positions 1 to 30 (VERIFIED). The builder writes the export's headers with only the given columns filled and refuses a NAME that does not start with PREFIX or that is already in the export. These export files have no audit columns (VERIFIED).
 
-## Next step (what would finish this task)
-Make ONE invoice format on the Oracle page (Setup and Maintenance > Manage Invoice Formats, any grouping option, one detail line), export this task (`--data`), and copy the group and detail row values of that record into a new PREFIX row (round trip: copy the row, change only the name). That gives the valid `InvoiceGroupName` and `InvoiceGroupColumnName` values. Then update this skill and test it.
+## Step 4. Import
+Approval: the person must approve the environment, the task and NAME before this step (a brief that names them and says proceed is the approval).
+```bash
+export PYTHONUTF8=1
+cd "<FSCR>"
+<PY> -B shared/setup-import/task-level-import/scripts/import_setup_task_csv.py \
+  --task-code PJB_MANAGE_INVOICE_FORMATS --task-name "Manage Invoice Formats" \
+  --zip-file "<RUN>/payload/new.zip" \
+  --token-cache auto --wait-seconds 500 --poll-interval 15 --no-open-browser \
+  --output-dir "<RUN>/import_result" > "<RUN>/import.out" 2>&1; echo "rc=$?"
+grep -o "Started setup task CSV import process: [0-9]*" "<RUN>/import.out"
+<PY> -I "<GAPS>/project-financial-management/scripts/read_import_log.py" "<RUN>/import_result"
+```
+Keep the ProcessId. Success (VERIFIED): `Business object: Project Invoice Format. Status: Completed successfully`, `A total of 1 rows were processed. 0 rows of them failed`, `Business object: Project Invoice Format Detail. Status: Completed successfully`, `Total Objects Processed: 2`, `Total Objects Succeeded: 2`, `Total Objects Failed: 0`, `IMPORT: PASS`. The import took under a minute. A refused row shows `Completed with errors`, `1 rows of them failed` and the Oracle message; a refused row creates nothing (VERIFIED: tries 1 and 2 of the worked example created nothing; the after-export showed only the final record), so fix the cause and try again with a NEW name.
+
+## Step 5. Read back (second export compared with the first)
+Run this step also when the import failed: it proves whether anything changed.
+```bash
+export PYTHONUTF8=1
+cd "<FSCR>"
+<PY> -B shared/setup-export/task-level-export/scripts/export_setup_task_csv.py \
+  --task-code PJB_MANAGE_INVOICE_FORMATS --data \
+  --token-cache auto --wait-seconds 500 --poll-interval 15 --no-open-browser \
+  --output-dir "<RUN>/export_after" > "<RUN>/export_after.out" 2>&1; echo "rc=$?"
+<PY> -I -c "import sys,zipfile,glob; z=glob.glob(sys.argv[1]+'/*.zip'); print('ZIP written' if z else 'NO ZIP: run again into a new folder'); z and zipfile.ZipFile(z[0]).extractall(sys.argv[1]+'/unz')" "<RUN>/export_after"
+<PY> -I "<GAPS>/project-financial-management/scripts/compare_exports.py" "<RUN>/export_before/unz" "<RUN>/export_after/unz" --key PJB_INVOICE_FORMAT.csv=Name | grep -v "^   added:"
+<PY> -I "<GAPS>/project-financial-management/scripts/row_check.py" "<RUN>/export_after/unz/PJB_INVOICE_FORMAT.csv" Name "<NAME>" "InvoiceFormatType=<FTYPE>" "InvoiceGroupName=<GROUP>" "CustomerInvoiceFlag=Y"
+<PY> -I "<GAPS>/project-financial-management/scripts/row_check.py" "<RUN>/export_after/unz/PJB_INVOICE_FORMAT_DETAIL.csv" PJB_INVOICE_FORMAT.Name "<NAME>" "InvoiceGroupColumnName=<COLUMN>" "StartPosition=1" "EndPosition=30"
+```
+If an export prints `NO ZIP` (its rc is 1, often with `no result yet` in its .out file), export again into a NEW folder such as `<RUN>/export_after2` and use that folder in the unzip, compare and `row_check.py` lines (not a sign-in problem).
+PASS = every file shows `removed 0, changed 0`, the files of the package show `added` = the package counts of Step 3, `RESULT: PASS`, and each `row_check.py` run prints the row count, `(ok)` on every column line it checks and ends with `CHECK: PASS` (VERIFIED). This skill uses no REST resource for the read-back (none was found for this object); the second export is the proof.
 
 ## Rules and limits
-1. New records only. 2. Nothing was created by the four tries (each refused; nothing changed). 3. Status failed, release 11.13.26.10.0, 2026-12-05.
+1. New records only; never send an existing key and never import a full export.
+2. Keep every file of the export in the package (the builder does); the metadata XML unchanged.
+3. Test records stay (no delete). A new invoice format that no contract or bill plan names changes nobody's invoices (GUESS).
+4. Tested on one environment, release 11.13.26.10.0, on 2026-12-08 (VERIFIED).
+
+## Worked example (VERIFIED, 2026-12-08). Do not reuse these names.
+| Step | Result |
+|---|---|
+| Export before | the CSV files above; NAME free |
+| Try 1 | `FSCRT_AA_GF_IF1` without grouping option: refused, `PJB_INV_FMT_GRP_MND`; nothing created (ProcessId 100004744569895) |
+| Try 2 | `FSCRT_AA_GF_IF2` with grouping, no detail row: refused, "You must enter a valid detail record ..."; nothing created (ProcessId 100004743603550) |
+| New record | `FSCRT_AA_GF_IF3`, type LABOR, grouping Expenditure Type, one detail line (Expenditure Type, positions 1 to 30) |
+| Import | ProcessId 100004743604121: 2 objects, 1 row processed, 0 failed; IMPORT: PASS |
+| Note | ProcessIds are not issued in order on this environment (VERIFIED: try 1 has the highest id); they are keys, not a sequence |
+| Export after | format and detail rows added (1 each), removed 0, changed 0: RESULT: PASS; CHECK: PASS |

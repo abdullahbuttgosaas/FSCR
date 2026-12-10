@@ -8,7 +8,7 @@ task_name: "Manage Capitalized Interest Rates"
 offering: "Project Financial Management"
 dataloader_import_mode: "FSM"
 owner_team: "GoSaaS"
-version: "1.0.0"
+version: "1.0.1"
 depends_on:
   - "core.auth.fusion-oauth-authentication"
   - "shared.setup-export.task-level-export"
@@ -24,7 +24,7 @@ side_effects:
 
 ## What it is and when to use
 Capitalized interest rate names are the names under which capitalized interest rates are kept; each rate name carries the expenditure type that the capitalized interest transactions get. A rate name can have rate information per business unit (rate schedule thresholds, calculation method) and excluded expenditure types. This skill adds a **new** rate name only, with its expenditure type, written in full; it adds no business-unit rate information.
-The export lists every rate name with its rate information and excluded expenditure types (VERIFIED: on our environment it held 0 rows before the test).
+The export lists every rate name with its rate information and excluded expenditure types (VERIFIED: on our environment it held 0 rows before our first test; each later run adds its rows, so expect 0 or more rows from earlier runs).
 Use this skill to add a **new** capitalized interest rate name. Do not use it to change, end-date or delete an existing one: a row with an existing key would update it.
 
 ## Placeholders
@@ -34,7 +34,7 @@ GAPS     = the gaps-filled folder that holds project-financial-management/script
 RUN      = a NEW empty work folder OUTSIDE FSCR and outside any git repo; no folder in its path named exactly "project" (FSCR treats a folder named "project" as its own project workspace; a name like "gwproject-x" is fine)
 PY       = your Python 3.10+ command (python on Windows, python3 on Mac/Linux)
 PREFIX   = your test prefix, e.g. FSCRT_<INITIALS>_GF_
-NAME     = the new capitalized interest rate name name: PREFIX + short name, upper case letters, digits and _ ; at most 30 characters (GUESS; names of 15 to 17 characters VERIFIED)
+NAME     = the new capitalized interest rate name: PREFIX + short name, upper case letters, digits and _ ; at most 30 characters (GUESS; names of 15 to 17 characters VERIFIED)
 DESC     = a short neutral description, e.g. "GoSaaS gap fill test interest rate name"
 START    = a start date in the export's format (YYYY/MM/DD), e.g. 2026/01/01
 ETYPE    = an expenditure type name (task Manage Expenditure Types), your own test type; the gap skill `manage-expenditure-types` makes one
@@ -85,9 +85,9 @@ cd "<FSCR>"
   --token-cache auto --wait-seconds 500 --poll-interval 15 --no-open-browser \
   --output-dir "<RUN>/etypes" > "<RUN>/etypes.out" 2>&1; echo "rc=$?"
 <PY> -I -c "import sys,zipfile,glob; z=glob.glob(sys.argv[1]+'/*.zip'); print('ZIP written' if z else 'NO ZIP: run again into a new folder'); z and zipfile.ZipFile(z[0]).extractall(sys.argv[1]+'/unz')" "<RUN>/etypes"
-<PY> -I -c "import sys,csv; r=[x for x in csv.DictReader(open(sys.argv[1],encoding='utf-8-sig')) if x['ExpenditureTypeName']==sys.argv[2]]; print('ETYPE', 'found: start', r[0]['StartDateActive'], 'end', r[0]['EndDateActive'] or '-' if r else 'NOT FOUND: make it first')" "<RUN>/etypes/unz/PJF_PROJECT_EXPENDITURE_TYPE.csv" "<ETYPE>"
+<PY> -I -c "import sys,csv; r=[x for x in csv.DictReader(open(sys.argv[1],encoding='utf-8-sig')) if x['ExpenditureTypeName']==sys.argv[2]]; print('ETYPE found: start', r[0]['StartDateActive'], 'end', r[0]['EndDateActive'] or '-') if r else print('ETYPE NOT FOUND: make it first')" "<RUN>/etypes/unz/PJF_PROJECT_EXPENDITURE_TYPE.csv" "<ETYPE>"
 ```
-Expect `ETYPE found:` with a start date on or before START and no end date (or one after START). `NOT FOUND` = make the type first with the gap skill `manage-expenditure-types` (VERIFIED: the own type was found this way).
+Expect `ETYPE found:` with a start date on or before START and no end date (or one after START). `ETYPE NOT FOUND` = make the type first with the gap skill `manage-expenditure-types` (VERIFIED: the own type was found this way).
 
 ## Step 3. Build the package
 ```bash

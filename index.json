@@ -1,16 +1,16 @@
 {
  "about": "FSCR task index: one entry per task. can_work true = use the skill (read the note first). Paths are relative to the FSCR main folder. Built by gaps-filled/rebuild_index.py; do not edit.",
  "total": 1326,
- "can_work": 1039,
- "cannot_work_yet": 287,
+ "can_work": 1048,
+ "cannot_work_yet": 278,
  "screen_only_waiting_for_consultant": 108,
  "screen_only_done_on_screen": 0,
  "detail_counts": {
-  "failed": 42,
-  "open": 137,
+  "failed": 41,
+  "open": 129,
   "oracle-delivered": 391,
   "screen-only": 108,
-  "tested": 581,
+  "tested": 590,
   "written": 67
  },
  "tasks": [
@@ -7617,6 +7617,17 @@
   },
   {
    "module": "Project Financial Management",
+   "task": "Manage Action Controls",
+   "task_code": "PJF_MANAGE_ACTION_CONTROLS",
+   "can_work": true,
+   "detail": "tested",
+   "skill": "gaps-filled/project-financial-management/manage-action-controls/SKILL.md",
+   "card": "gaps-filled/project-financial-management/manage-action-controls/STATUS.md",
+   "evidence": null,
+   "note": ""
+  },
+  {
+   "module": "Project Financial Management",
    "task": "Manage Assistance Listing Numbers",
    "task_code": "ORA_GMS_MANAGE_CATALOG_OF_FEDERAL_ASSISTANCE_PROGRAMS",
    "can_work": true,
@@ -7738,6 +7749,17 @@
   },
   {
    "module": "Project Financial Management",
+   "task": "Manage Capitalized Interest Rates",
+   "task_code": "PJC_MANAGE_CAPITALIZED_INTEREST_RATES",
+   "can_work": true,
+   "detail": "tested",
+   "skill": "gaps-filled/project-financial-management/manage-capitalized-interest-rates/SKILL.md",
+   "card": "gaps-filled/project-financial-management/manage-capitalized-interest-rates/STATUS.md",
+   "evidence": null,
+   "note": ""
+  },
+  {
+   "module": "Project Financial Management",
    "task": "Manage Certifications",
    "task_code": "ORA_GMS_MANAGE_CERTIFICATIONS",
    "can_work": true,
@@ -7799,6 +7821,17 @@
    "detail": "tested",
    "skill": "gaps-filled/project-financial-management/manage-contract-interaction-lookups/SKILL.md",
    "card": "gaps-filled/project-financial-management/manage-contract-interaction-lookups/STATUS.md",
+   "evidence": null,
+   "note": ""
+  },
+  {
+   "module": "Project Financial Management",
+   "task": "Manage Contract Note Type Mappings",
+   "task_code": "OKC_MANAGE_CONTRACTS_NOTE_TYPE_MAPPINGS",
+   "can_work": true,
+   "detail": "tested",
+   "skill": "gaps-filled/project-financial-management/manage-contract-note-type-mappings/SKILL.md",
+   "card": "gaps-filled/project-financial-management/manage-contract-note-type-mappings/STATUS.md",
    "evidence": null,
    "note": ""
   },
@@ -8053,6 +8086,39 @@
    "skill": "gaps-filled/project-financial-management/manage-institution-contact-official-types/SKILL.md",
    "card": "gaps-filled/project-financial-management/manage-institution-contact-official-types/STATUS.md",
    "evidence": "gaps-filled/project-financial-management/evidence/batch-02/ORA_GMS_MANAGE_INSTITUTION_CONTACT_OFFICIAL_TYPES",
+   "note": ""
+  },
+  {
+   "module": "Project Financial Management",
+   "task": "Manage Institutions",
+   "task_code": "ORA_GMS_MANAGE_INSTITUTIONS",
+   "can_work": true,
+   "detail": "tested",
+   "skill": "gaps-filled/project-financial-management/manage-institutions/SKILL.md",
+   "card": "gaps-filled/project-financial-management/manage-institutions/STATUS.md",
+   "evidence": null,
+   "note": ""
+  },
+  {
+   "module": "Project Financial Management",
+   "task": "Manage Invoice Formats",
+   "task_code": "PJB_MANAGE_INVOICE_FORMATS",
+   "can_work": true,
+   "detail": "tested",
+   "skill": "gaps-filled/project-financial-management/manage-invoice-formats/SKILL.md",
+   "card": "gaps-filled/project-financial-management/manage-invoice-formats/STATUS.md",
+   "evidence": "gaps-filled/project-financial-management/evidence/batch-18/PJB_MANAGE_INVOICE_FORMATS",
+   "note": ""
+  },
+  {
+   "module": "Project Financial Management",
+   "task": "Manage Invoice Formats: Interproject Billing Formats",
+   "task_code": "PJB_MANAGE_INVOICE_FORMATS_FOR_INTERPROJECT_BILLING",
+   "can_work": true,
+   "detail": "tested",
+   "skill": "gaps-filled/project-financial-management/manage-invoice-formats-interproject-billing/SKILL.md",
+   "card": "gaps-filled/project-financial-management/manage-invoice-formats-interproject-billing/STATUS.md",
+   "evidence": null,
    "note": ""
   },
   {
@@ -8827,12 +8893,45 @@
   },
   {
    "module": "Project Financial Management",
+   "task": "Manage Region Layouts",
+   "task_code": "PJF_MANAGE_REGION_LAYOUTS",
+   "can_work": true,
+   "detail": "tested",
+   "skill": "gaps-filled/project-financial-management/manage-region-layouts/SKILL.md",
+   "card": "gaps-filled/project-financial-management/manage-region-layouts/STATUS.md",
+   "evidence": null,
+   "note": ""
+  },
+  {
+   "module": "Project Financial Management",
    "task": "Manage Releases",
    "task_code": "PJT_MANAGE_RELEASES",
    "can_work": true,
    "detail": "tested",
    "skill": "gaps-filled/project-financial-management/manage-releases/SKILL.md",
    "card": "gaps-filled/project-financial-management/manage-releases/STATUS.md",
+   "evidence": null,
+   "note": ""
+  },
+  {
+   "module": "Project Financial Management",
+   "task": "Manage Reporting Resource Breakdown Structures",
+   "task_code": "PJF_MANAGE_REPORTING_RESOURCE_BREAKDOWN_STRUCTURES",
+   "can_work": true,
+   "detail": "tested",
+   "skill": "gaps-filled/project-financial-management/manage-reporting-resource-breakdown-structures/SKILL.md",
+   "card": "gaps-filled/project-financial-management/manage-reporting-resource-breakdown-structures/STATUS.md",
+   "evidence": null,
+   "note": ""
+  },
+  {
+   "module": "Project Financial Management",
+   "task": "Manage Resource Pools",
+   "task_code": "PJR_MANAGE_RESOURCE_POOLS",
+   "can_work": true,
+   "detail": "tested",
+   "skill": "gaps-filled/project-financial-management/manage-resource-pools/SKILL.md",
+   "card": "gaps-filled/project-financial-management/manage-resource-pools/STATUS.md",
    "evidence": null,
    "note": ""
   },
@@ -9124,17 +9223,6 @@
   },
   {
    "module": "Project Financial Management",
-   "task": "Manage Action Controls",
-   "task_code": "PJF_MANAGE_ACTION_CONTROLS",
-   "can_work": false,
-   "detail": "open",
-   "skill": null,
-   "card": null,
-   "evidence": null,
-   "note": "not filled yet"
-  },
-  {
-   "module": "Project Financial Management",
    "task": "Manage Attributes for Issues and Deliverables",
    "task_code": "PJT_MANAGE_CUSTOM_ATTRIBUTES_FOR_ISSUES_AND_DELIVERABLES",
    "can_work": false,
@@ -9181,28 +9269,6 @@
    "module": "Project Financial Management",
    "task": "Manage Billing Resource Breakdown Structures: Intercompany Indicator",
    "task_code": "PJF_INTERCOMPANY_INDICATOR_BILLING_RESOURCE_BREAKDOWN_STRUCT",
-   "can_work": false,
-   "detail": "open",
-   "skill": null,
-   "card": null,
-   "evidence": null,
-   "note": "not filled yet"
-  },
-  {
-   "module": "Project Financial Management",
-   "task": "Manage Capitalized Interest Rates",
-   "task_code": "PJC_MANAGE_CAPITALIZED_INTEREST_RATES",
-   "can_work": false,
-   "detail": "open",
-   "skill": null,
-   "card": null,
-   "evidence": null,
-   "note": "not filled yet"
-  },
-  {
-   "module": "Project Financial Management",
-   "task": "Manage Contract Note Type Mappings",
-   "task_code": "OKC_MANAGE_CONTRACTS_NOTE_TYPE_MAPPINGS",
    "can_work": false,
    "detail": "open",
    "skill": null,
@@ -9267,41 +9333,8 @@
   },
   {
    "module": "Project Financial Management",
-   "task": "Manage Institutions",
-   "task_code": "ORA_GMS_MANAGE_INSTITUTIONS",
-   "can_work": false,
-   "detail": "open",
-   "skill": null,
-   "card": null,
-   "evidence": null,
-   "note": "not filled yet"
-  },
-  {
-   "module": "Project Financial Management",
-   "task": "Manage Invoice Formats",
-   "task_code": "PJB_MANAGE_INVOICE_FORMATS",
-   "can_work": false,
-   "detail": "failed",
-   "skill": null,
-   "card": "gaps-filled/project-financial-management/manage-invoice-formats/STATUS.md",
-   "evidence": "gaps-filled/project-financial-management/evidence/batch-18/PJB_MANAGE_INVOICE_FORMATS",
-   "note": "failed: Oracle needs a valid InvoiceGroupName and a valid detail row, and neither can be read: the export is empty, there is no REST resource, no lookup holds the..."
-  },
-  {
-   "module": "Project Financial Management",
    "task": "Manage Invoice Formats: Intercompany Billing Formats",
    "task_code": "PJB_MANAGE_INVOICE_FORMATS_FOR_INTERCOMPANY_BILLING",
-   "can_work": false,
-   "detail": "open",
-   "skill": null,
-   "card": null,
-   "evidence": null,
-   "note": "not filled yet"
-  },
-  {
-   "module": "Project Financial Management",
-   "task": "Manage Invoice Formats: Interproject Billing Formats",
-   "task_code": "PJB_MANAGE_INVOICE_FORMATS_FOR_INTERPROJECT_BILLING",
    "can_work": false,
    "detail": "open",
    "skill": null,
@@ -9619,28 +9652,6 @@
   },
   {
    "module": "Project Financial Management",
-   "task": "Manage Region Layouts",
-   "task_code": "PJF_MANAGE_REGION_LAYOUTS",
-   "can_work": false,
-   "detail": "open",
-   "skill": null,
-   "card": null,
-   "evidence": null,
-   "note": "not filled yet"
-  },
-  {
-   "module": "Project Financial Management",
-   "task": "Manage Reporting Resource Breakdown Structures",
-   "task_code": "PJF_MANAGE_REPORTING_RESOURCE_BREAKDOWN_STRUCTURES",
-   "can_work": false,
-   "detail": "open",
-   "skill": null,
-   "card": null,
-   "evidence": null,
-   "note": "not filled yet"
-  },
-  {
-   "module": "Project Financial Management",
    "task": "Manage Resource Classes",
    "task_code": "PJF_MANAGE_RESOURCE_CLASS_ATTRIBUTES",
    "can_work": false,
@@ -9654,17 +9665,6 @@
    "module": "Project Financial Management",
    "task": "Manage Resource Classes: Spread Curves",
    "task_code": "PJF_MANAGE_SPREAD_CURVE_ON_RESOURCE_CLASSES",
-   "can_work": false,
-   "detail": "open",
-   "skill": null,
-   "card": null,
-   "evidence": null,
-   "note": "not filled yet"
-  },
-  {
-   "module": "Project Financial Management",
-   "task": "Manage Resource Pools",
-   "task_code": "PJR_MANAGE_RESOURCE_POOLS",
    "can_work": false,
    "detail": "open",
    "skill": null,

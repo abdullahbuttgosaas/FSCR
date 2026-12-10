@@ -1,8 +1,8 @@
 ---
 skill_id: "gosaas.gap-fills.project-financial-management.manage-grants-management-descriptive-flexfields"
 name: "Manage Grants Management Descriptive Flexfields (GoSaaS gap fill)"
-description: "Add ONE new, disabled context with one text segment to the Project descriptive flexfield through FSCR's setup-task CSV export and import, then prove it with a second export. New records only. Added by GoSaaS, not part of official FSCR."
-origin: "GoSaaS gap fill, Project Financial Management sitting 8 (AB), 2026-12-05. Written and tested live on one test environment. NOT official FSCR."
+description: "Add ONE new, disabled context with ONE context-sensitive text segment to a descriptive flexfield of this task through FSCR's setup-task CSV export and import, then prove it with a second export. New contexts only. Added by GoSaaS, not part of official FSCR."
+origin: "GoSaaS gap fill, Project Financial Management sitting 12 (batch 23), 2026-12-10. Written and tested live on one test environment. NOT official FSCR."
 task_code: "ORA_GMS_MANAGE_PROJECT_FOUNDATION_DESCRIPTIVE_FLEXFIELDS"
 task_name: "Manage Grants Management Descriptive Flexfields"
 offering: "Project Financial Management"
@@ -14,136 +14,137 @@ depends_on:
   - "shared.setup-export.task-level-export"
   - "shared.setup-import.task-level-import"
 side_effects:
-  - "Read-only CSV exports (and REST GETs); one CSV import that adds one new record. Plan as if it stays (this skill never deletes)."
+  - "Read-only CSV exports; one CSV import that adds one new disabled context (with one segment) to `GMS_AWARD_HEADERS_DFF`. The flexfield's own row is sent unchanged. Plan as if the context stays (this skill never deletes)."
 ---
 
 # Manage Grants Management Descriptive Flexfields (GoSaaS gap fill)
 
-> **Added by GoSaaS, not part of official FSCR.** FSCR has a CSV route for this task but no task skill. This skill runs FSCR's scripts in place and never edits an FSCR file.
-> Labels: **VERIFIED** = seen in our live test (2026-12-05) · **GUESS** = judgment, not tested.
+> **Added by GoSaaS, not part of official FSCR.** FSCR has a CSV route for this task but no skill. This skill runs FSCR's scripts in place and never edits an FSCR file.
+> Labels: **VERIFIED** = seen in our live test (2026-12-10) · **GUESS** = judgment, not tested.
 
 ## What it is and when to use
-This task manages the flexfield `GMS_AWARD_HEADERS_DFF`: Grants Management (award header flexfield; the task also covers other GMS_* flexfields, which this skill does not use). This skill adds ONE **new** context (disabled, so no screen shows it) with ONE text segment, using GoSaaS's `dff_context_package.py`. The flexfield's own row is sent unchanged (a child row is processed only with its parent in the same ZIP).
-Do not use it to change, end-date or delete an existing record: a row with an existing key would update it.
+The task maintains the award header flexfield of Grants Management (extra fields on an award). Its export scope holds one flexfield, `GMS_AWARD_HEADERS_DFF` (VERIFIED). A descriptive flexfield (DFF) adds extra fields to a page: global segments show always, context-sensitive segments show only for their context.
+Use this skill to add a **new context** with one **new** text segment. Do not use it to change, enable or delete an existing context or segment, or to add a global segment: those change what every user of the page sees.
+The new context is loaded **disabled** (`EnabledFlag=N`), so no page shows it and nothing changes for other people. Making it visible needs an enabled context and a flexfield deployment: GUESS, not part of this skill.
 
 ## Placeholders
 ```text
-FSCR     = the FSCR root folder (holds core/, shared/ and core/auth/fusionEnv.properties). Read only.
-GAPS     = the gaps-filled folder that holds project-financial-management/scripts/ and common-features/scripts/rest_call.py (in this pack: <FSCR>/gaps-filled)
-RUN      = a NEW empty work folder OUTSIDE FSCR and outside any git repo; no folder in its path named exactly "project" (a name like "gwproject-x" is fine)
-PY       = your Python 3.10+ command (python on Windows, python3 on Mac/Linux)
-PREFIX   = your test prefix, e.g. FSCRT_<INITIALS>_GF_
-DFF      = GMS_AWARD_HEADERS_DFF (the flexfield code; VERIFIED by REST)
-CTX      = the new context code: PREFIX + short name, upper case letters, digits and _
-SEG      = the new segment code: PREFIX + short name
-COL      = a REGISTERED column of the flexfield, e.g. ATTRIBUTE15 (VERIFIED; the helper refuses one used by a global segment). Oracle refuses an unregistered column with FND-2637 and creates nothing: build again with another column and a NEW CTX/SEG name
-VS       = an existing character value set, e.g. Text 150 (read live in Step 2)
+FSCR    = the FSCR root folder (holds core/, shared/ and core/auth/fusionEnv.properties). Read only.
+GAPS    = the gaps-filled folder that holds project-financial-management/scripts/ (in this pack: <FSCR>/gaps-filled)
+RUN     = a NEW empty work folder OUTSIDE FSCR and outside any git repo; no folder in its path named exactly "project"
+PY      = your Python 3.10+ command (python on Windows, python3 on Mac/Linux)
+PREFIX  = your test prefix, e.g. FSCRT_<INITIALS>_GF_
+DFF     = the flexfield code: `GMS_AWARD_HEADERS_DFF` (the only flexfield of this task)
+CONTEXT = the new context code: PREFIX + short name, upper case letters, digits, _ (e.g. PREFIX + DGM9). Must not exist yet.
+SEGMENT = the new segment code: PREFIX + short name (e.g. PREFIX + SGM9). Max 30 characters (the builder refuses longer).
+COLUMN  = the table column the segment uses: a character column that NO global segment of DFF uses (Step 2 lists them). Our test used ATTRIBUTE15.
 ```
-Pick a NAME that does not exist yet. Do not reuse the names of the worked example. Replace every `<...>` before you run a block.
+Pick CONTEXT and SEGMENT codes that do not exist yet (Step 2 lists the existing ones). Do not reuse the names of the worked example.
+In the commands below, replace every `<...>` with its value before you run the block (or set shell variables such as `CONTEXT=...` at the top of the same block and use `"$CONTEXT"`).
 
 ## Shell, logs and counts (read first)
-- Start every shell call with `export PYTHONUTF8=1 MSYS_NO_PATHCONV=1` (Windows Git Bash; write paths as `E:/...`, never `/e/...`). Shell variables do not survive between tool calls. Use bash.
-- **Never print the import log, the export metadata XML or FSCR's `*.out` files whole** (they hold the environment name and the submitting user name). Read the import log only with `read_import_log.py` (Step 4). FSCR's output file names start with the environment name: never copy them into a report.
-- `compare_exports.py` prints whole rows on its "added:" lines (they may hold an audit user name); the steps filter them out with `grep -v "^   added:"`.
-- If an export makes no ZIP, run it again into a NEW folder (read only; up to 3 times, a few minutes apart).
-- A call "hangs" when it has not returned after 10 minutes; exports and imports wait up to 400 seconds by design.
-- Counts grow: on a shared environment the before-export already lists records made by earlier runs of this skill. That is normal.
-- Network drop during the import: if `import.out` has no ProcessId line, wait 10 minutes, run the read-back step, and only if NAME is absent try once more with a NEW name. If the ProcessId line was printed, never import again.
-- Build the ZIP from the export of THIS task. A ZIP built from the export of a sister task is refused with HTTP 400 (VERIFIED), because the metadata inside names the task.
+- Start **every** Bash call with `export PYTHONUTF8=1 MSYS_NO_PATHCONV=1`. On Windows Git Bash write paths as `E:/...` (never `/e/...`). Shell variables do not survive between tool calls: set them again in each call.
+- **Never read the import log with cat, sed or grep**: it holds the environment name and the submitting user name. Read it only with `<PY> -I "<GAPS>/project-financial-management/scripts/read_import_log.py" "<RUN>/import_result"` (prints only the result lines and `IMPORT: PASS` / `IMPORT: FAIL`). VERIFIED
+- To look at any `.out` file, hide addresses first: `sed -E 's#https?://[^ "]+#<URL>#g' "<file>" | tail -5`.
+- FSCR's export and import file names start with the environment name; never copy them into reports. Never open the metadata XML in a report: it holds a user name. The export CSVs hold user names in `CreatedBy` / `LastUpdatedBy`: never print whole rows.
+- If an export makes no ZIP (`NO ZIP`), run it again into a NEW folder (read-only; up to 3 times) and use that folder from then on.
+- **Network drop during the import:** if `import.out` shows an error and **no** ProcessId line, do **not** import again at once. Wait 2 minutes, then run a new export (Step 4): if CONTEXT is not there, nothing was created; try once more. If the ProcessId line **was** printed, the import runs on in Oracle: never import again; fetch its log with FSCR's `shared/setup-import/task-level-import/scripts/get_setup_task_csv_import_result.py --task-code ORA_GMS_MANAGE_PROJECT_FOUNDATION_DESCRIPTIVE_FLEXFIELDS --process-id <n> --token-cache auto --no-open-browser --output "<RUN>/import_result/recovered_process_log.txt"` and read it with `read_import_log.py`. GUESS (no drop happened in this task's test).
+- Do not wrap FSCR scripts in a shell `timeout`; their own `--wait-seconds` is enough.
 
 ## Sign-in
-- Run FSCR scripts from `<FSCR>` with `<PY> -B`; run `rest_call.py` with `<PY> -B` (never `-I`: it must import FSCR's REST client from its own folder). The GoSaaS helpers run with `<PY> -I`.
-- On HTTP 401/403, or a call that hangs, stop it and sign in with FSCR `core/auth/fusion-oauth-authentication`: `cd "<FSCR>"; <PY> -B core/auth/fusion-oauth-authentication/scripts/fusion_login.py --token-cache auto --open-browser > "<RUN>/login.log" 2>&1`. Port 8765 must be free. The person finishes the browser page. Never print `login.log` (it holds the sign-in address).
+- Run FSCR scripts with `<PY> -B`. The GoSaaS helpers run with `<PY> -I`.
+- If a call says HTTP 401/403, or hangs with no output (an expired token waits for a browser sign-in), stop it and sign in with FSCR `core/auth/fusion-oauth-authentication`:
+  `cd "<FSCR>"; <PY> -B core/auth/fusion-oauth-authentication/scripts/fusion_login.py --token-cache auto --open-browser --callback-timeout 600 > "<RUN>/login.log" 2>&1` (a person signs in on the browser tab; do not print the log). A sign-in lasts about an hour. VERIFIED
 - Never print tokens, the server address or user names.
 
 ## Prerequisites
-0. **The flexfield's own row, read live (VERIFIED).** Until a first user context exists this task's export is empty (every file has 0 rows), so the builder takes the flexfield row from REST:
-```bash
-export PYTHONUTF8=1 MSYS_NO_PATHCONV=1
-<PY> -B "<GAPS>/common-features/scripts/rest_call.py" "<FSCR>" /fscmRestApi/resources/11.13.18.05/descriptiveFlexfields --query "q=DescriptiveFlexfieldCode='GMS_AWARD_HEADERS_DFF'" --query onlyData=true --no-open-browser --output "<RUN>/parent.json" > "<RUN>/parent.log" 2>&1
-```
-Expect one row with `ProtectedFlag N` (`MSYS_NO_PATHCONV=1` is needed in Git Bash, else the call fails with an 'Invalid HTTPS authority' error).
-1. **The flexfield** `GMS_AWARD_HEADERS_DFF` (VERIFIED by REST; it appears in the export only after a first context was imported).
-2. **A character value set** (Step 2 checks `Text 150`).
-Nothing else (VERIFIED).
+1. The flexfield DFF must already have its own row in this task's export (`FND_APP_DESCRIPTIVE_FLEXFIELD.csv`). The export lists only flexfields that already have at least one user context or segment (VERIFIED: in our environment `GMS_AWARD_HEADERS_DFF` had one). A context row is processed only when its flexfield row is in the same ZIP, so the builder copies that row **unchanged** from the export. If DFF has no row there, STOP: this skill does not cover it (the builder's `--parent-json` option needs the row from a REST read, GUESS, not tested for this task).
+2. The value set `Text 150` (a seeded character value set) is used for the segment. VERIFIED (existing test segments of this flexfield use it too).
+No other record is needed.
 
 ## Step 1. Read-only export
 ```bash
 export PYTHONUTF8=1 MSYS_NO_PATHCONV=1
-mkdir -p "<RUN>"
 cd "<FSCR>"
 <PY> -B shared/setup-export/task-level-export/scripts/export_setup_task_csv.py \
   --task-code ORA_GMS_MANAGE_PROJECT_FOUNDATION_DESCRIPTIVE_FLEXFIELDS --data \
   --token-cache auto --wait-seconds 400 --poll-interval 15 --no-open-browser \
-  --output-dir "<RUN>/export_before" > "<RUN>/export_before.out" 2>&1; echo "rc=$?"
+  --output-dir "<RUN>/export_before" > "<RUN>/export_before.out" 2>&1
 <PY> -I -c "import sys,zipfile,glob; z=glob.glob(sys.argv[1]+'/*.zip'); print('ZIP written' if z else 'NO ZIP: run again into a new folder'); z and zipfile.ZipFile(z[0]).extractall(sys.argv[1]+'/unz')" "<RUN>/export_before"
-<PY> -I -c "import sys,glob,csv,os; [print(os.path.basename(f), len(list(csv.reader(open(f,encoding='utf-8-sig'))))-1, 'rows') for f in sorted(glob.glob(sys.argv[1]+'/*.csv'))]" "<RUN>/export_before/unz"
+<PY> -I -c "import sys,glob,csv; [print(f.replace(chr(92),'/').split('/')[-1], len(list(csv.reader(open(f,encoding='utf-8-sig'))))-1, 'rows') for f in sorted(glob.glob(sys.argv[1]+'/*.csv'))]" "<RUN>/export_before/unz"
 ```
-Expect `ZIP written` and the 13 CSV files with 0 rows each when nobody has added a context yet (VERIFIED, 'Case A'); if an earlier run added one, the flexfield and its contexts are listed ('Case B'). In Case A the grep checks in this step print 0 because the files are empty. The context rows are in `ORA_FND_APP_DESCRIPTIVE_FLEXFIELD_CONTEXT.csv` and the segment rows of the contexts are in `ORA_FND_APP_DESCRIPTIVE_FLEXFIELD_SEGMENT.csv` (the file `..._CONTEXT_SEGMENT.csv` is something else and stays unchanged; VERIFIED). Check that CTX and SEG are not already used: `grep -c '<CTX>' "<RUN>/export_before/unz/ORA_FND_APP_DESCRIPTIVE_FLEXFIELD_CONTEXT.csv"`, and the same with `<SEG>` on the SEGMENT file, must print 0. COL is checked by the helper in Step 3 (it refuses a column used by a global segment).
+Expect 13 CSV files plus `ASM_SETUP_CSV_METADATA.xml` (not counted). VERIFIED. The ones that matter: `FND_APP_DESCRIPTIVE_FLEXFIELD.csv` (flexfield rows), `ORA_FND_APP_DESCRIPTIVE_FLEXFIELD_CONTEXT.csv` (contexts), `ORA_FND_APP_DESCRIPTIVE_FLEXFIELD_SEGMENT.csv` (context-sensitive segments), `ORA_FND_APP_DESCRIPTIVE_FLEXFIELD_GLOBAL_SEGMENT.csv` (global segments). Row counts grow with every earlier test; any count is normal.
 
-## Step 2. Check the value set (read only)
+## Step 2. List the flexfields, contexts, segments and used columns (codes only)
 ```bash
 export PYTHONUTF8=1 MSYS_NO_PATHCONV=1
-<PY> -B "<GAPS>/common-features/scripts/rest_call.py" "<FSCR>" /fscmRestApi/resources/11.13.18.05/valueSets --query onlyData=true --query "q=ValueSetCode='Text 150'" --query fields=ValueSetCode,ValueDataType --no-open-browser --output "<RUN>/vs.json" > "<RUN>/rest1.out" 2>&1
-<PY> -I -c "import json,sys; d=json.load(open(sys.argv[1])); print('value set found' if d['count'] else 'NOT FOUND: pick another character value set from the export segment rows')" "<RUN>/vs.json"
+<PY> -I -c "
+import csv,sys
+d=sys.argv[1]+'/'; P='FND_APP_DESCRIPTIVE_FLEXFIELD.DescriptiveFlexfieldCode'
+rd=lambda n: list(csv.DictReader(open(d+n,encoding='utf-8-sig')))
+print('flexfields:', [r['DescriptiveFlexfieldCode'] for r in rd('FND_APP_DESCRIPTIVE_FLEXFIELD.csv')])
+for r in rd('ORA_FND_APP_DESCRIPTIVE_FLEXFIELD_CONTEXT.csv'): print('context', r[P], r['ContextCode'], 'enabled', r['EnabledFlag'])
+for r in rd('ORA_FND_APP_DESCRIPTIVE_FLEXFIELD_SEGMENT.csv'): print('segment', r[P], r['SegmentCode'], r['ColumnName'])
+print('global segment columns:', sorted((r[P], r['ColumnName']) for r in rd('ORA_FND_APP_DESCRIPTIVE_FLEXFIELD_GLOBAL_SEGMENT.csv')))
+" "<RUN>/export_before/unz"
 ```
-VERIFIED: `Text 150` exists (VARCHAR2).
+- DFF must be in the `flexfields:` list (else STOP, see Prerequisite 1). 
+- CONTEXT and SEGMENT must not be in the lists. COLUMN must not be a global segment column of DFF. A context-sensitive column already used by **another** context is fine: each context has its own segments (VERIFIED: our test context reused the column of an earlier test context). Use the same kind of column the existing segments of DFF use (for example `ATTRIBUTE1`..`ATTRIBUTE30`, or `ATTRIBUTE_CHAR1`.. when the flexfield's segments use those).
 
-## Step 3. Build the package
+## Step 3. Build the package and import
+Approval: the person must approve the environment, the task and CONTEXT before this step (a brief that names them and says proceed is the approval).
 ```bash
 export PYTHONUTF8=1 MSYS_NO_PATHCONV=1
 <PY> -I "<GAPS>/project-financial-management/scripts/dff_context_package.py" \
-  --export-dir "<RUN>/export_before/unz" --dff GMS_AWARD_HEADERS_DFF --parent-json "<RUN>/parent.json" --prefix "<PREFIX>" \
-  --context <CTX> --segment <SEG> --column <COL> --value-set "<VS>" --enabled N \
-  --out-dir "<RUN>/payload" --zip-name new.zip
-```
-Expect (VERIFIED) `FND_APP_DESCRIPTIVE_FLEXFIELD.csv: 1 rows (parent, unchanged)`, `ORA_FND_APP_DESCRIPTIVE_FLEXFIELD_CONTEXT.csv: 1 rows`, `ORA_FND_APP_DESCRIPTIVE_FLEXFIELD_SEGMENT.csv: 1 rows` and the ZIP path (`<RUN>/payload/new.zip`). The context is disabled (`--enabled N`), so no screen shows it.
-
-## Step 4. Import
-Approval: the person must approve the environment, the task and NAME before this step (a brief that names them and says proceed is the approval).
-```bash
-export PYTHONUTF8=1 MSYS_NO_PATHCONV=1
+  --export-dir "<RUN>/export_before/unz" --dff <DFF> --prefix <PREFIX> \
+  --context <CONTEXT> --segment <SEGMENT> --column <COLUMN> --value-set "Text 150" --enabled N \
+  --out-dir "<RUN>/payload" --zip-name dff.zip
 cd "<FSCR>"
 <PY> -B shared/setup-import/task-level-import/scripts/import_setup_task_csv.py \
   --task-code ORA_GMS_MANAGE_PROJECT_FOUNDATION_DESCRIPTIVE_FLEXFIELDS --task-name "Manage Grants Management Descriptive Flexfields" \
-  --zip-file "<RUN>/payload/new.zip" \
-  --token-cache auto --wait-seconds 400 --poll-interval 15 --no-open-browser \
-  --output-dir "<RUN>/import_result" > "<RUN>/import.out" 2>&1; echo "rc=$?"
+  --zip-file "<RUN>/payload/dff.zip" \
+  --token-cache auto --wait-seconds 500 --poll-interval 15 --no-open-browser \
+  --output-dir "<RUN>/import_result" > "<RUN>/import.out" 2>&1
 grep -o "Started setup task CSV import process: [0-9]*" "<RUN>/import.out"
 <PY> -I "<GAPS>/project-financial-management/scripts/read_import_log.py" "<RUN>/import_result"
 ```
-Keep the ProcessId; it is the only key to the full log. FSCR may print `StatusCode: (unknown)`; that is normal.
-Success (VERIFIED): `Business object: Application Descriptive Flexfield. Status: Completed successfully`, `A total of 3 rows were processed. 0 rows of them failed`, `IMPORT: PASS`.
+- The builder must print `FND_APP_DESCRIPTIVE_FLEXFIELD.csv: 1 rows (parent, unchanged)`, `..._CONTEXT.csv: 1 rows`, `..._SEGMENT.csv: 1 rows` and `wrote <RUN>/payload/dff.zip`. VERIFIED. It writes every other file of the export header only, copies the metadata XML unchanged, and refuses a code without PREFIX, an existing context, a segment code over 30 characters and a column used by a global segment.
+- If the builder prints `refused:`, do NOT import; fix the value it names.
+- Keep the ProcessId; it is the only key to the full log. FSCR may print `StatusCode: (unknown)`; that is normal.
+- Success (VERIFIED): `Business object: Application Descriptive Flexfield. Status: Completed successfully`, `A total of 3 rows were processed. 0 rows of them failed` (flexfield row + context + segment), `IMPORT: PASS`.
 
-## Step 5. Read back (second export compared with the first)
-Run this step also when the import failed.
+## Step 4. Read back (second export and compare)
+Run this step also when the import failed: it proves whether anything changed.
 ```bash
 export PYTHONUTF8=1 MSYS_NO_PATHCONV=1
 cd "<FSCR>"
 <PY> -B shared/setup-export/task-level-export/scripts/export_setup_task_csv.py \
   --task-code ORA_GMS_MANAGE_PROJECT_FOUNDATION_DESCRIPTIVE_FLEXFIELDS --data \
   --token-cache auto --wait-seconds 400 --poll-interval 15 --no-open-browser \
-  --output-dir "<RUN>/export_after" > "<RUN>/export_after.out" 2>&1; echo "rc=$?"
+  --output-dir "<RUN>/export_after" > "<RUN>/export_after.out" 2>&1
 <PY> -I -c "import sys,zipfile,glob; z=glob.glob(sys.argv[1]+'/*.zip'); print('ZIP written' if z else 'NO ZIP: run again into a new folder'); z and zipfile.ZipFile(z[0]).extractall(sys.argv[1]+'/unz')" "<RUN>/export_after"
+<PY> -I "<GAPS>/project-financial-management/scripts/compare_exports.py" "<RUN>/export_before/unz" "<RUN>/export_after/unz" \
+  --key ORA_FND_APP_DESCRIPTIVE_FLEXFIELD_CONTEXT.csv=ContextCode --key ORA_FND_APP_DESCRIPTIVE_FLEXFIELD_SEGMENT.csv=SegmentCode \
+  --expect ORA_FND_APP_DESCRIPTIVE_FLEXFIELD_CONTEXT.csv=<CONTEXT> --expect ORA_FND_APP_DESCRIPTIVE_FLEXFIELD_SEGMENT.csv=<SEGMENT>
 ```
+`RESULT: PASS` = nothing removed or changed in any file (the flexfield row shows `changed 0`) and CONTEXT and SEGMENT are among the added rows. VERIFIED. On the `added:` lines the two keyed files show only the codes. If another person loads into the same flexfield at the same time, their codes also show as added: that is not a change.
+Then check that the new context is disabled:
 ```bash
-export PYTHONUTF8=1
-S="<GAPS>/project-financial-management/scripts"
-<PY> -I "$S/compare_exports.py" "<RUN>/export_before/unz" "<RUN>/export_after/unz" --key ORA_FND_APP_DESCRIPTIVE_FLEXFIELD_CONTEXT.csv=ContextCode | grep -v "^   added:"
-<PY> -I "$S/row_check.py" "<RUN>/export_after/unz/ORA_FND_APP_DESCRIPTIVE_FLEXFIELD_CONTEXT.csv" ContextCode "<CTX>" "EnabledFlag=N"
+<PY> -I -c "import csv,sys; r=[x for x in csv.DictReader(open(sys.argv[1]+'/ORA_FND_APP_DESCRIPTIVE_FLEXFIELD_CONTEXT.csv',encoding='utf-8-sig')) if x['ContextCode']==sys.argv[2]]; print(sys.argv[2], 'found' if r else 'NOT FOUND', 'enabled', r[0]['EnabledFlag'] if r else '-')" "<RUN>/export_after/unz" <CONTEXT>
 ```
-PASS = `added 1` on the context file and on the segment file (and on the flexfield file when the before-export was empty), `removed 0, changed 0` everywhere, `RESULT: PASS`, `CHECK: PASS` (VERIFIED). If another person added a context to the same package between your two exports, extra `added` rows are normal; your own CTX must be there.
+Expect `found enabled N`. VERIFIED
 
 ## Rules and limits
-1. New contexts only; never send an existing context code. The flexfield row goes in unchanged (read from the export).
-2. The test context stays (no delete); it is disabled and used on no page. A column is used only inside the context, but the helper refuses columns used by global segments.
-3. This skill adds a context to flexfield `GMS_AWARD_HEADERS_DFF`. Other tasks may share the flexfield or its export package (see the first paragraph); run their tests one after the other.
-4. Tested on one environment, release 11.13.26.10.0, on 2026-12-05 (VERIFIED, one text segment).
+1. New contexts only; never import a full export and never send an existing context or segment.
+2. Keep all files of the export in the package (the builder does); the flexfield row and the metadata XML unchanged.
+3. Load the context disabled. Never add global segments and never deploy the flexfield from this skill.
+4. Test contexts stay (no delete).
+5. Tested on one environment, release 11.13.26.10.0.
 
-## Worked example (VERIFIED, 2026-12-05). Do not reuse these names.
+## Worked example (VERIFIED, 2026-12-10). Do not reuse these names.
 | Step | Result |
 |---|---|
-| Export before | flexfield rows, contexts and segments as listed (counts depend on earlier work) |
-| New record | context `GAPFILL_AB_PF19_GM` (disabled) with one text segment on `ATTRIBUTE15`, value set Text 150, flexfield `GMS_AWARD_HEADERS_DFF` |
-| Import | ProcessId 100004744544181: 3 rows processed, 0 failed; IMPORT: PASS |
-| Export after | context and segment added, removed 0, changed 0: RESULT: PASS; CHECK: PASS |
+| Export before | flexfield GMS_AWARD_HEADERS_DFF: 2 context rows and 2 segment rows in the task export (earlier test contexts, all disabled) |
+| New records | context `FSCRT_AA_GF_DGM1` (disabled) with segment `FSCRT_AA_GF_SGM1` on column ATTRIBUTE15, value set Text 150 |
+| Import | ProcessId 100004743628072: 3 rows processed, 0 failed; IMPORT: PASS |
+| Export after + compare | contexts 2 -> 3, segments 2 -> 3; added only the two new codes, removed 0, changed 0: RESULT PASS; context enabled N |

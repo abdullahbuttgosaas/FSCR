@@ -8,7 +8,7 @@ task_name: "Manage Action Controls"
 offering: "Project Financial Management"
 dataloader_import_mode: "FSM"
 owner_team: "GoSaaS"
-version: "1.0.0"
+version: "1.0.1"
 depends_on:
   - "core.auth.fusion-oauth-authentication"
   - "shared.setup-export.task-level-export"
@@ -24,7 +24,7 @@ side_effects:
 
 ## What it is and when to use
 Action controls say which actions users may **not** take in Oracle on projects that were imported from a third-party source application (for example update the project number), so that the source application stays the master. Each control row names a source application (PmProductCode, a code of the lookup `PJF_PM_PRODUCT_CODE`) and an action code. This skill adds a **new** action control on your **own** test source application, written in full.
-The export lists every action control of every source application (VERIFIED: on our environment it held 0 rows before the test).
+The export lists every action control of every source application (VERIFIED: on our environment it held 0 rows before our first test; each later run adds its rows, so expect 0 or more rows from earlier runs).
 Use this skill to add a **new** action control. Do not use it to change, end-date or delete an existing one: a row with an existing key would update it.
 
 ## Placeholders
@@ -39,7 +39,7 @@ DESC     = a short neutral description, e.g. "GoSaaS gap fill test action contro
 START    = a start date in the export's format (YYYY/MM/DD), e.g. 2026/01/01
 ACTION   = the action code to control; VERIFIED: UPDATE_PROJECT_NUMBER
 ```
-Pick a NAME that does not exist yet (Step 1 says whether it is free). Do not reuse the names of the worked example.
+NAME must already exist as a source application code (Step 2 checks it; if it is missing, make it first with Prerequisite 1), and it must not have an action control for the same action yet (Step 1 shows the existing action controls). Do not reuse the names of the worked example.
 Replace every `<...>` before you run a block (or set shell variables at the top of the same block).
 
 ## Shell, logs and counts (read first)

@@ -2,8 +2,8 @@
 
 Generated from the tracker by `gaps-filled/rebuild_index.py`. Do not edit by hand. Agents: use `index.json`.
 
-- **Can work: 1,039** (use the skill)
-- **Cannot work yet: 287**
+- **Can work: 1,048** (use the skill)
+- **Cannot work yet: 278**
 
 Total tasks: 1,326. Screen-only waiting for a consultant: 108. Screen-only done on the Oracle screen: 0.
 
@@ -765,7 +765,7 @@ Oracle skills are in `fscr-main/fscr-module-test-pack/`. If its `pillars` folder
 |---|---|---|
 | Manage E-Business Suite Receivables System Options for Coexistence | No | do this on the Oracle screen; steps are on the card (no CSV package or REST route) ([card](gaps-filled/revenue-management/manage-ebs-receivables-system-options-coexistence/STATUS.md)) |
 
-## Project Financial Management (141 of 214 can work)
+## Project Financial Management (150 of 214 can work)
 
 | Task | Can work | Skill or reason |
 |---|---|---|
@@ -779,6 +779,7 @@ Oracle skills are in `fscr-main/fscr-module-test-pack/`. If its `pillars` folder
 | Manage Account Rules: Payables | Yes | [skill](gaps-filled/project-financial-management/update-payables-account-rules/SKILL.md) |
 | Manage Account Rules: Purchasing | Yes | [skill](gaps-filled/project-financial-management/manage-purchasing-account-rules/SKILL.md) |
 | Manage Account Rules: Receipt Accounting | Yes | [skill](gaps-filled/project-financial-management/update-receiving-account-rules/SKILL.md) |
+| Manage Action Controls | Yes | [skill](gaps-filled/project-financial-management/manage-action-controls/SKILL.md) |
 | Manage Assistance Listing Numbers | Yes | [skill](gaps-filled/project-financial-management/manage-assistance-listing-numbers/SKILL.md) |
 | Manage Audit Types | Yes | [skill](fscr-main/fscr-module-test-pack/pillars/hcm/global-payroll/payroll-common/manage-audit-types/SKILL.md) |
 | Manage Award Purpose Codes | Yes | [skill](gaps-filled/project-financial-management/manage-award-purpose-codes/SKILL.md) |
@@ -790,12 +791,14 @@ Oracle skills are in `fscr-main/fscr-module-test-pack/`. If its `pillars` folder
 | Manage Burden Schedules | Yes | [skill](gaps-filled/project-financial-management/manage-burden-schedules/SKILL.md) |
 | Manage Burden Structures | Yes | [skill](gaps-filled/project-financial-management/manage-burden-structures/SKILL.md) |
 | Manage Capitalized Interest Rate Schedules | Yes | [skill](gaps-filled/project-financial-management/manage-capitalized-interest-rate-schedules/SKILL.md) |
+| Manage Capitalized Interest Rates | Yes | [skill](gaps-filled/project-financial-management/manage-capitalized-interest-rates/SKILL.md) |
 | Manage Certifications | Yes | [skill](gaps-filled/project-financial-management/manage-certifications/SKILL.md) |
 | Manage Contract Cancellation Reasons | Yes | [skill](gaps-filled/project-financial-management/manage-contract-cancellation-reasons/SKILL.md) |
 | Manage Contract Close Reasons | Yes | [skill](gaps-filled/project-financial-management/manage-contract-close-reasons/SKILL.md) |
 | Manage Contract Contact Roles | Yes | [skill](gaps-filled/project-financial-management/manage-contract-contact-roles/SKILL.md) |
 | Manage Contract Hold Reasons | Yes | [skill](gaps-filled/project-financial-management/manage-contract-hold-reasons/SKILL.md) |
 | Manage Contract Interaction Standard Lookups | Yes | [skill](gaps-filled/project-financial-management/manage-contract-interaction-lookups/SKILL.md) |
+| Manage Contract Note Type Mappings | Yes | [skill](gaps-filled/project-financial-management/manage-contract-note-type-mappings/SKILL.md) |
 | Manage Contract Note Types | Yes | [skill](gaps-filled/project-financial-management/manage-contract-note-types/SKILL.md) |
 | Manage Contract Party Roles | Yes | [skill](gaps-filled/project-financial-management/manage-contract-party-roles/SKILL.md) |
 | Manage Contract Relationship Types | Yes | [skill](gaps-filled/project-financial-management/manage-contract-relationship-types/SKILL.md) |
@@ -819,6 +822,9 @@ Oracle skills are in `fscr-main/fscr-module-test-pack/`. If its `pillars` folder
 | Manage Grants Management Value Sets | Yes | [skill](gaps-filled/project-financial-management/manage-grants-value-sets/SKILL.md) |
 | Manage Grants Reference Types | Yes | [skill](gaps-filled/project-financial-management/manage-grants-reference-types/SKILL.md) |
 | Manage Institution Contact Official Types | Yes | [skill](gaps-filled/project-financial-management/manage-institution-contact-official-types/SKILL.md) |
+| Manage Institutions | Yes | [skill](gaps-filled/project-financial-management/manage-institutions/SKILL.md) |
+| Manage Invoice Formats | Yes | [skill](gaps-filled/project-financial-management/manage-invoice-formats/SKILL.md) |
+| Manage Invoice Formats: Interproject Billing Formats | Yes | [skill](gaps-filled/project-financial-management/manage-invoice-formats-interproject-billing/SKILL.md) |
 | Manage Invoice Methods | Yes | [skill](gaps-filled/project-financial-management/manage-invoice-methods/SKILL.md) |
 | Manage Invoice Methods: Intercompany Billing Indicator | Yes | [skill](gaps-filled/project-financial-management/manage-invoice-methods-intercompany-billing/SKILL.md) |
 | Manage Issue Types | Yes | [skill](gaps-filled/project-financial-management/manage-issue-types/SKILL.md) |
@@ -889,7 +895,10 @@ Oracle skills are in `fscr-main/fscr-module-test-pack/`. If its `pillars` folder
 | Manage Project Workday Patterns | Yes | [skill](gaps-filled/project-financial-management/manage-project-workday-patterns/SKILL.md) |
 | Manage Rate Change Reasons | Yes | [skill](gaps-filled/project-financial-management/manage-rate-change-reasons/SKILL.md) |
 | Manage Rate Schedules | Yes | [skill](fscr-main/fscr-module-test-pack/pillars/erp/project-financial-management/project-foundation/manage-rate-schedules/SKILL.md) |
+| Manage Region Layouts | Yes | [skill](gaps-filled/project-financial-management/manage-region-layouts/SKILL.md) |
 | Manage Releases | Yes | [skill](gaps-filled/project-financial-management/manage-releases/SKILL.md) |
+| Manage Reporting Resource Breakdown Structures | Yes | [skill](gaps-filled/project-financial-management/manage-reporting-resource-breakdown-structures/SKILL.md) |
+| Manage Resource Pools | Yes | [skill](gaps-filled/project-financial-management/manage-resource-pools/SKILL.md) |
 | Manage Revenue Categories | Yes | [skill](gaps-filled/project-financial-management/manage-revenue-categories/SKILL.md) |
 | Manage Revenue Methods | Yes | [skill](gaps-filled/project-financial-management/manage-revenue-methods/SKILL.md) |
 | Manage Revenue Methods: Intercompany Billing Indicator | Yes | [skill](gaps-filled/project-financial-management/manage-revenue-methods-intercompany-billing/SKILL.md) |
@@ -916,23 +925,17 @@ Oracle skills are in `fscr-main/fscr-module-test-pack/`. If its `pillars` folder
 | Configure Project Numbering | No | failed: With NumberType NUMERIC, N, Numeric or NUM Oracle says "The value of the attribute Type isn't valid" (the coded values are not the meanings) ([card](gaps-filled/project-financial-management/configure-project-numbering/STATUS.md)) |
 | Distribute and Install Desktop Integrator Client | No | not filled yet |
 | Manage Accounting Periods for Project Financial Management | No | not filled yet |
-| Manage Action Controls | No | not filled yet |
 | Manage Attributes for Issues and Deliverables | No | not filled yet |
 | Manage Attributes for Project Resource Requests | No | not filled yet |
 | Manage Attributes for Requirements | No | not filled yet |
 | Manage Award Templates | No | not filled yet |
 | Manage Billing Resource Breakdown Structures: Intercompany Indicator | No | not filled yet |
-| Manage Capitalized Interest Rates | No | not filled yet |
-| Manage Contract Note Type Mappings | No | not filled yet |
 | Manage Employees and Contingent Workers for Project Resource Management | No | not filled yet |
 | Manage Enterprise Project Structure: to Be Deprecated | No | not filled yet |
 | Manage Grants Management Business Unit Implementation Options | No | not filled yet |
 | Manage Grants Management Messages | No | not filled yet |
 | Manage Grants Personnel | No | not filled yet |
-| Manage Institutions | No | not filled yet |
-| Manage Invoice Formats | No | failed: Oracle needs a valid InvoiceGroupName and a valid detail row, and neither can be read: the export is empty, there is no REST resource, no lookup holds the... ([card](gaps-filled/project-financial-management/manage-invoice-formats/STATUS.md)) |
 | Manage Invoice Formats: Intercompany Billing Formats | No | not filled yet |
-| Manage Invoice Formats: Interproject Billing Formats | No | not filled yet |
 | Manage Invoice Templates | No | not filled yet |
 | Manage Job Mappings | No | not filled yet |
 | Manage Key Performance Indicators | No | not filled yet |
@@ -961,11 +964,8 @@ Oracle skills are in `fscr-main/fscr-module-test-pack/`. If its `pillars` folder
 | Manage Project Unit Options: Performance Reporting Options | No | not filled yet |
 | Manage Project Unit Set Assignments | No | not filled yet |
 | Manage Project User Provisioning | No | not filled yet |
-| Manage Region Layouts | No | not filled yet |
-| Manage Reporting Resource Breakdown Structures | No | not filled yet |
 | Manage Resource Classes | No | not filled yet |
 | Manage Resource Classes: Spread Curves | No | not filled yet |
-| Manage Resource Pools | No | not filled yet |
 | Manage Sponsors | No | not filled yet |
 | Manage Standard Unit Costs | No | not filled yet |
 | Manage Target Utilization Percentages | No | not filled yet |

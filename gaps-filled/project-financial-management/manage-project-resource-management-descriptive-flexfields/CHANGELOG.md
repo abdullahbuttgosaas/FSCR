@@ -1,7 +1,9 @@
-# Changelog: Manage Project Resource Management Descriptive Flexfields
+# CHANGELOG: Manage Project Resource Management Descriptive Flexfields
 
-## 1.0.0 (2026-12-05, AB, batch 20)
-- Written from the export of this task, REST and Oracle's answers. Own tries:
-  - Try 1 ATTRIBUTE_CHAR2: ProcessId 100004744543359, 3 rows, PASS
-- Fresh tests: FSCRT_AB_GF_RMF (ProcessId 100004744545865, fresh F)
-- Tester notes: Fresh F passed first run. Suggestions not applied (no failure, no wrong sentence): state the expected row counts of the Case B before-export; say plainly that two contexts may use the same column; grep -c exits 1 when it prints 0 (expected); the builder prints a mixed-slash path (cosmetic); give a ready variable block per step.
+## 1.0.0 (2026-12-10, AA)
+- First version (template `scripts/gen/gen_s12_skills.py`, builder `scripts/dff_context_package.py`). Own test context `FSCRT_AA_GF_DRM1`, ProcessId 100004743628056: PASS.
+- Fresh F: `FSCRT_AA_GF_DRM2F`, ProcessId 100004744592189: PASS, no wrong sentence. No re-test needed.
+
+## Tester suggestions (not applied)
+- Mention ORA_FND_APP_DESCRIPTIVE_FLEXFIELD_CONTEXT_SEGMENT.csv (1 row, the flexfield's context segment; sent header only, unchanged).
+- The worked example's before count is now higher (the skill already says any count is normal).

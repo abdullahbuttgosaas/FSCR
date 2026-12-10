@@ -8,7 +8,7 @@ task_name: "Manage Invoice Formats: Interproject Billing Formats"
 offering: "Project Financial Management"
 dataloader_import_mode: "FSM"
 owner_team: "GoSaaS"
-version: "1.0.0"
+version: "1.0.1"
 depends_on:
   - "core.auth.fusion-oauth-authentication"
   - "shared.setup-export.task-level-export"
@@ -47,7 +47,7 @@ Replace every `<...>` before you run a block (or set shell variables at the top 
 - Start every shell call with `export PYTHONUTF8=1` (Windows Git Bash also `MSYS_NO_PATHCONV=1`; write paths as `E:/...`). Shell variables do not survive between tool calls. Use bash (in zsh an unquoted variable holding two words stays one argument).
 - **Never read the import log or the export metadata XML with cat, sed or grep**, and never list `import_result` with `ls`: the log holds the environment name and the submitting user name, and FSCR's output file names start with the environment name. Read the log only with `<PY> -I "<GAPS>/project-financial-management/scripts/read_import_log.py" "<RUN>/import_result"`.
 - `import.out` (FSCR's console output) is not the import log: the one `grep -o` in Step 4 prints only the ProcessId and is allowed.
-- `compare_exports.py` prints whole rows on its "added:" lines (they may hold an audit user name); Step 5 filters them out. Never paste them into reports.
+- `compare_exports.py` prints, on its "added:" lines, the key of each added row for a file compared with `--key`, and the whole row (cut at 120 characters) for a file compared without one (VERIFIED); a whole row may hold an audit user name, so Step 5 filters these lines out. Never paste them into reports.
 - If an export makes no ZIP, run it again into a NEW folder (read only; up to 3 times, a few minutes apart).
 - Counts grow: on a shared environment the before-export already lists records made by earlier runs of this skill. That is normal.
 - A call "hangs" when it has not returned after 10 minutes (output goes to a file; exports and imports wait up to 500 seconds by design).
@@ -62,7 +62,7 @@ Replace every `<...>` before you run a block (or set shell variables at the top 
 None to create. Oracle needs, besides the format row (VERIFIED, one cause per refused try):
 1. a **grouping option** in InvoiceGroupName: without it the row is refused with `PJB_INV_FMT_GRP_MND` "A valid grouping option is required";
 2. at least one **detail row** (a column of the grouping, with start and end position): without it the row is refused with "You must enter a valid detail record for the selected invoice format".
-`Expenditure Type` / `Expenditure Type` are VERIFIED for a LABOR format. Other grouping options and columns exist (GUESS: they are seeded grouping options per format type; not read: no REST resource or lookup was found for them). A refused row creates nothing (VERIFIED).
+`Expenditure Type` / `Expenditure Type` are VERIFIED for a LABOR format. Other grouping options and columns exist (GUESS: they are seeded grouping options per format type; not read: no REST resource or lookup was found for them). A refused row creates nothing (VERIFIED in the sister task Manage Invoice Formats, same files: its refused tries created nothing; this task's own test had no refused try).
 
 ## Step 1. Read-only export
 ```bash
@@ -111,7 +111,7 @@ cd "<FSCR>"
 grep -o "Started setup task CSV import process: [0-9]*" "<RUN>/import.out"
 <PY> -I "<GAPS>/project-financial-management/scripts/read_import_log.py" "<RUN>/import_result"
 ```
-Keep the ProcessId. Success (VERIFIED): `Business object: Project Invoice Format. Status: Completed successfully`, `A total of 1 rows were processed. 0 rows of them failed`, `Business object: Project Invoice Format Detail. Status: Completed successfully`, `Total Objects Processed: 2`, `Total Objects Succeeded: 2`, `Total Objects Failed: 0`, `IMPORT: PASS`. The import took under a minute. A refused row shows `Completed with errors`, `1 rows of them failed` and the Oracle message; a refused row creates nothing (VERIFIED in other tasks of this module), so fix the cause and try again with a NEW name.
+Keep the ProcessId. Success (VERIFIED): `Business object: Project Invoice Format. Status: Completed successfully`, `A total of 1 rows were processed. 0 rows of them failed`, `Business object: Project Invoice Format Detail. Status: Completed successfully`, `Total Objects Processed: 2`, `Total Objects Succeeded: 2`, `Total Objects Failed: 0`, `IMPORT: PASS`. The import took under a minute. A refused row shows `Completed with errors`, `1 rows of them failed` and the Oracle message; a refused row creates nothing (VERIFIED in the sister task Manage Invoice Formats, see Prerequisites), so fix the cause and try again with a NEW name.
 
 ## Step 5. Read back (second export compared with the first)
 Run this step also when the import failed: it proves whether anything changed.

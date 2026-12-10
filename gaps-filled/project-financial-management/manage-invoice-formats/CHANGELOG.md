@@ -1,8 +1,16 @@
-# Changelog: Manage Invoice Formats
+# CHANGELOG: Manage Invoice Formats
 
-## v1.0.0 (2026-12-05, AB, sitting 7)
-- Skill written and tested live: failed.
-- Own record: (none: all 4 tries refused) (ProcessId 100004743571887; 100004743573292; 100004744542303; 100004743573322).
-- Batch 18. FAILED after 4 tries (all refused, nothing created). Cause: Oracle needs a valid InvoiceGroupName and a valid detail row, and neither can be read: the export is empty, there is no REST resource, no lookup holds the group names (search of lookups PJB_*GROUP*/GRP* found none). Tries: (1) LABOR without a group: PJB_INV_FMT_GRP_MND 'A valid grouping option is required' (100004743571887); (2) type INVOICES without a group: same error (100004743573292); (3) LABOR with InvoiceGroupName 'Contract Line Project/Task, Person' (name from an Oracle community post): the group was ACCEPTED, new error 'You must enter a valid detail record for the selected invoice format' (100004744542303); (4) same plus one detail row (StartPosition 1, EndPosition 30, Text): JBO-29000 / JBO-25009 Java exception (100004743573322), most likely because the detail row names no InvoiceGroupColumnName. Next step: make ONE invoice format on the Oracle page (Manage Invoice Formats), export the task, and copy its group and detail row values into a new PREFIX row (round trip).
-- Earlier tries: four tries refused.
-- Fresh test: not run (task failed) Records: . 
+## 1.0.0 (2026-12-08, AA)
+- First version (template `scripts/gen/gen_s11_skills.py`). Own test `FSCRT_AA_GF_IF3`, ProcessId 100004743604121: PASS. Earlier tries: FSCRT_AA_GF_IF1 (100004744569895, refused PJB_INV_FMT_GRP_MND: grouping option missing, nothing created); FSCRT_AA_GF_IF2 (100004743603550, refused: valid detail record required, nothing created).
+- First fresh test (stopped session, did not finish, not counted): FSCRT_AA_GF_IFF (100004743604198).
+- Fresh F: `FSCRT_AA_GF_IF4F`, ProcessId 100004744582144: PASS; reported wrong sentence: Step 4 said a refused row creates nothing 'VERIFIED in other tasks of this module', while this task's own tries 1 and 2 proved it (the Prerequisites line said VERIFIED); the worked example's ProcessIds looked out of order with no explanation.
+
+## 1.0.1 (2026-12-08, AA)
+- Fixed: Step 4 now says the refused-row claim was proven by this task's tries 1 and 2; the worked example notes that ProcessIds are not issued in order; the compare_exports sentence now says added: lines show the key for a file compared with --key and the whole row only for a file without one.
+- Fresh R: `FSCRT_AA_GF_IF4R`, ProcessId 100004744582398: PASS, no wrong sentence.
+
+## Tester suggestions (not applied)
+- Send rest_call.py console output to a file in Step 2.
+- Use one wait time after a dropped connection (the skill says 10 minutes; the module rule says 2).
+- R tester: say the builder prints the full local ZIP path (read only the row counts).
+- R tester: say each block needs bash on Mac (zsh is the default shell).

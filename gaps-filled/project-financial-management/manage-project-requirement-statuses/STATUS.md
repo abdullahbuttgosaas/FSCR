@@ -2,13 +2,13 @@ task_code: ORA_PJT_MANAGE_REQUIREMENT_STATUSES
 task_name: Manage Project Requirement Statuses
 module: Project Financial Management
 status: tested
-filled_by: AB
-date: 2026-12-05
-minutes_to_write: 3
-minutes_to_test: 5
-waiting_minutes: 6
-fresh_claude_pass: yes (F PASS on v1.0.0, 100004743577161; wording fixed to v1.0.1; R PASS 100004743578291)
-route: FSM CSV (FND_APP_STANDARD_LOOKUP + ORA_FND_APP_STANDARD_LOOKUP_CODE); read-back REST standardLookups/PJT_REQMT_STATUS/child/lookupCodes
-depends_on: none (seeded lookup type PJT_REQMT_STATUS, CustomizationLevel E)
-test_records: GAPFILL_AB_PF23_RS1 (100004744550036, own test); GAPFILL_AB_PF23_RS2F (100004743577161, fresh F); GAPFILL_AB_PF23_RS3R (100004743578291, R)
-notes: Lookup type found in the export metadata (PJT_REQMT_STATUS), not guessable from the task name. REST codes 4 -> 5, type unchanged, export compare PASS. F tester notes fixed in v1.0.1 (third command, 2 CSV files, counts grow). R found no wrong sentence. Suggestions NOT applied: say what "third command" counts; add a third row-count case; state the expected before count.
+filled_by: AA
+date: 2026-12-08
+minutes_to_write: 2
+minutes_to_test: 6
+waiting_minutes: 4
+fresh_claude_pass: yes (fresh F PASS on v1.0.0, no wrong sentence)
+route: FSM CSV (FND_APP_STANDARD_LOOKUP + ORA_FND_APP_STANDARD_LOOKUP_CODE), new code in the seeded lookup type PJT_REQMT_STATUS; read-back REST standardLookups/PJT_REQMT_STATUS/child/lookupCodes and second export
+depends_on: none (seeded lookup type PJT_REQMT_STATUS)
+test_records: FSCRT_AA_GF_RQS1 (100004743604015, own test); FSCRT_AA_GF_RQSF (100004743602825) (stopped tester, not counted); FSCRT_AA_GF_RQS2F (100004744583003, fresh F (v1.0.0))
+notes: PFM batch 22 (sitting 11, AA). Own test IMPORT PASS; second export: only the new rows added, removed 0, changed 0 (RESULT PASS); REST codes 7 -> 8, type unchanged: READBACK PASS. The first fresh test of the stopped session did not finish and is not counted; fresh test run again. Fresh F PASS, no wrong sentence. Tester suggestions only in CHANGELOG. Own read-back of all records in a new export at the end of the sitting: all present.
