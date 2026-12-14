@@ -10,6 +10,8 @@ Special values:
 Options:
   --prefix      every row must contain this prefix in at least one value (FSCRT_<initials>_GF_)
   --max-len     COLUMN=N (repeatable): stop if a value is longer than N characters
+  --prefix-exempt FILE.csv (repeatable): rows of this CSV may lack the prefix (child rows of a NEW
+                prefixed parent whose key has no name column)
   --parent-rows FILE.csv=COLUMN=VALUE (repeatable): copy matching rows UNCHANGED from the export
                 (hierarchical packages need the parent row in the same ZIP)
 
@@ -37,6 +39,9 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--max-len", action="append", default=[])
     ap.add_argument("--parent-rows", action="append", default=[])
+    ap.add_argument("--prefix-exempt", action="append", default=[],
+                    help="CSV file whose rows may lack the prefix (child rows keyed only by a NEW parent's "
+                         "non-name key, e.g. a reporting entity line); at least one other file must carry it")
     a = ap.parse_args()
     if not a.prefix.startswith("FSCRT_"):
         sys.exit("--prefix must start with FSCRT_")
@@ -60,7 +65,7 @@ def main():
         if n not in names:
             sys.exit(f"{n} is not in the package. CSVs: {sorted(x for x in names if x.endswith('.csv'))}")
         for r in rs:
-            if not any(a.prefix in str(v) for v in r.values()):
+            if n not in a.prefix_exempt and not any(a.prefix in str(v) for v in r.values()):
                 sys.exit(f"{n}: a row has no value with {a.prefix}; only new test records may be loaded")
             for c, lim in limits.items():
                 if c in r and len(str(r[c])) > lim:

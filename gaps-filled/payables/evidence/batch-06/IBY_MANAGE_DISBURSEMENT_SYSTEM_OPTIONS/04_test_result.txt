@@ -1,0 +1,6 @@
+04 TEST RESULT (test-and-restore, SavePaymentFileInDb)
+Round trip ProcessId 100004743597814: added 0, changed 0.
+Change N -> Y ProcessId 100004744567262: export shows Y.
+Restore Y -> N ProcessId 100004743597838: export shows N; compare with the first export: added 0, removed/changed 0.
+
+-- source: gaps-filled/payables/evidence/batch-06/IBY_MANAGE_DISBURSEMENT_SYSTEM_OPTIONS/04_test_result.txt

@@ -7,3 +7,6 @@
   permanent row of the single global rate table (no delete allowed), so it cannot be put back;
   test-and-restore does not apply (it adds, it does not change an existing value). Nothing loaded.
 - SKILL.md written in full from the export and Oracle's docs (build/import/read-back labelled GUESS).
+
+## 2026-12-07 (sitting 3)
+- Re-judged against the unsafe rule: still written. The only existing period is the current one (2026/06/01-2026/12/30); a far-future period would affect nobody, but the row has no name/code column (CLAUDE.md rule 2 requires FSCRT_<initials>_ names for every created record) and cannot be removed by import. Nothing loaded.

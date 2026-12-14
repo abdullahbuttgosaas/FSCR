@@ -1,0 +1,5 @@
+02 FOUND - AP_MANAGE_TAX_REPORTING_AND_WITHHOLDING_TAX_OPTIONS
+Read-only export ProcessId 100004744566184: AP_SYSTEM_PARAMETER.csv 21 BU rows, ZX_CONFIGURATION_OWNER_TAX_OPTIONS.csv 7 rows. No REST resource.
+Decision: test-and-restore on one BU's options row (old values known; no other record created).
+
+-- source: gaps-filled/payables/evidence/batch-06/AP_MANAGE_TAX_REPORTING_AND_WITHHOLDING_TAX_OPTIONS/02_found.txt

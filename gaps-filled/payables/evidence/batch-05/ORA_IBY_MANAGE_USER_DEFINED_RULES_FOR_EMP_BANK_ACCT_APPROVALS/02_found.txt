@@ -1,0 +1,6 @@
+02 FOUND - ORA_IBY_MANAGE_USER_DEFINED_RULES_FOR_EMP_BANK_ACCT_APPROVALS
+Read-only export ProcessId 100004744566123: same 10 ORA_RULE_* CSVs, 0 rows each.
+Oracle 25B notes: uploading the rules is the opt-in to approvals of every employee bank account change; HDL loads of bank accounts are then not allowed.
+Decision: written (unsafe to test) - see STATUS.md notes. Nothing loaded.
+
+-- source: gaps-filled/payables/evidence/batch-05/ORA_IBY_MANAGE_USER_DEFINED_RULES_FOR_EMP_BANK_ACCT_APPROVALS/02_found.txt

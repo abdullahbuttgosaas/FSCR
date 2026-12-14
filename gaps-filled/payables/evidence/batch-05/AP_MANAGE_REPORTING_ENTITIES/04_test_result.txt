@@ -1,0 +1,6 @@
+04 TEST RESULT
+FSCRT_AK_GF_RE1 (new BU + location pair, balancing value not used by that BU)
+Import ProcessId 100004744564854: 1 rows processed, 0 failed (first try).
+Compare (--prefix-exempt AP_REPORTING_ENTITY_LINE.csv): entities 1 -> 2, lines 2 -> 3, removed/changed 0, RESULT OK.
+
+-- source: gaps-filled/payables/evidence/batch-05/AP_MANAGE_REPORTING_ENTITIES/04_test_result.txt

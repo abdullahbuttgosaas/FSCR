@@ -33,6 +33,9 @@ def main():
     ap.add_argument("--before", required=True)
     ap.add_argument("--after", required=True)
     ap.add_argument("--prefix", required=True)
+    ap.add_argument("--prefix-exempt", action="append", default=[],
+                    help="CSV whose added rows may lack the prefix (child rows keyed by a NEW parent's non-name "
+                         "key); they are listed, and removed/changed rows are still checked")
     a = ap.parse_args()
     b, f = load(a.before), load(a.after)
     ok = True
@@ -51,7 +54,7 @@ def main():
         removed = [r for r in sb for _ in range(sb[r] - sf.get(r, 0)) if sb[r] > sf.get(r, 0)]
         total_added += len(added)
         flag = ""
-        bad_add = [r for r in added if not any(a.prefix in v for v in r)]
+        bad_add = [] if n in a.prefix_exempt else [r for r in added if not any(a.prefix in v for v in r)]
         if removed or bad_add:
             ok = False
             flag = "  <-- CHECK"

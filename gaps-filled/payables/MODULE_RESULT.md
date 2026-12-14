@@ -5,17 +5,91 @@ from evidence/Payables/data/scope_tasks.csv (coverage.csv: 6/46 tasks with a ski
 
 ## Cumulative counts (all sittings)
 
-| Status | Sitting 1 | Sitting 2 | Total |
-| --- | --- | --- | --- |
-| tested | 9 | 9 | 18 |
-| written (unsafe to test) | 0 | 1 | 1 |
-| failed (proven cause + next step) | 1 | 0 | 1 |
-| screen-only | 7 | 0 | 7 |
-| left (open) | 23 | 13 | 13 |
-| total gaps | 40 | | 40 |
+| Status | Sitting 1 | Sitting 2 | Sitting 3 | Total |
+| --- | --- | --- | --- | --- |
+| tested | 9 | 9 | 7 | 25 |
+| written (unsafe to test) | 0 | 1 | 3 | 4 |
+| failed (proven cause + next step) | 1 | 0 | 0 | 1 |
+| screen-only | 7 | 0 | 0 | 7 |
+| left (open) | 23 | 13 | 3 | 3 |
+| total gaps | 40 | | | 40 |
 
-Working minutes: sitting 1 = 88, sitting 2 = 123, total 211. Waiting minutes (Oracle export/import/REST and
-sign-in): sitting 1 = 35 + 5 sign-in, sitting 2 = 46 + 1 sign-in, total 87.
+Working minutes: sitting 1 = 88, sitting 2 = 123, sitting 3 = 106, total 317. Waiting minutes (Oracle
+export/import/REST and sign-in): sitting 1 = 35 + 5 sign-in, sitting 2 = 46 + 1 sign-in, sitting 3 = 34 + 6
+sign-in, total 127.
+
+## Sitting 3 - 2026-12-07 (batches 05-06)
+
+Counts this sitting: tested 7, written-unsafe 3, failed 0, screen-only 0, left 3. Sitting limit of 10 reached
+(7 tested + 3 written). MODULE_TRACKER.csv matches the cards: tested 25, skipped-unsafe 4, failed 1,
+screen-only 7, open 3.
+
+| Task code | Task | Status | Working min | Waiting min |
+| --- | --- | --- | --- | --- |
+| IBY_MANAGE_PAYMENT_METHOD_DEFAULTING_RULES | Manage Payment Method Defaulting Rules | tested | 12 | 4 |
+| AP_MANAGE_REPORTING_ENTITIES | Manage Reporting Entities | tested | 13 | 3 |
+| ORA_AP_MANAGE_PAYMENT_PROCESS_REQUEST_TEMPLATE | Create Payment Process Request Templates | tested | 9 | 3 |
+| ORA_MANAGE_PAYABLES_QUEUE_DEFINITIONS | Manage User-Defined Rules for Payables | written (unsafe to test) | 7 | 1 |
+| ORA_IBY_MANAGE_USER_DEFINED_RULES_FOR_EMP_BANK_ACCT_APPROVALS | Manage User-Defined Rules for Employee Bank Account Approvals | written (unsafe to test) | 5 | 1 |
+| IBY_MANAGE_PAYMENT_PROCESS_PROFILES | Manage Payment Process Profiles | tested | 14 | 4 |
+| IBY_MANAGE_DISBURSEMENT_SYSTEM_OPTIONS | Manage Disbursement System Options | tested (test-and-restore) | 11 | 5 |
+| AP_MANAGE_TAX_REPORTING_AND_WITHHOLDING_TAX_OPTIONS | Manage Tax Reporting and Withholding Tax Options | tested (test-and-restore) | 16 | 7 |
+| ORA_MANAGE_INTELLIGENT_DOCUMENT_RECOGNITION_OPTIONS | Manage Intelligent Document Recognition Options | written (unsafe to test) | 9 | 3 |
+| ORA_IBY_MANAGE_VIRTUAL_CARD_PROGRAMS | Manage Virtual Card Programs | tested | 10 | 3 |
+| **Total** | | | **106** | **34** |
+
+Plus sign-in waiting: 5 minutes (19:51-19:56; the first try timed out without a callback) and under 1
+minute for the re-sign at 20:31 (automatic).
+
+### Written (unsafe to test)
+
+- ORA_MANAGE_PAYABLES_QUEUE_DEFINITIONS: one rule set per seeded workflow (key WorkflowCode, no FSCRT_AK_
+  name), absent here; creating it switches on user-defined hold rules for every eligible invoice of every BU
+  and cannot be removed by import. Safe on a private environment or with the owner's approval.
+- ORA_IBY_MANAGE_USER_DEFINED_RULES_FOR_EMP_BANK_ACCT_APPROVALS: same package; uploading it is the opt-in to
+  approvals of every employee bank account change (and no more HDL loads of bank accounts); cannot be put
+  back. Safe on a private environment, or when the owner has already opted in.
+- ORA_MANAGE_INTELLIGENT_DOCUMENT_RECOGNITION_OPTIONS: the global options row is absent and cannot be put
+  back once created; the safe way (a new disabled extension row with a PREFIX code) is refused by Oracle in
+  3 tries: JBO-27041 "Value <19-digit number> for field ExtensionOptionId exceeds the number of decimal
+  places allowed". Safe on a private environment, with the owner's approval, or where the row exists
+  (test-and-restore).
+- AP_MANAGE_INTEREST_RATES (sitting 2) re-judged: still written (no name column; pack rule 2; cannot be
+  removed).
+
+### Failed tasks
+
+None this sitting. Still failed from sitting 1: IBY_MANAGE_PAYMENT_SYSTEMS (cause and next step in its card).
+
+### Findings for Abdullah
+
+- Test-and-restore was used for the two single-row option tasks (disbursement system options; a BU's tax
+  reporting options): each change was read back and the old values restored at once (windows of 1-3
+  minutes); the final exports equal the first exports (added 0, removed/changed 0).
+- A BU with an incomplete payment-term set assignment refuses any real change of its Payables options
+  (AP_PMT_TERM_SETUP_INCOMPLETE), although an unchanged round trip passes.
+- The IDR option extension import fails for any new code (JBO-27041 on a derived key): looks like an Oracle
+  defect worth an SR if IDR extensions are needed.
+- Helpers added: scripts/test_restore_rows.py; --prefix-exempt in build_fsm_package.py and
+  compare_fsm_exports.py (opt-in; default unchanged); manage-payment-process-profiles/scripts/clone_ppp_rows.py.
+
+### Left for the next sitting (3, easiest first; see my_gaps.csv)
+
+AP_MANAGE_TAX_CODES (withholding tax regime + tax: a new PREFIX regime needs its configuration owner option
+row first), AP_MANAGE_WITHHOLDING_GROUPS (needs a withholding tax code), AP_MANAGE_WITHHOLDING_CERTIFICATES
+(needs a withholding tax and a supplier site). Plus the next step of IBY_MANAGE_PAYMENT_SYSTEMS (failed,
+sitting 1).
+
+### Test records created this sitting (all new; nothing existing edited or deleted)
+
+| Task | Records |
+| --- | --- |
+| Payment method defaulting rules | FSCRT_AK_GF_PMR1, FSCRT_AK_GF_PMR1F, FSCRT_AK_GF_PMR1R (lowest priorities 3-5; never reached at run time) |
+| Reporting entities | FSCRT_AK_GF_RE1, FSCRT_AK_GF_RE1F |
+| PPR templates | FSCRT_AK_GF_PPR1, FSCRT_AK_GF_PPR1F |
+| Payment process profiles | FSCRT_AK_GF_PPP1, FSCRT_AK_GF_PPP1F (usage: own test payment methods only) |
+| Virtual card programs | FSCRT_AK_GF_VC1, FSCRT_AK_GF_VC1F (header only) |
+| Disbursement system options / tax reporting options | none (test-and-restore; values back to the originals) |
 
 ## Sitting 2 - 2026-11-26 (batches 03-04)
 

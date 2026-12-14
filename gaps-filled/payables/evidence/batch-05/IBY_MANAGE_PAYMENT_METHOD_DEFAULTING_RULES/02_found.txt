@@ -1,0 +1,6 @@
+02 FOUND - IBY_MANAGE_PAYMENT_METHOD_DEFAULTING_RULES
+Read-only export ProcessId 100004743596580: ORA_IBY_PARENT_PYMT_METHOD_DEF_RULE.csv 2 rows (priorities 1, 2), IBY_FD_PAYMENT_METHOD_DEFAULTING_RULE.csv 10 rows (5 condition rows per rule: CROSS_BORDER_FLAG, FOREIGN_CURRENCY_FLAG, PAYER_LE, PAYER_ORG, PAY_PROC_TRXN_TYPE).
+REST paymentMethodDefaultingRules / disbursementPaymentMethodDefaultingRules: 404 (no resource).
+The priority-2 rule has all conditions 'any', so a new lowest-priority rule is never reached at run time.
+
+-- source: gaps-filled/payables/evidence/batch-05/IBY_MANAGE_PAYMENT_METHOD_DEFAULTING_RULES/02_found.txt

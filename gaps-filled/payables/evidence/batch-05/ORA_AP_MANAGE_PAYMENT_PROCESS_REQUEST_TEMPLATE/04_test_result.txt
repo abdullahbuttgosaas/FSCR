@@ -1,0 +1,6 @@
+04 TEST RESULT
+FSCRT_AK_GF_PPR1 (all selection options ALL, no bank account)
+Import ProcessId 100004744564951: 1 rows processed, 0 failed (first try).
+Compare: templates 4 -> 5, other CSVs +0, removed/changed 0, RESULT OK.
+
+-- source: gaps-filled/payables/evidence/batch-05/ORA_AP_MANAGE_PAYMENT_PROCESS_REQUEST_TEMPLATE/04_test_result.txt

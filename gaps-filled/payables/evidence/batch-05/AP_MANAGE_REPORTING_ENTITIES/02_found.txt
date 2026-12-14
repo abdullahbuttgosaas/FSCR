@@ -1,0 +1,5 @@
+02 FOUND - AP_MANAGE_REPORTING_ENTITIES
+Read-only export ProcessId 100004743597232: AP_REPORTING_ENTITY.csv 1 row, AP_REPORTING_ENTITY_LINE.csv 2 rows. Key = BU + location code (line rows carry no name).
+REST payablesReportingEntities / reportingEntities: fail (no resource). Prerequisites read live by REST: finBusinessUnitsLOV, ledgersLOV, hcm locations, accountCombinationsLOV.
+
+-- source: gaps-filled/payables/evidence/batch-05/AP_MANAGE_REPORTING_ENTITIES/02_found.txt

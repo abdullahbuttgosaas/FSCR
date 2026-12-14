@@ -1,17 +1,17 @@
 {
  "about": "FSCR task index: one entry per task. can_work true = use the skill (read the note first). Paths are relative to the FSCR main folder. Built by gaps-filled/rebuild_index.py; do not edit.",
  "total": 1326,
- "can_work": 1048,
- "cannot_work_yet": 278,
+ "can_work": 1058,
+ "cannot_work_yet": 268,
  "screen_only_waiting_for_consultant": 108,
  "screen_only_done_on_screen": 0,
  "detail_counts": {
   "failed": 41,
-  "open": 129,
+  "open": 119,
   "oracle-delivered": 391,
   "screen-only": 108,
-  "tested": 590,
-  "written": 67
+  "tested": 597,
+  "written": 70
  },
  "tasks": [
   {
@@ -4251,6 +4251,17 @@
   },
   {
    "module": "Payables",
+   "task": "Create Payment Process Request Templates",
+   "task_code": "ORA_AP_MANAGE_PAYMENT_PROCESS_REQUEST_TEMPLATE",
+   "can_work": true,
+   "detail": "tested",
+   "skill": "gaps-filled/payables/manage-ppr-templates/SKILL.md",
+   "card": "gaps-filled/payables/manage-ppr-templates/STATUS.md",
+   "evidence": "gaps-filled/payables/evidence/batch-05/ORA_AP_MANAGE_PAYMENT_PROCESS_REQUEST_TEMPLATE",
+   "note": ""
+  },
+  {
+   "module": "Payables",
    "task": "Manage Aging Periods",
    "task_code": "AP_MANAGE_AGING_PERIODS",
    "can_work": true,
@@ -4317,6 +4328,17 @@
   },
   {
    "module": "Payables",
+   "task": "Manage Disbursement System Options",
+   "task_code": "IBY_MANAGE_DISBURSEMENT_SYSTEM_OPTIONS",
+   "can_work": true,
+   "detail": "tested",
+   "skill": "gaps-filled/payables/manage-disbursement-system-options/SKILL.md",
+   "card": "gaps-filled/payables/manage-disbursement-system-options/STATUS.md",
+   "evidence": "gaps-filled/payables/evidence/batch-06/IBY_MANAGE_DISBURSEMENT_SYSTEM_OPTIONS",
+   "note": ""
+  },
+  {
+   "module": "Payables",
    "task": "Manage Distribution Sets",
    "task_code": "AP_MANAGE_DISTRIBUTION_SETS",
    "can_work": true,
@@ -4336,6 +4358,17 @@
    "card": "gaps-filled/payables/manage-formats/STATUS.md",
    "evidence": "gaps-filled/payables/evidence/batch-03/IBY_MANAGE_FORMATS",
    "note": ""
+  },
+  {
+   "module": "Payables",
+   "task": "Manage Intelligent Document Recognition Options",
+   "task_code": "ORA_MANAGE_INTELLIGENT_DOCUMENT_RECOGNITION_OPTIONS",
+   "can_work": true,
+   "detail": "written",
+   "skill": "gaps-filled/payables/manage-idr-options/SKILL.md",
+   "card": "gaps-filled/payables/manage-idr-options/STATUS.md",
+   "evidence": "gaps-filled/payables/evidence/batch-06/ORA_MANAGE_INTELLIGENT_DOCUMENT_RECOGNITION_OPTIONS",
+   "note": "not tested, check the card first"
   },
   {
    "module": "Payables",
@@ -4449,6 +4482,17 @@
   },
   {
    "module": "Payables",
+   "task": "Manage Payment Method Defaulting Rules",
+   "task_code": "IBY_MANAGE_PAYMENT_METHOD_DEFAULTING_RULES",
+   "can_work": true,
+   "detail": "tested",
+   "skill": "gaps-filled/payables/manage-payment-method-defaulting-rules/SKILL.md",
+   "card": "gaps-filled/payables/manage-payment-method-defaulting-rules/STATUS.md",
+   "evidence": "gaps-filled/payables/evidence/batch-05/IBY_MANAGE_PAYMENT_METHOD_DEFAULTING_RULES",
+   "note": ""
+  },
+  {
+   "module": "Payables",
    "task": "Manage Payment Methods",
    "task_code": "IBY_MANAGE_PAYMENT_METHODS",
    "can_work": true,
@@ -4467,6 +4511,17 @@
    "skill": "fscr-main/fscr-module-test-pack/pillars/erp/financials/payables/manage-payment-options/SKILL.md",
    "card": null,
    "evidence": null,
+   "note": ""
+  },
+  {
+   "module": "Payables",
+   "task": "Manage Payment Process Profiles",
+   "task_code": "IBY_MANAGE_PAYMENT_PROCESS_PROFILES",
+   "can_work": true,
+   "detail": "tested",
+   "skill": "gaps-filled/payables/manage-payment-process-profiles/SKILL.md",
+   "card": "gaps-filled/payables/manage-payment-process-profiles/STATUS.md",
+   "evidence": "gaps-filled/payables/evidence/batch-06/IBY_MANAGE_PAYMENT_PROCESS_PROFILES",
    "note": ""
   },
   {
@@ -4504,6 +4559,17 @@
   },
   {
    "module": "Payables",
+   "task": "Manage Reporting Entities",
+   "task_code": "AP_MANAGE_REPORTING_ENTITIES",
+   "can_work": true,
+   "detail": "tested",
+   "skill": "gaps-filled/payables/manage-reporting-entities/SKILL.md",
+   "card": "gaps-filled/payables/manage-reporting-entities/STATUS.md",
+   "evidence": "gaps-filled/payables/evidence/batch-05/AP_MANAGE_REPORTING_ENTITIES",
+   "note": ""
+  },
+  {
+   "module": "Payables",
    "task": "Manage Tax Regions",
    "task_code": "AP_MANAGE_TAX_REGIONS",
    "can_work": true,
@@ -4511,6 +4577,17 @@
    "skill": "gaps-filled/payables/manage-tax-regions/SKILL.md",
    "card": "gaps-filled/payables/manage-tax-regions/STATUS.md",
    "evidence": "gaps-filled/payables/evidence/batch-02/AP_MANAGE_TAX_REGIONS",
+   "note": ""
+  },
+  {
+   "module": "Payables",
+   "task": "Manage Tax Reporting and Withholding Tax Options",
+   "task_code": "AP_MANAGE_TAX_REPORTING_AND_WITHHOLDING_TAX_OPTIONS",
+   "can_work": true,
+   "detail": "tested",
+   "skill": "gaps-filled/payables/manage-tax-reporting-options/SKILL.md",
+   "card": "gaps-filled/payables/manage-tax-reporting-options/STATUS.md",
+   "evidence": "gaps-filled/payables/evidence/batch-06/AP_MANAGE_TAX_REPORTING_AND_WITHHOLDING_TAX_OPTIONS",
    "note": ""
   },
   {
@@ -4526,14 +4603,36 @@
   },
   {
    "module": "Payables",
-   "task": "Create Payment Process Request Templates",
-   "task_code": "ORA_AP_MANAGE_PAYMENT_PROCESS_REQUEST_TEMPLATE",
-   "can_work": false,
-   "detail": "open",
-   "skill": null,
-   "card": null,
-   "evidence": null,
-   "note": "not filled yet"
+   "task": "Manage User-Defined Rules for Employee Bank Account Approvals",
+   "task_code": "ORA_IBY_MANAGE_USER_DEFINED_RULES_FOR_EMP_BANK_ACCT_APPROVALS",
+   "can_work": true,
+   "detail": "written",
+   "skill": "gaps-filled/payables/manage-user-defined-rules-emp-bank-acct/SKILL.md",
+   "card": "gaps-filled/payables/manage-user-defined-rules-emp-bank-acct/STATUS.md",
+   "evidence": "gaps-filled/payables/evidence/batch-05/ORA_IBY_MANAGE_USER_DEFINED_RULES_FOR_EMP_BANK_ACCT_APPROVALS",
+   "note": "not tested, check the card first"
+  },
+  {
+   "module": "Payables",
+   "task": "Manage User-Defined Rules for Payables",
+   "task_code": "ORA_MANAGE_PAYABLES_QUEUE_DEFINITIONS",
+   "can_work": true,
+   "detail": "written",
+   "skill": "gaps-filled/payables/manage-user-defined-rules-payables/SKILL.md",
+   "card": "gaps-filled/payables/manage-user-defined-rules-payables/STATUS.md",
+   "evidence": "gaps-filled/payables/evidence/batch-05/ORA_MANAGE_PAYABLES_QUEUE_DEFINITIONS",
+   "note": "not tested, check the card first"
+  },
+  {
+   "module": "Payables",
+   "task": "Manage Virtual Card Programs",
+   "task_code": "ORA_IBY_MANAGE_VIRTUAL_CARD_PROGRAMS",
+   "can_work": true,
+   "detail": "tested",
+   "skill": "gaps-filled/payables/manage-virtual-card-programs/SKILL.md",
+   "card": "gaps-filled/payables/manage-virtual-card-programs/STATUS.md",
+   "evidence": "gaps-filled/payables/evidence/batch-06/ORA_IBY_MANAGE_VIRTUAL_CARD_PROGRAMS",
+   "note": ""
   },
   {
    "module": "Payables",
@@ -4581,28 +4680,6 @@
   },
   {
    "module": "Payables",
-   "task": "Manage Disbursement System Options",
-   "task_code": "IBY_MANAGE_DISBURSEMENT_SYSTEM_OPTIONS",
-   "can_work": false,
-   "detail": "open",
-   "skill": null,
-   "card": null,
-   "evidence": null,
-   "note": "not filled yet"
-  },
-  {
-   "module": "Payables",
-   "task": "Manage Intelligent Document Recognition Options",
-   "task_code": "ORA_MANAGE_INTELLIGENT_DOCUMENT_RECOGNITION_OPTIONS",
-   "can_work": false,
-   "detail": "open",
-   "skill": null,
-   "card": null,
-   "evidence": null,
-   "note": "not filled yet"
-  },
-  {
-   "module": "Payables",
    "task": "Manage Payables Workflow Rules",
    "task_code": "ORA_MANAGE_PAYABLES_WORKFLOW_RULES",
    "can_work": false,
@@ -4614,28 +4691,6 @@
   },
   {
    "module": "Payables",
-   "task": "Manage Payment Method Defaulting Rules",
-   "task_code": "IBY_MANAGE_PAYMENT_METHOD_DEFAULTING_RULES",
-   "can_work": false,
-   "detail": "open",
-   "skill": null,
-   "card": null,
-   "evidence": null,
-   "note": "not filled yet"
-  },
-  {
-   "module": "Payables",
-   "task": "Manage Payment Process Profiles",
-   "task_code": "IBY_MANAGE_PAYMENT_PROCESS_PROFILES",
-   "can_work": false,
-   "detail": "open",
-   "skill": null,
-   "card": null,
-   "evidence": null,
-   "note": "not filled yet"
-  },
-  {
-   "module": "Payables",
    "task": "Manage Payment Systems",
    "task_code": "IBY_MANAGE_PAYMENT_SYSTEMS",
    "can_work": false,
@@ -4644,17 +4699,6 @@
    "card": "gaps-filled/payables/manage-payment-systems/STATUS.md",
    "evidence": "gaps-filled/payables/evidence/batch-02/IBY_MANAGE_PAYMENT_SYSTEMS",
    "note": "failed: create refused with FND_CMN_CMPLT_FLDS \"You must complete the required fields\" even for an exact round trip of a working screen-created payment system..."
-  },
-  {
-   "module": "Payables",
-   "task": "Manage Reporting Entities",
-   "task_code": "AP_MANAGE_REPORTING_ENTITIES",
-   "can_work": false,
-   "detail": "open",
-   "skill": null,
-   "card": null,
-   "evidence": null,
-   "note": "not filled yet"
   },
   {
    "module": "Payables",
@@ -4671,50 +4715,6 @@
    "module": "Payables",
    "task": "Manage Tax Codes",
    "task_code": "AP_MANAGE_TAX_CODES",
-   "can_work": false,
-   "detail": "open",
-   "skill": null,
-   "card": null,
-   "evidence": null,
-   "note": "not filled yet"
-  },
-  {
-   "module": "Payables",
-   "task": "Manage Tax Reporting and Withholding Tax Options",
-   "task_code": "AP_MANAGE_TAX_REPORTING_AND_WITHHOLDING_TAX_OPTIONS",
-   "can_work": false,
-   "detail": "open",
-   "skill": null,
-   "card": null,
-   "evidence": null,
-   "note": "not filled yet"
-  },
-  {
-   "module": "Payables",
-   "task": "Manage User-Defined Rules for Employee Bank Account Approvals",
-   "task_code": "ORA_IBY_MANAGE_USER_DEFINED_RULES_FOR_EMP_BANK_ACCT_APPROVALS",
-   "can_work": false,
-   "detail": "open",
-   "skill": null,
-   "card": null,
-   "evidence": null,
-   "note": "not filled yet"
-  },
-  {
-   "module": "Payables",
-   "task": "Manage User-Defined Rules for Payables",
-   "task_code": "ORA_MANAGE_PAYABLES_QUEUE_DEFINITIONS",
-   "can_work": false,
-   "detail": "open",
-   "skill": null,
-   "card": null,
-   "evidence": null,
-   "note": "not filled yet"
-  },
-  {
-   "module": "Payables",
-   "task": "Manage Virtual Card Programs",
-   "task_code": "ORA_IBY_MANAGE_VIRTUAL_CARD_PROGRAMS",
    "can_work": false,
    "detail": "open",
    "skill": null,

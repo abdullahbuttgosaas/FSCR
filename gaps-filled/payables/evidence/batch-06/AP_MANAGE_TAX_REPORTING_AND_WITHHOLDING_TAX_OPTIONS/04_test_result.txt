@@ -1,0 +1,7 @@
+04 TEST RESULT (test-and-restore)
+Round trip 100004744567388: 0/0.
+Try 1 CombinedFilingFlag alone 100004743598067: refused AP_DEPENDENT_MANDATORY_PTO (compare 0).
+Try 2 IncomeTaxRegionFlag alone 100004743598095: refused AP_DEPENDENT_DISABLE_TAX (compare 0).
+Try 3 both: change 100004744567615 (Y, Y), restore 100004743598168 (N, N); final compare with the first export 0/0.
+
+-- source: gaps-filled/payables/evidence/batch-06/AP_MANAGE_TAX_REPORTING_AND_WITHHOLDING_TAX_OPTIONS/04_test_result.txt

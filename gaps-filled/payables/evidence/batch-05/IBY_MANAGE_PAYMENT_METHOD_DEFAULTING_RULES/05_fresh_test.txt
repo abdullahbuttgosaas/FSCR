@@ -1,0 +1,7 @@
+05 FRESH TEST
+F: FSCRT_AK_GF_PMR1F (priority 4), import ProcessId 100004743596660, PASS first try (3 -> 4, 15 -> 20, RESULT OK).
+Wording clarified (unclear, not wrong): grep command, import status note, empty extra columns.
+R: FSCRT_AK_GF_PMR1R (priority 5), import ProcessId 100004744564885, PASS (4 -> 5, 20 -> 25, RESULT OK). No wrong sentence.
+Own read-back: rules 2 -> 5, existing rules unchanged.
+
+-- source: gaps-filled/payables/evidence/batch-05/IBY_MANAGE_PAYMENT_METHOD_DEFAULTING_RULES/05_fresh_test.txt

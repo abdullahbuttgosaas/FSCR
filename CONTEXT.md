@@ -279,6 +279,10 @@ AA's newer Drive folder was dropped in place. AA reused batch numbers 17 to 20: 
 
 AA's newer Drive folder was dropped in place again and overwrote AB's files. Fixed by the batch-collision rule: AB's `BATCH_17..23_RESULT.md` restored; AA's batches 21 to 23 kept as `BATCH_21..23_RESULT_AA.md` (17 to 20 `_AA` unchanged); AA's new batches 24 to 26 added. Drive " (1)" copies removed (they matched the committed files). Capitalized interest rate schedules and labor costing rules back to the committed state (AA 2026-12-07 cards apply, AB copies beside). Milestones: AB's old card back to `STATUS_AB_2026-12-05_superseded.md`. AA redid 12 tasks AB had tested on 2026-12-05 (10 project DFF tasks, invoice formats, requirement statuses): AA's newer cards (2026-12-08/10) apply, AB's kept beside as `*_AB_2026-12-05.md`. New AA cards: action controls, capitalized interest rates, contract note type mappings, institutions, interproject invoice formats, region layouts, reporting RBS, resource pools, 4 standard cost collection flexfields. Scan clean. PFM **135 tested, 7 failed, 57 open** of 199. Index: 590 tested, 67 written, 108 screen-only, 41 failed, 129 open of 935. Dashboard not updated.
 
+### Colleague sync 14: Payables (AK, batches 05 and 06, 2026-12-14, PC)
+
+Payables (AK) updated in place: 10 new skill folders, `BATCH_05_RESULT.md`, `BATCH_06_RESULT.md`, evidence batch-05/06, `open_notes.csv`, `scripts/test_restore_rows.py`; MODULE_RESULT, MODULE_TRACKER, my_gaps, interest rates card (re-judged, still written) and 2 scripts (new `--prefix-exempt` option) changed; 0 removed, no " (1)" copies. Scan clean (the first name Abdullah only in "Findings for Abdullah" headings, left as is). New: 7 tested (payment method defaulting rules, reporting entities, PPR templates, payment process profiles, disbursement system options and tax reporting options by test-and-restore, virtual card programs), 3 written unsafe (IDR options, emp bank account approval rules, payables queue definitions). Payables by cards: 25 tested, 4 written, 7 screen-only, 4 open of 40 (was 18, 1, 7, 13). Index: 597 tested, 70 written, 108 screen-only, 41 failed, 119 open. Dashboard not updated.
+
 ### Runs (dates = file dates in each run folder)
 
 | Run | Folder | Date | What (from its report title / verdict) |
@@ -524,7 +528,7 @@ evenue-management` to Drive (FSCR > gaps-filled, Replace) and message: done; tel
 - **Project Financial Management (owner AA):** synced (sync 7): 60 tested, 139 open of 199. `MODULE_RESULT.md` line 3 holds two real names: ask AA / AB whether to remove (colleague files are not edited). The dashboard still shows the numbers from before colleague syncs 4 to 7 (AB's hold): ask before `update.py`.
 
 - **General Ledger (owner SS):** synced (sync 9): 41 tested, 13 written, 35 screen-only, 66 open of 155. Tell SS: `cross-validation-rules` card lacks `depends_on`; journal categories has 2 cards.
-- **Payables (owner Aleeza Khan):** synced (sync 8): 18 tested, 1 written, 1 failed, 13 open of 40; she continues. 13 tracker rows without cards are open or screen-only (no conflict).
+- **Payables (owner Aleeza Khan):** synced (sync 14, 2026-12-14): 25 tested, 4 written, 7 screen-only, 4 open of 40; she continues. 13 tracker rows without cards are open or screen-only (no conflict).
 
 - **Order Management (AK):** synced (sync 6): 18 tested, 7 written, 1 failed, 9 screen-only. 9 screen-only tasks are in `screen-only.csv` with no cards: tell AK. `GL_MISSING_CARDS_CHECK.md` (untracked until End session) is a read-only note about the 10 General Ledger tasks with no card.
 - **Order Management / Receivables / General Ledger trackers:** 5 GL tracker rows say written with no card (still open); Receivables tracker shows AB's alternate name mapping as open (card tested); GL journal categories has 2 cards. Tell the owners.

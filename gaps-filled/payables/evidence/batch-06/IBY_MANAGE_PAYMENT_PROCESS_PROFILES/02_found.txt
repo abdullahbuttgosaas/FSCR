@@ -1,0 +1,5 @@
+02 FOUND - IBY_MANAGE_PAYMENT_PROCESS_PROFILES
+Read-only export ProcessId 100004744564912: 9 CSVs, 112 profiles (107 seeded, 5 not), usage rows 458 (PAYMENT_METHOD, INTERNAL_BANK_ACCOUNT, CURRENCY_CODE, PAYER_ORG; specific payment method in ApplicableValueTo).
+REST read-back resource: paymentProcessProfilesLOV.
+
+-- source: gaps-filled/payables/evidence/batch-06/IBY_MANAGE_PAYMENT_PROCESS_PROFILES/02_found.txt

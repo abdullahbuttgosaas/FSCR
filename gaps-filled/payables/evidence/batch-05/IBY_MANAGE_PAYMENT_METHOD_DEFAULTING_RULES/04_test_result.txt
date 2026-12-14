@@ -1,0 +1,6 @@
+04 TEST RESULT
+FSCRT_AK_GF_PMR1 (priority 3, payment method FSCRT_AK_GF_PM1, PAYER_ORG = one BU, id read live by REST)
+Import ProcessId 100004743596639: 1 rows processed, 0 failed (first try).
+Compare: rules 2 -> 3, conditions 10 -> 15, removed/changed 0, RESULT OK.
+
+-- source: gaps-filled/payables/evidence/batch-05/IBY_MANAGE_PAYMENT_METHOD_DEFAULTING_RULES/04_test_result.txt

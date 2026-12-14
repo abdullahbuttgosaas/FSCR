@@ -1,0 +1,6 @@
+02 FOUND - ORA_MANAGE_INTELLIGENT_DOCUMENT_RECOGNITION_OPTIONS
+Read-only export ProcessId 100004744567003: options 0 rows (one global record, absent), extensions 0 rows.
+Safe way tried: new disabled extension row with PREFIX code, 3 tries (100004743596797, 100004744567645, 100004743597915), all refused: JBO-27041 ExtensionOptionId (19 digits) exceeds the decimal places allowed. Export after: 0 rows.
+Decision: written (unsafe to test) - creating the absent global options row cannot be put back. Nothing created.
+
+-- source: gaps-filled/payables/evidence/batch-06/ORA_MANAGE_INTELLIGENT_DOCUMENT_RECOGNITION_OPTIONS/02_found.txt

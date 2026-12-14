@@ -1,0 +1,16 @@
+03 SKILL - ORA_IBY_MANAGE_USER_DEFINED_RULES_FOR_EMP_BANK_ACCT_APPROVALS
+File: gaps-filled/payables/manage-user-defined-rules-emp-bank-acct/SKILL.md
+Sections:
+  # Manage User-Defined Rules for Employee Bank Account Approvals (CSV) - written, not tested
+  ## What it is and when to use
+  ## Placeholders
+  ## Sign-in
+  ## Prerequisites
+  ## Export (read only)
+  ## Build rows (GUESS - never loaded)
+  ## Import and read back (GUESS)
+  ## Rules and limits
+  ## Worked example
+Length: 100 lines
+
+-- source: gaps-filled/payables/evidence/batch-05/ORA_IBY_MANAGE_USER_DEFINED_RULES_FOR_EMP_BANK_ACCT_APPROVALS/03_skill.txt

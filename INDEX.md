@@ -2,8 +2,8 @@
 
 Generated from the tracker by `gaps-filled/rebuild_index.py`. Do not edit by hand. Agents: use `index.json`.
 
-- **Can work: 1,048** (use the skill)
-- **Cannot work yet: 278**
+- **Can work: 1,058** (use the skill)
+- **Cannot work yet: 268**
 
 Total tasks: 1,326. Screen-only waiting for a consultant: 108. Screen-only done on the Oracle screen: 0.
 
@@ -414,18 +414,21 @@ Oracle skills are in `fscr-main/fscr-module-test-pack/`. If its `pillars` folder
 | Submit Subledger Accounting Method Setups Report | No | do this on the Oracle screen; steps are on the card (submits a report (process), not a setup record) |
 | Update Subledger Application Options | No | do this on the Oracle screen; steps are on the card (screen over existing per-ledger subledger options (the options themselves are exported...) |
 
-## Payables (25 of 46 can work)
+## Payables (35 of 46 can work)
 
 | Task | Can work | Skill or reason |
 |---|---|---|
+| Create Payment Process Request Templates | Yes | [skill](gaps-filled/payables/manage-ppr-templates/SKILL.md) |
 | Manage Aging Periods | Yes | [skill](gaps-filled/payables/manage-aging-periods/SKILL.md) |
 | Manage Bank Charges | Yes | [skill](fscr-main/fscr-module-test-pack/pillars/erp/financials/payables/manage-bank-charges/SKILL.md) |
 | Manage Code Map Groups | Yes | [skill](gaps-filled/payables/manage-code-map-groups/SKILL.md) |
 | Manage Common Options for Payables and Procurement | Yes | [skill](fscr-main/fscr-module-test-pack/pillars/erp/financials/payables/manage-common-options-for-payables-and-procurement/SKILL.md) |
 | Manage Disbursement Flexfields | Yes | [skill](gaps-filled/payables/manage-disbursement-flexfields/SKILL.md) |
 | Manage Disbursement Lookups | Yes | [skill](gaps-filled/payables/manage-disbursement-lookups/SKILL.md) |
+| Manage Disbursement System Options | Yes | [skill](gaps-filled/payables/manage-disbursement-system-options/SKILL.md) |
 | Manage Distribution Sets | Yes | [skill](gaps-filled/payables/manage-distribution-sets/SKILL.md) |
 | Manage Formats | Yes | [skill](gaps-filled/payables/manage-formats/SKILL.md) |
+| Manage Intelligent Document Recognition Options | Yes | [skill](gaps-filled/payables/manage-idr-options/SKILL.md) (not tested, check the card first) |
 | Manage Interest Rates | Yes | [skill](gaps-filled/payables/manage-interest-rates/SKILL.md) (not tested, check the card first) |
 | Manage Invoice Holds and Releases | Yes | [skill](gaps-filled/payables/manage-invoice-holds/SKILL.md) |
 | Manage Invoice Options | Yes | [skill](fscr-main/fscr-module-test-pack/pillars/erp/financials/payables/manage-invoice-options/SKILL.md) |
@@ -436,25 +439,22 @@ Oracle skills are in `fscr-main/fscr-module-test-pack/`. If its `pillars` folder
 | Manage Payables Lookups | Yes | [skill](gaps-filled/payables/manage-payables-lookups/SKILL.md) |
 | Manage Payables Profile Options | Yes | [skill](gaps-filled/payables/manage-payables-profile-options/SKILL.md) |
 | Manage Payment Codes | Yes | [skill](gaps-filled/payables/manage-payment-codes/SKILL.md) |
+| Manage Payment Method Defaulting Rules | Yes | [skill](gaps-filled/payables/manage-payment-method-defaulting-rules/SKILL.md) |
 | Manage Payment Methods | Yes | [skill](gaps-filled/payables/manage-payment-methods/SKILL.md) |
 | Manage Payment Options | Yes | [skill](fscr-main/fscr-module-test-pack/pillars/erp/financials/payables/manage-payment-options/SKILL.md) |
+| Manage Payment Process Profiles | Yes | [skill](gaps-filled/payables/manage-payment-process-profiles/SKILL.md) |
 | Manage Payment System Connectivity Flexfields | Yes | [skill](gaps-filled/payables/manage-connectivity-flexfields/SKILL.md) |
 | Manage Payment System Connectivity Lookups | Yes | [skill](gaps-filled/payables/manage-connectivity-lookups/SKILL.md) |
 | Manage Payment Terms | Yes | [skill](fscr-main/fscr-module-test-pack/pillars/erp/financials/payables/manage-payment-terms/SKILL.md) |
+| Manage Reporting Entities | Yes | [skill](gaps-filled/payables/manage-reporting-entities/SKILL.md) |
 | Manage Tax Regions | Yes | [skill](gaps-filled/payables/manage-tax-regions/SKILL.md) |
+| Manage Tax Reporting and Withholding Tax Options | Yes | [skill](gaps-filled/payables/manage-tax-reporting-options/SKILL.md) |
 | Manage Transmission Configurations | Yes | [skill](gaps-filled/payables/manage-transmission-configurations/SKILL.md) |
-| Create Payment Process Request Templates | No | not filled yet |
-| Manage Disbursement System Options | No | not filled yet |
-| Manage Intelligent Document Recognition Options | No | not filled yet |
-| Manage Payment Method Defaulting Rules | No | not filled yet |
-| Manage Payment Process Profiles | No | not filled yet |
+| Manage User-Defined Rules for Employee Bank Account Approvals | Yes | [skill](gaps-filled/payables/manage-user-defined-rules-emp-bank-acct/SKILL.md) (not tested, check the card first) |
+| Manage User-Defined Rules for Payables | Yes | [skill](gaps-filled/payables/manage-user-defined-rules-payables/SKILL.md) (not tested, check the card first) |
+| Manage Virtual Card Programs | Yes | [skill](gaps-filled/payables/manage-virtual-card-programs/SKILL.md) |
 | Manage Payment Systems | No | failed: create refused with FND_CMN_CMPLT_FLDS "You must complete the required fields" even for an exact round trip of a working screen-created payment system... ([card](gaps-filled/payables/manage-payment-systems/STATUS.md)) |
-| Manage Reporting Entities | No | not filled yet |
 | Manage Tax Codes | No | not filled yet |
-| Manage Tax Reporting and Withholding Tax Options | No | not filled yet |
-| Manage User-Defined Rules for Employee Bank Account Approvals | No | not filled yet |
-| Manage User-Defined Rules for Payables | No | not filled yet |
-| Manage Virtual Card Programs | No | not filled yet |
 | Manage Withholding Certificates | No | not filled yet |
 | Manage Withholding Tax Classifications | No | not filled yet |
 

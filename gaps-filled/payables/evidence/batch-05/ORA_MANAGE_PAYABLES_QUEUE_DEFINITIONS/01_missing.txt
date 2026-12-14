@@ -1,0 +1,8 @@
+01 MISSING - ORA_MANAGE_PAYABLES_QUEUE_DEFINITIONS
+Task: Manage User-Defined Rules for Payables
+Module: Payables
+Coverage level in evidence/Payables/data/scope_tasks.csv: b (route only); FSCR skill or guide: none
+Catalog CSV export/import flag: Y
+Source: evidence/Payables/data/scope_tasks.csv
+
+-- source: gaps-filled/payables/evidence/batch-05/ORA_MANAGE_PAYABLES_QUEUE_DEFINITIONS/01_missing.txt

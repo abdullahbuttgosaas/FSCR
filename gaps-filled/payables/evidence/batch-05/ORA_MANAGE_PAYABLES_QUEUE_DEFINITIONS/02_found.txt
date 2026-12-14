@@ -1,0 +1,6 @@
+02 FOUND - ORA_MANAGE_PAYABLES_QUEUE_DEFINITIONS
+Read-only export ProcessId 100004744565851: 10 CSVs (ORA_RULE_UPLOADS top, keyed by a seeded WorkflowCode; ORA_DATASET, ORA_RULELISTS, ORA_TASK_CONFIGURATION, ORA_STAGE, ORA_PARTICIPANT, ORA_RULE, ORA_ACTION, ORA_PATTERN, ORA_CONDITION), 0 rows each.
+Oracle docs: user-defined hold rules, evaluated on every eligible invoice; spreadsheet template upload.
+Decision: written (unsafe to test) - see STATUS.md notes. Nothing loaded.
+
+-- source: gaps-filled/payables/evidence/batch-05/ORA_MANAGE_PAYABLES_QUEUE_DEFINITIONS/02_found.txt
